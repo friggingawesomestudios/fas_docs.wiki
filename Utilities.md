@@ -1,4 +1,3 @@
-# Utilities
 
 Tools for existing Sticky Mods. Most of them work with the Sticky Mod itself, its offset or its rivet selected.
 

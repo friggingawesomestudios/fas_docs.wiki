@@ -1,4 +1,3 @@
-# Troubleshooting
 
 ## The Sticky Mod doesn't follow a deformer
 

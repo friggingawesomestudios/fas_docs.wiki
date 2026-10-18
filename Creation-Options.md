@@ -1,4 +1,3 @@
-# Creation Options
 
 The options under the Create and Add Geo buttons are used for **new** Sticky Mods. Most of them can be changed on the Sticky Mod in the channel box later.
 

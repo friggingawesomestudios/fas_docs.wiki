@@ -1,4 +1,3 @@
-# Naming
 
 New Sticky Mods get a base name, a number, then the Suffix, like `arm_1_MOD`.
 

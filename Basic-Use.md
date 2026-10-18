@@ -1,4 +1,3 @@
-# Basic Use
 
 ## Creating a Sticky Mod
 

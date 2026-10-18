@@ -1,4 +1,3 @@
-# How It Works
 
 This page covers the node setup behind a Sticky Mod, for TDs, pipeline work and debugging. Everything is built from stock Maya nodes, with no plugins.
 

@@ -1,4 +1,3 @@
-# Scripting
 
 Everything in the UI calls plain Python functions, so Sticky Mods can be made and edited from scripts, shelf buttons and pipeline tools.
 

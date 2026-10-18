@@ -1,4 +1,3 @@
-# Settings and Menus
 
 ## General menu
 

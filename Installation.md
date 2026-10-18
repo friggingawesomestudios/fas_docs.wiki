@@ -1,4 +1,3 @@
-# Installation
 
 1. Unzip the download and copy the `stickyMod` folder into your `maya/scripts` folder.
    - Windows: `Documents/maya/scripts`
