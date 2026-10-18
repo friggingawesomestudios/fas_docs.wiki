@@ -13,7 +13,7 @@ The installer copies the `stickyMod` folder there, and adds a Sticky Mod button 
 - The installer has to stay next to the `stickyMod` folder from the download. If it can't find a complete `stickyMod` folder next to it, it stops without changing anything.
 - If you choose a folder Maya doesn't source on startup, it warns you first. Installing there is only recommended for advanced users, who will need to source the custom folder, and/or write custom launcher code.
 - If the shelf button can't be made, the installer shows the launch code with a **Copy Code** button, so you can make your own.
-- Requires Maya 2022 or newer. Older versions of Maya show a message instead of installing.
+- Tested in Maya 2024+, but likely compatible in 2022+. Versions older than Maya 2022 show a message instead of installing.
 
 ## Manual Install
 

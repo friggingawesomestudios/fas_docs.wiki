@@ -31,7 +31,7 @@ Sticky Mod 2 is available standalone, and is also built into AnimPolish, in the 
 
 ## Requirements
 
-- Maya 2022 or newer.
+- Tested in Maya 2024+, but likely compatible in 2022+.
 - No plugins or admin rights.
 
 ## Links
