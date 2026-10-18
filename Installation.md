@@ -1,30 +1,30 @@
 
-1. Unzip the download and copy the `stickyMod` folder into your `maya/scripts` folder.
+1. Unzip and copy the `stickyMod` folder into `maya/scripts`.
    - Windows: `Documents/maya/scripts`
    - macOS: `~/Library/Preferences/Autodesk/maya/scripts`
    - Linux: `~/maya/scripts`
 2. Restart Maya.
-3. Run this in a Python tab of the Script Editor:
+3. Run the code below in a Python tab, or make a shelf button by middle-mouse-dragging it from the Script Editor to a shelf.
 
 ```python
 import stickyMod.ui
 stickyMod.ui.ui()
 ```
 
-To make a shelf button, select those two lines in the Script Editor and middle-mouse-drag them onto a shelf. A shelf icon is included at `stickyMod/images/stickyMod2_shelfIcon.png`.
+A shelf icon is included at `stickyMod/images/stickyMod2_shelfIcon.png`.
 
-If your studio uses a custom `MAYA_APP_DIR` or `PYTHONPATH`, the `stickyMod` folder can go in any folder on Maya's Python path instead.
+The `stickyMod` folder can also go in any other folder on Maya's Python path, such as a studio scripts folder set with `PYTHONPATH` or `MAYA_APP_DIR`.
 
 ## Updating
 
-Replace the whole `stickyMod` folder with the new one and restart Maya. Your settings are stored in Maya's prefs (optionVars), not in the folder, so they carry over.
+Replace the `stickyMod` folder with the new one and restart Maya. Settings are stored in Maya's prefs as optionVars, not in the folder, so they're kept.
 
-Sticky Mod checks for a new version once a day when it opens, if Check For Updates is enabled in Settings. You can also check anytime from **Help > Check For Updates**.
+If Check For Updates is enabled in Settings, Sticky Mod checks online for a newer version once a day when it opens, and lets you know if there is one. You can always check from **Help > Check For Updates**.
 
-## AnimPolish users
+## AnimPolish
 
-AnimPolish already includes Sticky Mod 2 in its Deformers tab, so you don't need the standalone version. Both can be installed side by side, and Sticky Mods made with either one work with both.
+AnimPolish includes Sticky Mod 2 in its Deformers tab, so the standalone version isn't needed. Both can be installed at the same time, and Sticky Mods created with either one work in both.
 
 ## Uninstalling
 
-Delete the `stickyMod` folder. Sticky Mods already in your scenes keep working, since they're made of stock Maya nodes.
+Delete the `stickyMod` folder. Sticky Mods in existing scenes keep working, since they only use stock Maya nodes.

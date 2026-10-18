@@ -1,20 +1,20 @@
 
-New Sticky Mods get a base name, a number, then the Suffix, like `arm_1_MOD`.
+New Sticky Mods get a name, a number, then the Suffix, IE: `arm_1_MOD`.
 
-| Option | What it does |
+| Option | Description |
 | --- | --- |
-| Custom Name | Used as the base name if it's filled. Otherwise the mesh name is used. Names that start with a number get `SM_` added to the front, since Maya names can't start with one. |
-| Suffix | Added to the end, after the number. Default is `_MOD`. |
-| Underscore Stripping | How many instances of `_text` to strip from the end of the mesh name. IE: When set to 1, `arm_GEO` becomes `arm`. Set it to 0 for Custom Stripping. |
-| Custom Replace | Only used with Custom Stripping. Each bit of text here is stripped from anywhere in the mesh name. If multiple, separate them with spaces. Default is `_GEO _Geo`. |
+| Custom Name | The name of new Sticky Mods, without the number and Suffix. If empty, the mesh name is used. Names that start with a number get `SM_` added to the start, since Maya names can't start with a number. |
+| Suffix | Added to the end of new Sticky Mod names, after the number. Default is `_MOD`. |
+| Underscore Stripping | How many instances of 'text between underscores' to remove at the end of the mesh name before the Suffix is added. IE: When set to 1, `arm_GEO` becomes `arm`. If set to 0, this method is swapped for Custom Stripping. |
+| Custom Replace | Stripped from anywhere in the mesh name when Underscore Stripping is set to 0. If multiple, separate them with spaces. Default is `_GEO _Geo`. |
 
-The number is always the next free one for that base name and suffix, so `body` won't count `body_arm_1_MOD`.
+The number is always the next unused one for that name and Suffix. Only exact matches count, so `body` doesn't count `body_arm_1_MOD`.
 
 ## Rename Selected
 
-Renames the selected Sticky Mods and all associated nodes using the current settings, and moves them to the group for their new name. Sticky Mods that already match the settings are left alone, so their numbers don't change. Referenced Sticky Mods can't be renamed.
+Renames the selected Sticky Mods and all associated nodes, using the settings above, and moves them to the group for their new name. Sticky Mods that already match the settings are skipped, so their numbers don't change. Referenced Sticky Mods can't be renamed.
 
-## Node names
+## Node Names
 
 For a Sticky Mod named `arm_1_MOD`:
 
@@ -24,9 +24,9 @@ For a Sticky Mod named `arm_1_MOD`:
 | softMod deformer | `arm_1_MOD_DFRM` |
 | Offset | `arm_1_MOD_OFF` |
 | Rivet | `arm_1_MOD_RIV` |
-| Nurbs ctrl shapes | `arm_1_CRVShape`, `arm_1_SPHShape`, `arm_1_DIAShape` |
+| Nurbs Control shapes | `arm_1_CRVShape`, `arm_1_SPHShape`, `arm_1_DIAShape` |
 | Mesh group | `arm_MOD_GRP`, under `stickyMods_GRP` |
 
-Sticky Mod 2 finds its Sticky Mods by the `stickyModVersion` attribute, not by name, so any Suffix works. Sticky Mods from 1.x are found by their `_MOD` ending.
+Sticky Mods made in Sticky Mod 2 are found by their `stickyModVersion` attr, not by name, so any Suffix works. Sticky Mods made in Sticky Mod 1 are found by their `_MOD` suffix.
 
-With Remember UI State on in Settings, Suffix, Custom Replace and Underscore Stripping are stored in memory.
+With Remember UI State enabled in Settings, Suffix, Custom Replace and Underscore Stripping are stored in memory.

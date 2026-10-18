@@ -1,5 +1,5 @@
 
-Everything in the UI calls plain Python functions, so Sticky Mods can be made and edited from scripts, shelf buttons and pipeline tools.
+Every button in the UI calls a Python function, so Sticky Mods can be created and edited from scripts, shelf buttons and pipeline tools.
 
 ```python
 import stickyMod.stickyMod_funcs as funcs
@@ -11,31 +11,31 @@ In AnimPolish, the same functions are in `animPolish.rivetStuff`:
 import animPolish.rivetStuff as funcs
 ```
 
-## Two kinds of functions
+## Selection and Undo
 
-- Functions ending in `_sel` work on the current selection, like the buttons do. Each one is a single undo step and prints the same messages and warnings as the UI.
-- The others take node names directly and don't open their own undo chunk. Wrap them in `funcs.UndoChunk()` if you want one undo for the whole script.
+- Functions ending in `_sel` use the current selection, the same as the buttons. Each one is a single undo, and prints the same messages and warnings as the UI.
+- All other functions take node names, and don't open their own undo chunk. Wrap them in `funcs.UndoChunk()` to make the whole script a single undo.
 
-Most functions take the Sticky Mod's handle (IE: `arm_1_MOD`). Use `funcs.getHandle(node)` to get the handle from its offset, rivet or shapes. The exceptions are `addGeo`, `removeGeo` and `setWeights`, which take the softMod deformer. Use `funcs.findDeformer(handle)` to get it.
+Most functions take the Sticky Mod's handle, IE: `arm_1_MOD`. `funcs.getHandle(node)` gets the handle from its offset, rivet or shapes. `addGeo`, `removeGeo` and `setWeights` take the softMod deformer instead, which `funcs.findDeformer(handle)` gets.
 
 ## Creating
 
 ### `run_sel(...)`
 
-Creates a Sticky Mod on the selected vertices or curve point, exactly like the Create button, including multi-vertex mode. Returns `[deformer, handle]`, or `None` if the selection isn't valid.
+Creates a Sticky Mod on the selected vertices or curve point, the same as the Create button, including when multiple vertices are selected. Returns `[deformer, handle]`, or `None` if the selection isn't valid.
 
-| Argument | Default | What it is |
+| Argument | Default | Description |
 | --- | --- | --- |
 | `falloff` | `1` | Falloff Radius. |
-| `color` | `22` | Ctrl Color. An int is a Maya color index, a list of 3 floats is RGB. |
-| `sphVis` | `True` | Offset Ctrl on or off. |
-| `smooth` | `3` | Smooth Map passes, for multi-vertex mode. |
-| `lra` | `True` | Local Rotation Axis on or off. |
-| `mode` | `1` | Ctrl Style. 1 Display Handle, 2 Nurbs Box, 3 Nurbs Sphere, 4 Nurbs Diamond. |
+| `color` | `22` | Ctrl Color. An int is a Maya color index, and a list of 3 floats is RGB. |
+| `sphVis` | `True` | Offset Ctrl. |
+| `smooth` | `3` | Smooth Map, if multiple vertices are selected. |
+| `lra` | `True` | Local Rotation Axis. |
+| `mode` | `1` | Ctrl Style. 1 is Display Handle, 2 is Nurbs Box, 3 is Nurbs Sphere, and 4 is Nurbs Diamond. |
 | `scale` | `1` | Ctrl Scale. |
-| `naming` | `None` | Naming settings, see below. `None` uses the defaults. |
+| `naming` | `None` | Naming settings, see below. If `None`, the defaults are used. |
 | `layer` | `True` | Create Layer. |
-| `oldTech` | `False` | Build with Sticky Mod 1 Tech. |
+| `oldTech` | `False` | Creates it with Sticky Mod 1 Tech. |
 
 ```python
 import maya.cmds as cmds
@@ -47,7 +47,7 @@ dfrm, hdl = funcs.run_sel(falloff=2, lra=False, mode=3)
 
 ### `run_vtx(vtx, surf, ...)` and `run_cp(cp, surf, ...)`
 
-Create a Sticky Mod on one vertex or one curve point without touching the selection. `surf` is the mesh or curve shape. They take the same arguments as `run_sel`, minus `smooth`, and return `[deformer, handle]`.
+Creates a Sticky Mod on one vertex or one curve point, without using the selection. `surf` is the mesh or curve shape. They take the same arguments as `run_sel`, except `smooth`, and return `[deformer, handle]`.
 
 ```python
 with funcs.UndoChunk():
@@ -57,16 +57,16 @@ with funcs.UndoChunk():
 		dfrm, hdl = funcs.run_vtx(vtx, shape, falloff=1.5, color=[0.183, 0.596, 0.765])
 ```
 
-### Naming settings
+### Naming Settings
 
 `naming` is a dict with any of these keys. Missing keys use the defaults.
 
 ```python
 naming = {
-	'name': 'cheekPuff',    # Custom Name. Empty uses the mesh name
+	'name': 'cheekPuff',    # Custom Name. If empty, the mesh name is used
 	'suffix': '_MOD',
 	'strip': 1,             # Underscore Stripping. 0 is Custom Stripping
-	'replace': '_GEO _Geo', # Custom Replace, only used when strip is 0
+	'replace': '_GEO _Geo', # Custom Replace, only used if strip is 0
 	}
 dfrm, hdl = funcs.run_vtx('face_GEO.vtx[88]', 'face_GEOShape', naming=naming)
 # cheekPuff_1_MOD
@@ -76,9 +76,9 @@ dfrm, hdl = funcs.run_vtx('face_GEO.vtx[88]', 'face_GEOShape', naming=naming)
 
 ### `setWeights(deformer, shape, vids, smooth=3)`
 
-Floods the listed vertex ids to 1 and the rest to 0, then smooths the map. This is what multi-vertex mode does. It writes the weights directly, so the selection and current tool are left alone.
+Floods the weights of the listed vertex ids to 1, and all others 0, then smooths the map `smooth` times. This is what Create does when multiple vertices are selected. The weights are set directly, so the selection and current tool aren't changed.
 
-To make a multi-vertex Sticky Mod by script, also set the radius and hide the offset like the UI does:
+To match what Create does with multiple vertices, also set the Falloff Radius and hide the offset:
 
 ```python
 vids = [300, 301, 302, 340, 341, 342]
@@ -88,32 +88,32 @@ cmds.setAttr(f'{hdl}.falloffRadius', funcs.MULTI_RADIUS)
 cmds.setAttr(f'{hdl}.offsetCtrl', 0)
 ```
 
-Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or more as multi-vertex.
+Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or higher as a multi-vertex Sticky Mod.
 
 ## Editing
 
-| Function | What it does |
+| Function | Description |
 | --- | --- |
 | `addGeo(deformer, geo)` | Adds a mesh to the Sticky Mod. Returns `True` if it was added. |
-| `removeGeo(deformer, geo)` | Removes a mesh. The mesh it was created on can't be removed. |
-| `delete(handle)` | Deletes the Sticky Mod and all associated nodes, and cleans up empty groups and the layer. |
+| `removeGeo(deformer, geo)` | Removes a mesh from the Sticky Mod. The mesh it was created on can't be removed. |
+| `delete(handle)` | Deletes the Sticky Mod and all associated nodes, and deletes the groups and layer if they're left empty. |
 | `attach(handle, point)` | Moves the rivet to another vertex or curve point on the same mesh. |
-| `copy(handle, point, naming=None, layer=True, falloff=1)` | Copies the Sticky Mod to a vertex or curve point on any mesh. Returns the new handle. `falloff` is only used for multi-vertex Sticky Mods. |
-| `mirror(handle, naming=None, layer=True, axis='x')` | Mirrors across the rest shape's `'x'`, `'y'` or `'z'`. Returns the new handle, or `None` if it couldn't. |
-| `aimAtObj(obj, handle)` | Aims the offset at `obj`, with a live, keyable Aim blend. |
-| `oriToWorld(handle)` | Sets the offset's world rotation to 0. |
-| `rename(handle, naming=None)` | Renames the Sticky Mod and all associated nodes. Returns the new long name. |
-| `convert(handle, oldTech=False)` | Rebuilds the rivet with Sticky Mod 2 Tech, or Sticky Mod 1 Tech with `oldTech=True`. |
-| `setCtrlColor(handle, color)` | Sets the ctrl color. Index or RGB, like `run_sel`. |
-| `ctrlColor(handle)` | Gets the ctrl color, as an index or RGB. |
+| `copy(handle, point, naming=None, layer=True, falloff=1)` | Copies the Sticky Mod to a vertex or curve point on any mesh, and returns the new handle. `falloff` is only used for multi-vertex Sticky Mods. |
+| `mirror(handle, naming=None, layer=True, axis='x')` | Mirrors across the undeformed mesh's `'x'`, `'y'` or `'z'` axis. Returns the new handle, or `None` if it can't be mirrored. |
+| `aimAtObj(obj, handle)` | Aims the offset at `obj`, with a keyable Aim attr. |
+| `oriToWorld(handle)` | Orients the offset to the world. |
+| `rename(handle, naming=None)` | Renames the Sticky Mod and all associated nodes, and returns the new long name. |
+| `convert(handle, oldTech=False)` | Rebuilds the rivet with Sticky Mod 2 Tech, or Sticky Mod 1 Tech if `oldTech=True`. |
+| `setCtrlColor(handle, color)` | Sets the Control's color, as an index or RGB, the same as `run_sel`. |
+| `ctrlColor(handle)` | Returns the Control's color, as an index or RGB. |
 
 ## Finding Sticky Mods
 
 | Function | Returns |
 | --- | --- |
 | `allHandles()` | Every Sticky Mod in the scene, including in namespaces, as long names. |
-| `selHandles()` | The selected Sticky Mods. Works with their offsets, rivets and shapes selected too. |
-| `getHandle(node)` | The handle for a handle, its shapes, offset or rivet, or `None`. |
+| `selHandles()` | The selected Sticky Mods. Also works if their offsets, rivets or shapes are selected. |
+| `getHandle(node)` | The handle from the handle, its shapes, offset or rivet, or `None`. |
 | `isHandle(node)` | `True` if the node is a Sticky Mod handle. |
 | `findDeformer(handle)` | The softMod deformer. |
 | `isV2(handle)` | `True` if it was made in Sticky Mod 2. |
@@ -130,29 +130,29 @@ shapes = cmds.softMod(dfrm, q=True, g=True)
 
 ### `rivet_sel(loc=False, oldTech=False)`
 
-Makes a rivet on the selected vertex, like Create Rivet. `loc=True` makes it a locator, otherwise it's an empty transform. Returns the rivet. Delete it with `deleteRivet(riv)` so its helper nodes go too.
+Creates a rivet on the selected vertex, the same as Create Rivet. If `loc=True`, it's a locator, otherwise it's an empty transform. Returns the rivet. Delete it with `deleteRivet(riv)`, so all associated nodes are deleted too.
 
 ### `rivetMatrix(vtx, geom, name)`
 
-Builds just the rivet network and returns `(matrixPlug, nodes)`. `geom` is the mesh plug to follow, in world space. Connect the plug into anything's `offsetParentMatrix` to pin it to the vertex.
+Only creates the rivet nodes, and returns `(matrixPlug, nodes)`. `geom` is the mesh plug to follow, in world space. Connect the plug to any object's `offsetParentMatrix` to have it follow deformation of the vertex.
 
 ```python
 plug, nodes = funcs.rivetMatrix('body_GEO.vtx[5021]', 'body_GEOShape.worldMesh[0]', 'necklace_RIV')
 cmds.connectAttr(plug, 'necklace_CTRL_grp.offsetParentMatrix')
 ```
 
-The target's own transforms then work as an offset from the vertex, so zero them if you want it right on the surface. The nodes aren't tracked by Sticky Mod, so keep the `nodes` list if you need to clean them up later.
+The object's transforms then act as an offset from the vertex, so zero them to put it directly on the surface. These nodes aren't tracked by Sticky Mod, so keep the `nodes` list if they need to be deleted later.
 
-## Batch examples
+## Examples
 
-Turn off every Sticky Mod in the scene for a playblast:
+Disables every Sticky Mod in the scene, such as for a playblast:
 
 ```python
 for hdl in funcs.allHandles():
 	cmds.setAttr(f'{hdl}.envelope', 0)
 ```
 
-Set every Sticky Mod on one mesh to Surface falloff:
+Sets every Sticky Mod on one mesh to Surface falloff:
 
 ```python
 cmds.select('body_GEO')
@@ -160,7 +160,7 @@ for hdl in funcs.selectAll_sel():
 	cmds.setAttr(f'{hdl}.falloffMode_keyable', 1)
 ```
 
-Mirror every Sticky Mod on the left side of a character across X:
+Mirrors every Sticky Mod on the character's left side across X:
 
 ```python
 with funcs.UndoChunk():
@@ -169,9 +169,9 @@ with funcs.UndoChunk():
 			funcs.mirror(hdl, axis='x')
 ```
 
-## Calling the UI's buttons
+## UI Functions
 
-The functions in `stickyMod.ui` read the current UI options, so they only work while the Sticky Mod window is open. They're handy for hotkeys:
+The functions in `stickyMod.ui` use the current options in the UI, so they only work while Sticky Mod is open. They can be used for hotkeys:
 
 ```python
 import stickyMod.ui as ui
@@ -180,4 +180,4 @@ ui.sm_mirror()   # Mirror, with the current axis
 ui.sm_copy()     # Copy To New Vertex
 ```
 
-These are standalone only. AnimPolish has its own UI functions.
+These are only in standalone Sticky Mod. AnimPolish has its own UI functions.

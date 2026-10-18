@@ -1,38 +1,38 @@
 
-## The Sticky Mod doesn't follow a deformer
+## Doesn't Follow a Deformer
 
-The rivet follows the mesh as it comes into the softMod, so it only sees deformers **before** the Sticky Mod in the deformation chain. A deformer added to the mesh after the Sticky Mod, or moved above it, won't carry the Sticky Mod along. Use the mesh's **Inputs > All Inputs** list to reorder the deformers, or make the Sticky Mod after the other deformers are in place.
+The rivet reads the mesh as it comes into the softMod, so it only follows deformers before the Sticky Mod in the deformation order. A deformer added after the Sticky Mod, or reordered above it, won't move the Sticky Mod. Reorder the deformers in the mesh's **Inputs > All Inputs** window, or create the Sticky Mod after the other deformers.
 
-## Nothing happens when I move it
+## No Deformation
 
-- Check the Envelope and Falloff Radius in the channel box.
-- In multi-vertex mode, the painted map does the work. If no weights are above 0, nothing moves.
-- If the offset is far from the mesh, the falloff can miss the surface. Move the offset back onto the mesh.
+- Check Envelope and Falloff Radius in the channel box.
+- If it was created on multiple vertices, the painted map determines the deformation. If all weights are 0, nothing deforms.
+- If the offset is too far from the mesh, the falloff may not reach it. Move the offset back to the mesh.
 
-## It deforms the wrong area
+## Deforms the Wrong Area
 
-The falloff is centered on the offset, not on the vertex. Move the offset, or lower Falloff Radius. If it's leaking across a gap (IE: from the upper lip to the lower lip), set Falloff Mode to Surface, or switch to multi-vertex mode and paint the weights.
+The falloff is centered on the offset, not the vertex. Move the offset, or lower the Falloff Radius. If it's affecting nearby areas that aren't connected, IE: the opposite lip, set Falloff Mode to Surface, or select multiple vertices on creation and paint the weights.
 
-## I can't see it
+## Not Visible
 
 Turn on Nurbs Curves and Handles in the viewport's Show menu, or enable Force Display before creating. Also check `stickyMods_LAY` and Toggle Vis For All.
 
-## Mirror put it in the wrong spot
+## Mirror Is Off
 
-Mirror goes by the mesh's rest shape, across the axis picked in Across Undeformed Axis. Check that the axis matches the character's symmetry, and that the mesh is symmetrical in its rest shape. On a cache, it uses the current frame instead, so pick a frame where the mesh is symmetrical. Asymmetrical or unskinned meshes may not mirror cleanly.
+Mirror uses the undeformed mesh, across the axis in Across Undeformed Axis. Check that the axis matches the character's symmetry, and that the undeformed mesh is symmetrical. On a cache, it uses the current frame instead, so use it on a frame where the mesh is symmetrical. Works reliably on symmetrical, skinned meshes. Otherwise, results vary.
 
-## Attach, Copy, Mirror or Convert says it was made in Sticky Mod 1
+## Made in Sticky Mod 1
 
-Those tools need the node setup from Sticky Mod 2. Sticky Mod 1 handles still work, and can be deleted, aimed, oriented and recolored, but not rebuilt. Recreate it in Sticky Mod 2 if you need those tools.
+Attach, Copy, Mirror and Convert only work on Sticky Mods made in Sticky Mod 2. Sticky Mods made in Sticky Mod 1 can still be deleted, aimed, oriented and recolored. Recreate it in Sticky Mod 2 to use those tools.
 
-## Can't rename, attach or convert a referenced Sticky Mod
+## Referenced Sticky Mods
 
-Those tools change node names and connections, which can't be done on referenced nodes. Do it in the scene the Sticky Mod was made in.
+Rename, Attach and Convert change node names and connections, which Maya doesn't allow on referenced nodes. Use them in the scene the Sticky Mod was created in.
 
-## The UI looks broken
+## UI Issues
 
-Turn on **Native Maya Styling** in Settings. If the window is the wrong size or stuck, use **General > Reset UI**.
+Enable **Native Maya Styling** in Settings. If the window is the wrong size, use **General > Reset UI**.
 
-## Still stuck
+## Bug Reports
 
-Send a bug report through **Help > Contact**, with your Maya version and the warning from the Script Editor.
+Use **Help > Contact**, and include your Maya version and the warning from the Script Editor.

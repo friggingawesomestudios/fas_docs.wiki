@@ -1,21 +1,21 @@
 # Sticky Mod 2
 
-Sticky Mod is a soft mod that stays stuck to the surface of a mesh as it deforms. It's built for quick shot fixes on animated characters: bulges, divots, contact squash, cloth and skin tweaks, and anything else you'd normally fix with a sculpt or a corrective.
+A soft mod that follows along with the surface, for quick fixes on animated meshes, such as bulges, divots, contact squash, and skin or cloth adjustments.
 
-Each Sticky Mod is a regular Maya softMod riding on a rivet. The rivet follows a vertex (or a point on a Nurbs Curve) through all of the mesh's existing deformation, so the Sticky Mod's handle and falloff move along with the character, and you only animate the fix on top.
+Each Sticky Mod is a Maya softMod parented under a rivet. The rivet follows deformation of a vertex (or a point on a Nurbs Curve), so the Sticky Mod and its falloff follow along as the mesh moves, and only the fix itself needs to be animated.
 
-Sticky Mod 2 is sold standalone and is also built into AnimPolish, in the Deformers tab. Both run the same code, so everything on this wiki applies to either one.
+Sticky Mod 2 is available standalone, and is also built into AnimPolish, in the Deformers tab. Both use the same code, so everything in this documentation applies to both.
 
-## Features
+## Overview
 
 - Works on rigged meshes, Alembic and other caches, and Nurbs Curves, with or without UVs.
-- Uses only stock Maya nodes. No plugins, so it works on any install and in any scene you hand off.
-- Falloff Radius, Falloff Mode and Falloff Curve stay live in the channel box, and the weights can be painted at any time.
-- Multi-vertex mode floods and smooths a weight map from your selection.
-- Mirror, Copy and Attach existing Sticky Mods, with their pose, keys and weights.
-- Aim the offset at an object or camera, blended on and off with a keyable attribute.
-- Add extra meshes to one Sticky Mod, such as for clothing layered over skin.
-- Every action is a single undo step.
+- Only uses stock Maya nodes. No plugins are required, so scenes can be opened on any Maya install.
+- Falloff Radius, Falloff Mode and Falloff Curve stay live in the channel box, and weights can be painted at any time.
+- Selecting multiple vertices floods and smooths a weight map from the selection.
+- Existing Sticky Mods can be mirrored, copied and attached to new vertices, with their pose, keys and weights.
+- The offset can be aimed at an object or camera, and blended on and off with a keyable attribute.
+- Multiple meshes can be added to one Sticky Mod, such as for clothing layered over skin.
+- Every action is a single undo.
 
 ## Pages
 
@@ -25,17 +25,17 @@ Sticky Mod 2 is sold standalone and is also built into AnimPolish, in the Deform
 - [Utilities](Utilities)
 - [Naming](Naming)
 - [Settings and Menus](Settings-and-Menus)
-- [How It Works](How-It-Works): the node setup, attributes and hierarchy
-- [Scripting](Scripting): common functions and technical usage
+- [How It Works](How-It-Works): the node setup, attributes and hierarchy.
+- [Scripting](Scripting): common functions and technical usage.
 - [Troubleshooting](Troubleshooting)
 
 ## Requirements
 
 - Maya 2022 or newer.
-- No plugins or admin rights needed.
+- No plugins or admin rights.
 
 ## Links
 
-- [Sticky Mod store page](https://gum.co/sticky-mod)
-- [AnimPolish store page](https://friggingawesome.gumroad.com/l/animpolish2)
-- [Support and bug reports](https://www.friggingawesome.com/support)
+- [Sticky Mod Store Page](https://gum.co/sticky-mod)
+- [AnimPolish Store Page](https://friggingawesome.gumroad.com/l/animpolish2)
+- [Contact](https://www.friggingawesome.com/support), for bug reports and questions.

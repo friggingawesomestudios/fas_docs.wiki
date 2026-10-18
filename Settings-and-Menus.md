@@ -1,7 +1,7 @@
 
 ## General menu
 
-| Item | What it does |
+| Item | Description |
 | --- | --- |
 | Settings | Opens the Settings window. |
 | Convert Selected To SM1 Tech | Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 node setup. See [How It Works](How-It-Works). |
@@ -11,7 +11,7 @@
 
 ## Help menu
 
-| Item | What it does |
+| Item | Description |
 | --- | --- |
 | Documentation | Opens this wiki. |
 | AnimPolish Store Page | Opens the AnimPolish store page. |
@@ -25,7 +25,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 
 ### General
 
-| Setting | Default | What it does |
+| Setting | Default | Description |
 | --- | --- | --- |
 | Remember UI State | Off | Saves the state of the UI (options and open sections) when it closes, and restores it next time. |
 | Check For Updates | On | Checks online for a newer version once a day when Sticky Mod opens. |
@@ -33,14 +33,14 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 
 ### Docking
 
-| Setting | Default | What it does |
+| Setting | Default | Description |
 | --- | --- | --- |
 | Launch Docked | Off | Opens Sticky Mod docked to the side of Maya. Turn off to open it as a floating window. It can always be dragged in or out of Maya's side docks. |
 | Dock Side | Right | Which side of Maya Sticky Mod docks to. |
 
 ### Appearance
 
-| Setting | Default | What it does |
+| Setting | Default | Description |
 | --- | --- | --- |
 | UI Scale % | 100 | Scales the text, buttons, fields and tabs together. |
 | Font Scale % | 100 | Scales the text. 100 matches Maya's text size at your Interface Scaling. |
