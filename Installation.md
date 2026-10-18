@@ -8,12 +8,9 @@ Sticky Mod doesn't use any plugins, so it can be installed at most studios and s
 3. Choose where to install. The default is `maya/scripts`. **Browse** picks a different folder, and **Default** sets it back to `maya/scripts`.
 4. Press **Install**.
 
-The installer copies the `stickyMod` folder there, and adds a Sticky Mod button to your current shelf. If the button already exists on that shelf from an older install, it's replaced, so there aren't two.
+The installer copies the `stickyMod` folder there, and adds a Sticky Mod button to your current shelf. Keep the installer next to the `stickyMod` folder from the download, or it won't be able to find it.
 
-- The installer has to stay next to the `stickyMod` folder from the download. If it can't find a complete `stickyMod` folder next to it, it stops without changing anything.
-- If you choose a folder Maya doesn't source on startup, it warns you first. Installing there is only recommended for advanced users, who will need to source the custom folder, and/or write custom launcher code.
-- If the shelf button can't be made, the installer shows the launch code with a **Copy Code** button, so you can make your own.
-- Tested in Maya 2024+, but likely compatible in 2022+. Versions older than Maya 2022 show a message instead of installing.
+Tested in Maya 2024+, but likely compatible in 2022+.
 
 ## Manual Install
 

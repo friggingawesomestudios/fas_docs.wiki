@@ -48,7 +48,6 @@ Makes a copy of the selected Sticky Mods on the opposite side of the mesh, with 
 - **Across Undeformed Axis** sets which axis of the undeformed mesh Mirror flips across (X, Y or Z), so the pose on the current frame doesn't matter. Most characters are symmetrical across X.
 - The opposite vertex is the one closest to the mirrored position on the undeformed mesh. Painted weights are mirrored by closest point.
 - Caches (IE: Alembic) don't have an undeformed mesh, so Mirror uses the mesh's shape on the current frame instead. Use it on a frame where the mesh is symmetrical.
-- If a Sticky Mod is on the middle of the mesh, there's nothing to mirror to, so it's skipped.
 
 Works reliably on symmetrical, skinned meshes. Otherwise, results vary. Only works on Sticky Mods made on a vertex in Sticky Mod 2.
 
