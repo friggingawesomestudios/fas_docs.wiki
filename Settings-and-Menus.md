@@ -1,0 +1,56 @@
+# Settings and Menus
+
+## General menu
+
+| Item | What it does |
+| --- | --- |
+| Settings | Opens the Settings window. |
+| Convert Selected To SM1 Tech | Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 node setup. See [How It Works](How-It-Works). |
+| Convert Selected To SM2 Tech | Same, with the Sticky Mod 2 node setup. |
+| Reset UI | Clears the remembered UI state and reopens Sticky Mod with the window back at its defaults. Settings are not affected. |
+| Browse Sticky Mod Script Folder | Opens the folder Sticky Mod is installed in. |
+
+## Help menu
+
+| Item | What it does |
+| --- | --- |
+| Documentation | Opens this wiki. |
+| AnimPolish Store Page | Opens the AnimPolish store page. |
+| Sticky Mod Store Page | Opens the Sticky Mod store page, where new versions are downloaded. |
+| Contact | Opens the fRigging Awesome support page, for bug reports and questions. |
+| Check For Updates | Checks online for a newer version of Sticky Mod. |
+
+## Settings window
+
+Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_`. **Apply** saves and keeps the window open, **Okay** saves and closes it, and Sticky Mod reloads if needed. **Restore Defaults** resets every setting, but nothing changes until you press Apply or Okay.
+
+### General
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Remember UI State | Off | Saves the state of the UI (options and open sections) when it closes, and restores it next time. |
+| Check For Updates | On | Checks online for a newer version once a day when Sticky Mod opens. |
+| In-View Messages | On | Shows a short message at the top of the viewport when a Sticky Mod is created or changed. The same message is always printed to the command line too. |
+
+### Docking
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Launch Docked | Off | Opens Sticky Mod docked to the side of Maya. Turn off to open it as a floating window. It can always be dragged in or out of Maya's side docks. |
+| Dock Side | Right | Which side of Maya Sticky Mod docks to. |
+
+### Appearance
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| UI Scale % | 100 | Scales the text, buttons, fields and tabs together. |
+| Font Scale % | 100 | Scales the text. 100 matches Maya's text size at your Interface Scaling. |
+| Button Height % | 100 | Scales the height of buttons. |
+| Emojis | On | Shows emojis in section titles and menus. Turn off if they show up as boxes. |
+| Black Text Outlines | Off | Outlines section title text in black. |
+| Black Emoji Outlines | On | Outlines section title emojis in black. |
+| Shade Open Sections | On | Fills each open section with a slightly darker gray. |
+| Bold Font | Off | Makes all text bold. |
+| Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
+| Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors and rounded buttons. Turn on if the UI looks broken in your version of Maya. |
+| Native Maya Font | Off | Uses Maya's native font, but keeps the rest of the styling. |
