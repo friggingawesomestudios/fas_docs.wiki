@@ -38,6 +38,10 @@ Settings are stored in Maya's prefs as optionVars, not in the `stickyMod` folder
 
 If Check For Updates is enabled in Settings, Sticky Mod checks online for a newer version once a day when it opens, and lets you know if there is one. You can always check from **Help > Check For Updates**.
 
+## Studio Setup
+
+Installing for a studio or school, on a shared or server install? See [Studio Admin](Sticky-Mod-Studio-Admin), to force settings for everyone with `studio_overrides.json`.
+
 ## AnimPolish
 
 AnimPolish includes Sticky Mod 2 in its Deformers tab, so the standalone version isn't needed. Both can be installed at the same time, and Sticky Mods created with either one work in both.

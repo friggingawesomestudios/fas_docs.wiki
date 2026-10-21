@@ -42,6 +42,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Basic Use](AnimPolish-Basic-Use): The window layout, the shortcut buttons, the controls every tool shares, and the logic of the button colors.
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
+- [Studio Admin](AnimPolish-Studio-Admin): Shared installs, per-user settings folders, and forcing settings for everyone with `studio_overrides.json`.
 - [Troubleshooting](AnimPolish-Troubleshooting)
 - [API](AnimPolish-API): The Python functions behind every button.
 

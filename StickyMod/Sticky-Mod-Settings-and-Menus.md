@@ -57,12 +57,5 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 
 ### Studio Overrides
 
-Studios can force settings for everyone with `studio_overrides.json` in the `stickyMod` folder. Sticky Mod makes it the first time it opens, with every setting set to `null`, which changes nothing. Put a value in place of `null` to force that setting: `true` or `false` for checkboxes, the exact menu text in quotes (like `"Left"`), or a number. Forced settings are greyed out in the Settings window, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped with a warning in the Script Editor.
+Studios and schools can force any of these settings for everyone with `studio_overrides.json`. See [Studio Admin](Sticky-Mod-Studio-Admin).
 
-```json
-{
-    "checkForUpdates_bool": false,
-    "uiScale_int": 110,
-    "dockSide_string": "Left"
-}
-```

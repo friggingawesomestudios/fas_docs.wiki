@@ -1,0 +1,77 @@
+For studios, schools, and anyone setting up the standalone Sticky Mod for a group of users. Sticky Mod doesn't use plugins or need admin rights, so it can go anywhere on Maya's Python path.
+
+For Sticky Mod inside AnimPolish, see [AnimPolish Studio Admin](AnimPolish-Studio-Admin) instead. AnimPolish uses its own settings and overrides for it.
+
+## Shared Install
+
+1. Copy the `stickyMod` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
+2. Edit `stickyMod/studio_overrides.json` to force any settings (below).
+3. Give users the launch code, or a shelf button with it:
+
+```python
+import stickyMod.ui
+stickyMod.ui.ui()
+```
+
+The installer can also install into a shared folder. Press **Browse** in it, and pick the folder.
+
+Each user's settings are saved in their own Maya prefs, as optionVars starting with `stickyMod_`, so a shared install needs no per-user setup. The install folder can be read-only. Sticky Mod only writes to it to make or update `studio_overrides.json`.
+
+## Studio Overrides
+
+`studio_overrides.json` sits in the `stickyMod` folder. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:
+
+- `_bool` settings take `true` or `false`.
+- `_string` settings take the exact text from their menu in the Settings window, in quotes, like `"Left"`.
+- `_int` and `_float` settings take a number in the range shown below.
+
+Forced settings are greyed out in the Settings window, their tooltips say they're set by the studio, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
+
+This turns off update checks and the AnimPolish ad, and docks to the left at a larger size:
+
+```json
+{
+    "checkForUpdates_bool": false,
+    "showAnimPolishAd_bool": false,
+    "launchDocked_bool": true,
+    "dockSide_string": "Left",
+    "uiScale_int": 110
+}
+```
+
+Settings missing from the file are added back as `null`. If it's deleted, Sticky Mod makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The installer keeps it when it reinstalls or updates.
+
+## Settings
+
+Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#settings-window). These are their names in `studio_overrides.json`, in the same order as the Settings window.
+
+| Name | Values | Default |
+| --- | --- | --- |
+| `rememberUiState_bool` | `true`, `false` | `false` |
+| `checkForUpdates_bool` | `true`, `false` | `true` |
+| `showAnimPolishAd_bool` | `true`, `false` | `true` |
+| `enableEmojis_bool` | `true`, `false` | `true` |
+| `outlineText_bool` | `true`, `false` | `false` |
+| `outlineEmoji_bool` | `true`, `false` | `true` |
+| `shadeSections_bool` | `true`, `false` | `true` |
+| `boldFont_bool` | `true`, `false` | `false` |
+| `lockHorizontalResizing_bool` | `true`, `false` | `false` |
+| `useNativeMayaStyling_bool` | `true`, `false` | `false` |
+| `useNativeMayaFont_bool` | `true`, `false` | `false` |
+| `colorPalette_string` | Any name from the Color Palette menu | `"Rainbow - Default"` |
+| `frameTextColor_string` | `"White"`, `"Black"` | `"White"` |
+| `uiScale_int` | 60 to 200 | 100 |
+| `fontScale_int` | 60 to 200 | 100 |
+| `buttonHeight_int` | 50 to 200 | 100 |
+| `compactLayout_bool` | `true`, `false` | `false` |
+| `shortButtons_bool` | `true`, `false` | `false` |
+| `inViewMessages_bool` | `true`, `false` | `true` |
+| `messagePosition_string` | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
+| `messageTime_float` | 0.25 to 10.0 | 3.0 |
+| `showTooltips_bool` | `true`, `false` | `true` |
+| `launchDocked_bool` | `true`, `false` | `false` |
+| `dockSide_string` | `"Right"`, `"Left"` | `"Right"` |
+
+## Scenes
+
+Sticky Mods only use stock Maya nodes, so scenes with them open and play on any Maya install, including render farms and machines without Sticky Mod.

@@ -34,6 +34,7 @@ The Sticky Mod section in AnimPolish has the same controls as the standalone win
 - [Utilities](Sticky-Mod-Utilities)
 - [Naming](Sticky-Mod-Naming)
 - [Settings and Menus](Sticky-Mod-Settings-and-Menus)
+- [Studio Admin](Sticky-Mod-Studio-Admin): Shared installs, and forcing settings for everyone with `studio_overrides.json`.
 - [How It Works](Sticky-Mod-How-It-Works): The node setup, attributes, and hierarchy.
 - [API](Sticky-Mod-API): Common functions and technical usage.
 - [Troubleshooting](Sticky-Mod-Troubleshooting)

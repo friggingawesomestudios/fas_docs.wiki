@@ -93,17 +93,5 @@ Where your settings, remembered UI state, and copied attributes are saved. **Ope
 
 ## Studio Overrides
 
-Studios can force settings for everyone with `studio_overrides.json` in the `animPolish` folder, next to `ui.py`. AnimPolish makes it the first time it opens, with every setting set to `null`, which changes nothing. Put a value in place of `null` to force that setting: `true` or `false` for checkboxes, the exact menu text in quotes (like `"Left"`), or a number. Forced settings are greyed out in the Settings window, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped with a warning in the Script Editor.
+Studios and schools can force any of these settings for everyone, and give each user their own User Data Folder, with `studio_overrides.json`. See [Studio Admin](AnimPolish-Studio-Admin).
 
-`userDataPath_string` moves the User Data Folder, so each user on a shared install gets their own settings. Environment variables (`%USERNAME%`, `$USER`, or your own) and `~` work in it, and the folder is made on first use.
-
-```json
-{
-    "showExtraMenu_bool": false,
-    "checkForUpdates_bool": false,
-    "dockSide_string": "Left",
-    "userDataPath_string": "//server/animPolish_users/%USERNAME%"
-}
-```
-
-If the file is deleted, AnimPolish makes a fresh one. The installer keeps it when it reinstalls.

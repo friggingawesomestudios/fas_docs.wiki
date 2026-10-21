@@ -6,6 +6,7 @@
 - [Basic Use](AnimPolish-Basic-Use)
 - [Workflow](AnimPolish-Workflow)
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
+- [Studio Admin](AnimPolish-Studio-Admin)
 - [Troubleshooting](AnimPolish-Troubleshooting)
 - **[Deformers](AnimPolish-Deformers)**
   - [Sculpt](AnimPolish-Sculpt)
@@ -43,6 +44,7 @@
 - [Utilities](Sticky-Mod-Utilities)
 - [Naming](Sticky-Mod-Naming)
 - [Settings and Menus](Sticky-Mod-Settings-and-Menus)
+- [Studio Admin](Sticky-Mod-Studio-Admin)
 - [How It Works](Sticky-Mod-How-It-Works)
 - [API](Sticky-Mod-API)
 - [Troubleshooting](Sticky-Mod-Troubleshooting)

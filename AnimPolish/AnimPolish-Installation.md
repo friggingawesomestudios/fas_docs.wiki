@@ -40,7 +40,7 @@ If Check For Updates is enabled in Settings, AnimPolish checks online for a newe
 
 ## Studio Setup
 
-Each user's settings are saved in their User Data Folder, which is `animPolish/userData` by default. On a shared install that would be one folder for everyone, so studios and schools should move it per user, with `userDataPath_string` in `studio_overrides.json`. See [Settings and Menus](AnimPolish-Settings-and-Menus#studio-overrides).
+Installing for a studio or school, on a shared or server install? See [Studio Admin](AnimPolish-Studio-Admin), to give each user their own settings folder, and force settings for everyone with `studio_overrides.json`.
 
 ## Sticky Mod
 
