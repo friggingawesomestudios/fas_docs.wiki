@@ -42,7 +42,7 @@ Settings missing from the file are added back as `null`. If it's deleted, AnimPo
 
 ## User Data Folder
 
-Each user's settings, remembered UI state, and copied attributes are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. To keep it somewhere else, like a server, set `userDataPath_string`:
+Each user's settings, remembered UI state, and copied attributes are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one place for everyone, like a server, set `userDataPath_string`:
 
 - Environment variables work, like `%USERNAME%`, `$USER`, or your own, like `$STUDIO_USER_DIR`. So does `~` for the home folder.
 - The folder is made the first time it's used.

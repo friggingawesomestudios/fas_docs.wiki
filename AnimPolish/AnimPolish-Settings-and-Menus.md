@@ -6,6 +6,8 @@
 | Settings | Opens the Settings window. |
 | Reset UI State | Clears the remembered UI state and reopens AnimPolish with every section, field, and menu back at its default. Settings are not affected. |
 | Browse AnimPolish Script Folder | Opens the folder AnimPolish is installed in. |
+| Explore User Data Folder | Opens your User Data Folder, where your settings, remembered UI state, and copied attributes are saved. |
+| Explore Scene Data Folder | Opens the current scene's folder in the Scene Data Path, where its caches are. The scene has to be saved, and the first bake makes the folder. |
 
 ## Weights menu
 
@@ -91,9 +93,9 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 
 ### User Data
 
-**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. **Open** opens it. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs, and studios can move it with `userDataPath_string` in `studio_overrides.json`.
+**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs. Type or **Browse** to a new folder, and your files get copied there when you press Apply or Okay. Clear it to go back to the default. **Open** opens it. Studios can lock it with `userDataPath_string` in `studio_overrides.json`.
 
-**Scene Data Path** is where each scene's caches go, for Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. **Auto** puts it in an `animPolish` folder next to the scene file. The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables like `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline wants them. The line under it shows where the open scene's caches go. Nothing here uses the Maya project.
+**Scene Data Path** is where each scene's caches go, for Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. **Browse** picks a folder, and **Auto** puts it back to `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables like `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline wants them. The line under it shows where the open scene's caches go. Nothing here uses the Maya project.
 
 ## Studio Overrides
 
