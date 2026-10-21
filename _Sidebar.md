@@ -55,4 +55,5 @@
 - [Custom Tab](Character-Sidekick-Custom-Tab)
 - [Game Tab](Character-Sidekick-Game-Tab)
 - [Utils Tab](Character-Sidekick-Utils-Tab)
+- [API](Character-Sidekick-API)
 - [Troubleshooting](Character-Sidekick-Troubleshooting)

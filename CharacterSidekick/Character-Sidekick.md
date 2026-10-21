@@ -27,6 +27,7 @@ Character Sidekick reads each rig's own control sets, shaders, and options, so i
 - [Custom Tab](Character-Sidekick-Custom-Tab)
 - [Game Tab](Character-Sidekick-Game-Tab)
 - [Utils Tab](Character-Sidekick-Utils-Tab)
+- [API](Character-Sidekick-API): The Python functions behind every button.
 - [Troubleshooting](Character-Sidekick-Troubleshooting)
 
 ## Requirements
