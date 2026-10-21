@@ -1,0 +1,13 @@
+# Deformers
+
+The tools in the Deformers tab change the mesh. Each one adds a deformer on top of the rig's own deformation, with a keyable attribute in the channel box, so every fix can be dialed in, keyed, painted, muted, or deleted on its own.
+
+- [Sculpt](AnimPolish-Sculpt): Sculpt fixes by hand on any frame, as standard sculpts keyed in and out, or as Pose-To-Pose sculpts that blend from one pose to the next.
+- [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for bulges, divots, and contact squash.
+- [Wrap](AnimPolish-Wrap): Wraps a mesh to another mesh, or pins it in world space.
+- [Subdue](AnimPolish-Subdue): Smooths jitter and pops out of vertex motion over time.
+- [Smear](AnimPolish-Smear): Drags a mesh behind itself on fast motion, like a smear frame.
+- [Grow/Shrink](AnimPolish-Grow-Shrink): Inflates or deflates vertices along their normals.
+- [Iron](AnimPolish-Iron): Smooths out lumps and pinches, live or baked.
+
+See [Workflow](AnimPolish-Workflow) for what order to use them in, and [Basic Use](AnimPolish-Basic-Use#common-controls) for the controls they share.

@@ -6,7 +6,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 
 ## Tools
 
-**Deformers tab**
+**[Deformers tab](AnimPolish-Deformers)**
 
 - [Sculpt](AnimPolish-Sculpt): Sculpt fixes by hand on any frame, as standard sculpts keyed in and out, or as Pose-To-Pose sculpts that blend from one pose to the next.
 - [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for bulges, divots, and contact squash.
@@ -16,7 +16,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Grow/Shrink](AnimPolish-Grow-Shrink): Inflates or deflates vertices along their normals.
 - [Iron](AnimPolish-Iron): Smooths out lumps and pinches, live or baked.
 
-**Workflows tab**
+**[Workflows tab](AnimPolish-Workflows)**
 
 - [Deformer Overview](AnimPolish-Deformer-Overview): Every deformer on every mesh, grouped by mesh in deformer stack order, with mute, reorder, and delete.
 - [Assign Colors](AnimPolish-Assign-Colors): Bright materials for spotting interpenetrations.

@@ -8,7 +8,7 @@
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
 - [Troubleshooting](AnimPolish-Troubleshooting)
 
-**Deformers**
+**[Deformers](AnimPolish-Deformers)**
 
 - [Sculpt](AnimPolish-Sculpt)
 - [Sticky Mod](Sticky-Mod)
@@ -18,7 +18,7 @@
 - [Grow/Shrink](AnimPolish-Grow-Shrink)
 - [Iron](AnimPolish-Iron)
 
-**Workflows**
+**[Workflows](AnimPolish-Workflows)**
 
 - [Deformer Overview](AnimPolish-Deformer-Overview)
 - [Assign Colors](AnimPolish-Assign-Colors)
@@ -38,9 +38,8 @@
 - [How It Works](Sticky-Mod-How-It-Works)
 - [Troubleshooting](Sticky-Mod-Troubleshooting)
 
-**API**
+**[API](AnimPolish-API)**
 
-- [Overview](AnimPolish-API)
 - [Sculpt](AnimPolish-API-Sculpt)
 - [Sticky Mod](Sticky-Mod-API)
 - [Wrap](AnimPolish-API-Wrap)
