@@ -35,7 +35,7 @@ The Sticky Mod section in AnimPolish has the same controls as the standalone win
 - [Naming](Sticky-Mod-Naming)
 - [Settings and Menus](Sticky-Mod-Settings-and-Menus)
 - [How It Works](Sticky-Mod-How-It-Works): The node setup, attributes, and hierarchy.
-- [Scripting](Sticky-Mod-Scripting): Common functions and technical usage.
+- [API](Sticky-Mod-API): Common functions and technical usage.
 - [Troubleshooting](Sticky-Mod-Troubleshooting)
 
 ## Requirements

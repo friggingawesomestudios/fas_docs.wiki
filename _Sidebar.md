@@ -38,11 +38,11 @@
 - [How It Works](Sticky-Mod-How-It-Works)
 - [Troubleshooting](Sticky-Mod-Troubleshooting)
 
-**Scripting**
+**API**
 
-- [Overview](AnimPolish-Scripting)
+- [Overview](AnimPolish-API)
 - [Sculpt](AnimPolish-API-Sculpt)
-- [Sticky Mod](Sticky-Mod-Scripting)
+- [Sticky Mod](Sticky-Mod-API)
 - [Wrap](AnimPolish-API-Wrap)
 - [Subdue](AnimPolish-API-Subdue)
 - [Smear](AnimPolish-API-Smear)
@@ -52,3 +52,13 @@
 - [Caching](AnimPolish-API-Caching)
 - [Weights](AnimPolish-API-Weights)
 - [Utilities and Settings](AnimPolish-API-Utilities)
+
+**[Character Sidekick](Character-Sidekick)**
+
+- [Installation](Character-Sidekick-Installation)
+- [Basic Use](Character-Sidekick-Basic-Use)
+- [Anim Tab](Character-Sidekick-Anim-Tab)
+- [Custom Tab](Character-Sidekick-Custom-Tab)
+- [Game Tab](Character-Sidekick-Game-Tab)
+- [Utils Tab](Character-Sidekick-Utils-Tab)
+- [Troubleshooting](Character-Sidekick-Troubleshooting)

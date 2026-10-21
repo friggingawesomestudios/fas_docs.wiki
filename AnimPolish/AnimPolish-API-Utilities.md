@@ -45,7 +45,7 @@ import animPolish.rivetStuff as rivetStuff
 | `quickBake.plane_sel()` | Riveted Plane + Quick-Bake on the selected vertex. |
 | `rivetStuff.rivet_sel(loc=False, oldTech=False)` | Rivet, on the selected vertex. `loc` makes it a locator instead of an empty transform. Returns the rivet. |
 | `rivetStuff.deleteRivet(riv)` | Deletes a rivet with the nodes that drive it. |
-| `rivetStuff.rivetMatrix(vtx, geom, name)` | Only the rivet nodes, for driving any object's `offsetParentMatrix`. See [Sticky Mod Scripting](Sticky-Mod-Scripting#rivets). |
+| `rivetStuff.rivetMatrix(vtx, geom, name)` | Only the rivet nodes, for driving any object's `offsetParentMatrix`. See [Sticky Mod API](Sticky-Mod-API#rivets). |
 
 ## Cameras, Smooth Preview, and Attributes
 

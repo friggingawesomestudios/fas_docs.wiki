@@ -21,10 +21,10 @@ import animPolish.hideData as hideData
 import animPolish.quickBake as quickBake
 ```
 
-## API Pages
+## Pages
 
 - [Sculpt](AnimPolish-API-Sculpt)
-- [Sticky Mod](Sticky-Mod-Scripting)
+- [Sticky Mod](Sticky-Mod-API)
 - [Wrap](AnimPolish-API-Wrap)
 - [Subdue](AnimPolish-API-Subdue)
 - [Smear](AnimPolish-API-Smear)

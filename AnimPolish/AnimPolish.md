@@ -43,7 +43,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
 - [Troubleshooting](AnimPolish-Troubleshooting)
-- [Scripting](AnimPolish-Scripting): The Python functions behind every button.
+- [API](AnimPolish-API): The Python functions behind every button.
 
 ## Requirements
 

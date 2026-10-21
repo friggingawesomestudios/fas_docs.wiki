@@ -49,7 +49,7 @@ The button colors follow a loose logic. Green is the main feature of a tool. Blu
 - Hover over any control for its instructions. The same text shows in Maya's Help Line at the bottom of the window.
 - Each tool has a **Help** section at the bottom of its section, with basic use and extra tips.
 - **Help > Quick Tips** opens the tips window that shows the first time AnimPolish runs.
-- Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [Scripting](AnimPolish-Scripting).
+- Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [API](AnimPolish-API).
 
 ## UI State
 
