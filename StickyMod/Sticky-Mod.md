@@ -41,7 +41,7 @@ The Sticky Mod section in AnimPolish has the same controls as the standalone win
 
 ## Requirements
 
-- Tested in Maya 2024+, but likely compatible in 2022+.
+- Tested in Maya 2024+, but may work in 2022+.
 - No plugins or admin rights.
 
 ## Links

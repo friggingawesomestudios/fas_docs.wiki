@@ -48,7 +48,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 
 ## Requirements
 
-- Tested in Maya 2024+, but likely compatible in 2022+. Local sculpts need Maya 2025+.
+- Tested in Maya 2024+, but may work in 2022+. Local sculpts need Maya 2025+.
 - No plugins or admin rights.
 
 ## Links

@@ -10,7 +10,7 @@ Sticky Mod doesn't use any plugins, so it can be installed at most studios and s
 
 The installer copies the `stickyMod` folder there, and adds a Sticky Mod button to your current shelf. Keep the installer next to the `stickyMod` folder from the download, or it won't be able to find it.
 
-Tested in Maya 2024+, but likely compatible in 2022+.
+Tested in Maya 2024+, but may work in 2022+.
 
 ## Manual Install
 
