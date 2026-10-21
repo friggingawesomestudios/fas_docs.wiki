@@ -28,7 +28,7 @@ Replace the files in the `stickyMod` folder with the new ones, and keep your `st
 | What | Where |
 | --- | --- |
 | Settings, remembered UI state, and paint options | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `stickyMod_`. These are kept separately for each Maya version. |
-| Copied paint weights | `animPolish_paint_clipboard.json` in the temp folder. AnimPolish uses the same file, so weights copied in one can be pasted in the other. |
+| Copied paint weights | `<user>_stickyMod_paint_clipboard.json` in the user's temp folder, with their user name on it, so users sharing a machine never share it. |
 | Saved paint maps | Only where the user saves them. |
 | Studio settings | `studio_overrides.json` in the `stickyMod` folder. |
 | Sticky Mods | In the scene, as stock Maya nodes with a few extra attributes. |
