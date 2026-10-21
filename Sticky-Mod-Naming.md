@@ -23,10 +23,11 @@ For a Sticky Mod named `arm_1_MOD`:
 | Sticky Mod (softMod handle) | `arm_1_MOD` |
 | softMod deformer | `arm_1_MOD_DFRM` |
 | Offset | `arm_1_MOD_OFF` |
+| Scale group | `arm_1_MOD_SCL` |
 | Rivet | `arm_1_MOD_RIV` |
-| Nurbs Control shapes | `arm_1_CRVShape`, `arm_1_SPHShape`, `arm_1_DIAShape` |
+| Nurbs Curve shape | `arm_1_MOD_CRVShape` |
 | Mesh group | `arm_MOD_GRP`, under `stickyMods_GRP` |
 
 Sticky Mods made in Sticky Mod 2 are found by their `stickyModVersion` attr, not by name, so any Suffix works. Sticky Mods made in Sticky Mod 1 are found by their `_MOD` suffix.
 
-With Remember UI State enabled in Settings, Suffix, Custom Replace and Underscore Stripping are stored in memory.
+With Remember UI State enabled in Settings, Suffix, Custom Replace, and Underscore Stripping are stored in memory.

@@ -1,5 +1,5 @@
 
-The node setup behind a Sticky Mod, for TDs, pipeline work and debugging. Only stock Maya nodes are used, with no plugins.
+The node setup behind a Sticky Mod, for TDs, pipeline work, and debugging. Only stock Maya nodes are used, with no plugins.
 
 ## Hierarchy
 
@@ -8,12 +8,14 @@ stickyMods_GRP
     arm_MOD_GRP                 one group per name and Suffix
         arm_1_MOD_RIV           rivet, follows deformation of the vertex
             arm_1_MOD_OFF       offset, with the three falloff circles
-                arm_1_MOD       the Sticky Mod (softMod handle)
+                arm_1_MOD_SCL   undoes the offset's scale
+                    arm_1_MOD   the Sticky Mod (softMod handle)
 ```
 
 - The **rivet** is driven through its `offsetParentMatrix`, and its transforms are locked.
-- The **offset** sets the falloff center. Its scale and visibility are locked.
-- The **Sticky Mod** is the softMod handle. Its softModHandle shape is hidden, and it has a Nurbs Curve shape for each Nurbs Ctrl Style.
+- The **offset** sets the falloff center, and its Scale Y sets the falloff size along with Falloff Radius. Scale X and Z follow Scale Y and are locked, and Scale Y can't go below 0.01. Visibility is locked.
+- The **scale group** (`arm_1_MOD_SCL`) gets 1 / the offset's scale through a `multiplyDivide` (`arm_1_MOD_SCL_DIV`), so the Sticky Mod, its Nurbs Curve, and its keys are never scaled. Its transforms are locked. It's marked with a hidden `stickyModScale` attr.
+- The **Sticky Mod** is the softMod handle. Its softModHandle shape is hidden, and it has one Nurbs Curve shape (`arm_1_MOD_CRVShape`).
 
 If Create Layer is enabled, `stickyMods_GRP` is added to `stickyMods_LAY`.
 
@@ -24,7 +26,7 @@ Each Sticky Mod is one `softMod` deformer (`arm_1_MOD_DFRM`) on the whole mesh. 
 - `falloffAroundSelection` is disabled, so the falloff comes from `falloffCenter`, which follows the offset's world position.
 - The handle's `parentInverseMatrix` is connected to the deformer's `bindPreMatrix`, so only the handle's local transforms deform the mesh. The rivet and offset can move it without deforming anything.
 - Each mesh's `worldMatrix` is connected to the deformer's `geomMatrix`.
-- Envelope, Falloff Radius, Falloff Mode and Falloff Curve on the handle are connected to the deformer.
+- Envelope, Falloff Mode, and Falloff Curve on the handle are connected to the deformer. Falloff Radius goes through a `multiplyDivide` (`arm_1_MOD_FALLOFF_MULT`) that multiplies it by the offset's Scale Y.
 
 ## Rivet (Sticky Mod 2 Tech)
 
@@ -56,7 +58,7 @@ The node setup from Sticky Mod 1, available with **Convert Selected To SM1 Tech*
 
 Sticky Mods converted to Sticky Mod 1 Tech get a `stickyModTech` attr, and can be converted back at any time.
 
-## Aim Offset At
+## Aim Offset At Selection
 
 The first time a Sticky Mod is aimed, these nodes are added:
 
@@ -69,10 +71,16 @@ arm_1_MOD_AIM_BLEND  blendMatrix, weight driven by the Aim attr
 
 The offset's translate and rotate still work on top of the aim.
 
+## Drive Offset Rotation With Selected
+
+Makes an orientConstraint called `arm_1_MOD_OFF_ORI_CNST` under the offset, driving its rotate. Keys on the offset's rotate get disconnected and linked to the constraint's `stickyOld_rx/ry/rz` attrs, and the rotation it had is kept in `stickyOldValue_rx/ry/rz`, so Restore Default Offset Rotation Driver can put them back.
+
 ## Display
 
-- Visualization Mode drives one `condition` node per Ctrl Style, which turns on the handle's `displayHandle` or the matching Nurbs Curve shape.
-- The offset circles are `makeNurbCircle` nodes with their radius driven by Falloff Radius.
+- Visualization Mode (Handle or Nurbs Curve) is connected to the Nurbs Curve's visibility, and through a `reverse` node (`arm_1_MOD_HDL_REV`) to the handle's `displayHandle`.
+- The curve's shape is set by Create and Update Selected, which swaps in a new curve shape with the same name and connections. Nothing live drives it, and no history is left on it.
+- Sticky Mods from earlier Sticky Mod 2 builds, with a shape per style, get brought up to date by Update Selected, Rename, and Convert.
+- The offset circles are `makeNurbCircle` nodes with their radius driven by Falloff Radius, at 0.75 of the falloff. The offset's scale scales them too, so they always match the falloff on the deformer.
 - All associated nodes have `isHistoricallyInteresting` set to 0, so they don't clutter the channel box's inputs.
 
 ## Hidden Attributes
@@ -83,10 +91,11 @@ These are on the handle, but not in the channel box. Sticky Mod's tools rely on 
 | --- | --- | --- |
 | `stickyModVersion` | long | Marks a Sticky Mod made in Sticky Mod 2. Currently 2. Sticky Mods are found by this attr, not by name. |
 | `stickyModTech` | long | Only exists if it uses Sticky Mod 1 Tech. |
-| `stickyVertex` | long | The vertex the rivet is on. Used by Mirror, Attach and Convert. Not on curve Sticky Mods. |
-| `stickyNodes` | message, multi | All associated nodes. Delete, Rename and Convert use this. |
-| `curveScale` | float | The Ctrl Scale it was created with. Used by Mirror and Copy. |
+| `stickyVertex` | long | The vertex the rivet is on. Used by Mirror, Attach, and Convert. Not on curve Sticky Mods. |
+| `stickyNodes` | message, multi | All associated nodes. Delete, Rename, and Convert use this. |
+| `curveStyle` | enum | Cube, Sphere, Diamond, Locator, Square, Arrow, Dumbbell, or Half Dumbbell. The shape of the Nurbs Curve. Used by Mirror and Copy. |
+| `curveScale` | float | The Nurbs Scale of the Nurbs Curve. Used by Mirror and Copy. |
 
 ## Sticky Mod 1
 
-Sticky Mods made in Sticky Mod 1 don't have a `stickyModVersion` attr, and are found by their `_MOD` suffix. Sticky Mod 2 can list, select, delete, orient and recolor them, and aim them once. Attach, Copy, Mirror and Convert only work on Sticky Mods made in Sticky Mod 2.
+Sticky Mods made in Sticky Mod 1 don't have a `stickyModVersion` attr, and are found by their `_MOD` suffix. Sticky Mod 2 can list, select, delete, orient, and recolor them, and aim them once. Attach, Copy, Mirror, and Convert only work on Sticky Mods made in Sticky Mod 2.

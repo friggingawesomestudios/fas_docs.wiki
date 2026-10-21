@@ -1,37 +1,63 @@
 
-## Doesn't Follow a Deformer
+## A Tool Won't Run
 
-The rivet reads the mesh as it comes into the softMod, so it only follows deformers before the Sticky Mod in the deformation order. A deformer added after the Sticky Mod, or reordered above it, won't move the Sticky Mod. Reorder the deformers in the mesh's **Inputs > All Inputs** window, or create the Sticky Mod after the other deformers.
+Most tools need the mesh selected and the tool's attribute picked in the channel box, IE: Edit Sculpt, Re-Evaluate, Rename, and the Delete Deformer/s shortcut button. The warning at the bottom of Maya says what to select. Sticky Mods need their handle selected instead.
 
-## No Deformation
+## The Fix Doesn't Follow the Animation
 
-- Check Envelope and Falloff Radius in the channel box.
-- If it was created on multiple vertices, the painted map determines the deformation. If all weights are 0, nothing deforms.
-- If the offset is too far from the mesh, the falloff may not reach it. Move the offset back to the mesh.
+Subdue, Smear, and Baked Smooth Irons are caches. Press **Re-Evaluate** after the animation changes. A Simple Smear has no Re-Evaluate, so delete it and create it again. Sculpts, Sticky Mods, Wraps, Grow/Shrinks, and Live Smooth Irons are live.
 
-## Deforms the Wrong Area
+## Sticky Mod Handles Sit Off the Surface
 
-The falloff is centered on the offset, not the vertex. Move the offset, or lower the Falloff Radius. If it's affecting nearby areas that aren't connected, IE: the opposite lip, set Falloff Mode to Surface, or select multiple vertices on creation and paint the weights.
+Deformers were added after the Sticky Mods. Press **Move Sticky Mods To Top Of Deformer Stack** in the Sticky Mod Utilities. See [Workflow](Workflow#deformer-order).
 
-## Not Visible
+## Sculpt Asks To Move the Sculpts
 
-Turn on Nurbs Curves and Handles in the viewport's Show menu, or enable Force Display before creating. Also check `stickyMods_LAY` and Toggle Vis For All.
+Other deformers went on top of the sculpts since you last sculpted. Say yes, so the new sculpts land on the same blendShape as the old ones. **Move Sculpts To Top of Deformer Stack** in the Sculpt Utilities does it any time.
 
-## Mirror Is Off
+## Local Space Is Greyed Out
 
-Mirror uses the undeformed mesh, across the axis in Across Undeformed Axis. Check that the axis matches the character's symmetry, and that the undeformed mesh is symmetrical. On a cache, it uses the current frame instead, so use it on a frame where the mesh is symmetrical. Works reliably on symmetrical, skinned meshes. Otherwise, results vary.
+Local sculpts need Maya 2025 or newer. In older versions the option is off, and imported local sculpts are skipped, since they can crash Maya 2024 and older.
 
-## Made in Sticky Mod 1
+## Mirror Does Nothing or Looks Wrong
 
-Attach, Copy, Mirror and Convert only work on Sticky Mods made in Sticky Mod 2. Sticky Mods made in Sticky Mod 1 can still be deleted, aimed, oriented and recolored. Recreate it in Sticky Mod 2 to use those tools.
+Sculpt's Mirror and Blend Sculpt's Mirror Current Sculpt use the rig's rest pose to match up the vertices, so they only work on symmetrical, rigged meshes, not caches. Sticky Mod's Mirror uses the undeformed mesh across the axis in Across Undeformed Axis. See [Sticky Mod Troubleshooting](Sticky-Mod-Troubleshooting).
 
-## Referenced Sticky Mods
+## Playback Got Slow
 
-Rename, Attach and Convert change node names and connections, which Maya doesn't allow on referenced nodes. Use them in the scene the Sticky Mod was created in.
+- Live Smooth Irons with Iterations above 1 add a smoothing node per step. Switch them to Baked Smooth and press Re-Evaluate.
+- Wraps, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Caching](Caching).
+- Export Without Normals while working. Export With Normals plays back slower.
+
+## The Viewport Stopped Updating
+
+A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the viewport off. Use **Utilities > Rivet + Bake > Fix Viewport**.
+
+## Bake-n-Blend Won't Run
+
+Save the scene first. The caches go in a `bake_n_blend` folder beside it.
+
+## Caching Won't Export or Import
+
+- The Directory can't have spaces in it.
+- Swap Version stops if a mesh has a different vertex count in the new version.
+- Attach To Anim needs the original geo in the scene, under the name it was exported with. Run it in the anim scene.
+- Red errors about faces on referenced meshes during Subdue can be ignored.
+
+## Channel Box Attributes Are Out of Order
+
+Undo after a delete can leave them out of order. Press **Sort Channel Box** in the Sculpt Utilities, or **Sort Channel Box From Deformation Order** in the Deformer Overview.
+
+## Script Jobs Aren't Allowed
+
+Turn off Script Jobs in Settings. The lists stop updating on their own, so use the Refresh buttons, sculpts aren't renamed when their keys move, and unused cache files aren't cleaned up on save.
 
 ## UI Issues
 
-Enable **Native Maya Styling** in Settings. If the window is the wrong size, use **General > Reset UI**.
+- If the window looks broken, turn on **Native Maya Styling** in Settings.
+- If the window is the wrong size, or a field is stuck, use **General > Reset UI State**.
+- If emojis show up as boxes, turn off **Emojis** in Settings.
+- If warnings don't show in color in Maya 2025 and up, turn on **Force Colored Warnings**.
 
 ## Bug Reports
 

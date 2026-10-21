@@ -1,57 +1,58 @@
 
-## Creating a Sticky Mod
-
-1. Select a vertex and press **Create**.
-2. Move, rotate and scale the Sticky Mod to deform the area. Falloff Radius in the channel box grows or shrinks the affected area.
-3. Move the offset Control (the three circles) to determine what area of the mesh the Sticky Mod affects. The falloff is centered on the offset, not the vertex.
-
-The Sticky Mod and its offset can be keyed like any other Control. Since the rivet follows deformation, keys are relative to the surface.
-
-### Sliding
-
-Slide the offset around while the Sticky Mod is deformed for a sliding bulge/divot effect, such as for a finger sliding across skin. Don't pull the offset too far from the mesh, or it won't know where to deform, especially if other areas of the same mesh are nearby.
-
-## Multiple Vertices
-
-If you select multiple vertices:
-
-- The Sticky Mod is created on the final selected vertex.
-- All selected vertices have their weights flooded to 1, and all others 0.
-- The weights are smoothed according to the Smooth Map value.
-- Falloff Radius is set to 5000, and the offset is hidden, since those features aren't very useful when relying on a painted map.
-
-These can be adjusted after creation. The weights can also be painted at any time with Maya's Paint Attributes Tool, on the Sticky Mod's softMod deformer.
-
-To know which vertex was selected last, Sticky Mod enables Maya's Track Selection Order, and leaves it enabled. If symmetry is enabled, only the vertices you selected are used, not the ones on the opposite side.
-
-## Nurbs Curves
-
-Also works on a single point on a Nurbs Curve (IE: `curve1.u[2.5]`), such as for hair. Since a curve has no surface to get a rotation from, curve Sticky Mods only follow the point's position. They don't have a Follow Rotation attribute, and can't be mirrored.
+The AnimPolish window opens docked to the side of Maya. It has a row of shortcut buttons at the top, then two tabs: **Deformers** for the tools that change the mesh, and **Workflows** for the tools that manage a shot. Each tool is a section that opens and closes, with its own Help section at the bottom.
 
 ## Channel Box Attributes
 
-Every Sticky Mod has these in the channel box. They can be changed or keyed after creation.
+Every tool adds a keyable attribute to the mesh, from 0 to 1, IE: `Sculpt | Fr1001_1`, `Iron 1`, or `Smear 1`. The attribute is the handle for that tool:
 
-| Attribute | Description |
+- Key it to blend the fix in and out, or turn it down to dial the fix back.
+- Select it in the channel box to paint its weights, mute it, delete it, rename it, re-evaluate it, or jump to its section in the UI.
+- Set the channel box to show Nice names (**Channel Box > Edit > Channel Names > Nice**) to see the full names.
+
+Sticky Mods are the one exception. They're a handle in the viewport, so select the handle instead of an attribute.
+
+## Shortcut Buttons
+
+The shortcut buttons are pinned above the tabs, so they're there on both. They work on whatever is selected in the channel box or the scene, no matter which section is open. Right-click the ones with an arrow for more.
+
+| Button | Description |
 | --- | --- |
-| Envelope | Blends the deformation on and off. |
-| Falloff Radius | Size of the affected area, in scene units. The offset circles scale with it. |
-| Follow Rotation | Blends between turning with the surface (1) and holding the rotation it was created with (0). Vertex Sticky Mods only. |
-| Falloff Mode | Volume measures the falloff through space. Surface measures it along the mesh, so it doesn't affect nearby areas that aren't connected, such as the opposite lip. |
-| Falloff Curve | None, Linear, Smooth or Spline. Default is Smooth. |
-| Offset Ctrl | Shows or hides the offset circles. |
-| Local Rotation Axis | Shows the Sticky Mod's local axes. |
-| Visualization Mode | Displays the Sticky Mod as a Display Handle, Nurbs Box, Nurbs Sphere or Nurbs Diamond. |
-| Aim | Only added after using Aim Offset At. Blends the aim on and off. See [Utilities](Utilities). |
+| Paint Deformer Weights | Opens Maya's paint tool on the deformer selected in the channel box. More weight tools are in the [Weights](Weights) menu. |
+| Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes, which also opens their tool settings. |
+| Delete Deformer/s | Deletes the deformers selected in the channel box, along with their keys, plus any selected Sticky Mods. Delete sculpts on their own, without other attributes picked. |
+| Mute Deformer/s | Mutes every AnimPolish deformer and Sticky Mod on the selected meshes, or on all meshes if nothing is selected. Click again to unmute. Rig deformers, and anything muted by Bake-n-Blend, are left alone. |
+| Select All Polished Meshes | Selects every mesh with AnimPolish deformers or Sticky Mods on it. Right-click to select meshes with non-referenced deformers instead, or the Sticky Mods on the selected meshes. |
+| Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod, and closes the others. |
+| Select Deformer/s From Attribute | Selects the deformer node behind the attribute selected in the channel box. |
+| Close All UI Sections | Closes every section on both tabs. |
+| Settings | Opens the [Settings](Settings-and-Menus) window. |
 
-## Add Geo and Remove Geo
+## Common Controls
 
-A Sticky Mod can deform multiple meshes, such as a shirt over a body. Select one or more Sticky Mods and the meshes, then press **Add Geo** or **Remove Geo**.
+Most tools share these.
 
-The rivet stays on the mesh the Sticky Mod was created on, so that mesh can't be removed. Use Delete instead.
+| Control | Description |
+| --- | --- |
+| Smooth Map | When a tool runs on selected vertices, all other vertices get flooded to 0, and the map gets smoothed this many times. Each pass averages every vertex with its neighbors. 0 leaves a hard edge. |
+| Hide Data | Keeps the tool's extra nodes out of the outliner, channel box, and attribute editor. They can still be found through the node editor, and shown again with **Utilities > Show/Hide AnimPolish Clutter**. |
+| Custom Name | Names the new deformer with this instead of a number. IE: `tail` makes `subdue_tail`. **Rename** gives it to the deformers selected in the channel box. |
+| Flood Verts / Flood Vertices | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new deformer's map, smoothed according to Smooth Map. **Clear** empties it. |
+| Frame Range | **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** puts the current frame in a field. |
+| Re-Evaluate | Rebuilds a cached deformer (Subdue, Smear, or a Baked Smooth Iron) from the current animation, keeping its weights, keys, and name. |
 
-## Delete
+## Button Colors
 
-Select one or more Sticky Mods (or their offsets or rivets) and press **Delete**. This deletes the softMod deformer, the rivet, the offset and all associated nodes. If the mesh's group, `stickyMods_GRP` or `stickyMods_LAY` are left empty, they're deleted too.
+The button colors follow a loose logic. Green is the main feature of a tool. Blue is a featured button used often in its section. Tan is a utility. Purple manages data, such as loading fields, picking files, and renaming. Orange mutes, toggles, or selects everything at once. Pink is a unique, one-off feature. Red deletes.
 
-Use this instead of Maya's Delete key, so all associated nodes are cleaned up.
+## Help
+
+- Hover over any control for its instructions. The same text shows in Maya's Help Line at the bottom of the window.
+- Each tool has a **Help** section at the bottom of its section, with basic use and extra tips.
+- **Help > Quick Tips** opens the tips window that shows the first time AnimPolish runs.
+- Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [Scripting](Scripting).
+
+## UI State
+
+With Remember UI State on in Settings (the default), the open sections, field values, and menu choices are saved when the window closes, and put back next time. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved. **General > Reset UI State** puts everything back to the defaults.
+
+With One-At-A-Time UI Focus on, opening a tool's section closes the other sections on that tab and scrolls it to the top.

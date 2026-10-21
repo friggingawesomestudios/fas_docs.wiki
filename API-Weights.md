@@ -1,0 +1,47 @@
+
+```python
+import animPolish.paintTools as paintTools
+```
+
+The weight functions take an object and a map. A map is a dict from `maps(obj)` with the deformer (`node`), the weights attribute (`attr`), the blendShape target index (`tgt`, or `None`), and a `label` for messages. `obj` is the mesh the map is on.
+
+## Finding Maps
+
+| Function | Returns |
+| --- | --- |
+| `maps(obj)` | The object's paintable maps, in deformation order. |
+| `target_maps(obj, bs)` | One map per target of a blendShape. |
+| `current_map()` | `(obj, map)` for the map the paint tool is on, or `(None, None)`. |
+| `painting()` | `True` if a paint tool is active. |
+| `drivers(obj)` | `{deformer: (nice name, channel box position)}` for the attributes that drive each deformer. |
+
+In the UI, `animPolish.ui.paint_cbMap()` works out `(obj, map)` from the channel box the way the paint button does, and `animPolish.ui.paint_target()` prefers the map being painted.
+
+## Editing Maps
+
+Each of these returns `True` if it worked, and is a single undo. `mode` is one of `paintTools.PASTE_MODES`: `'Replace'`, `'Add'`, `'Subtract'`, `'Multiply'`, or `'Max'`.
+
+| Function | Description |
+| --- | --- |
+| `paint(obj, m)` | Opens the paint tool on the map, with Tool Settings. |
+| `copy(obj, m)` | Copies the map to the clipboard file. |
+| `paste(obj, m, mode='Replace')` | Pastes the clipboard onto the map. |
+| `clipboard()` | The copied map, as `{label, verts, weights}`, or `None`. |
+| `invert(obj, m)` | Inverts the map. |
+| `flood(obj, m, v, selected=False)` | Sets the map, or just the selected vertices, to `v`. |
+| `from_verts(obj, m, smooth=0)` | Sets the selected vertices to 1 and the rest to 0, smoothed `smooth` times. |
+| `flood_smooth(cnt)` | Floods Smooth `cnt` times on the map being painted, then puts the brush back. |
+| `mirror(obj, m, direction)` | Mirrors the map. Directions are in `paintTools.MIRRORS`, IE: `'+X to -X'`. |
+| `transfer(obj, m, others)` | Copies the map onto other maps. Returns how many. |
+| `save(obj, m, path)` | Saves the map to a .json file. |
+| `load(obj, m, path, mode='Replace')` | Loads a file onto the map. |
+| `invert_selection(obj)` | Inverts the vertex, edge, or face selection. |
+
+```python
+import animPolish.paintTools as paintTools
+
+obj = 'body_GEO'
+for m in paintTools.maps(obj):
+	if m['label'].startswith('Iron'):
+		paintTools.flood(obj, m, 0.5)
+```

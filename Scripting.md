@@ -1,183 +1,107 @@
 
-Every button in the UI calls a Python function, so Sticky Mods can be created and edited from scripts, shelf buttons and pipeline tools.
+Every button in the UI calls a Python function, so AnimPolish can be run from scripts, shelf buttons, hotkeys, and pipeline tools. Middle-click any button to print its command in the Script Editor.
+
+Each tool is its own module:
 
 ```python
-import stickyMod.stickyMod_funcs as funcs
+import animPolish.sculptPose as sculptPose
+import animPolish.rivetStuff as rivetStuff      # Sticky Mod
+import animPolish.wrap as wrap
+import animPolish.subdue as subdue
+import animPolish.smear as smear
+import animPolish.growShrink as growShrink
+import animPolish.iron as iron
+import animPolish.ironBake as ironBake
+import animPolish.sceneOverview as sceneOverview
+import animPolish.assignColors as assignColors
+import animPolish.bakeNBlend as bakeNBlend
+import animPolish.caching as caching
+import animPolish.paintTools as paintTools
+import animPolish.hideData as hideData
+import animPolish.quickBake as quickBake
 ```
 
-In AnimPolish, the same functions are in `animPolish.rivetStuff`:
+## API Pages
 
-```python
-import animPolish.rivetStuff as funcs
-```
+- [Sculpt](API-Sculpt)
+- [Sticky Mod](Sticky-Mod-Scripting)
+- [Wrap](API-Wrap)
+- [Subdue](API-Subdue)
+- [Smear](API-Smear)
+- [Iron and Grow/Shrink](API-Iron)
+- [Deformer Overview](API-Deformer-Overview)
+- [Bake-n-Blend](API-Bake-n-Blend)
+- [Caching](API-Caching)
+- [Weights](API-Weights)
+- [Utilities and Settings](API-Utilities)
 
 ## Selection and Undo
 
-- Functions ending in `_sel` use the current selection, the same as the buttons. Each one is a single undo, and prints the same messages and warnings as the UI.
-- All other functions take node names, and don't open their own undo chunk. Wrap them in `funcs.UndoChunk()` to make the whole script a single undo.
+- Functions ending in `_sel` use the current selection, and the channel box where the button does, the same as the UI. Each one is a single undo, and prints the same messages and warnings as the UI.
+- The other functions take node names, and most of them don't open their own undo chunk. Wrap a script in `cmds.undoInfo(openChunk=True)` and `cmds.undoInfo(closeChunk=True)` to make it a single undo.
+- Functions that read the channel box, like Re-Evaluate and Rename, need the tool's attribute picked there. Pick it with `cmds.channelBox('mainChannelBox', e=True, select=['body_GEO.iron_1'])`, or call the lower-level function on the `(mesh, attr)` pair instead.
 
-Most functions take the Sticky Mod's handle, IE: `arm_1_MOD`. `funcs.getHandle(node)` gets the handle from its offset, rivet or shapes. `addGeo`, `removeGeo` and `setWeights` take the softMod deformer instead, which `funcs.findDeformer(handle)` gets.
+## Attribute Names
 
-## Creating
+The channel box shows Nice names. Scripts use the long names.
 
-### `run_sel(...)`
-
-Creates a Sticky Mod on the selected vertices or curve point, the same as the Create button, including when multiple vertices are selected. Returns `[deformer, handle]`, or `None` if the selection isn't valid.
-
-| Argument | Default | Description |
+| Tool | Long name | Nice name |
 | --- | --- | --- |
-| `falloff` | `1` | Falloff Radius. |
-| `color` | `22` | Ctrl Color. An int is a Maya color index, and a list of 3 floats is RGB. |
-| `sphVis` | `True` | Offset Ctrl. |
-| `smooth` | `3` | Smooth Map, if multiple vertices are selected. |
-| `lra` | `True` | Local Rotation Axis. |
-| `mode` | `1` | Ctrl Style. 1 is Display Handle, 2 is Nurbs Box, 3 is Nurbs Sphere, and 4 is Nurbs Diamond. |
-| `scale` | `1` | Ctrl Scale. |
-| `naming` | `None` | Naming settings, see below. If `None`, the defaults are used. |
-| `layer` | `True` | Create Layer. |
-| `oldTech` | `False` | Creates it with Sticky Mod 1 Tech. |
+| Standard sculpt | `fr1001_1_scu` (`frm12_1_scu` for frame -12) | `Sculpt \| Fr1001_1` |
+| P2P sculpt | `lv1_fr1001_1_p2p` | `P2P Sculpt \| Lv1 \| Fr1001_1` |
+| P2P envelope | `p2pLv1Envelope` | `P2P Envelope \| Lv1` |
+| Wrap | `fr1001_1_wrap` | `Wrap \| Fr1001_1` |
+| Subdue | `subdue1`, or `subdue_tail` | `Subdue1`, or `Subdue Tail` |
+| Simple Smear | `smear_1`, `smear_1_delay` | `Smear 1`, `Smear 1 Delay` |
+| Advanced Smear | `adv_smear_1_ease1`, `adv_smear_1_delay`, `adv_smear_1_autoEase` | `Adv. Smear 1 (Ease 1)` |
+| Grow/Shrink | `growShrink_1` | `Grow/Shrink 1` |
+| Iron | `iron_1` | `Iron 1` |
+| Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
-```python
-import maya.cmds as cmds
-import stickyMod.stickyMod_funcs as funcs
-
-cmds.select('body_GEO.vtx[1520]')
-dfrm, hdl = funcs.run_sel(falloff=2, lra=False, mode=3)
-```
-
-### `run_vtx(vtx, surf, ...)` and `run_cp(cp, surf, ...)`
-
-Creates a Sticky Mod on one vertex or one curve point, without using the selection. `surf` is the mesh or curve shape. They take the same arguments as `run_sel`, except `smooth`, and return `[deformer, handle]`.
-
-```python
-with funcs.UndoChunk():
-	for vid in [120, 455, 980]:
-		vtx = f'body_GEO.vtx[{vid}]'
-		shape = cmds.ls(vtx, o=True)[0]
-		dfrm, hdl = funcs.run_vtx(vtx, shape, falloff=1.5, color=[0.183, 0.596, 0.765])
-```
-
-### Naming Settings
-
-`naming` is a dict with any of these keys. Missing keys use the defaults.
-
-```python
-naming = {
-	'name': 'cheekPuff',    # Custom Name. If empty, the mesh name is used
-	'suffix': '_MOD',
-	'strip': 1,             # Underscore Stripping. 0 is Custom Stripping
-	'replace': '_GEO _Geo', # Custom Replace, only used if strip is 0
-	}
-dfrm, hdl = funcs.run_vtx('face_GEO.vtx[88]', 'face_GEOShape', naming=naming)
-# cheekPuff_1_MOD
-```
-
-## Weights
-
-### `setWeights(deformer, shape, vids, smooth=3)`
-
-Floods the weights of the listed vertex ids to 1, and all others 0, then smooths the map `smooth` times. This is what Create does when multiple vertices are selected. The weights are set directly, so the selection and current tool aren't changed.
-
-To match what Create does with multiple vertices, also set the Falloff Radius and hide the offset:
-
-```python
-vids = [300, 301, 302, 340, 341, 342]
-dfrm, hdl = funcs.run_vtx('body_GEO.vtx[341]', 'body_GEOShape')
-funcs.setWeights(dfrm, 'body_GEOShape', vids, smooth=5)
-cmds.setAttr(f'{hdl}.falloffRadius', funcs.MULTI_RADIUS)
-cmds.setAttr(f'{hdl}.offsetCtrl', 0)
-```
-
-Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or higher as a multi-vertex Sticky Mod.
-
-## Editing
-
-| Function | Description |
-| --- | --- |
-| `addGeo(deformer, geo)` | Adds a mesh to the Sticky Mod. Returns `True` if it was added. |
-| `removeGeo(deformer, geo)` | Removes a mesh from the Sticky Mod. The mesh it was created on can't be removed. |
-| `delete(handle)` | Deletes the Sticky Mod and all associated nodes, and deletes the groups and layer if they're left empty. |
-| `attach(handle, point)` | Moves the rivet to another vertex or curve point on the same mesh. |
-| `copy(handle, point, naming=None, layer=True, falloff=1)` | Copies the Sticky Mod to a vertex or curve point on any mesh, and returns the new handle. `falloff` is only used for multi-vertex Sticky Mods. |
-| `mirror(handle, naming=None, layer=True, axis='x')` | Mirrors across the undeformed mesh's `'x'`, `'y'` or `'z'` axis. Returns the new handle, or `None` if it can't be mirrored. |
-| `aimAtObj(obj, handle)` | Aims the offset at `obj`, with a keyable Aim attr. |
-| `oriToWorld(handle)` | Orients the offset to the world. |
-| `rename(handle, naming=None)` | Renames the Sticky Mod and all associated nodes, and returns the new long name. |
-| `convert(handle, oldTech=False)` | Rebuilds the rivet with Sticky Mod 2 Tech, or Sticky Mod 1 Tech if `oldTech=True`. |
-| `setCtrlColor(handle, color)` | Sets the Control's color, as an index or RGB, the same as `run_sel`. |
-| `ctrlColor(handle)` | Returns the Control's color, as an index or RGB. |
-
-## Finding Sticky Mods
-
-| Function | Returns |
-| --- | --- |
-| `allHandles()` | Every Sticky Mod in the scene, including in namespaces, as long names. |
-| `selHandles()` | The selected Sticky Mods. Also works if their offsets, rivets or shapes are selected. |
-| `getHandle(node)` | The handle from the handle, its shapes, offset or rivet, or `None`. |
-| `isHandle(node)` | `True` if the node is a Sticky Mod handle. |
-| `findDeformer(handle)` | The softMod deformer. |
-| `isV2(handle)` | `True` if it was made in Sticky Mod 2. |
-| `isOldTech(handle)` | `True` if it uses Sticky Mod 1 Tech. |
-
-To get the meshes a Sticky Mod deforms:
-
-```python
-dfrm = funcs.findDeformer(hdl)
-shapes = cmds.softMod(dfrm, q=True, g=True)
-```
-
-## Rivets
-
-### `rivet_sel(loc=False, oldTech=False)`
-
-Creates a rivet on the selected vertex, the same as Create Rivet. If `loc=True`, it's a locator, otherwise it's an empty transform. Returns the rivet. Delete it with `deleteRivet(riv)`, so all associated nodes are deleted too.
-
-### `rivetMatrix(vtx, geom, name)`
-
-Only creates the rivet nodes, and returns `(matrixPlug, nodes)`. `geom` is the mesh plug to follow, in world space. Connect the plug to any object's `offsetParentMatrix` to have it follow deformation of the vertex.
-
-```python
-plug, nodes = funcs.rivetMatrix('body_GEO.vtx[5021]', 'body_GEOShape.worldMesh[0]', 'necklace_RIV')
-cmds.connectAttr(plug, 'necklace_CTRL_grp.offsetParentMatrix')
-```
-
-The object's transforms then act as an offset from the vertex, so zero them to put it directly on the surface. These nodes aren't tracked by Sticky Mod, so keep the `nodes` list if they need to be deleted later.
-
-## Examples
-
-Disables every Sticky Mod in the scene, such as for a playblast:
-
-```python
-for hdl in funcs.allHandles():
-	cmds.setAttr(f'{hdl}.envelope', 0)
-```
-
-Sets every Sticky Mod on one mesh to Surface falloff:
-
-```python
-cmds.select('body_GEO')
-for hdl in funcs.selectAll_sel():
-	cmds.setAttr(f'{hdl}.falloffMode_keyable', 1)
-```
-
-Mirrors every Sticky Mod on the character's left side across X:
-
-```python
-with funcs.UndoChunk():
-	for hdl in funcs.allHandles():
-		if cmds.xform(hdl, q=True, ws=True, t=True)[0] > 0:
-			funcs.mirror(hdl, axis='x')
-```
+A Custom Name takes the place of the number, IE: `iron_tail`.
 
 ## UI Functions
 
-The functions in `stickyMod.ui` use the current options in the UI, so they only work while Sticky Mod is open. They can be used for hotkeys:
+The functions in `animPolish.ui` read the current options in the UI, so they only work while AnimPolish is open. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
 
 ```python
-import stickyMod.ui as ui
-ui.sm_create()   # Create, with the current options
-ui.sm_mirror()   # Mirror, with the current axis
-ui.sm_copy()     # Copy To New Vertex
+import animPolish.ui as ui
+ui.ui()                 # Opens or rebuilds the window
 ```
 
-These are only in standalone Sticky Mod. AnimPolish has its own UI functions.
+| Section | Functions |
+| --- | --- |
+| Shortcut buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `mute_polish()`, `select_polished()`, `select_localDeformed()`, `select_stickyOnMeshes()`, `jump_to_section()`, `select_deformer()`, `collapse_all()` |
+| Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete(allP2P=False)`, `scu_mirror()`, `scu_setSpace(local)`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()` |
+| Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror()`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
+| Wrap | `wrap_wrapToMesh()`, `wrap_wrapToWorld()`, `wrap_loadVerts()`, `wrap_clearVerts()` |
+| Subdue | `subdue_run()`, `subdue_hiFreq()`, `subdue_reevaluate()`, `subdue_blend()`, `subdue_rename()` |
+| Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_retime()`, `smear_stretch()`, `smear_directional()`, `smear_showAuto()` |
+| Grow/Shrink | `growShrink_run()`, `grow_rename()` |
+| Iron | `iron_run()`, `misc_ironReevaluate()`, `misc_bakeMute()`, `misc_rename()`, `misc_comps('all')`, `misc_comps('painted')`, `misc_comps('field')`, `misc_loadFloodVerts()`, `misc_clearFloodVerts()`, `misc_loadDfrmVerts()`, `misc_clearDfrmVerts()` |
+| Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_delete()`, `ov_sortCB()`, `ov_mute()`, `ov_muteAll()`, `ov_jump()`, `ov_selectNodes()`, `ov_showData(hide=False)`, `ov_listInputs()`, `ov_defaults()` |
+| Assign Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
+| Bake-n-Blend | `bnb_addAll()`, `bnb_addSel()`, `bnb_remove()`, `bnb_remove(everything=True)`, `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
+| Caching | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportGeo(normals=True)`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_attach_sel()`, `cache_delete()` |
+| Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0, selected=True)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_floodSmooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()`, `paint_transferP2P()`, `paint_selectDeformer()` |
+| General menu | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()` |
+
+A hotkey that applies the sculpt mesh with the current UI options:
+
+```python
+import animPolish.ui as ui
+ui.scu_apply()
+```
+
+## Finding Polish
+
+```python
+import animPolish.bakeNBlend as bakeNBlend
+import animPolish.sceneOverview as sceneOverview
+
+bakeNBlend.polished_meshes()       # Every mesh with AnimPolish tools or Sticky Mods on it
+bakeNBlend.polished(geo)           # True if the mesh has an AnimPolish attribute
+sceneOverview.mesh_items(geo)      # Everything on one mesh, in deformer order
+```
+
+See [API: Deformer Overview](API-Deformer-Overview) for what `mesh_items` returns.

@@ -1,0 +1,57 @@
+
+## Creating a Sticky Mod
+
+1. Select a vertex and press **Create**.
+2. Move, rotate, and scale the Sticky Mod to deform the area. Falloff Radius in the channel box grows or shrinks the affected area, and so does scaling the offset (the three circles). The two multiply together, and the circles grow with both.
+3. Move the offset Control (the three circles) to determine what area of the mesh the Sticky Mod affects. The falloff is centered on the offset, not the vertex. Scaling the offset only changes the falloff, not the Sticky Mod or its keys.
+
+The Sticky Mod and its offset can be keyed like any other Control. Since the rivet follows deformation, keys are relative to the surface.
+
+### Sliding
+
+Slide the offset around while the Sticky Mod is deformed for a sliding bulge/divot effect, such as for a finger sliding across skin. Don't pull the offset too far from the mesh, or it won't know where to deform, especially if other areas of the same mesh are nearby.
+
+## Multiple Vertices
+
+If you select multiple vertices:
+
+- The Sticky Mod is created on the final selected vertex.
+- All selected vertices have their weights flooded to 1, and all others 0.
+- The weights are smoothed according to the Smooth Map value.
+- Falloff Radius is set to 5000, and the offset is hidden, since those features aren't very useful when relying on a painted map.
+
+These can be adjusted after creation. The weights can also be painted at any time: select the Sticky Mod and press **Paint Weights**, which opens Maya's Paint Attributes Tool on its softMod deformer.
+
+To know which vertex was selected last, Sticky Mod enables Maya's Track Selection Order, and leaves it enabled. If symmetry is enabled, only the vertices you selected are used, not the ones on the opposite side.
+
+## Nurbs Curves
+
+Also works on a single point on a Nurbs Curve (IE: `curve1.u[2.5]`), such as for hair. Since a curve has no surface to get a rotation from, curve Sticky Mods only follow the point's position. They don't have a Follow Rotation attribute, and can't be mirrored.
+
+## Channel Box Attributes
+
+Every Sticky Mod has these in the channel box. They can be changed or keyed after creation.
+
+| Attribute | Description |
+| --- | --- |
+| Envelope | Blends the deformation on and off. |
+| Falloff Radius | Size of the affected area, in scene units. The offset circles scale with it. Scaling the offset multiplies it. |
+| Follow Rotation | Blends between turning with the surface (1) and holding the rotation it was created with (0). Vertex Sticky Mods only. |
+| Falloff Mode | Volume measures the falloff through space. Surface measures it along the mesh, so it doesn't affect nearby areas that aren't connected, such as the opposite lip. |
+| Falloff Curve | None, Linear, Smooth, or Spline. Default is Smooth. |
+| Offset Sphere | Shows or hides the offset circles. Called Offset Ctrl in older Sticky Mods, and renamed when they're updated. |
+| Local Rotation Axis | Shows the Sticky Mod's local axes. |
+| Visualization Mode | Displays the Sticky Mod as a Handle or a Nurbs Curve. The curve's shape and size come from Mod Style and Nurbs Scale, and can be changed with Update Selected. |
+| Aim | Only added after using Aim Offset At Selection. Blends the aim on and off. See [Utilities](Sticky-Mod-Utilities). |
+
+## Add Geo and Remove Geo
+
+A Sticky Mod can deform multiple meshes, such as a shirt over a body. Select one or more Sticky Mods and the meshes, then press **Add Geo** or **Remove Geo**.
+
+The rivet stays on the mesh the Sticky Mod was created on, so that mesh can't be removed. Use Delete instead.
+
+## Delete
+
+Select one or more Sticky Mods (or their offsets or rivets) and press **Delete**. This deletes the softMod deformer, the rivet, the offset, and all associated nodes. If the mesh's group, `stickyMods_GRP` or `stickyMods_LAY` are left empty, they're deleted too.
+
+Use this instead of Maya's Delete key, so all associated nodes are cleaned up.

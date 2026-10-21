@@ -1,0 +1,102 @@
+
+```python
+import animPolish.sculptPose as sculptPose
+```
+
+Sculpt meshes end in `_scu` and have an `origGeo` attribute with the mesh they came from. Sculpt attributes are described in [Scripting](Scripting#attribute-names).
+
+Every `_sel` function below is a single undo. `curve` is one of `'Linear'`, `'Spline'`, `'Ease In/Out'`, or `'Stepped'`. `ihi` is Hide Data, and `local` is Local space, which needs Maya 2025+.
+
+## Sculpting
+
+| Function | Description |
+| --- | --- |
+| `sculpt_sel(vis=True, shade=True)` | Starts a sculpt on each selected mesh, like the Sculpt button. `vis` hides the originals. `shade` is a color name from Assign Colors, IE: `'teal'`, or `False` to keep the mesh's shader. Asks to move buried sculpts to the top of the stack first. |
+| `sculptFromZero_sel(vis=True, shade=True, lv=1, mode=1)` | Sculpt From Zero. `mode` is 1 for All Sculpts, 2 for Standard, 3 for P2P, or 4 for Current P2P Lv, which uses `lv`. |
+| `start_sculpts(geos, vis=True, shade=True, edit=None, without=None)` | Starts sculpts on a list of meshes, selects the sculpt meshes, and returns them, as one undo. |
+| `sculpt(geo, vis=True, shade=True, edit=None, without=None)` | Makes the sculpt mesh for one mesh and returns it. `without` is a list of deformers to leave out, and `edit` is a sculpt attribute to edit. Not an undo chunk on its own. |
+| `abortSculpt()` | Deletes the selected sculpt meshes, or all of them if nothing is selected. |
+| `wip_sculpts()` | Every sculpt mesh in progress. |
+| `selectSculpts()` | Selects them. |
+
+## Applying
+
+| Function | Description |
+| --- | --- |
+| `apply_sel(ihi=True, prefix='Sculpt', blend_in=0, hold=0, blend_out=0, curve='Linear', local=False)` | Applies the selected sculpt meshes as standard sculpts. With `blend_in` or `blend_out` above 0, they're keyed around the current frame. |
+| `apply_p2p_sel(lv=1, ihi=True, curve='Linear', local=False)` | Applies them as P2P sculpts on level `lv`, and re-keys the level. |
+| `applyEdit_sel(ihi=True, local=False)` | Apply Edit. |
+| `apply(scu, mode='standard', lv=1, ihi=True, prefix='Sculpt', curve='Linear', local=False)` | Applies one sculpt mesh. `mode` is `'standard'` or `'p2p'`. Returns `(geo, attr)`, or `None`. Not an undo chunk on its own, and doesn't key standard sculpts. |
+| `key_sculpt(geo, a, fr, blend_in=0, hold=0, blend_out=0, curve='Linear')` | Keys a standard sculpt to 1 on frame `fr`, blending in and out. |
+| `createP2PZero_sel(lv, curve='Linear')` | Create P2P Zero on the selected meshes. |
+| `createP2PHold_sel(lv=1, ihi=True, curve='Linear')` | Create P2P Hold on the selected meshes. |
+| `editSculpt_sel(vis=True, shade=True)` | Edit Sculpt, for the one sculpt picked in the channel box. |
+
+```python
+import maya.cmds as cmds
+import animPolish.sculptPose as sculptPose
+
+scu = sculptPose.start_sculpts(['body_GEO'])[0]
+# ... sculpt body_GEO_1_scu ...
+cmds.select(scu)
+sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
+```
+
+## Editing
+
+| Function | Description |
+| --- | --- |
+| `delete_sel(lv=1, allP2P=False, curve='Linear')` | Deletes the sculpts picked in the channel box on the one selected mesh. With `allP2P`, deletes the whole P2P level `lv` instead. |
+| `delete(geo, a)` | Deletes one sculpt attribute with its target and keys. |
+| `setSpace_sel(local)` | Set To Local (`True`) or Set To World (`False`) on the sculpts picked in the channel box. |
+| `set_space(geo, a, local)` | The same for one sculpt. Run it on the sculpt's frame. Returns `True` if anything changed. |
+| `mirror_sel(direction='+X to -X', ihi=True)` | Mirrors the sculpts picked in the channel box. Directions are in `sculptPose.MIRRORS`. |
+| `restack_sel()` | Move Sculpts To Top of Deformer Stack, on the selected meshes. |
+| `restack(geo)` | The same for one mesh, as one blendShape per kind of sculpt. |
+| `sortCB(geos=None)` | Sorts the sculpt attributes in the channel box, on `geos` or the selected meshes. |
+| `export_sel(path)` | Saves the sculpts picked in the channel box, or all of them on the one selected mesh, to a .json file. |
+| `import_sel(path, at_current=False, ihi=True, curve='Linear')` | Loads a file onto the selected meshes. |
+
+## Blend Sculpt
+
+| Function | Description |
+| --- | --- |
+| `engage_sel(mode, direction='+X to -X', sculpt=None)` | Engage Blend on the selected sculpt meshes. `mode` is one of `sculptPose.BLEND_MODES`, `direction` is for Mirror Current Sculpt, and `sculpt` is the attribute for Other Sculpt. Returns how many engaged. |
+| `commit_sel()` | Commit Blend. |
+| `abort_sel()` | Abort Blend. |
+| `blend_nodes()` | The temporary blendShapes of every engaged blend. |
+
+## Finding Sculpts
+
+| Function | Returns |
+| --- | --- |
+| `is_sculpt(a)` | `True` if the attribute name is a sculpt. |
+| `sculpt_attrs(geo, lv=None, p2p=None)` | The mesh's sculpt attributes. `p2p=True` for only P2P, `False` for only standard, and `lv` for one level. |
+| `attr_frame(a)` | The frame in a sculpt attribute's name. |
+| `attr_level(a)` | The P2P level, or `None` for a standard sculpt. |
+| `is_local_sculpt(geo, a)` | `True` if the sculpt is Local. |
+| `is_wip(node)` | `True` if the node is a sculpt mesh in progress. |
+| `sculpt_nodes(geo, which=None)` | The mesh's sculpt blendShapes. `which` is `'standard'` or `'p2p_lv1'`. |
+| `targets_of(geo, a)` | The `(blendShape, index)` of the targets the attribute drives. |
+| `deltas_of(geo, a)` | The sculpt's deltas on this frame, as `{vertex id: (x, y, z)}`. |
+| `buried(geo)` | `True` if other deformers sit above the mesh's sculpts. |
+
+## Examples
+
+Turns every sculpt on a mesh off:
+
+```python
+geo = 'body_GEO'
+for a in sculptPose.sculpt_attrs(geo):
+	cmds.setAttr(f'{geo}.{a}', 0)
+```
+
+Applies a standard sculpt on every selected mesh and keys it over 6 frames:
+
+```python
+cmds.select(['body_GEO', 'shirt_GEO'])
+sculptPose.sculpt_sel()
+# ... sculpt ...
+sculptPose.selectSculpts()
+sculptPose.apply_sel(blend_in=3, blend_out=3)
+```

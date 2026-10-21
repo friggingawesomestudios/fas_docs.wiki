@@ -1,0 +1,41 @@
+
+Every AnimPolish deformer has a weight map, and so do Maya's own deformers. The **Paint Deformer Weights** shortcut button opens Maya's paint tool on the right map, and the **Weights** menu edits it without painting.
+
+## Which Map
+
+The paint button and the Weights menu work on the deformer selected in the channel box. Any of these picks it:
+
+- A tool's attribute on the mesh, like a sculpt or an Iron. A sculpt paints its own target weights, so parts of it can be painted out.
+- A deformer opened under INPUTS in the channel box, or one of its attributes. A blendShape target picks that target's map.
+- A deformer, Sticky Mod, or deformer handle selected in the scene.
+- A sculpt mesh with a Blend Sculpt engaged.
+
+While a map is being painted, the Weights menu works on that map instead.
+
+## Weights Menu
+
+| Item | Description |
+| --- | --- |
+| Paint Weights On Selected Deformer | Opens the paint tool on the deformer selected in the channel box. Same as the shortcut button. |
+| Select Deformer From Paint Tool | Selects the deformer of the map being painted, and switches to the Select tool. |
+| Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
+| Copy | Copies the weights of the map. |
+| Paste | Pastes the copied weights onto the map, combined according to Paste Mode. Works across meshes, as long as the vertex count matches, and across Maya sessions. |
+| Paste Mode | How pasted or imported weights combine with the existing weights: Replace, Add, Subtract, Multiply, or Max. |
+| Flood Selected: 0 / 1 | Sets the selected vertices to 0 or 1. |
+| Flood Mesh: 0 / 1 | Sets the entire map to 0 or 1. |
+| Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0, then smooths the map according to the Multi-Flood Smooth count. |
+| Multi-Flood Smooth | Floods the Smooth operation on the map multiple times, then puts your brush settings back. The option box sets how many times. 10 by default. |
+| Mirror | Mirrors the map from one side of the mesh to the opposite side, in the direction picked, IE: +X to -X. Works on symmetrical meshes, even while posed, since it matches vertices on the undeformed mesh. |
+| Export Weights | Saves the weights of the map to a .json file. |
+| Import Weights | Loads weights from a file onto the map, combined according to Paste Mode. The vertex count needs to match the mesh they were exported from. |
+| Invert Component Selection | Inverts the vertex, edge, or face selection. If nothing is selected, selects all vertices. |
+| Transfer Map To All Sculpt P2P Maps | Copies the map of the selected P2P sculpt onto all other P2P sculpts of the same P2P Lv on this mesh. |
+
+Paste Mode and the Multi-Flood Smooth count are saved in Maya's prefs.
+
+## Extra Tips
+
+- Selecting vertices before creating a tool floods its map to those vertices for you, smoothed by the tool's Smooth Map. The Weights menu is for changing the map after.
+- Copy and Paste work through a file in your temp folder, so a map copied in one Maya can be pasted in another.
+- The paint tool only works with the mesh selected, not the deformer, so Select Deformer From Paint Tool leaves the paint tool.
