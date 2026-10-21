@@ -1,29 +1,31 @@
-**[AnimPolish 2](Home)**
+**[All Tools](Home)**
 
-- [Installation](Installation)
-- [Basic Use](Basic-Use)
-- [Workflow](Workflow)
-- [Settings and Menus](Settings-and-Menus)
-- [Troubleshooting](Troubleshooting)
+**[AnimPolish 2](AnimPolish)**
+
+- [Installation](AnimPolish-Installation)
+- [Basic Use](AnimPolish-Basic-Use)
+- [Workflow](AnimPolish-Workflow)
+- [Settings and Menus](AnimPolish-Settings-and-Menus)
+- [Troubleshooting](AnimPolish-Troubleshooting)
 
 **Deformers**
 
-- [Sculpt](Sculpt)
+- [Sculpt](AnimPolish-Sculpt)
 - [Sticky Mod](Sticky-Mod)
-- [Wrap](Wrap)
-- [Subdue](Subdue)
-- [Smear](Smear)
-- [Grow/Shrink](Grow-Shrink)
-- [Iron](Iron)
+- [Wrap](AnimPolish-Wrap)
+- [Subdue](AnimPolish-Subdue)
+- [Smear](AnimPolish-Smear)
+- [Grow/Shrink](AnimPolish-Grow-Shrink)
+- [Iron](AnimPolish-Iron)
 
 **Workflows**
 
-- [Deformer Overview](Deformer-Overview)
-- [Assign Colors](Assign-Colors)
-- [Bake-n-Blend](Bake-n-Blend)
-- [Caching](Caching)
-- [Weights](Weights)
-- [Utilities Menu](Utilities-Menu)
+- [Deformer Overview](AnimPolish-Deformer-Overview)
+- [Assign Colors](AnimPolish-Assign-Colors)
+- [Bake-n-Blend](AnimPolish-Bake-n-Blend)
+- [Caching](AnimPolish-Caching)
+- [Weights](AnimPolish-Weights)
+- [Utilities Menu](AnimPolish-Utilities-Menu)
 
 **[Sticky Mod 2](Sticky-Mod)**
 
@@ -38,15 +40,15 @@
 
 **Scripting**
 
-- [Overview](Scripting)
-- [Sculpt](API-Sculpt)
+- [Overview](AnimPolish-Scripting)
+- [Sculpt](AnimPolish-API-Sculpt)
 - [Sticky Mod](Sticky-Mod-Scripting)
-- [Wrap](API-Wrap)
-- [Subdue](API-Subdue)
-- [Smear](API-Smear)
-- [Iron and Grow/Shrink](API-Iron)
-- [Deformer Overview](API-Deformer-Overview)
-- [Bake-n-Blend](API-Bake-n-Blend)
-- [Caching](API-Caching)
-- [Weights](API-Weights)
-- [Utilities and Settings](API-Utilities)
+- [Wrap](AnimPolish-API-Wrap)
+- [Subdue](AnimPolish-API-Subdue)
+- [Smear](AnimPolish-API-Smear)
+- [Iron and Grow/Shrink](AnimPolish-API-Iron)
+- [Deformer Overview](AnimPolish-API-Deformer-Overview)
+- [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
+- [Caching](AnimPolish-API-Caching)
+- [Weights](AnimPolish-API-Weights)
+- [Utilities and Settings](AnimPolish-API-Utilities)

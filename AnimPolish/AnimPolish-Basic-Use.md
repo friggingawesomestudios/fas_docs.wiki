@@ -17,7 +17,7 @@ The shortcut buttons are pinned above the tabs, so they're there on both. They w
 
 | Button | Description |
 | --- | --- |
-| Paint Deformer Weights | Opens Maya's paint tool on the deformer selected in the channel box. More weight tools are in the [Weights](Weights) menu. |
+| Paint Deformer Weights | Opens Maya's paint tool on the deformer selected in the channel box. More weight tools are in the [Weights](AnimPolish-Weights) menu. |
 | Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes, which also opens their tool settings. |
 | Delete Deformer/s | Deletes the deformers selected in the channel box, along with their keys, plus any selected Sticky Mods. Delete sculpts on their own, without other attributes picked. |
 | Mute Deformer/s | Mutes every AnimPolish deformer and Sticky Mod on the selected meshes, or on all meshes if nothing is selected. Click again to unmute. Rig deformers, and anything muted by Bake-n-Blend, are left alone. |
@@ -25,7 +25,7 @@ The shortcut buttons are pinned above the tabs, so they're there on both. They w
 | Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod, and closes the others. |
 | Select Deformer/s From Attribute | Selects the deformer node behind the attribute selected in the channel box. |
 | Close All UI Sections | Closes every section on both tabs. |
-| Settings | Opens the [Settings](Settings-and-Menus) window. |
+| Settings | Opens the [Settings](AnimPolish-Settings-and-Menus) window. |
 
 ## Common Controls
 
@@ -49,7 +49,7 @@ The button colors follow a loose logic. Green is the main feature of a tool. Blu
 - Hover over any control for its instructions. The same text shows in Maya's Help Line at the bottom of the window.
 - Each tool has a **Help** section at the bottom of its section, with basic use and extra tips.
 - **Help > Quick Tips** opens the tips window that shows the first time AnimPolish runs.
-- Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [Scripting](Scripting).
+- Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [Scripting](AnimPolish-Scripting).
 
 ## UI State
 

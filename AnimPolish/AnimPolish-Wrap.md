@@ -28,6 +28,6 @@ Select some faces on one mesh and press **Extract Animated Faces**. A new mesh o
 
 ## Extra Tips
 
-- Select the wrap's attribute in the channel box and press **Paint Deformer Weights** to paint it, or use the [Weights](Weights) menu.
+- Select the wrap's attribute in the channel box and press **Paint Deformer Weights** to paint it, or use the [Weights](AnimPolish-Weights) menu.
 - Delete a wrap with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box. The duplicates go with it.
 - Wraps are live, so they follow changes to the animation on their own.

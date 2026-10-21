@@ -9,11 +9,11 @@
 
 ## Weights menu
 
-See [Weights](Weights).
+See [Weights](AnimPolish-Weights).
 
 ## Utilities menu
 
-See [Utilities Menu](Utilities-Menu).
+See [Utilities Menu](AnimPolish-Utilities-Menu).
 
 ## Help menu
 

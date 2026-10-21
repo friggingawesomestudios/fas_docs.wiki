@@ -9,7 +9,7 @@ Subdue, Smear, and Baked Smooth Irons are caches. Press **Re-Evaluate** after th
 
 ## Sticky Mod Handles Sit Off the Surface
 
-Deformers were added after the Sticky Mods. Press **Move Sticky Mods To Top Of Deformer Stack** in the Sticky Mod Utilities. See [Workflow](Workflow#deformer-order).
+Deformers were added after the Sticky Mods. Press **Move Sticky Mods To Top Of Deformer Stack** in the Sticky Mod Utilities. See [Workflow](AnimPolish-Workflow#deformer-order).
 
 ## Sculpt Asks To Move the Sculpts
 
@@ -26,7 +26,7 @@ Sculpt's Mirror and Blend Sculpt's Mirror Current Sculpt use the rig's rest pose
 ## Playback Got Slow
 
 - Live Smooth Irons with Iterations above 1 add a smoothing node per step. Switch them to Baked Smooth and press Re-Evaluate.
-- Wraps, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Caching](Caching).
+- Wraps, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Caching](AnimPolish-Caching).
 - Export Without Normals while working. Export With Normals plays back slower.
 
 ## The Viewport Stopped Updating

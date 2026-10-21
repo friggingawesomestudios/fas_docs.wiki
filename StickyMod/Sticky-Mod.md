@@ -4,16 +4,16 @@ A soft mod that follows along with the surface, for quick fixes on animated mesh
 
 Each Sticky Mod is a Maya softMod parented under a rivet. The rivet follows deformation of a vertex (or a point on a Nurbs Curve), so the Sticky Mod and its falloff follow along as the mesh moves, and only the fix itself needs to be animated.
 
-Sticky Mod 2 is available standalone, and is also built into [AnimPolish](Home), in the Deformers tab. Both use the same code, so everything in this section applies to both.
+Sticky Mod 2 is available standalone, and is also built into [AnimPolish](AnimPolish), in the Deformers tab. Both use the same code, so everything in this section applies to both.
 
 ## In AnimPolish
 
 The Sticky Mod section in AnimPolish has the same controls as the standalone window, with these differences:
 
 - There's no Delete button. Delete Sticky Mods with the **Delete Deformer/s** shortcut button at the top of the window, with their handles selected.
-- Convert Selected To SM1 Tech and SM2 Tech are in **Utilities > Sticky Mod**, and Settings are AnimPolish's own. See [Settings and Menus](Settings-and-Menus).
-- Sticky Mods show up in the [Deformer Overview](Deformer-Overview), count as polish for [Bake-n-Blend](Bake-n-Blend) and the Select All Polished Meshes shortcut button, and are muted by the Mute Deformer/s shortcut button.
-- After adding other AnimPolish tools to a mesh with Sticky Mods on it, use **Move Sticky Mods To Top Of Deformer Stack** so the handles sit back on the surface. See [Workflow](Workflow#deformer-order).
+- Convert Selected To SM1 Tech and SM2 Tech are in **Utilities > Sticky Mod**, and Settings are AnimPolish's own. See [Settings and Menus](AnimPolish-Settings-and-Menus).
+- Sticky Mods show up in the [Deformer Overview](AnimPolish-Deformer-Overview), count as polish for [Bake-n-Blend](AnimPolish-Bake-n-Blend) and the Select All Polished Meshes shortcut button, and are muted by the Mute Deformer/s shortcut button.
+- After adding other AnimPolish tools to a mesh with Sticky Mods on it, use **Move Sticky Mods To Top Of Deformer Stack** so the handles sit back on the surface. See [Workflow](AnimPolish-Workflow#deformer-order).
 
 ## Overview
 

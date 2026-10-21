@@ -3,7 +3,7 @@
 import animPolish.sculptPose as sculptPose
 ```
 
-Sculpt meshes end in `_scu` and have an `origGeo` attribute with the mesh they came from. Sculpt attributes are described in [Scripting](Scripting#attribute-names).
+Sculpt meshes end in `_scu` and have an `origGeo` attribute with the mesh they came from. Sculpt attributes are described in [Scripting](AnimPolish-Scripting#attribute-names).
 
 Every `_sel` function below is a single undo. `curve` is one of `'Linear'`, `'Spline'`, `'Ease In/Out'`, or `'Stepped'`. `ihi` is Hide Data, and `local` is Local space, which needs Maya 2025+.
 

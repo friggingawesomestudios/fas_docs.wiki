@@ -9,14 +9,14 @@ AnimPolish is for finished animation. Each tool is a deformer added on top of th
 
 **In the anim scene.** Add the tools straight onto the rigged meshes. Nothing to set up, and the animation stays editable.
 
-**In a polish scene.** Use [Caching](Caching) to export the meshes to Alembic, open a new scene, and import the caches. The scene is light, so sculpting and playback are fast, and the rigs aren't at risk. When the polish is done, export a new version and **Attach To Anim** blends it back onto the rigs in the anim scene. This is the better way on heavy shots, or when the animation is locked.
+**In a polish scene.** Use [Caching](AnimPolish-Caching) to export the meshes to Alembic, open a new scene, and import the caches. The scene is light, so sculpting and playback are fast, and the rigs aren't at risk. When the polish is done, export a new version and **Attach To Anim** blends it back onto the rigs in the anim scene. This is the better way on heavy shots, or when the animation is locked.
 
 ## A Typical Pass
 
-1. **Big fixes first.** [Sculpt](Sculpt) and [Sticky Mod](Sticky-Mod) handle most of it: interpenetrations, lost volume, contact, and shapes the rig can't make. [Wrap](Wrap) pins clothes and props, and [Grow/Shrink](Grow-Shrink) restores volume.
-2. **Then the motion.** [Subdue](Subdue) takes jitter and pops out, [Smear](Smear) adds drag on fast motion, and [Iron](Iron) smooths lumps and pinches.
-3. **Check and manage.** [Deformer Overview](Deformer-Overview) lists everything on every mesh, so you can mute, reorder, or delete it. The **Mute Deformer/s** shortcut button at the top of the window toggles all the polish at once, for a before and after.
-4. **Keep it fast.** Set Irons to Baked Smooth, and when the scene gets heavy, [Bake-n-Blend](Bake-n-Blend) caches the polished meshes so they play back fast.
+1. **Big fixes first.** [Sculpt](AnimPolish-Sculpt) and [Sticky Mod](Sticky-Mod) handle most of it: interpenetrations, lost volume, contact, and shapes the rig can't make. [Wrap](AnimPolish-Wrap) pins clothes and props, and [Grow/Shrink](AnimPolish-Grow-Shrink) restores volume.
+2. **Then the motion.** [Subdue](AnimPolish-Subdue) takes jitter and pops out, [Smear](AnimPolish-Smear) adds drag on fast motion, and [Iron](AnimPolish-Iron) smooths lumps and pinches.
+3. **Check and manage.** [Deformer Overview](AnimPolish-Deformer-Overview) lists everything on every mesh, so you can mute, reorder, or delete it. The **Mute Deformer/s** shortcut button at the top of the window toggles all the polish at once, for a before and after.
+4. **Keep it fast.** Set Irons to Baked Smooth, and when the scene gets heavy, [Bake-n-Blend](AnimPolish-Bake-n-Blend) caches the polished meshes so they play back fast.
 
 ## Deformer Order
 
@@ -29,7 +29,7 @@ Maya evaluates a mesh's deformers in a stack, and a new deformer goes on top, so
 
 ## Weights
 
-Most tools have a weight map. Select the tool's attribute in the channel box and press **Paint Deformer Weights** to paint it, or use the [Weights](Weights) menu to flood, copy, paste, mirror, invert, or export it. Selecting vertices before creating a tool floods the map to just those vertices, smoothed by Smooth Map.
+Most tools have a weight map. Select the tool's attribute in the channel box and press **Paint Deformer Weights** to paint it, or use the [Weights](AnimPolish-Weights) menu to flood, copy, paste, mirror, invert, or export it. Selecting vertices before creating a tool floods the map to just those vertices, smoothed by Smooth Map.
 
 ## Files On Disk
 

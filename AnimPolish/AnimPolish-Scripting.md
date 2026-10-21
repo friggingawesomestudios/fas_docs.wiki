@@ -23,17 +23,17 @@ import animPolish.quickBake as quickBake
 
 ## API Pages
 
-- [Sculpt](API-Sculpt)
+- [Sculpt](AnimPolish-API-Sculpt)
 - [Sticky Mod](Sticky-Mod-Scripting)
-- [Wrap](API-Wrap)
-- [Subdue](API-Subdue)
-- [Smear](API-Smear)
-- [Iron and Grow/Shrink](API-Iron)
-- [Deformer Overview](API-Deformer-Overview)
-- [Bake-n-Blend](API-Bake-n-Blend)
-- [Caching](API-Caching)
-- [Weights](API-Weights)
-- [Utilities and Settings](API-Utilities)
+- [Wrap](AnimPolish-API-Wrap)
+- [Subdue](AnimPolish-API-Subdue)
+- [Smear](AnimPolish-API-Smear)
+- [Iron and Grow/Shrink](AnimPolish-API-Iron)
+- [Deformer Overview](AnimPolish-API-Deformer-Overview)
+- [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
+- [Caching](AnimPolish-API-Caching)
+- [Weights](AnimPolish-API-Weights)
+- [Utilities and Settings](AnimPolish-API-Utilities)
 
 ## Selection and Undo
 
@@ -104,4 +104,4 @@ bakeNBlend.polished(geo)           # True if the mesh has an AnimPolish attribut
 sceneOverview.mesh_items(geo)      # Everything on one mesh, in deformer order
 ```
 
-See [API: Deformer Overview](API-Deformer-Overview) for what `mesh_items` returns.
+See [API: Deformer Overview](AnimPolish-API-Deformer-Overview) for what `mesh_items` returns.
