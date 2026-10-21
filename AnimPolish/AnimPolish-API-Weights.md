@@ -24,7 +24,7 @@ Each of these returns `True` if it worked, and is a single undo. `mode` is one o
 | Function | Description |
 | --- | --- |
 | `paint(obj, m)` | Opens the paint tool on the map, with Tool Settings. |
-| `copy(obj, m)` | Copies the map to the clipboard file. |
+| `copy(obj, m)` | Copies the map to the clipboard file, `paint_clipboard.json` in the User Data Folder. `clipboardPath()` gives its path. |
 | `paste(obj, m, mode='Replace')` | Pastes the clipboard onto the map. |
 | `clipboard()` | The copied map, as `{label, verts, weights}`, or `None`. |
 | `invert(obj, m)` | Inverts the map. |
