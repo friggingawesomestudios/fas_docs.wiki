@@ -15,6 +15,38 @@ The installer can also install into a shared folder. Press **Browse** in it, and
 
 The install folder can be read-only. AnimPolish only writes to it to make or update `studio_overrides.json`.
 
+One copy covers every Maya version a user has, so there's no need for a copy per version. See [Installation](AnimPolish-Installation) for the supported versions.
+
+### Updating a Shared Install
+
+Replace the files in the `animPolish` folder with the new ones, and keep your `studio_overrides.json`. Users get the new version the next time they start Maya. Reopening the window isn't enough, since Maya keeps the old code loaded until it restarts.
+
+## What It Saves and Where
+
+| What | Where |
+| --- | --- |
+| Settings, remembered UI state, and copied attributes | Each user's [User Data Folder](#user-data-folder). |
+| Where the User Data Folder is, and update check dates | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_`. |
+| Geometry caches | The [Scene Data Path](#scene-data-path). |
+| Copied paint weights | `animPolish_paint_clipboard.json` in the temp folder. The standalone Sticky Mod uses the same file, so weights copied in one can be pasted in the other. |
+| Saved paint maps | Only where the user saves them. |
+| Studio settings | `studio_overrides.json` in the `animPolish` folder. |
+| Deformers and setups | In the scene, as stock Maya nodes with a few extra attributes. |
+
+Nothing else is written anywhere.
+
+## Startup and Network
+
+Nothing runs when Maya starts. AnimPolish doesn't add anything to `userSetup.py`, set environment variables, or load plugins. The installer only copies the folder and adds a shelf button. Its script jobs only run while the window is open.
+
+The only internet access is the update check. At most once a day, when the window opens, it reads this file in the background, and sends nothing:
+
+```
+https://raw.githubusercontent.com/friggingawesomestudios/fas_updates/main/animPolish.json
+```
+
+If it can't connect, it stays quiet. Turn it off for everyone with `checkForUpdates_bool` (below). The Help menu links only open a web browser when someone clicks them.
+
 ## Studio Overrides
 
 `studio_overrides.json` sits in the `animPolish` folder, next to `ui.py`. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:

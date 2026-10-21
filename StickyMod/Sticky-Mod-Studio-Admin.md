@@ -17,6 +17,36 @@ The installer can also install into a shared folder. Press **Browse** in it, and
 
 Each user's settings are saved in their own Maya prefs, as optionVars starting with `stickyMod_`, so a shared install needs no per-user setup. The install folder can be read-only. Sticky Mod only writes to it to make or update `studio_overrides.json`.
 
+One copy covers every Maya version a user has, so there's no need for a copy per version. See [Installation](Sticky-Mod-Installation) for the supported versions.
+
+### Updating a Shared Install
+
+Replace the files in the `stickyMod` folder with the new ones, and keep your `studio_overrides.json`. Users get the new version the next time they start Maya. Reopening the window isn't enough, since Maya keeps the old code loaded until it restarts.
+
+## What It Saves and Where
+
+| What | Where |
+| --- | --- |
+| Settings, remembered UI state, and paint options | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `stickyMod_`. These are kept separately for each Maya version. |
+| Copied paint weights | `animPolish_paint_clipboard.json` in the temp folder. AnimPolish uses the same file, so weights copied in one can be pasted in the other. |
+| Saved paint maps | Only where the user saves them. |
+| Studio settings | `studio_overrides.json` in the `stickyMod` folder. |
+| Sticky Mods | In the scene, as stock Maya nodes with a few extra attributes. |
+
+Nothing else is written anywhere.
+
+## Startup and Network
+
+Nothing runs when Maya starts. Sticky Mod doesn't add anything to `userSetup.py`, set environment variables, or load plugins. The installer only copies the folder and adds a shelf button.
+
+The only internet access is the update check. At most once a day, when the window opens, it reads this file in the background, and sends nothing:
+
+```
+https://raw.githubusercontent.com/friggingawesomestudios/fas_updates/main/stickyMod.json
+```
+
+If it can't connect, it stays quiet. Turn it off for everyone with `checkForUpdates_bool` (below). The Help menu links only open a web browser when someone clicks them.
+
 ## Studio Overrides
 
 `studio_overrides.json` sits in the `stickyMod` folder. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:
