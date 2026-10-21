@@ -16,7 +16,7 @@ import animPolish.rivetStuff as funcs
 - Functions ending in `_sel` use the current selection, the same as the buttons. Each one is a single undo, and prints the same messages and warnings as the UI.
 - All other functions take node names, and don't open their own undo chunk. Wrap them in `funcs.UndoChunk()` to make the whole script a single undo.
 
-Most functions take the Sticky Mod's handle, IE: `arm_1_MOD`. `funcs.getHandle(node)` gets the handle from its offset, rivet, or shapes. `addGeo`, `removeGeo` and `setWeights` take the softMod deformer instead, which `funcs.findDeformer(handle)` gets.
+Most functions take the Sticky Mod's handle, IE: `arm_1_Stky`. `funcs.getHandle(node)` gets the handle from its offset, rivet, or shapes. `addGeo`, `removeGeo` and `setWeights` take the softMod deformer instead, which `funcs.findDeformer(handle)` gets.
 
 ## Creating
 
@@ -65,12 +65,12 @@ with funcs.UndoChunk():
 ```python
 naming = {
 	'name': 'cheekPuff',    # Custom Name. If empty, the mesh name is used
-	'suffix': '_MOD',
+	'suffix': '_Stky',
 	'strip': 1,             # Underscore Stripping. 0 is Custom Stripping
 	'replace': '_GEO _Geo', # Custom Replace, only used if strip is 0
 	}
 dfrm, hdl = funcs.run_vtx('face_GEO.vtx[88]', 'face_GEOShape', naming=naming)
-# cheekPuff_1_MOD
+# cheekPuff_1_Stky
 ```
 
 ## Weights

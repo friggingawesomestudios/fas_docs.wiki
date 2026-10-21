@@ -34,7 +34,7 @@ The `animPolish` folder can also go in any other folder on Maya's Python path, s
 
 Run the installer from the new download. If AnimPolish is already installed there, it's replaced with the new version, and the new copy is used right away. To update manually, replace the `animPolish` folder and restart Maya.
 
-Your settings, remembered UI state, and copied attributes are kept in `animPolish/userData`, and studio settings in `animPolish/studio_overrides.json`. The installer keeps both when it reinstalls. If you replace the folder by hand, copy them over first.
+Your settings, remembered UI state, and copied attributes are kept in your User Data Folder, which is an `animPolish/userData` folder in your Maya application folder (next to your prefs), so reinstalling never touches them. Studio settings are in `animPolish/studio_overrides.json`, which the installer keeps when it reinstalls. If you replace the folder by hand, copy it over first.
 
 If Check For Updates is enabled in Settings, AnimPolish checks online for a newer version once a day when it opens, and lets you know if there is one. You can always check from **Help > Check For Updates**.
 

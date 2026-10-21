@@ -47,8 +47,8 @@ The channel box shows Nice names. Scripts use the long names.
 
 | Tool | Long name | Nice name |
 | --- | --- | --- |
-| Standard sculpt | `fr1001_1_scu` (`frm12_1_scu` for frame -12) | `Sculpt \| Fr1001_1` |
-| P2P sculpt | `lv1_fr1001_1_p2p` | `P2P Sculpt \| Lv1 \| Fr1001_1` |
+| Standard sculpt | `fr1001_1_Scu` (`frm12_1_Scu` for frame -12) | `Sculpt \| Fr1001_1` |
+| P2P sculpt | `lv1_fr1001_1_P2p` | `P2P Sculpt \| Lv1 \| Fr1001_1` |
 | P2P envelope | `p2pLv1Envelope` | `P2P Envelope \| Lv1` |
 | Wrap | `fr1001_1_wrap` | `Wrap \| Fr1001_1` |
 | Subdue | `subdue1`, or `subdue_tail` | `Subdue1`, or `Subdue Tail` |

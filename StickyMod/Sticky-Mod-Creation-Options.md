@@ -8,7 +8,7 @@ These are for new Sticky Mods. Falloff Radius and Smooth Map are only used when 
 | Show Offset Sphere | Shows the offset circles on new Sticky Mods. Sets the Offset Sphere attribute. |
 | Axis | Shows the local axes of new Sticky Mods. |
 | Force Display | Turns on Nurbs Curves in every visible viewport when you make one, so you can see it. Also turns on Handles if Mod Style is Display Handle or Axis is enabled. |
-| Create Layer | Makes the `stickyMods_LAY` display layer on creation, if it doesn't exist, and adds `stickyMods_GRP` to it. |
+| Create Layer | Makes the `stickyMods_Lay` display layer on creation, if it doesn't exist, and adds `stickyMods_Grp` to it. |
 | Mod Color | The color new Sticky Mod Controls get. Default is Maya's usual yellow (color index 22), and the others are set as RGB. |
 | Offset Color | The color of the offset circles on new Sticky Mods, set as RGB. Starts on Light Blue, close to the blue offsets always had. |
 | Nurbs Scale | Size of the Nurbs Curve on new Sticky Mods. Has no effect on the Display Handle. |

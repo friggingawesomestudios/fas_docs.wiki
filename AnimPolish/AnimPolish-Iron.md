@@ -46,7 +46,7 @@ On a Baked Smooth, the change is saved and used on the next Re-Evaluate.
 
 A Live Smooth Iron is a chain of `polyAverageVertex` nodes, one per Iteration, whose output is a blendShape target on the mesh. The attribute is remapped to the nodes' iterations, from 0 to 15, since one node barely changes past that.
 
-A Baked Smooth Iron runs the same chain on a hidden duplicate over the playback range, writes the result to a geometry cache in the project's cache folder under `animPolish/<scene>/iron`, and blends the duplicate onto the mesh. Its attribute is keyed on over the baked frames and off outside them, with stepped keys, so the cache doesn't hold the first or last pose out there.
+A Baked Smooth Iron runs the same chain on a hidden duplicate over the playback range, writes the result to a geometry cache in the scene's folder in the Scene Data Path (see Settings), under `<scene>/iron`, and blends the duplicate onto the mesh. Its attribute is keyed on over the baked frames and off outside them, with stepped keys, so the cache doesn't hold the first or last pose out there.
 
 ## Extra Tips
 

@@ -31,8 +31,8 @@ The viewport needs to be active. Click the gray area above it if it isn't.
 
 | Item | Description |
 | --- | --- |
-| Convert Selected To SM1 Tech | Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 node setup. The Sticky Mod, its offset, keys, weights, and aim are kept. |
-| Convert Selected To SM2 Tech | The same, with the Sticky Mod 2 node setup. See [How It Works](Sticky-Mod-How-It-Works). |
+| Convert SM2 To SM1 | Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 node setup. The Sticky Mod, its offset, keys, weights, and aim are kept. |
+| Convert SM1 To SM2 | The same, with the Sticky Mod 2 node setup. See [How It Works](Sticky-Mod-How-It-Works). |
 
 ## Smooth Preview
 

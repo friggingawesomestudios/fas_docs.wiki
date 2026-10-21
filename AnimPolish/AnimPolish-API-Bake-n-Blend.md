@@ -14,7 +14,7 @@ import animPolish.bakeNBlend as bakeNBlend
 | `selected_meshes()` | The selected meshes, as long names, skipping Bake-n-Blend's own duplicates. |
 | `deformers(shape)` | The deformers on a shape, not counting the ones on its blend targets or wrap drivers. |
 | `is_sticky(dfrm)` | `True` if a softMod belongs to a Sticky Mod. |
-| `cache_dir()` | The `bake_n_blend` folder next to the scene, or `None` if the scene isn't saved. |
+| `cache_dir()` | The scene's `bakeNBlend` folder in the Scene Data Path, or `None` if the scene isn't saved. |
 
 ```python
 import maya.cmds as cmds

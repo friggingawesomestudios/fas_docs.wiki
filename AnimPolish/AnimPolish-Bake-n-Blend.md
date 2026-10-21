@@ -7,7 +7,7 @@ When a scene gets too heavy, this bakes your polished meshes to caches so they p
 2. Set the Frame Range.
 3. Save your scene, then press **Bake-n-Blend Loaded Meshes**.
 
-The caches go in a `bake_n_blend` folder next to the scene file, so the scene has to be saved first. Running it again on a mesh replaces its old bake.
+The caches go in the scene's folder in the Scene Data Path (see Settings), so the scene has to be saved first. Running it again on a mesh replaces its old bake.
 
 ## What Gets Removed
 
@@ -30,7 +30,7 @@ Turn on **Mute Deformers Instead Of Deleting** to mute everything instead, so th
 
 ## How It Works
 
-Each mesh gets a clean duplicate in a hidden `bake_n_blend_GRP` group. The duplicates are geometry cached all at once, the deformers are stripped off the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute. What got muted is remembered on the mesh, so the Mute Deformer/s shortcut button and the Deformer Overview leave it muted until Unmute Deformers brings it back.
+Each mesh gets a clean duplicate in a hidden `bake_n_blend_Grp` group. The duplicates are geometry cached all at once, the deformers are stripped off the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute. What got muted is remembered on the mesh, so the Mute Deformer/s shortcut button and the Deformer Overview leave it muted until Unmute Deformers brings it back.
 
 ## Extra Tips
 

@@ -35,7 +35,7 @@ A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the vie
 
 ## Bake-n-Blend Won't Run
 
-Save the scene first. The caches go in a `bake_n_blend` folder beside it.
+Save the scene first. The caches go in the scene's folder in the Scene Data Path, set in Settings.
 
 ## Caching Won't Export or Import
 

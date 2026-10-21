@@ -33,8 +33,8 @@ Most tools have a weight map. Select the tool's attribute in the channel box and
 
 ## Files On Disk
 
-- Subdue, Smear, and Baked Smooth Irons write geometry caches to the project's cache folder, under `animPolish/<scene>/<tool>`. With Script Jobs on in Settings, caches the scene no longer uses are cleaned up when the scene is saved.
-- Bake-n-Blend writes its caches to a `bake_n_blend` folder next to the scene file, so the scene needs to be saved first.
+- Subdue, Smear, Baked Smooth Irons, and Bake-n-Blend write geometry caches to the scene's folder in the Scene Data Path, under `<scene>/<tool>`. By default that's an `animPolish` folder next to the scene file, so the scene needs to be saved first. Nothing uses the Maya project. With Script Jobs on in Settings, caches the scene no longer uses are cleaned up when the scene is saved, and only in the folder that scene made.
+- Cache Handle Frames in Settings adds frames before and after the range to every cache, for shot handles.
 - Caching writes each version to a numbered folder in the polish directory, IE: `polish/001_polish`.
 
 Keep these folders with the scene when it moves between machines.

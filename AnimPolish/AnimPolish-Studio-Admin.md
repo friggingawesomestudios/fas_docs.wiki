@@ -3,7 +3,7 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 ## Shared Install
 
 1. Copy the `animPolish` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `animPolish/studio_overrides.json` to give each user their own User Data Folder (below), and force any other settings.
+2. Edit `animPolish/studio_overrides.json` to force any settings, like a Scene Data Path for your pipeline (below).
 3. Give users the launch code, or a shelf button with it:
 
 ```python
@@ -13,7 +13,7 @@ animPolish.ui.ui()
 
 The installer can also install into a shared folder. Press **Browse** in it, and pick the folder.
 
-The install folder can be read-only. AnimPolish only writes to it to make or update `studio_overrides.json`, and to save settings when the User Data Folder hasn't been moved.
+The install folder can be read-only. AnimPolish only writes to it to make or update `studio_overrides.json`.
 
 ## Studio Overrides
 
@@ -36,17 +36,35 @@ This turns off the Extra menu and update checks, docks to the left, and gives ea
 }
 ```
 
+Machines with no internet access, or behind a proxy, should have `checkForUpdates_bool` set to `false`, so nobody sees a failed check.
+
 Settings missing from the file are added back as `null`. If it's deleted, AnimPolish makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The installer keeps it when it reinstalls or updates.
 
 ## User Data Folder
 
-Each user's settings, remembered UI state, and copied attributes are saved in their User Data Folder, which is `animPolish/userData` by default. On a shared install that would be one folder for everyone, so move it per user with `userDataPath_string`:
+Each user's settings, remembered UI state, and copied attributes are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. To keep it somewhere else, like a server, set `userDataPath_string`:
 
 - Environment variables work, like `%USERNAME%`, `$USER`, or your own, like `$STUDIO_USER_DIR`. So does `~` for the home folder.
 - The folder is made the first time it's used.
-- If it can't be made, AnimPolish warns and uses `animPolish/userData` instead.
+- If it can't be made, AnimPolish warns and uses the default folder instead.
 
-Users can see where theirs is in **General > Settings > User Data Folder**, and open it with **Open**.
+Users can see where theirs is in **General > Settings > User Data**, and open it with **Open**.
+
+## Scene Data Path
+
+Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
+
+The default (Auto) is `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `sceneDataPath_string`:
+
+- `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}` stand in for the open scene's folder, its name without the extension, its file name, and the user name.
+- Environment variables work, like `%SHOT%` or `$SHOT`, and so does `~`.
+- The scene's name gets added as a folder unless the path already uses `{sceneName}` or `{sceneFile}`, so two versions of a scene in one folder never share caches.
+- The first scene to use a folder writes an `owner.json` in it. The cache sweep that runs on save only deletes files in a folder the saved scene owns, so a path that sends several scenes to one folder can't lose anyone's caches.
+- If the folder can't be made, the tool warns and stops, and nothing is baked.
+
+For example, `"sceneDataPath_string": "$SHOT_ROOT/caches/animPolish/{user}"`.
+
+`cacheHandles_int` adds frames before and after the range to every cache, for shot handles.
 
 ## Settings
 
@@ -61,6 +79,8 @@ Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#
 | `showExtraMenu_bool` | `true`, `false` | `true` |
 | `oneSectionOpen_bool` | `true`, `false` | `true` |
 | `pauseViewport_bool` | `true`, `false` | `true` |
+| `useStickyMod1Tech_bool` | `true`, `false` | `false` |
+| `cacheHandles_int` | 0 to 100 | 0 |
 | `envelopeKeyCurve_string` | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` | `"Linear"` |
 | `showLogo_bool` | `true`, `false` | `true` |
 | `enableEmojis_bool` | `true`, `false` | `true` |
@@ -87,7 +107,8 @@ Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#
 | `showTooltips_bool` | `true`, `false` | `true` |
 | `launchDocked_bool` | `true`, `false` | `true` |
 | `dockSide_string` | `"Right"`, `"Left"` | `"Right"` |
-| `userDataPath_string` | A folder path | `animPolish/userData` |
+| `userDataPath_string` | A folder path | `animPolish/userData` in the Maya application folder |
+| `sceneDataPath_string` | A folder path, with `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, `{user}`, and environment variables | `""`, which is Auto: `{sceneFolder}/animPolish` |
 
 ## Sticky Mod
 

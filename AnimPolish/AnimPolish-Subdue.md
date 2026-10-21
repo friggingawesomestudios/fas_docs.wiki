@@ -33,7 +33,7 @@ If you press Subdue right after Select High Frequency Vertices, Smooth Map is sk
 
 ## How It Works
 
-Subdue makes a hidden duplicate of the mesh and writes the smoothed motion into a geometry cache on it, in the project's cache folder under `animPolish/<scene>/subdue`. The duplicate is blended onto the mesh with a blendShape, and the attribute drives its envelope. The rig is only stepped through once, and the smoothing is done in memory, with numpy when the Maya version has it.
+Subdue makes a hidden duplicate of the mesh and writes the smoothed motion into a geometry cache on it, in the scene's folder in the Scene Data Path (see Settings), under `<scene>/subdue`. The duplicate is blended onto the mesh with a blendShape, and the attribute drives its envelope. The rig is only stepped through once, and the smoothing is done in memory, with numpy when the Maya version has it.
 
 Denoise checks each value against the 5 frames around it, and swaps it for their middle value if it jumps away from them. Subdue Motion is a Gaussian blur about that many frames wide, holding the first and last frames at the ends.
 

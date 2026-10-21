@@ -13,6 +13,6 @@ Select objects and click a color. The **/** button assigns Maya's default materi
 
 ## Extra Tips
 
-- The materials are named like `anipol_red_blinn_MAT` and reused, so assigning the same color twice doesn't add more materials to the scene.
+- The materials are named like `anipol_red_blinn_Mat` and reused, so assigning the same color twice doesn't add more materials to the scene.
 - The colors are set in sRGB and converted to the scene's rendering space, so they look the same with any color management setup. In Maya 2024 and up they're toned down to match the brighter viewport lighting.
 - The same palette is used for Sculpt's Sculpt Color, and for Caching's Auto-Assign Random Colors shader mode, which also follows the Lambert or Blinn choice here.

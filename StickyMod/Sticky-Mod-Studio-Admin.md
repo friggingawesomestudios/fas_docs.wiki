@@ -39,6 +39,8 @@ This turns off update checks and the AnimPolish ad, and docks to the left at a l
 }
 ```
 
+Machines with no internet access, or behind a proxy, should have `checkForUpdates_bool` set to `false`, so nobody sees a failed check.
+
 Settings missing from the file are added back as `null`. If it's deleted, Sticky Mod makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The installer keeps it when it reinstalls or updates.
 
 ## Settings
@@ -50,6 +52,7 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `rememberUiState_bool` | `true`, `false` | `false` |
 | `checkForUpdates_bool` | `true`, `false` | `true` |
 | `showAnimPolishAd_bool` | `true`, `false` | `true` |
+| `useStickyMod1Tech_bool` | `true`, `false` | `false` |
 | `enableEmojis_bool` | `true`, `false` | `true` |
 | `outlineText_bool` | `true`, `false` | `false` |
 | `outlineEmoji_bool` | `true`, `false` | `true` |

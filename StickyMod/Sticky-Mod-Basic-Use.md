@@ -52,6 +52,6 @@ The rivet stays on the mesh the Sticky Mod was created on, so that mesh can't be
 
 ## Delete
 
-Select one or more Sticky Mods (or their offsets or rivets) and press **Delete**. This deletes the softMod deformer, the rivet, the offset, and all associated nodes. If the mesh's group, `stickyMods_GRP` or `stickyMods_LAY` are left empty, they're deleted too.
+Select one or more Sticky Mods (or their offsets or rivets) and press **Delete**. This deletes the softMod deformer, the rivet, the offset, and all associated nodes. If the mesh's group, `stickyMods_Grp` or `stickyMods_Lay` are left empty, they're deleted too.
 
 Use this instead of Maya's Delete key, so all associated nodes are cleaned up.

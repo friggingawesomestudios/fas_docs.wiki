@@ -41,7 +41,7 @@ Iron attributes are named `iron_<n>`, and Grow/Shrink attributes `growShrink_<n>
 | `iron.blended(geo, a)` | The blendShapes, duplicates, bases, and history of a Subdue, Smear, Wrap, or Baked Smooth Iron. |
 | `iron.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
 | `iron.key_blend(bs, st, end, frames)` | Keys a blendShape's envelope to ease in over `frames` at the start and out at the end. |
-| `iron.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the project's cache folder. |
+| `iron.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved, with a warning. |
 | `iron.sweep_caches()` | Deletes Smear and Subdue cache files the scene no longer uses. Runs on save with Script Jobs on. |
 | `iron.custom_name(text)` | Cleans a Custom Name down to letters and numbers. |
 | `iron.next_num(geo, prefix)` | The next free number for a new attribute. |

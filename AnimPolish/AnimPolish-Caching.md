@@ -21,7 +21,7 @@ Exports use the Animation Range (the full range, not the time slider). Every but
 | Version list | The polish versions in the Directory. **New Version** creates the next numbered version on export. Hover over a version to see when it was exported, its frame range, whether it has normals, how many meshes it has, and which scene and Maya version it came from. |
 | Refresh Data | Reloads the fields from the current scene and rescans the versions. |
 
-The Directory, Geo/Grp, Cameras, and Suffix fields are saved in the scene on a hidden `animPolish_cache_DATA` node, so they come back when the scene is opened.
+The Directory, Geo/Grp, Cameras, and Suffix fields are saved in the scene on a hidden `animPolish_cache_Data` node, so they come back when the scene is opened.
 
 ## Geometry
 
@@ -31,7 +31,7 @@ The Directory, Geo/Grp, Cameras, and Suffix fields are saved in the scene on a h
 | Export Without Normals (High FPS, For Working) | Exports Alembic caches of the loaded geo into the chosen version, without normals, so they play back fast. Exporting into an existing version overwrites it, after a confirmation. |
 | Export With Normals (Low FPS, For Final) | The same, with normals, so hard edges come through. Use it when the cache itself is the final geo. It plays back slower, so stick with Export Without Normals while working. |
 | Import Geo | Imports the cached geo from the chosen version. |
-| Swap Version | Switches the selected `_ABC_CTRL` to the version picked in the list, keeping any sculpts, blendShapes, and shaders on it. Meshes only in the new version get added, and meshes missing from it stop moving. Stops if a mesh has a different vertex count in the new version. |
+| Swap Version | Switches the selected `_Abc_Ctrl` to the version picked in the list, keeping any sculpts, blendShapes, and shaders on it. Meshes only in the new version get added, and meshes missing from it stop moving. Stops if a mesh has a different vertex count in the new version. |
 | Adjust Frame Range On Import | Matches the frame range to the cache when importing or swapping. |
 | Shader Management | What shaders imported geo gets. See below. |
 
@@ -39,7 +39,7 @@ Meshes hidden for the whole frame range are skipped on export.
 
 Each version is a folder with `geometry.abc`, plus the hard edges, shader assignments, and export info saved beside it. For the sake of performance, normals are saved in a file next to the cache instead of in it, and imported caches use standard Maya normals. Export With Normals puts the saved normals back on for the export, then takes them off your live scene again.
 
-Imported geo is parented under a control named for the version, IE: `_001_polish_ABC_CTRL`, inside `anipol_ABC_CTRL_GRP`. The control's Node State pauses the cache when it's set to Has No Effect.
+Imported geo is parented under a control named for the version, IE: `_001_polish_Abc_Ctrl`, inside `anipol_Abc_Ctrl_Grp`. The control's Node State pauses the cache when it's set to Has No Effect.
 
 ## Shader Management
 
@@ -64,15 +64,15 @@ Shader assignments get saved with every export, including per face assignments, 
 
 | Control | Description |
 | --- | --- |
-| Attach To Anim | For the selected `_ABC_CTRL` nodes, or all of them if nothing is selected, blends each cached mesh onto the original geo it was exported from, with a blendShape named like `body_GEO_polished_1_BS`. The control is hidden, and gets an `envelope` attribute that blends the whole version on and off. |
-| Attach To Imported | With 2 `_ABC_CTRL` nodes selected in the outliner, blends the first onto the second the same way. |
-| Delete From Scene | Deletes the selected `_ABC_CTRL` nodes, their caches, and the blendShapes they drive. |
+| Attach To Anim | For the selected `_Abc_Ctrl` nodes, or all of them if nothing is selected, blends each cached mesh onto the original geo it was exported from, with a blendShape named like `body_GEO_polished_1_Bs`. The control is hidden, and gets an `envelope` attribute that blends the whole version on and off. |
+| Attach To Imported | With 2 `_Abc_Ctrl` nodes selected in the outliner, blends the first onto the second the same way. |
+| Delete From Scene | Deletes the selected `_Abc_Ctrl` nodes, their caches, and the blendShapes they drive. |
 
 Attach To Anim finds the original geo by the name it had when it was exported, so run it in the scene the caches came from, with the rigs loaded.
 
 ## Extra Tips
 
-- Every export writes every mesh in the Geo/Grp field, so after a polish pass the field is usually the imported `_ABC_CTRL` nodes, which Import Geo fills in for you.
+- Every export writes every mesh in the Geo/Grp field, so after a polish pass the field is usually the imported `_Abc_Ctrl` nodes, which Import Geo fills in for you.
 - Swap Version keeps everything built on top of the cache, since Maya can't repath an Alembic cache by itself.
 - Pause Viewport On Bakes in Settings also speeds up Alembic exports.
-- Delete From Scene needs the `_ABC_CTRL` node selected in the outliner.
+- Delete From Scene needs the `_Abc_Ctrl` node selected in the outliner.

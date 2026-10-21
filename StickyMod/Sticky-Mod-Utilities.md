@@ -43,7 +43,7 @@ Works reliably on symmetrical, skinned meshes. Otherwise, results vary. Only wor
 
 ## Toggle Vis For All
 
-Shows or hides every Sticky Mod in the scene. Uses `stickyMods_LAY` if it exists, otherwise `stickyMods_GRP`.
+Shows or hides every Sticky Mod in the scene. Uses `stickyMods_Lay` if it exists, otherwise `stickyMods_Grp`.
 
 ## Select All Sticky Mods
 
@@ -83,7 +83,7 @@ Pins a locator to the selected vertex that follows deformation, using the same r
 
 ## List
 
-Every Sticky Mod in the scene, listed under the mesh it's on. Meshes are in alphabetical order, and each mesh's Sticky Mods are in deformation order, the same order as Maya's List All Inputs window. A Sticky Mod on more than one mesh is listed under each. Namespaces only show when two names would look the same without them. Sticky Mods made in Sticky Mod 1 are marked `(Sticky Mod 1)`.
+Every Sticky Mod in the scene, listed under the mesh it's on. Meshes are in alphabetical order, and each mesh's Sticky Mods are in deformation order, the same order as Maya's List All Inputs window. A Sticky Mod on more than one mesh is listed under each. Namespaces only show when two names would look the same without them. Sticky Mods made in Sticky Mod 1 are marked `(SM1)`.
 
 - Click a Sticky Mod to select its handle, or click a mesh to select the mesh. Shift or Ctrl click to select multiple.
 - Double-click a mesh to pick every Sticky Mod under it. Double-click a Sticky Mod to frame it in the viewport.
@@ -92,6 +92,6 @@ Every Sticky Mod in the scene, listed under the mesh it's on. Meshes are in alph
 - **Filter** only shows Sticky Mods whose name has this text in it. If a mesh name has it, every Sticky Mod on that mesh is shown.
 - The list updates when the section is opened and after most actions. Use **Refresh List** after changing the scene in other ways.
 
-## Convert Selected To SM1 Tech and SM2 Tech
+## Convert SM2 To SM1 and Convert SM1 To SM2
 
-In the General menu. Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 or Sticky Mod 2 node setup. The Sticky Mod, its offset, keys, weights, and aim are kept, and nothing moves. See [How It Works](Sticky-Mod-How-It-Works) for the difference between the two.
+In the General menu. Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 or Sticky Mod 2 node setup. Use Sticky Mod 1 Tech in Settings builds new ones with the Sticky Mod 1 setup from the start. The Sticky Mod, its offset, keys, weights, and aim are kept, and nothing moves. See [How It Works](Sticky-Mod-How-It-Works) for the difference between the two.

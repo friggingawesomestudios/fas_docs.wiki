@@ -41,7 +41,7 @@ For Advanced Smears only. The fields apply to new Advanced Smears, and the **Upd
 
 ## How It Works
 
-Each Smear makes a hidden duplicate of the mesh and geometry caches it over the Frame Range, in the project's cache folder under `animPolish/<scene>/smear`. The cache's time is driven by the current time minus the Delay, clamped to the range, and the duplicate is blended onto the mesh with a blendShape that the Smear attribute drives.
+Each Smear makes a hidden duplicate of the mesh and geometry caches it over the Frame Range, in the scene's folder in the Scene Data Path (see Settings), under `<scene>/smear`. The cache's time is driven by the current time minus the Delay, clamped to the range, and the duplicate is blended onto the mesh with a blendShape that the Smear attribute drives.
 
 An Advanced Smear reads how far the mesh moves each frame from the cache, scores each frame against the fastest one, and keys Auto-Ease from that. Ease In/Out, Max Stretch, and Directionally Aware Smearing are applied to a processed copy of the cache, which is why the Update buttons are fast and Re-Evaluate isn't.
 

@@ -3,7 +3,7 @@ Sculpt fixes by hand on any frame. You sculpt a duplicate of the mesh with Maya'
 
 ## Basic Use
 
-1. Select a mesh and press **Sculpt**. The mesh is swapped for a sculptable duplicate, named like `body_GEO_1_scu`, in the Sculpt Color. With Vis Toggle on, the original is hidden while you work.
+1. Select a mesh and press **Sculpt**. The mesh is swapped for a sculptable duplicate, named like `body_GEO_1_Scu`, in the Sculpt Color. With Vis Toggle on, the original is hidden while you work.
 2. Sculpt the duplicate with Maya's sculpting tools. The Sculpt Geometry Tool shortcut button at the top of the window has them in its right-click menu.
 3. Press **Apply Standard** or **Apply Pose-To-Pose**. The duplicate is deleted, the original comes back, and the sculpt is in the channel box.
 

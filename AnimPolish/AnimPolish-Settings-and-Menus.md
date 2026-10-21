@@ -45,7 +45,9 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | Show Help Sections | On | Shows the Help section at the bottom of each tool. |
 | Show Extra Menu | On | Shows the Extra menu. |
 | One-At-A-Time UI Focus | On | Opening a tool's section closes the other sections on that tab, and scrolls the open one to the top. |
+| Use Sticky Mod 1 Tech | Off | New Sticky Mods get built with the Sticky Mod 1 node setup, for scenes that have to stay compatible with Sticky Mod 1. Existing ones aren't changed. **Utilities > Sticky Mod > Convert SM2 To SM1** and **Convert SM1 To SM2** switch them. |
 | Pause Viewport On Bakes | On | Stops the viewport from redrawing while a tool steps through frames, like Smear, Subdue, Iron Bake, Bake-n-Blend, Quick-Bake, and Alembic exports. Much faster on heavy scenes. Turn it off to watch the bake happen. |
+| Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut too. |
 | Auto-Envelope Key Tangent | Linear | The tangents used on the envelope keys AnimPolish sets for you, like the blend in and out keys on Smear and Subdue. Also what Sculpt's Key Curves menu starts on. Iron Bake's on and off keys always stay stepped. |
 
 ### Appearance
@@ -87,9 +89,11 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | Launch Docked | On | Opens AnimPolish docked to the side of Maya. Turn off to open it as a floating window. It can always be dragged in or out of Maya's side docks. |
 | Dock Side | Right | Which side of Maya AnimPolish docks to. |
 
-### User Data Folder
+### User Data
 
-Where your settings, remembered UI state, and copied attributes are saved. **Open** opens it. It's `animPolish/userData` by default, and studios can move it with `userDataPath_string` in `studio_overrides.json`.
+**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. **Open** opens it. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs, and studios can move it with `userDataPath_string` in `studio_overrides.json`.
+
+**Scene Data Path** is where each scene's caches go, for Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. **Auto** puts it in an `animPolish` folder next to the scene file. The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables like `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline wants them. The line under it shows where the open scene's caches go. Nothing here uses the Maya project.
 
 ## Studio Overrides
 

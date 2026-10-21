@@ -15,7 +15,7 @@ The falloff is centered on the offset, not the vertex. Move the offset, or lower
 
 ## Not Visible
 
-Turn on Nurbs Curves and Handles in the viewport's Show menu, or enable Force Display before creating. Also check `stickyMods_LAY` and Toggle Vis For All.
+Turn on Nurbs Curves and Handles in the viewport's Show menu, or enable Force Display before creating. Also check `stickyMods_Lay` and Toggle Vis For All.
 
 ## Mirror Is Off
 

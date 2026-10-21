@@ -4,8 +4,8 @@
 | Item | Description |
 | --- | --- |
 | Settings | Opens the Settings window. |
-| Convert Selected To SM1 Tech | Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 node setup. See [How It Works](Sticky-Mod-How-It-Works). |
-| Convert Selected To SM2 Tech | Same, with the Sticky Mod 2 node setup. |
+| Convert SM2 To SM1 | Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 node setup. See [How It Works](Sticky-Mod-How-It-Works). |
+| Convert SM1 To SM2 | Same, with the Sticky Mod 2 node setup. |
 | Reset UI State | Clears the remembered UI state and reopens Sticky Mod with the window back at its defaults. Settings are not affected. |
 | Browse Sticky Mod Script Folder | Opens the folder Sticky Mod is installed in. |
 
@@ -29,6 +29,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | --- | --- | --- |
 | Remember UI State | Off | Saves the state of the UI (options and open sections) when it closes, and restores it next time. |
 | Check For Updates | On | Checks online for a newer version once a day when Sticky Mod opens. |
+| Use Sticky Mod 1 Tech | Off | New Sticky Mods get built with the Sticky Mod 1 node setup, for scenes that have to stay compatible with Sticky Mod 1. Existing ones aren't changed. **Convert SM2 To SM1** and **Convert SM1 To SM2** in the General menu switch them. |
 | In-View Messages | On | Shows a short message at the top of the viewport when a Sticky Mod is created or changed. The same message is always printed to the command line too. |
 
 ### Docking

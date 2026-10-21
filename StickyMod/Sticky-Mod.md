@@ -11,7 +11,7 @@ Sticky Mod 2 is available standalone, and is also built into [AnimPolish](AnimPo
 The Sticky Mod section in AnimPolish has the same controls as the standalone window, with these differences:
 
 - There's no Delete button. Delete Sticky Mods with the **Delete Deformer/s** shortcut button at the top of the window, with their handles selected.
-- Convert Selected To SM1 Tech and SM2 Tech are in **Utilities > Sticky Mod**, and Settings are AnimPolish's own. See [Settings and Menus](AnimPolish-Settings-and-Menus).
+- Convert SM2 To SM1 and Convert SM1 To SM2 are in **Utilities > Sticky Mod**, and Settings are AnimPolish's own. See [Settings and Menus](AnimPolish-Settings-and-Menus).
 - Sticky Mods show up in the [Deformer Overview](AnimPolish-Deformer-Overview), count as polish for [Bake-n-Blend](AnimPolish-Bake-n-Blend) and the Select All Polished Meshes shortcut button, and are muted by the Mute Deformer/s shortcut button.
 - After adding other AnimPolish tools to a mesh with Sticky Mods on it, use **Move Sticky Mods To Top Of Deformer Stack** so the handles sit back on the surface. See [Workflow](AnimPolish-Workflow#deformer-order).
 

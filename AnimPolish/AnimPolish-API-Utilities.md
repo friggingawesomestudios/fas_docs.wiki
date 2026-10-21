@@ -59,7 +59,7 @@ import animPolish.copyPasteAttrs as copyPasteAttrs
 | --- | --- |
 | `cycleCam.run(skipOrtho=False)` | Cycles the active viewport to the next camera. |
 | `smoothPreview.run(div=2)` | Smooth Mesh Preview with `div` divisions on the selected objects and everything under them. |
-| `copyPasteAttrs.copy(path='', k=False)` | Copy Attrs from the one selected object. `k` copies only keyable attributes. `path` is a folder for the file, instead of the User Data Folder. |
+| `copyPasteAttrs.copy(path='', k=False)` | Copy Attrs from the one selected object. `k` copies only keyable attributes. `path` is a folder for the file, instead of the User Data Folder. The file is `user_copyPasteAttrs.json`. |
 | `copyPasteAttrs.paste(path='')` | Paste Attrs onto the selected objects. |
 
 ## Settings
