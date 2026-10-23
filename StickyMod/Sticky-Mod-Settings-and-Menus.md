@@ -56,6 +56,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
 | Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use get greyed out. |
 | Native Maya Font | Off | Uses Maya's native font, but keeps the rest of the styling. |
+| Force Black Button Text (Native) | On | Only works while Native Maya Styling is on. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives them black or white text the way older versions of Maya did, so light buttons get black text. |
 
 ### Studio Overrides
 
