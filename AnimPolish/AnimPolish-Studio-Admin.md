@@ -118,23 +118,22 @@ Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#
 | `outlineText_bool` | `true`, `false` | `false` |
 | `outlineEmoji_bool` | `true`, `false` | `true` |
 | `shadeSections_bool` | `true`, `false` | `true` |
-| `coloredTabs_bool` | `true`, `false` | `false` |
 | `boldFont_bool` | `true`, `false` | `false` |
 | `compactLayout_bool` | `true`, `false` | `false` |
 | `shortButtons_bool` | `true`, `false` | `false` |
 | `colorPalette_string` | Any name from the Color Palette menu | `"Rainbow - Default"` |
-| `frameTextColor_string` | `"White"`, `"Black"` | `"White"` |
+| `frameTextColor_string` | `"Auto"`, `"Black"` | `"Auto"` |
 | `lockHorizontalResizing_bool` | `true`, `false` | `false` |
 | `useNativeMayaStyling_bool` | `true`, `false` | `false` |
 | `useNativeMayaFont_bool` | `true`, `false` | `false` |
 | `forceFeedbackColors_bool` | `true`, `false` | `true` in Maya 2025+, `false` before |
-| `uiScale_int` | 60 to 200 | 100 |
-| `fontScale_int` | 60 to 200 | 100 |
-| `buttonHeight_int` | 50 to 200 | 100 |
+| `uiScale_int` | 75 to 200 | 100 |
+| `fontScale_int` | 75 to 200 | 100 |
+| `buttonHeight_int` | 60 to 200 | 100 |
 | `darkenSubSections_int` | 0 to 60 | 0 |
 | `inViewMessages_bool` | `true`, `false` | `true` |
 | `messagePosition_string` | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
-| `messageTime_float` | 0.25 to 10.0 | 3.0 |
+| `messageTime_float` | 1.0 to 10.0 | 3.0 |
 | `showTooltips_bool` | `true`, `false` | `true` |
 | `launchDocked_bool` | `true`, `false` | `true` |
 | `dockSide_string` | `"Right"`, `"Left"` | `"Right"` |

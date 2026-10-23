@@ -92,15 +92,15 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `useNativeMayaStyling_bool` | `true`, `false` | `false` |
 | `useNativeMayaFont_bool` | `true`, `false` | `false` |
 | `colorPalette_string` | Any name from the Color Palette menu | `"Rainbow - Default"` |
-| `frameTextColor_string` | `"White"`, `"Black"` | `"White"` |
-| `uiScale_int` | 60 to 200 | 100 |
-| `fontScale_int` | 60 to 200 | 100 |
-| `buttonHeight_int` | 50 to 200 | 100 |
+| `frameTextColor_string` | `"Auto"`, `"Black"` | `"Auto"` |
+| `uiScale_int` | 75 to 200 | 100 |
+| `fontScale_int` | 75 to 200 | 100 |
+| `buttonHeight_int` | 60 to 200 | 100 |
 | `compactLayout_bool` | `true`, `false` | `false` |
 | `shortButtons_bool` | `true`, `false` | `false` |
 | `inViewMessages_bool` | `true`, `false` | `true` |
 | `messagePosition_string` | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
-| `messageTime_float` | 0.25 to 10.0 | 3.0 |
+| `messageTime_float` | 1.0 to 10.0 | 3.0 |
 | `showTooltips_bool` | `true`, `false` | `true` |
 | `launchDocked_bool` | `true`, `false` | `false` |
 | `dockSide_string` | `"Right"`, `"Left"` | `"Right"` |

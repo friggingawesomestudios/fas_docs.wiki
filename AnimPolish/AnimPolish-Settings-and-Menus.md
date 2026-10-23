@@ -35,7 +35,7 @@ Links to the fRigging Awesome Studios website and Gumroad store, and the standal
 
 ## Settings window
 
-Every setting is saved in `settings.json` in the User Data Folder. **Apply** saves and keeps the window open, **Okay** saves and closes it, and AnimPolish reloads if needed. **Restore Defaults** resets every setting, but nothing changes until you press Apply or Okay. **Export** saves everything in the window to a .json file, to keep or share with other animators, and **Import** fills the window from one. Anything missing from the file goes back to its default.
+Every setting is saved in `settings.json` in the User Data Folder. **Apply** saves and keeps the window open, **Okay** saves and closes it, and AnimPolish reloads if needed. **Restore Defaults** resets every setting, but nothing changes until you press Apply or Okay. Settings that do nothing with your other choices are greyed out right away, and hovering over one says which setting is greying it out. **Export** saves everything in the window to a .json file, to keep or share with other animators, and **Import** fills the window from one. Anything missing from the file goes back to its default.
 
 ### General
 
@@ -61,17 +61,16 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | Black Text Outlines | Off | Outlines the text in section titles and tab names in black. |
 | Black Emoji Outlines | On | Outlines the emojis in section titles and tab names in black. |
 | Shade Open Sections | On | Fills each open section with a slightly darker gray, so it's easy to see where it ends. |
-| Colored Tabs | Off | Colors the Deformers and Workflows tabs to match the Color Palette. When off, the tabs are gray and the current one blends into the window below it. |
 | Bold Font | Off | Makes all text bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
-| Native Maya Styling | Off | Uses Maya's native look instead of AnimPolish's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. |
+| Native Maya Styling | Off | Uses Maya's native look instead of AnimPolish's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use get greyed out, and the logo is hidden. |
 | Native Maya Font | Off | Uses Maya's native font, but keeps the rest of the styling. Font Scale % still works. |
 | Force Colored Warnings | On in 2025+ | Makes warnings yellow and errors red in the command line at the bottom of Maya. In Maya 2025 and up, those colors otherwise only show while the command line has focus. |
-| Color Palette | Rainbow - Default | Colors for the section headers, tabs, and buttons. Palettes named after a color use it for every section header, Gradient palettes change color from one section to the next, Rainbow - Colorblind Safe uses colors that stay apart for the common kinds of colorblindness, and Grayscale - Native matches Maya's own grays. **Choose With Preview** opens pictures of every palette, and clicking one uses it right away. |
-| Section Header Text Color | White | White or black text on the colored section bars. |
-| UI Scale % | 100 | Scales the text, buttons, fields, and tabs together. |
-| Font Scale % | 100 | Scales the text. 100 matches Maya's text size at your Interface Scaling. |
-| Button Height % | 100 | Scales the height of buttons. |
+| Color Palette | Rainbow - Default | Colors for the section headers and buttons. Palettes named after a color use it for every section header, Gradient palettes change color from one section to the next, Rainbow - Colorblind Safe uses colors that stay apart for the common kinds of colorblindness, and Grayscale - Native matches Maya's own grays. **Choose With Preview** opens pictures of every palette, and clicking one uses it right away. |
+| Section Header Text Color | Auto | The text color on the colored section bars. Auto uses the Color Palette's own text color, which is white for most palettes. Black always uses black. |
+| UI Scale % | 100 | Scales the text, buttons, fields, and tabs together, from 75 to 200. UI Scale times Font Scale can't go over 250%, so the window doesn't get too wide. |
+| Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it raises Button Height too when needed, so the text still fits in the buttons. |
+| Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below 60% of Font Scale, or 80% with Compact Layout on, so the text still fits. |
 | Darken Sub-Sections % | 0 | Makes the bars of sections inside other sections darker than the one they're in. Some palettes darken them already, and whichever is darker gets used. |
 | Compact Layout | Off | Less empty room inside sections and around the lines between them, so more fits on screen. |
 
@@ -81,7 +80,7 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | --- | --- | --- |
 | Viewport Messages | On | Shows a short message in the viewport when a tool finishes, colored like its section. The same message always gets printed to the command line too. |
 | Position | Top Center | Where in the viewport the messages show up. |
-| Message Time (sec) | 3 | How many seconds each message stays up before it fades. |
+| Message Time (sec) | 3 | How many seconds each message stays up before it fades, from 1 to 10. |
 | Help Messages On UI Hover | On | Shows the popup tips when you hover over a control. With it off, the same text only shows in Maya's Help Line. |
 
 ### Docking

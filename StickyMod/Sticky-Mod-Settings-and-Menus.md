@@ -21,7 +21,7 @@
 
 ## Settings window
 
-Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_`. **Apply** saves and keeps the window open, **Okay** saves and closes it, and Sticky Mod reloads if needed. **Restore Defaults** resets every setting, but nothing changes until you press Apply or Okay.
+Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_`. **Apply** saves and keeps the window open, **Okay** saves and closes it, and Sticky Mod reloads if needed. **Restore Defaults** resets every setting, but nothing changes until you press Apply or Okay. Settings that do nothing with your other choices are greyed out right away, and hovering over one says which setting is greying it out.
 
 ### General
 
@@ -43,17 +43,18 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| UI Scale % | 100 | Scales the text, buttons, fields, and tabs together. |
-| Font Scale % | 100 | Scales the text. 100 matches Maya's text size at your Interface Scaling. |
-| Button Height % | 100 | Scales the height of buttons. |
+| UI Scale % | 100 | Scales the text, buttons, fields, and tabs together, from 75 to 200. UI Scale times Font Scale can't go over 250%, so the window doesn't get too wide. |
+| Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it raises Button Height too when needed, so the text still fits in the buttons. |
+| Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below 60% of Font Scale, or 80% with Compact Layout on, so the text still fits. |
 | Color Palette | Rainbow - Default | Colors for the section headers and buttons. **Choose With Preview** next to it opens pictures of every palette; clicking one uses it right away. |
+| Section Header Text Color | Auto | The text color on the colored section bars. Auto uses the Color Palette's own text color, which is white for most palettes. Black always uses black. |
 | Emojis | On | Shows emojis in section titles and menus. Turn off if they show up as boxes. |
 | Black Text Outlines | Off | Outlines section title text in black. |
 | Black Emoji Outlines | On | Outlines section title emojis in black. |
 | Shade Open Sections | On | Fills each open section with a slightly darker gray. |
 | Bold Font | Off | Makes all text bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
-| Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. |
+| Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use get greyed out. |
 | Native Maya Font | Off | Uses Maya's native font, but keeps the rest of the styling. |
 
 ### Studio Overrides
