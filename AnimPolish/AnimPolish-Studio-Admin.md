@@ -126,6 +126,7 @@ Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#
 | `lockHorizontalResizing_bool` | `true`, `false` | `false` |
 | `useNativeMayaStyling_bool` | `true`, `false` | `false` |
 | `useNativeMayaFont_bool` | `true`, `false` | `false` |
+| `forceBlackButtonText_bool` | `true`, `false` | `true` |
 | `forceFeedbackColors_bool` | `true`, `false` | `true` in Maya 2025+, `false` before |
 | `uiScale_int` | 75 to 200 | 100 |
 | `fontScale_int` | 75 to 200 | 100 |
