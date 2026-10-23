@@ -33,7 +33,7 @@ Deletes the orient constraint made by Drive Offset Rotation With Selected on the
 
 ## Mirror
 
-Makes a copy of the selected Sticky Mods on the opposite side of the mesh, with the Sticky Mod's pose and painted weights mirrored. The pose is taken from the current frame, and the new Sticky Mod has no keys.
+Makes a copy of the selected Sticky Mods on the opposite side of the mesh, with the Sticky Mod's position and painted weights mirrored, and its rotations and settings copied as they are. Values are taken from the current frame, and the new Sticky Mod has no keys.
 
 - **Across Undeformed Axis** sets which axis of the undeformed mesh Mirror flips across (X, Y, or Z), so the pose on the current frame doesn't matter. Most characters are symmetrical across X.
 - The opposite vertex is the one closest to the mirrored position on the undeformed mesh. Painted weights are mirrored by closest point.
