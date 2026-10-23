@@ -21,7 +21,7 @@ The Sticky Mod section in AnimPolish has the same controls as the standalone win
 - Only uses stock Maya nodes. No plugins are required, so scenes can be opened on any Maya install.
 - Falloff Radius, Falloff Mode, and Falloff Curve stay live in the channel box, and weights can be painted at any time.
 - Selecting multiple vertices floods and smooths a weight map from the selection.
-- Existing Sticky Mods can be mirrored, copied, and attached to new vertices, with their pose, keys, and weights.
+- Existing Sticky Mods can be mirrored with their pose and weights, or copied and attached to new vertices with their pose, keys, and weights.
 - The offset can be aimed at an object or camera, and blended on and off with a keyable attribute.
 - Multiple meshes can be added to one Sticky Mod, such as for clothing layered over skin.
 - Every action is a single undo.
