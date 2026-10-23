@@ -64,7 +64,6 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | Bold Font | Off | Makes all text bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
 | Native Maya Styling | Off | Uses Maya's native look instead of AnimPolish's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use get greyed out, and the logo is hidden. |
-| Native Maya Font | Off | Uses Maya's native font, but keeps the rest of the styling. Font Scale % still works. |
 | Force Black Button Text (Native) | On | Only works while Native Maya Styling is on. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives them black or white text the way older versions of Maya did, so light buttons get black text. |
 | Force Colored Warnings | On in 2025+ | Makes warnings yellow and errors red in the command line at the bottom of Maya. In Maya 2025 and up, those colors otherwise only show while the command line has focus. |
 | Color Palette | Rainbow - Default | Colors for the section headers and buttons. Palettes named after a color use it for every section header, Gradient palettes change color from one section to the next, Rainbow - Colorblind Safe uses colors that stay apart for the common kinds of colorblindness, and Grayscale - Native matches Maya's own grays. **Choose With Preview** opens pictures of every palette, and clicking one uses it right away. |
