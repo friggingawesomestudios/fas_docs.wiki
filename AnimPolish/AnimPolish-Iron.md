@@ -50,7 +50,7 @@ A Baked Smooth Iron runs the same chain on a hidden duplicate over the playback 
 
 ## Extra Tips
 
-- Select the attribute in the channel box and press **Paint Deformer Weights** to paint where it applies.
+- Press **Paint Deformer Weights** and pick the Iron from the list to paint where it applies.
 - Delete an Iron with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box.
 - Rename and the Adjust buttons need the Iron's attribute selected in the channel box. Re-Evaluate and Mute Baked Smooth use the ones selected in the channel box, or all of them on the selected meshes.
 - Use Baked Smooth on heavy meshes, and set Pause Viewport On Bakes in Settings to make the bake faster.

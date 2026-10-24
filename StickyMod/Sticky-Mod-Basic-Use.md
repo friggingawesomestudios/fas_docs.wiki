@@ -20,7 +20,22 @@ If you select multiple vertices:
 - The weights are smoothed according to the Smooth Map value.
 - Falloff Radius is set to 5000, and the offset is hidden, since those features aren't very useful when relying on a painted map.
 
-These can be adjusted after creation. The weights can also be painted at any time: select the Sticky Mod and press **Paint Deformer Weights**, which opens Maya's Paint Attributes Tool on its softMod deformer.
+These can be adjusted after creation. The weights can also be painted at any time: select the Sticky Mod or its mesh, press **Paint Deformer Weights**, and pick the Sticky Mod from the list, which opens Maya's Paint Attributes Tool on its softMod deformer.
+
+## Paint Deformer Weights
+
+Paint Deformer Weights always opens a list of the deformers on the selected mesh, even if there's only one, and paints the one you pick. With Sticky Mods selected, it lists just those, even on different meshes. With no mesh selected, it lists the deformers on the mesh of the selected deformer, or the one picked in the channel box. Sticky Mods are always listed. Right-click the button for the selected mesh's list as a menu.
+
+The **Paint Weights Options** at the bottom of the list, and in the Weights menu, are all off by default. Changing one saves it and closes the list.
+
+| Option | Description |
+| --- | --- |
+| Include Referenced Deformers | Lists deformers from a referenced file, such as the rig's own. Once anything is added on top of a referenced mesh, Maya can't paint them anymore, so they're greyed out. |
+| Include Pre-Skin Deformers | Lists deformers below the skinCluster in the deformer stack, such as a rig's corrective blend shapes. |
+| Include Other AnimPolish Deformers | Lists deformers that AnimPolish made, such as sculpts and smears. |
+| Include Non-AnimPolish Deformers | Lists deformers that AnimPolish and Sticky Mod didn't make, such as clusters and delta mushes. |
+| Categorize | Groups the list by deformer type, such as Blend Shape, Cluster, and Soft Mod. Each group follows the Sort order. |
+| Sort | **Deformation Order** goes from the top of the deformer stack down, like INPUTS in the channel box. **Alphabetical** goes by name. |
 
 To know which vertex was selected last, Sticky Mod enables Maya's Track Selection Order, and leaves it enabled. If symmetry is enabled, only the vertices you selected are used, not the ones on the opposite side.
 

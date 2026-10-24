@@ -15,7 +15,7 @@ The weight functions take an object and a map. A map is a dict from `maps(obj)` 
 | `painting()` | `True` if a paint tool is active. |
 | `drivers(obj)` | `{deformer: (nice name, channel box position)}` for the attributes that drive each deformer. |
 
-In the UI, `animPolish.ui.paint_cbMap()` works out `(obj, map)` from the channel box the way the paint button does, and `animPolish.ui.paint_target()` prefers the map being painted.
+In the UI, `animPolish.ui.paint_cbMap()` works out `(obj, map)` from the channel box the way the Weights menu does, and `animPolish.ui.paint_target()` prefers the map being painted.
 
 ## Editing Maps
 

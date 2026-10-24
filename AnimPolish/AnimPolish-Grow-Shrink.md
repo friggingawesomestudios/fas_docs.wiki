@@ -21,6 +21,6 @@ A `polyMoveVertex` node pushes the vertices along their normals, and its output 
 
 ## Extra Tips
 
-- Select the attribute in the channel box and press **Paint Deformer Weights** to paint where it applies.
+- Press **Paint Deformer Weights** and pick the Grow/Shrink from the list to paint where it applies.
 - Delete a Grow/Shrink with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box.
 - Rename needs the Grow/Shrink's attribute selected in the channel box.

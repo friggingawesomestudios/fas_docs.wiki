@@ -106,6 +106,6 @@ All the standard sculpts on a mesh share one blendShape, and each P2P level has 
 ## Extra Tips
 
 - Edit Sculpt, Delete, Mirror, Set To Local, Set To World, and Export need the sculpt selected in the channel box. Select the mesh, then click the sculpt's attribute.
-- To paint part of a sculpt out, select its attribute in the channel box and press **Paint Deformer Weights**. It paints the sculpt's own target weights.
+- To paint part of a sculpt out, press **Paint Deformer Weights** and pick the sculpt from the list. It paints the sculpt's own target weights.
 - With Script Jobs on in Settings, moving a sculpt's keys to a different frame renames the sculpt to match.
 - Delete sculpts with the **Delete Deformer/s** shortcut button at the top of the window, on their own, without other attributes picked in the channel box.

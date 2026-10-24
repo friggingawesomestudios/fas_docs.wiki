@@ -29,7 +29,7 @@ Maya evaluates a mesh's deformers in a stack, and a new deformer goes on top, so
 
 ## Weights
 
-Most tools have a weight map. Select the tool's attribute in the channel box and press **Paint Deformer Weights** to paint it, or use the [Weights](AnimPolish-Weights) menu to flood, copy, paste, mirror, invert, or export it. Selecting vertices before creating a tool floods the map to just those vertices, smoothed by Smooth Map.
+Most tools have a weight map. Press **Paint Deformer Weights** and pick the tool from the list to paint it, or select its attribute in the channel box and use the [Weights](AnimPolish-Weights) menu to flood, copy, paste, mirror, invert, or export it. Selecting vertices before creating a tool floods the map to just those vertices, smoothed by Smooth Map.
 
 ## Files On Disk
 

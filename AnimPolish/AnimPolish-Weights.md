@@ -1,9 +1,31 @@
 
-Every AnimPolish deformer has a weight map, and so do Maya's own deformers. The **Paint Deformer Weights** shortcut button opens Maya's paint tool on the right map, and the **Weights** menu edits it without painting.
+Every AnimPolish deformer has a weight map, and so do Maya's own deformers. The **Paint Deformer Weights** shortcut button lists the deformers on the selected mesh and opens Maya's paint tool on the one you pick, and the **Weights** menu edits a map without painting.
+
+## Paint Deformer Weights
+
+Clicking Paint Deformer Weights always opens a list of the deformers on the selected mesh, even if there's only one, and paints the one you pick. It never paints right away. With Sticky Mods selected, it lists just those, even on different meshes. With no mesh selected, it lists the deformers on the mesh of the selected deformer, or the one picked in the channel box.
+
+- AnimPolish deformers are listed by their attribute name, and each sculpt gets its own entry. Sticky Mods and other soft mods are listed by their handle's name.
+- A deformer with more than one map gets a submenu, with its main weights map first.
+- The map being painted has a check mark.
+- Deformers Maya can't paint are greyed out. If AnimPolish can move them so Maya can paint them, the list has a **Fix Stack So Maya Can Paint Them** item.
+- Right-click the button for the selected mesh's list as a menu.
+
+### Paint Weights Options
+
+These are at the bottom of the list, and in the Weights menu. Changing one saves it and closes the list. They're kept with the UI state. AnimPolish deformers and Sticky Mods are always listed, and the list shows how many deformers the options hid.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Include Referenced Deformers | Off | Lists deformers from a referenced file, such as the rig's own. Once anything is added on top of a referenced mesh, Maya can't paint them anymore, so they're greyed out. |
+| Include Pre-Skin Deformers | Off | Lists deformers below the skinCluster in the deformer stack, such as a rig's corrective blend shapes. |
+| Include Non-AnimPolish Deformers | On | Lists deformers that AnimPolish and Sticky Mod didn't make, such as clusters and delta mushes. |
+| Categorize | Off | Groups the list by deformer type, such as Blend Shape, Cluster, and Soft Mod. Each group follows the Sort order. |
+| Sort | Deformation Order | **Deformation Order** goes from the top of the deformer stack down, like INPUTS in the channel box. **Alphabetical** goes by name. |
 
 ## Which Map
 
-The paint button and the Weights menu work on the deformer selected in the channel box. Any of these picks it:
+The Weights menu works on the deformer selected in the channel box. Any of these picks it:
 
 - A tool's attribute on the mesh, like a sculpt or an Iron. A sculpt paints its own target weights, so parts of it can be painted out.
 - A deformer opened under INPUTS in the channel box, or one of its attributes. A blendShape target picks that target's map.
@@ -16,7 +38,8 @@ While a map is being painted, the Weights menu works on that map instead.
 
 | Item | Description |
 | --- | --- |
-| Paint Deformer Weights | Opens the paint tool on the deformer selected in the channel box. Same as the shortcut button. |
+| Paint Deformer Weights | Lists the deformers on the selected mesh to pick one to paint. Same as the shortcut button. See [Paint Deformer Weights](#paint-deformer-weights). |
+| Paint Weights Options | The options for that list. See [Paint Weights Options](#paint-weights-options). |
 | Select Deformer From Paint Tool | Selects the deformer of the map being painted, and switches to the Select tool. |
 | Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
 | Copy | Copies the weights of the map. |
