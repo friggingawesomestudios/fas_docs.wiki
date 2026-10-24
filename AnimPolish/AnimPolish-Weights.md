@@ -11,7 +11,7 @@ Clicking Paint Deformer Weights always opens a list of the deformers on the sele
 - Deformers Maya can't paint are greyed out. If AnimPolish can move them so Maya can paint them, the list has a **Fix Stack So Maya Can Paint Them** item.
 - Right-click the button for the same list as a menu.
 
-### Paint Weights Options
+### Paint Options
 
 These are at the bottom of the list, and in the Weights menu. Changing one saves it and closes the list. They're kept with the UI state. AnimPolish deformers and Sticky Mods are always listed, and the list shows how many deformers the options hid.
 
@@ -39,7 +39,7 @@ While a map is being painted, the Weights menu works on that map instead.
 | Item | Description |
 | --- | --- |
 | Paint Deformer Weights | Lists the deformers on the selected mesh to pick one to paint. Same as the shortcut button. See [Paint Deformer Weights](#paint-deformer-weights). |
-| Paint Weights Options | The options for that list. See [Paint Weights Options](#paint-weights-options). |
+| Paint Options | The options for that list. See [Paint Options](#paint-options). |
 | Select Deformer From Paint Tool | Selects the deformer of the map being painted, and switches to the Select tool. |
 | Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
 | Copy | Copies the weights of the map. |
