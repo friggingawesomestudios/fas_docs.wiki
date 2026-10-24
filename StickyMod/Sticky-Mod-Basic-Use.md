@@ -24,7 +24,7 @@ These can be adjusted after creation. The weights can also be painted at any tim
 
 ## Paint Deformer Weights
 
-Paint Deformer Weights always opens a list of the deformers on the selected mesh, even if there's only one, and paints the one you pick. With Sticky Mods selected, it lists just those, even on different meshes. With no mesh selected, it lists the deformers on the mesh of the selected deformer, or the one picked in the channel box. Sticky Mods are always listed. Right-click the button for the same list as a menu.
+Paint Deformer Weights always opens a list of the deformers on the selected mesh, even if there's only one, and paints the one you pick. With more than one mesh selected, each mesh's deformers are listed under its name. It opens even with nothing selected or nothing to paint, so the options are always there. With Sticky Mods selected, it lists just those, even on different meshes. With no mesh selected, it lists the deformers on the mesh of the selected deformer, or the one picked in the channel box. Sticky Mods are always listed. Right-click the button for the same list as a menu.
 
 The **Paint Weights Options** at the bottom of the list, and in the Weights menu, are all off by default. Changing one saves it and closes the list.
 

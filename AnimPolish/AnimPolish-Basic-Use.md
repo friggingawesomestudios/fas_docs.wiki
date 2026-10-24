@@ -17,7 +17,7 @@ The common buttons are the pill of round buttons above the tabs, so they're ther
 
 | Button | Description |
 | --- | --- |
-| Paint Deformer Weights | Lists the deformers on the selected mesh to pick one to paint, even if there's only one. Right-click for the same list as a menu. See [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights). More weight tools are in the [Weights](AnimPolish-Weights) menu. |
+| Paint Deformer Weights | Lists the deformers on the selected meshes to pick one to paint, even if there's only one. Right-click for the same list as a menu. See [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights). More weight tools are in the [Weights](AnimPolish-Weights) menu. |
 | Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes, which also opens their tool settings. |
 | Delete Deformer/s | Deletes the deformers selected in the channel box, along with their keys, plus any selected Sticky Mods. Delete sculpts on their own, without other attributes picked. |
 | Mute Deformer/s | Mutes every AnimPolish deformer and Sticky Mod on the selected meshes, or on all meshes if nothing is selected. Click again to unmute. Rig deformers, and anything muted by Bake-n-Blend, are left alone. |

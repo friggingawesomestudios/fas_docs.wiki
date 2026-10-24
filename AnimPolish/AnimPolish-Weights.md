@@ -3,7 +3,7 @@ Every AnimPolish deformer has a weight map, and so do Maya's own deformers. The 
 
 ## Paint Deformer Weights
 
-Clicking Paint Deformer Weights always opens a list of the deformers on the selected mesh, even if there's only one, and paints the one you pick. It never paints right away. With Sticky Mods selected, it lists just those, even on different meshes. With no mesh selected, it lists the deformers on the mesh of the selected deformer, or the one picked in the channel box.
+Clicking Paint Deformer Weights always opens a list of the deformers on the selected mesh, even if there's only one, and paints the one you pick. It never paints right away. With more than one mesh selected, each mesh's deformers are listed under its name. It opens even with nothing selected or nothing to paint, so the options are always there. With Sticky Mods selected, it lists just those, even on different meshes. With no mesh selected, it lists the deformers on the mesh of the selected deformer, or the one picked in the channel box.
 
 - AnimPolish deformers are listed by their attribute name, and each sculpt gets its own entry. Sticky Mods and other soft mods are listed by their handle's name.
 - A deformer with more than one map gets a submenu, with its main weights map first.
