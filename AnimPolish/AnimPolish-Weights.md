@@ -9,7 +9,7 @@ Clicking Paint Deformer Weights always opens a list of the deformers on the sele
 - A deformer with more than one map gets a submenu, with its main weights map first.
 - The map being painted has a check mark.
 - Deformers Maya can't paint are greyed out. If AnimPolish can move them so Maya can paint them, the list has a **Fix Stack So Maya Can Paint Them** item.
-- Right-click the button for the selected mesh's list as a menu.
+- Right-click the button for the same list as a menu.
 
 ### Paint Weights Options
 
