@@ -9,7 +9,7 @@ Subdue, Smear, and Baked Smooth Irons are caches. Press **Re-Evaluate** after th
 
 ## Sticky Mod Handles Sit Off the Surface
 
-Deformers were added after the Sticky Mods. Press **Move Sticky Mods To Top Of Deformer Stack** in the Sticky Mod Utilities. See [Workflow](AnimPolish-Workflow#deformer-order).
+Deformers were added after the Sticky Mods. Pick them in the Sticky Mod List and press **Move To Top**, or select them in the scene and press it with nothing picked. See [Workflow](AnimPolish-Workflow#deformer-order).
 
 ## Sculpt Asks To Move the Sculpts
 

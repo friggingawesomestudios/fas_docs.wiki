@@ -1,11 +1,11 @@
 
-Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order, so you can see what's on a shot at a glance. That's everything AnimPolish added (sculpts, Sticky Mods, Wraps, Subdues, Smears, Grow/Shrinks, and Irons) plus other deformers like clusters, lattices, and skin clusters. From here you can mute, select, reorder, or delete any of it without digging through the channel box.
+Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order, so you can see what's on a shot at a glance. That's everything AnimPolish added (sculpts, Sticky Mods, Wraps, Subdues, Smears, Grow/Shrinks, and Irons) plus other deformers like clusters, lattices, and skin clusters. From here you can select and reorder any of it without digging through the channel box, and the common buttons at the top delete, mute, or paint what you pick.
 
 ## Basic Use
 
 1. Open the section, or press **Refresh List**.
 2. Click a row to select it in the scene. Shift-click or Ctrl-click to select multiple. Double-click a mesh to pick everything under it.
-3. Use the buttons below the list on the picked rows.
+3. Use the arrows below the list to reorder the picked rows, or the common buttons at the top to delete, mute, or paint them.
 
 Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Sculpt)`, `(Baked Iron)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and on at the current frame show in yellow.
 
@@ -26,16 +26,10 @@ Clicking a deformer selects its mesh and picks its attribute in the channel box,
 | --- | --- |
 | Up / Down arrows | Moves the picked deformers one spot up or down their mesh's deformer stack. |
 | Move To Top | Moves the picked deformers to the top of their mesh's deformer stack, so they're evaluated last. Multiple picked deformers keep their order, and sculpts sharing a blendShape move together. |
-| Delete | Deletes the picked deformers and attributes, with all their nodes. A Non-AP deformer that also deforms other meshes is only taken off this mesh. |
 | Sort Channel Box From Deformation Order | Puts the AnimPolish attributes on the picked meshes in the channel box in the same order as the list, so the top one is the last deformer evaluated. Pick a mesh row or any of its deformers. |
-| Mute / Unmute | Mutes the picked deformers, or unmutes them if they're all muted already. Sculpts on the same mesh share a blendShape, so they mute together. |
-| Mute / Unmute All | Mutes or unmutes everything in the list. With text in a Filter, only the deformers shown are affected. |
-| Jump To Section | Opens the Deformers tab section of the first picked deformer. |
-| Select Deformers | Selects the deformer nodes behind the picked rows. |
-| Show Data / Hide Data | Shows or hides the extra nodes of the picked AnimPolish deformers in the channel box and outliner, the same as each tool's Hide Data checkbox. |
 | Launch Maya's List All Inputs Window | Opens Maya's List of input operations window for the first picked mesh, where deformers can also be dragged into a new order. Deformers with their data hidden don't show in it. |
 
-Deformers muted by Bake-n-Blend are left alone by the mute buttons, so they stay muted until Bake-n-Blend unmutes them.
+Deleting, muting, painting, and showing or hiding data are done with the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window. Clicking a row selects it in the scene and channel box, so the buttons act on it. Deformers muted by Bake-n-Blend are left alone by Mute Deformer/s, so they stay muted until Bake-n-Blend unmutes them.
 
 ## Deformer List Options
 

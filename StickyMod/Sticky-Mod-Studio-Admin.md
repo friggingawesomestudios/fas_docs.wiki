@@ -99,6 +99,12 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `buttonHeight_int` | 60 to 200 | 100 |
 | `compactLayout_bool` | `true`, `false` | `false` |
 | `shortButtons_bool` | `true`, `false` | `false` |
+| `pillPlacement_string` | `"Pill At Top Of UI"`, `"Common Menu"`, `"Hide All"` | `"Pill At Top Of UI"` |
+| `pillMultiRow_bool` | `true`, `false` | `true` |
+| `pillScale_int` | 50 to 200 | 100 |
+| `pillButtonScale_int` | 50 to 200 | 100 |
+| `pillPadding_float` | 0.0 to 20.0 | 4.0 |
+| `pillPaintSel_bool`, `pillDeleteSel_bool`, `pillMute_bool`, `pillShowData_bool`, `pillSelectDeformer_bool`, `pillSelectMeshesAll_bool`, `pillSettings_bool` | `true`, `false` | `true` |
 | `inViewMessages_bool` | `true`, `false` | `true` |
 | `messagePosition_string` | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
 | `messageTime_float` | 1.0 to 10.0 | 3.0 |

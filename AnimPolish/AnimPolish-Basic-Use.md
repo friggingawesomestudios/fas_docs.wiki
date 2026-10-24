@@ -1,5 +1,5 @@
 
-The AnimPolish window opens docked to the side of Maya. It has a row of shortcut buttons at the top, then two tabs: **Deformers** for the tools that change the mesh, and **Workflows** for the tools that manage a shot. Each tool is a section that opens and closes, with its own Help section at the bottom.
+The AnimPolish window opens docked to the side of Maya. It has a pill of common buttons at the top, then two tabs: **Deformers** for the tools that change the mesh, and **Workflows** for the tools that manage a shot. Each tool is a section that opens and closes, with its own Help section at the bottom.
 
 ## Channel Box Attributes
 
@@ -11,9 +11,9 @@ Every tool adds a keyable attribute to the mesh, from 0 to 1, IE: `Sculpt | Fr10
 
 Sticky Mods are the one exception. They're a handle in the viewport, so select the handle instead of an attribute.
 
-## Shortcut Buttons
+## Common Buttons
 
-The shortcut buttons are pinned above the tabs, so they're there on both. They work on whatever is selected in the channel box or the scene, no matter which section is open. Right-click the ones with an arrow for more.
+The common buttons are the pill of round buttons above the tabs, so they're there on both. They work on whatever is selected in the channel box or the scene, no matter which section is open. Right-click the ones with an arrow for more. In Settings, **Common Buttons** can put them in a Common menu instead, hide any of them, and size the pill. See [Settings and Menus](AnimPolish-Settings-and-Menus#common-buttons).
 
 | Button | Description |
 | --- | --- |
@@ -21,9 +21,10 @@ The shortcut buttons are pinned above the tabs, so they're there on both. They w
 | Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes, which also opens their tool settings. |
 | Delete Deformer/s | Deletes the deformers selected in the channel box, along with their keys, plus any selected Sticky Mods. Delete sculpts on their own, without other attributes picked. |
 | Mute Deformer/s | Mutes every AnimPolish deformer and Sticky Mod on the selected meshes, or on all meshes if nothing is selected. Click again to unmute. Rig deformers, and anything muted by Bake-n-Blend, are left alone. |
-| Select All Polished Meshes | Selects every mesh with AnimPolish deformers or Sticky Mods on it. Right-click to select meshes with non-referenced deformers instead, or the Sticky Mods on the selected meshes. |
+| Show/Hide Data | Hides the data nodes of the AnimPolish deformers picked in the channel box, or on the selected meshes, plus the selected Sticky Mods, from the channel box and outliner. With nothing selected, every AnimPolish deformer and Sticky Mod in the scene. If they're all hidden already, shows them again. Right-click for **Show Data** and **Hide Data**, which don't toggle. |
 | Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod, and closes the others. |
 | Select Deformer/s From Attribute | Selects the deformer node behind the attribute selected in the channel box. |
+| Select All Polished Meshes | Selects every mesh with AnimPolish deformers or Sticky Mods on it. Right-click to select meshes with non-referenced deformers instead, or the Sticky Mods on the selected meshes. |
 | Close All UI Sections | Closes every section on both tabs. |
 | Settings | Opens the [Settings](AnimPolish-Settings-and-Menus) window. |
 
@@ -34,7 +35,7 @@ Most tools share these.
 | Control | Description |
 | --- | --- |
 | Smooth Map | When a tool runs on selected vertices, all other vertices get flooded to 0, and the map gets smoothed this many times. Each pass averages every vertex with its neighbors. 0 leaves a hard edge. |
-| Hide Data | Keeps the tool's extra nodes out of the outliner, channel box, and attribute editor. They can still be found through the node editor, and shown again with **Utilities > Show/Hide AnimPolish Clutter**. |
+| Hide Data | Keeps the tool's extra nodes out of the outliner, channel box, and attribute editor. They can still be found through the node editor, and shown again with the **Show/Hide Data** common button. |
 | Custom Name | Names the new deformer with this instead of a number. IE: `tail` makes `subdue_tail`. **Rename** gives it to the deformers selected in the channel box. |
 | Flood Verts / Flood Vertices | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new deformer's map, smoothed according to Smooth Map. **Clear** empties it. |
 | Frame Range | **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** puts the current frame in a field. |

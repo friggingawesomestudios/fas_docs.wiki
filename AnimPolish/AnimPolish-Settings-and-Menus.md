@@ -9,6 +9,10 @@
 | Explore User Data Folder | Opens your User Data Folder, where your settings, remembered UI state, and copied attributes are saved. |
 | Explore Scene Data Folder | Opens the current scene's folder in the Scene Data Path, where its caches are. The scene has to be saved, and the first bake makes the folder. |
 
+## Common menu
+
+Only there while Common Button Placement in Settings is Common Menu. It has the same buttons as the pill of [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window, with their icons, in the same order. Buttons with a right-click menu become submenus: the click action first, then the right-click items under a line.
+
 ## Weights menu
 
 See [Weights](AnimPolish-Weights).
@@ -28,10 +32,9 @@ See [Utilities Menu](AnimPolish-Utilities-Menu).
 | Sticky Mod Store Page | Opens the Sticky Mod store page, for the standalone version. |
 | Contact | Opens the fRigging Awesome support page, for bug reports and questions. |
 | Check For Updates | Checks online for a newer version of AnimPolish. |
-
-## Extra menu
-
-Links to the fRigging Awesome Studios website and Gumroad store, and the standalone Sticky Mod 2. It can be hidden with Show Extra Menu in Settings.
+| fRigging Awesome Studios - Website | Opens the fRigging Awesome Studios website. |
+| fRigging Awesome Studios - Gumroad | Opens the fRigging Awesome Studios Gumroad store. |
+| Download Standalone Sticky Mod 2 | Opens the store page for the standalone Sticky Mod tool, with its own UI. |
 
 ## Settings window
 
@@ -45,7 +48,6 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | Remember UI State | On | Saves the state of the UI (open sections, fields, and menus) when it closes, and restores it next time. |
 | Check For Updates | On | Checks online for a newer version once a day when AnimPolish opens. |
 | Show Help Sections | On | Shows the Help section at the bottom of each tool. |
-| Show Extra Menu | On | Shows the Extra menu. |
 | One-At-A-Time UI Focus | On | Opening a tool's section closes the other sections on that tab, and scrolls the open one to the top. |
 | Use Sticky Mod 1 Tech | Off | New Sticky Mods get built with the Sticky Mod 1 node setup, for scenes that have to stay compatible with Sticky Mod 1. Existing ones aren't changed. **Utilities > Sticky Mod > Convert SM2 To SM1** and **Convert SM1 To SM2** switch them. |
 | Pause Viewport On Bakes | On | Stops the viewport from redrawing while a tool steps through frames, like Smear, Subdue, Iron Bake, Bake-n-Blend, Quick-Bake, and Alembic exports. Much faster on heavy scenes. Turn it off to watch the bake happen. |
@@ -73,6 +75,19 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below 60% of Font Scale, or 80% with Compact Layout on, so the text still fits. |
 | Darken Sub-Sections % | 0 | Makes the bars of sections inside other sections darker than the one they're in. Some palettes darken them already, and whichever is darker gets used. |
 | Compact Layout | Off | Less empty room inside sections and around the lines between them, so more fits on screen. |
+
+### Common Buttons
+
+Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go and how the pill looks. UI Scale and Compact Layout size the pill along with the rest of the UI. Button Height doesn't; these settings do.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Common Button Placement | Pill At Top Of UI | **Pill At Top Of UI** keeps the round buttons under the logo. **Common Menu** puts the same buttons in a Common menu after General instead, with their right-click items as submenus. **Hide All** takes them away. The tools are still in the sections and menus they come from. |
+| Allow Multiple Rows | On | Lets the pill go to two rows when the buttons get too wide for the window. Off keeps one row and shrinks the buttons to fit. |
+| Pill Scale % | 100 | Makes the whole pill bigger or smaller: the buttons, the room between them, and the padding around them, from 50 to 200. |
+| Button Scale % | 100 | Makes the buttons bigger or smaller on their own, from 50 to 200, leaving the room between them and the padding as they are. |
+| Padding | 4 | The room between the buttons and the edge of the pill, in pixels at 100%. Compact Layout halves it. |
+| Buttons | All on | One checkbox per button. Unticked ones don't show in the pill or the Common menu. |
 
 ### Help Messages
 

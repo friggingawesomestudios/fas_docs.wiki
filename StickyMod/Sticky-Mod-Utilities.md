@@ -45,21 +45,9 @@ Works reliably on symmetrical, skinned meshes. Otherwise, results vary. Only wor
 
 Shows or hides every Sticky Mod in the scene. Uses `stickyMods_Lay` if it exists, otherwise `stickyMods_Grp`.
 
-## Select All Sticky Mods
-
-Selects all Sticky Mods on the selected meshes, or all Sticky Mods in the scene if no meshes are selected.
-
 ## Select Driven Meshes
 
-Selects every mesh the selected Sticky Mods deform, including ones added with Add Geo.
-
-## Move Sticky Mods To Top Of Deformer Stack
-
-Moves the selected Sticky Mods, or all the Sticky Mods on the selected meshes, to the top of the deformer stack, so they're evaluated after everything else on the mesh.
-
-New deformers go on top of the stack, so anything added to a mesh after its Sticky Mods (AnimPolish polish like Iron, Smear, or Sculpt, or your own deformers) changes the mesh after the Sticky Mods do. The handles then sit off the surface by however much the new deformer moved it. This puts the Sticky Mods back on top and hooks their rivets up again, so the handles sit on the surface and ride on everything below them.
-
-Nodes that follow their deformer's spot in the stack, like Iron's smoothing, come along too. One undo puts it all back.
+Selects every mesh the selected Sticky Mods deform, including ones added with Add Geo. To go the other way, right-click the Select All Meshes With Sticky Mods common button and pick **Select Sticky Mods On Selected Meshes**.
 
 ## Attach To New Vertex
 
@@ -91,6 +79,16 @@ Every Sticky Mod in the scene, listed under the mesh it's on. Meshes are in alph
 - **List Height** sets how tall the list is. Short is half of Medium, and Tall is half again.
 - **Filter** only shows Sticky Mods whose name has this text in it. If a mesh name has it, every Sticky Mod on that mesh is shown.
 - The list updates when the section is opened and after most actions. Use **Refresh List** after changing the scene in other ways.
+
+### Deformer Order
+
+The buttons under the list reorder the picked Sticky Mods in their mesh's deformer stack. With nothing picked in the list, the Sticky Mods selected in the scene move instead.
+
+- The **up and down arrows** move them one spot, up toward the top of the stack (evaluated later) or down.
+- **Move To Top** puts them above everything else on the mesh, so they're evaluated last. Multiple Sticky Mods keep their order.
+- **Launch Maya's List All Inputs Window** opens Maya's List of input operations window for the first picked mesh, where deformers can also be dragged into a new order. Deformers with their data hidden don't show in it.
+
+New deformers go on top of the stack, so anything added to a mesh after its Sticky Mods (AnimPolish polish like Iron, Smear, or Sculpt, or your own deformers) changes the mesh after the Sticky Mods do. The handles then sit off the surface by however much the new deformer moved it. Move To Top puts the Sticky Mods back on top and hooks their rivets up again, so the handles sit on the surface and ride on everything below them. Nodes that follow their deformer's spot in the stack, like Iron's smoothing, come along too. One undo puts it all back.
 
 ## Convert SM2 To SM1 and Convert SM1 To SM2
 

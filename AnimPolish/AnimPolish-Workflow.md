@@ -22,7 +22,7 @@ AnimPolish is for finished animation. Each tool is a deformer added on top of th
 
 Maya evaluates a mesh's deformers in a stack, and a new deformer goes on top, so it's evaluated last and sees the result of everything under it. This matters in a few places:
 
-- Sticky Mod handles ride on the mesh as it comes into their softMod. If deformers are added after a Sticky Mod, the handle sits off the surface by however much they moved it. **Move Sticky Mods To Top Of Deformer Stack** fixes that.
+- Sticky Mod handles ride on the mesh as it comes into their softMod. If deformers are added after a Sticky Mod, the handle sits off the surface by however much they moved it. **Move To Top** in the Sticky Mod List fixes that.
 - Sculpts share one blendShape per mesh. If other deformers went on top of it, AnimPolish asks to move the sculpts back up when you sculpt again. **Move Sculpts To Top of Deformer Stack** does it any time.
 - Smear's **Move To Top Of Stack On Re-Evaluate** puts a Smear last again, so it drags everything under it.
 - Deformer Overview's arrows and **Move To Top** reorder anything, and **Sort Channel Box From Deformation Order** lines the channel box up to match.

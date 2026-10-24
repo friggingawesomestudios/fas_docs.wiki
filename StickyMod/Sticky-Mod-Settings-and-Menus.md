@@ -9,6 +9,10 @@
 | Reset UI State | Clears the remembered UI state and reopens Sticky Mod with the window back at its defaults. Settings are not affected. |
 | Browse Sticky Mod Script Folder | Opens the folder Sticky Mod is installed in. |
 
+## Common menu
+
+Only there while Common Button Placement in Settings is Common Menu. It has the same buttons as the pill of round buttons at the top of the window, with their icons, in the same order. Buttons with a right-click menu become submenus: the click action first, then the right-click items under a line.
+
 ## Help menu
 
 | Item | Description |
@@ -18,6 +22,9 @@
 | Sticky Mod Store Page | Opens the Sticky Mod store page, where new versions are downloaded. |
 | Contact | Opens the fRigging Awesome support page, for bug reports and questions. |
 | Check For Updates | Checks online for a newer version of Sticky Mod. |
+| fRigging Awesome Studios - Website | Opens the fRigging Awesome Studios website. |
+| fRigging Awesome Studios - Gumroad | Opens the fRigging Awesome Studios Gumroad store. |
+| Launch AnimPolish / Download AnimPolish | Opens AnimPolish if it's installed, otherwise its store page. |
 
 ## Settings window
 
@@ -56,6 +63,19 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
 | Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use get greyed out. |
 | Force Black Button Text (Native) | On | Only works while Native Maya Styling is on. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives them black or white text the way older versions of Maya did, so light buttons get black text. |
+
+### Common Buttons
+
+The common buttons are the pill of round buttons at the top of the window: Paint Weights, Delete Sticky Mod/s, Mute Sticky Mod/s, Show/Hide Data, Select Deformer/s From Attribute, Select All Meshes With Sticky Mods, and Settings. Buttons with a small arrow have a right-click menu. UI Scale and Compact Layout size the pill along with the rest of the UI. Button Height doesn't; these settings do.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Common Button Placement | Pill At Top Of UI | **Pill At Top Of UI** keeps the round buttons at the top. **Common Menu** puts the same buttons in a Common menu after General instead, with their right-click items as submenus. **Hide All** takes them away. |
+| Allow Multiple Rows | On | Lets the pill go to two rows when the buttons get too wide for the window. Off keeps one row and shrinks the buttons to fit. |
+| Pill Scale % | 100 | Makes the whole pill bigger or smaller: the buttons, the room between them, and the padding around them, from 50 to 200. |
+| Button Scale % | 100 | Makes the buttons bigger or smaller on their own, from 50 to 200, leaving the room between them and the padding as they are. |
+| Padding | 4 | The room between the buttons and the edge of the pill, in pixels at 100%. Compact Layout halves it. |
+| Buttons | All on | One checkbox per button. Unticked ones don't show in the pill or the Common menu. |
 
 ### Studio Overrides
 

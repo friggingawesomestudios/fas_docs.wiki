@@ -56,12 +56,11 @@ If it can't connect, it stays quiet. Turn it off for everyone with `checkForUpda
 
 Forced settings are greyed out in the Settings window, their tooltips say they're set by the studio, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
 
-This turns off the Extra menu and update checks, docks to the left, and gives each user their own folder on a server:
+This turns off update checks, docks to the left, and gives each user their own folder on a server:
 
 ```json
 {
     "checkForUpdates_bool": false,
-    "showExtraMenu_bool": false,
     "dockSide_string": "Left",
     "userDataPath_string": "//server/animPolish_users/%USERNAME%"
 }
@@ -107,7 +106,6 @@ Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#
 | `rememberUiState_bool` | `true`, `false` | `true` |
 | `checkForUpdates_bool` | `true`, `false` | `true` |
 | `showHelpSections_bool` | `true`, `false` | `true` |
-| `showExtraMenu_bool` | `true`, `false` | `true` |
 | `oneSectionOpen_bool` | `true`, `false` | `true` |
 | `pauseViewport_bool` | `true`, `false` | `true` |
 | `useStickyMod1Tech_bool` | `true`, `false` | `false` |
@@ -132,6 +130,12 @@ Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#
 | `fontScale_int` | 75 to 200 | 100 |
 | `buttonHeight_int` | 60 to 200 | 100 |
 | `darkenSubSections_int` | 0 to 60 | 0 |
+| `pillPlacement_string` | `"Pill At Top Of UI"`, `"Common Menu"`, `"Hide All"` | `"Pill At Top Of UI"` |
+| `pillMultiRow_bool` | `true`, `false` | `true` |
+| `pillScale_int` | 50 to 200 | 100 |
+| `pillButtonScale_int` | 50 to 200 | 100 |
+| `pillPadding_float` | 0.0 to 20.0 | 4.0 |
+| `pillPaintSel_bool`, `pillSculptTool_bool`, `pillDeleteDeformer_bool`, `pillMutePolish_bool`, `pillShowData_bool`, `pillJumpToSection_bool`, `pillSelectDeformer_bool`, `pillSelectPolished_bool`, `pillCollapseAll_bool`, `pillSettings_bool` | `true`, `false` | `true` |
 | `inViewMessages_bool` | `true`, `false` | `true` |
 | `messagePosition_string` | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
 | `messageTime_float` | 1.0 to 10.0 | 3.0 |

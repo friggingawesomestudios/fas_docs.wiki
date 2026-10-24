@@ -1,12 +1,5 @@
 
-Smaller tools that don't need a section. Every submenu can be torn off.
-
-## Show/Hide AnimPolish Clutter
-
-| Item | Description |
-| --- | --- |
-| Show Data | Unhides the data nodes of the deformers selected in the channel box, so they show in the channel box and outliner again. |
-| Hide Data | Hides the data nodes of the deformers selected in the channel box, to keep the channel box and outliner clean. Same as each tool's Hide Data checkbox. |
+Smaller tools that don't need a section. Every submenu can be torn off. Showing and hiding data nodes moved to the Show/Hide Data [common button](AnimPolish-Basic-Use#common-buttons) at the top of the window.
 
 ## Cameras
 
