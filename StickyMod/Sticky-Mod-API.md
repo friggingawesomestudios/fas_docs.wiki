@@ -67,7 +67,7 @@ naming = {
 	'name': 'cheekPuff',    # Custom Name. If empty, the mesh name is used
 	'suffix': '_Stky',
 	'strip': 1,             # Underscore Stripping. 0 is Custom Stripping
-	'replace': '_GEO _Geo', # Custom Replace, only used if strip is 0
+	'replace': '_GEO _Geo', # Custom Stripping field, only used if strip is 0
 	}
 dfrm, hdl = funcs.run_vtx('face_GEO.vtx[88]', 'face_GEOShape', naming=naming)
 # cheekPuff_1_Stky
