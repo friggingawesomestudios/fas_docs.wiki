@@ -16,7 +16,7 @@ While a map is being painted, the Weights menu works on that map instead.
 
 | Item | Description |
 | --- | --- |
-| Paint Weights On Selected Deformer | Opens the paint tool on the deformer selected in the channel box. Same as the shortcut button. |
+| Paint Deformer Weights | Opens the paint tool on the deformer selected in the channel box. Same as the shortcut button. |
 | Select Deformer From Paint Tool | Selects the deformer of the map being painted, and switches to the Select tool. |
 | Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
 | Copy | Copies the weights of the map. |

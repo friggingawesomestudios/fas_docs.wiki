@@ -20,7 +20,7 @@ If you select multiple vertices:
 - The weights are smoothed according to the Smooth Map value.
 - Falloff Radius is set to 5000, and the offset is hidden, since those features aren't very useful when relying on a painted map.
 
-These can be adjusted after creation. The weights can also be painted at any time: select the Sticky Mod and press **Paint Weights**, which opens Maya's Paint Attributes Tool on its softMod deformer.
+These can be adjusted after creation. The weights can also be painted at any time: select the Sticky Mod and press **Paint Deformer Weights**, which opens Maya's Paint Attributes Tool on its softMod deformer.
 
 To know which vertex was selected last, Sticky Mod enables Maya's Track Selection Order, and leaves it enabled. If symmetry is enabled, only the vertices you selected are used, not the ones on the opposite side.
 

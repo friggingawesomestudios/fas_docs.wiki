@@ -66,7 +66,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 
 ### Common Buttons
 
-The common buttons are the pill of round buttons at the top of the window: Paint Weights, Delete Sticky Mod/s, Mute Sticky Mod/s, Show/Hide Data, Select Deformer/s From Attribute, Select All Meshes With Sticky Mods, and Settings. Buttons with a small arrow have a right-click menu. UI Scale and Compact Layout size the pill along with the rest of the UI. Button Height doesn't; these settings do.
+The common buttons are the pill of round buttons at the top of the window: Paint Deformer Weights, Delete Sticky Mod/s, Mute Sticky Mod/s, Show/Hide Data, Select Deformer/s From Attribute, Select All Meshes With Sticky Mods, and Settings. Buttons with a small arrow have a right-click menu. UI Scale and Compact Layout size the pill along with the rest of the UI. Button Height doesn't; these settings do.
 
 | Setting | Default | Description |
 | --- | --- | --- |
