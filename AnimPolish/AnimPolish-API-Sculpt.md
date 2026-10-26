@@ -61,7 +61,7 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
 
 | Function | Description |
 | --- | --- |
-| `engage_sel(mode, direction='+X to -X', sculpt=None)` | Engage Blend on the selected sculpt meshes. `mode` is one of `sculptPose.BLEND_MODES`, `direction` is for Mirror Current Sculpt, and `sculpt` is the attribute for Other Sculpt. Returns how many engaged. |
+| `engage_sel(mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None)` | Engage Blend on the selected sculpt meshes. `mode` is one of `sculptPose.BLEND_MODES`, `direction` is for Mirror Current Sculpt, `sculpt` is the attribute for Other Sculpt, and `smeared` (one of `sculptPose.SMEARED`) with `frame` (for `'Custom'`) are for Smeared. Returns how many engaged. |
 | `commit_sel()` | Commit Blend. |
 | `abort_sel()` | Abort Blend. |
 | `blend_nodes()` | The temporary blendShapes of every engaged blend. |

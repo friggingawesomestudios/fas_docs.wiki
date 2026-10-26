@@ -95,7 +95,10 @@ While a sculpt mesh is out, Blend Sculpt blends it towards another shape with an
 | Multiply Current Sculpt | What you've sculpted, multiplied up. |
 | Relax Current Sculpt | What you've sculpted, relaxed. |
 | Mirror Current Sculpt | What you've sculpted, copied to the opposite side, in the direction set in Blend In Mirror. Rigs only. |
+| Smeared | A smear from the current frame toward the frame picked in Blend In Smeared, using the same directionally aware math as [Smear](AnimPolish-Smear): the side facing away from the motion moves, and the side facing into it stays put. |
 | Undeformed | The mesh with no deformers on it at all. |
+
+**Blend In Smeared** sets which frame Smeared smears from. **Last Frame** is one frame back, **Last Sculpt** is the frame of the closest sculpt before the current one, and **Custom** uses the **Frame** field. The mesh's world space motion counts, so a character moving through the shot smears too.
 
 Switching Mode while a blend is engaged asks whether to commit or abort it first.
 
