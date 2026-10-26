@@ -1,19 +1,9 @@
 
 Tools for existing Sticky Mods. Most of them work with the Sticky Mod, its offset, or its rivet selected.
 
-## Aim Offset At Selection
-
-Aims the offsets of the selected Sticky Mods at the last selected object, and keeps them pointed at it as it moves. Select the Sticky Mods first, then the object. The offset's Z axis aims at the object, with Y up in world space.
-
-- **Add Camera To Selection** adds the camera of the active viewport to the end of the selection, such as for keeping a Sticky Mod oriented to camera.
-
-The first time a Sticky Mod is aimed, it gets an **Aim** attr (0 to 1) in the channel box that blends the aim on and off. Key it to turn the aim off and on. Aiming it at a different object reuses the same nodes and swaps the target. The falloff center stays in place, and the offset's rotation is zeroed so it points directly at the object.
-
-A Sticky Mod can't be aimed at anything inside its own hierarchy, since that would create a cycle. Sticky Mods made in Sticky Mod 1 are aimed once, without a live aim.
-
 ## Orient Offset To World
 
-Orients the offsets of the selected Sticky Mods to the world, setting their world rotation to 0, 0, 0.
+Orients the offsets of the selected Sticky Mods to the world, setting their world rotation to 0, 0, 0. Keyed offsets get a key.
 
 ## Orient Offset To Selected
 
@@ -23,13 +13,25 @@ Orients the offsets of the selected Sticky Mods to match the last selected objec
 
 Sets the offset rotation of the selected Sticky Mods back to 0, the way they were oriented when made. Keyed offsets get a key.
 
+The three orient buttons skip any offset whose rotation is driven by something, such as a constraint or a direct connection, and say so in a warning. Use Break Offset Rotation first.
+
 ## Drive Offset Rotation With Selected
 
-Orient constrains the offsets of the selected Sticky Mods to the last selected object, with Maintain Offset on, so they turn with it. Select the Sticky Mods first, then the object. Keys on the offset rotation get set aside on the constraint, and come back with Restore Default Offset Rotation Driver. While the constraint is on, the orient buttons above leave that offset alone.
+Orient constrains the offsets of the selected Sticky Mods to the last selected object, with Maintain Offset on, so they turn with it. Select the Sticky Mods first, then the object. Keys on the offset rotation stay, but do nothing until Break Offset Rotation.
 
-## Restore Default Offset Rotation Driver
+## Break Offset Rotation
 
-Deletes the orient constraint made by Drive Offset Rotation With Selected on the selected Sticky Mods, and brings back the offset rotation keys, or the rotation it had before.
+Disconnects whatever drives the offset rotation of the selected Sticky Mods, such as a constraint or a direct connection. Offsets without keys keep their current rotation, and keyed ones go back to their keys. A constraint left driving nothing gets deleted, including the one from Drive Offset Rotation With Selected.
+
+## Aim Offset At Selection
+
+Aims the offsets of the selected Sticky Mods at the last selected object, and keeps them pointed at it as it moves. Select the Sticky Mods first, then the object. The offset's Z axis aims at the object, with Y up in world space.
+
+- **Add Camera To Selection** adds the camera of the active viewport to the end of the selection, such as for keeping a Sticky Mod oriented to camera.
+
+The first time a Sticky Mod is aimed, it gets an **Aim** attr (0 to 1) in the channel box that blends the aim on and off. Key it to turn the aim off and on. Aiming it at a different object reuses the same nodes and swaps the target. The falloff center stays in place, and the offset's rotation is zeroed so it points directly at the object.
+
+A Sticky Mod can't be aimed at anything inside its own hierarchy, since that would create a cycle. Sticky Mods made in Sticky Mod 1 are aimed once, without a live aim.
 
 ## Mirror
 
@@ -61,10 +63,6 @@ Makes a copy of a Sticky Mod on each selected vertex (or curve point), with the 
 
 Painted weights come along when the new vertex is on the same mesh. On another mesh the copy gets the Falloff Radius field instead, since the map only fits the mesh it was painted on.
 
-## Break Offset Rotation
-
-Disconnects whatever drives the offset rotation of the selected Sticky Mods, such as a constraint or a direct connection, so the offsets keep their current rotation. Keys on the offset rotation stay. A constraint left driving nothing gets deleted, including the one from Drive Offset Rotation With Selected, along with the keys it set aside.
-
 ## Create Rivet
 
 Pins a locator to the selected vertex that follows deformation, using the same rivet as Sticky Mods, without a softMod. Select 1 vertex.
@@ -75,7 +73,8 @@ Every Sticky Mod in the scene, listed under the mesh it's on. Meshes are in alph
 
 - Click a Sticky Mod to select its handle, or click a mesh to select the mesh. Shift or Ctrl click to select multiple.
 - Double-click a mesh to pick every Sticky Mod under it. Double-click a Sticky Mod to frame it in the viewport.
-- Muted Sticky Mods show in gray. In the standalone, **Gray Out Muted Sticky Mods** turns that off. In AnimPolish, **Highlight Active On Current Frame** also shows Sticky Mods in yellow when their Envelope is keyed and above 0 on the current frame.
+- **Jump To Selected** refreshes the list, then picks the rows of the selected meshes and Sticky Mods, and scrolls to the first one.
+- Muted Sticky Mods show in gray. **Gray Out Muted Sticky Mods** turns that off.
 - **List Height** sets how tall the list is. Short is half of Medium, and Tall is half again.
 - **Filter** only shows Sticky Mods whose name has this text in it. If a mesh name has it, every Sticky Mod on that mesh is shown.
 - The list updates when the section is opened and after most actions. Use **Refresh List** after changing the scene in other ways.
@@ -87,8 +86,9 @@ The buttons under the list reorder the picked Sticky Mods in their mesh's deform
 - The **up and down arrows** move them one spot, up toward the top of the stack (evaluated later) or down.
 - **Move To Top** puts them above everything else on the mesh, so they're evaluated last. Multiple Sticky Mods keep their order.
 - **Launch Maya's List All Inputs Window** opens Maya's List of input operations window for the first picked mesh, where deformers can also be dragged into a new order. Deformers with their data hidden don't show in it.
+- Referenced deformers, like a rig's skinCluster, never move, and nothing can go under them.
 
-New deformers go on top of the stack, so anything added to a mesh after its Sticky Mods (AnimPolish polish like Iron, Smear, or Sculpt, or your own deformers) changes the mesh after the Sticky Mods do. The handles then sit off the surface by however much the new deformer moved it. Move To Top puts the Sticky Mods back on top and hooks their rivets up again, so the handles sit on the surface and ride on everything below them. Nodes that follow their deformer's spot in the stack, like Iron's smoothing, come along too. One undo puts it all back.
+New deformers go on top of the stack, so anything added to a mesh after its Sticky Mods (such as a delta mush or your own sculpts) changes the mesh after the Sticky Mods do. The handles then sit off the surface by however much the new deformer moved it. Move To Top puts the Sticky Mods back on top and hooks their rivets up again, so the handles sit on the surface and ride on everything below them. One undo puts it all back.
 
 ## Convert SM2 To SM1 and Convert SM1 To SM2
 

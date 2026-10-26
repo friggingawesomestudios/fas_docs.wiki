@@ -6,9 +6,10 @@ Sticky Mod doesn't use any plugins, so it can be installed at most studios and s
 1. Unzip the download.
 2. Drag and drop `INSTALL_dragIntoMayaViewport.py` into a Maya viewport.
 3. Choose where to install. The default is `maya/scripts`. **Browse** picks a different folder, and **Default** sets it back to `maya/scripts`.
-4. Press **Install**.
+4. Pick a shelf in **Add button to shelf**, or None for no shelf button. It starts on your current shelf, or on None if a shelf already has a Sticky Mod button from an earlier install. Picking a different shelf moves that button.
+5. Press **Install**, then **Launch Sticky Mod** to open it.
 
-The installer copies the `stickyMod` folder there, and adds a Sticky Mod button to your current shelf. Keep the installer next to the `stickyMod` folder from the download, or it won't be able to find it.
+The installer copies the `stickyMod` folder there, and adds the shelf button. Keep the installer next to the `stickyMod` folder from the download, or it won't be able to find it. If you pick a folder Maya doesn't load scripts from on startup, it warns you first, and **Install Anyway** installs there regardless.
 
 Tested in Maya 2024+, but may work in 2022+.
 
@@ -41,10 +42,6 @@ If Check For Updates is enabled in Settings, Sticky Mod checks online for a newe
 ## Studio Setup
 
 Installing for a studio or school, on a shared or server install? See [Studio Admin](Sticky-Mod-Studio-Admin), to force settings for everyone with `studio_overrides.json`.
-
-## AnimPolish
-
-AnimPolish includes Sticky Mod 2 in its Deformers tab, so the standalone version isn't needed. Both can be installed at the same time, and Sticky Mods created with either one work in both.
 
 ## Uninstalling
 

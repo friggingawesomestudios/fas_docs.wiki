@@ -5,7 +5,7 @@ Documentation for the fRigging Awesome Studios tools for Maya. None of them use 
 ## Tools
 
 - [AnimPolish 2](AnimPolish): A collection of mesh deformation tools for polishing finished animation, including Sculpt, Sticky Mod, Wrap, Subdue, Smear, Grow/Shrink, and Iron.
-- [Sticky Mod 2](Sticky-Mod): A soft mod that follows along with the surface, for quick fixes on animated meshes. Available standalone, and built into AnimPolish.
+- [Sticky Mod 2](Sticky-Mod): A soft mod that follows along with the surface, for quick fixes on animated meshes.
 - [Character Sidekick](Character-Sidekick): A helper window for animating the fRigging Awesome rigs, with control selection, mirroring, IK/FK matching, character presets, and game export cleanup.
 
 ## Studios and Schools

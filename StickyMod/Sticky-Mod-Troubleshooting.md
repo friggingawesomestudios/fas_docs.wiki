@@ -1,7 +1,7 @@
 
 ## Doesn't Follow a Deformer
 
-The rivet reads the mesh as it comes into the softMod, so it only follows deformers before the Sticky Mod in the deformation order. A deformer added after the Sticky Mod, or reordered above it, won't move the Sticky Mod. Reorder the deformers in the mesh's **Inputs > All Inputs** window, or create the Sticky Mod after the other deformers.
+The rivet reads the mesh as it comes into the softMod, so it only follows deformers before the Sticky Mod in the deformation order. A deformer added after the Sticky Mod, or reordered above it, won't move the Sticky Mod, so the handle sits off the surface. Pick the Sticky Mods in the List and press **Move To Top**. See [Deformer Order](Sticky-Mod-Utilities#deformer-order).
 
 ## No Deformation
 
@@ -27,7 +27,7 @@ Attach, Copy, Mirror, and Convert only work on Sticky Mods made in Sticky Mod 2.
 
 ## Referenced Sticky Mods
 
-Rename, Attach, and Convert change node names and connections, which Maya doesn't allow on referenced nodes. Use them in the scene the Sticky Mod was created in.
+Delete, Rename, Attach, and Convert change or remove nodes and connections, which Maya doesn't allow on referenced nodes. Use them in the scene the Sticky Mod was created in. Move To Top can't move referenced Sticky Mods either.
 
 ## UI Issues
 

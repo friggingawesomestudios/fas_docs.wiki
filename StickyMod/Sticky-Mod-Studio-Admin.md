@@ -1,6 +1,4 @@
-For studios, schools, and anyone setting up the standalone Sticky Mod for a group of users. Sticky Mod doesn't use plugins or need admin rights, so it can go anywhere on Maya's Python path.
-
-For Sticky Mod inside AnimPolish, see [AnimPolish Studio Admin](AnimPolish-Studio-Admin) instead. AnimPolish uses its own settings and overrides for it.
+For studios, schools, and anyone setting up Sticky Mod for a group of users. Sticky Mod doesn't use plugins or need admin rights, so it can go anywhere on Maya's Python path.
 
 ## Shared Install
 
@@ -29,7 +27,7 @@ Replace the files in the `stickyMod` folder with the new ones, and keep your `st
 | --- | --- |
 | Settings, remembered UI state, and paint options | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `stickyMod_`. These are kept separately for each Maya version. |
 | Copied paint weights | `<user>_stickyMod_paint_clipboard.json` in the user's temp folder, with their user name on it, so users sharing a machine never share it. |
-| Saved paint maps | Only where the user saves them. |
+| Exported weights and settings | Only where the user saves them. |
 | Studio settings | `studio_overrides.json` in the `stickyMod` folder. |
 | Sticky Mods | In the scene, as stock Maya nodes with a few extra attributes. |
 
@@ -82,7 +80,9 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `rememberUiState_bool` | `true`, `false` | `false` |
 | `checkForUpdates_bool` | `true`, `false` | `true` |
 | `showAnimPolishAd_bool` | `true`, `false` | `true` |
+| `oneSectionOpen_bool` | `true`, `false` | `true` |
 | `useStickyMod1Tech_bool` | `true`, `false` | `false` |
+| `showLogo_bool` | `true`, `false` | `true` |
 | `enableEmojis_bool` | `true`, `false` | `true` |
 | `outlineText_bool` | `true`, `false` | `false` |
 | `outlineEmoji_bool` | `true`, `false` | `true` |
@@ -90,7 +90,6 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `boldFont_bool` | `true`, `false` | `false` |
 | `lockHorizontalResizing_bool` | `true`, `false` | `false` |
 | `useNativeMayaStyling_bool` | `true`, `false` | `false` |
-| `useNativeMayaFont_bool` | `true`, `false` | `false` |
 | `forceBlackButtonText_bool` | `true`, `false` | `true` |
 | `colorPalette_string` | Any name from the Color Palette menu | `"Rainbow - Default"` |
 | `frameTextColor_string` | `"Auto"`, `"Black"` | `"Auto"` |
@@ -104,7 +103,7 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `pillScale_int` | 50 to 200 | 100 |
 | `pillButtonScale_int` | 50 to 200 | 100 |
 | `pillPadding_float` | 0.0 to 20.0 | 4.0 |
-| `pillPaintSel_bool`, `pillDeleteSel_bool`, `pillMute_bool`, `pillShowData_bool`, `pillSelectDeformer_bool`, `pillSelectMeshesAll_bool`, `pillSettings_bool` | `true`, `false` | `true` |
+| `pillPaintSel_bool`, `pillDeleteSel_bool`, `pillMute_bool`, `pillSelectMeshesAll_bool`, `pillSelectDeformer_bool`, `pillShowData_bool`, `pillSettings_bool` | `true`, `false` | `true` |
 | `inViewMessages_bool` | `true`, `false` | `true` |
 | `messagePosition_string` | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
 | `messageTime_float` | 1.0 to 10.0 | 3.0 |

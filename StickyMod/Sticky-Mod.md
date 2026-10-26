@@ -4,23 +4,12 @@ A soft mod that follows along with the surface, for quick fixes on animated mesh
 
 Each Sticky Mod is a Maya softMod parented under a rivet. The rivet follows deformation of a vertex (or a point on a Nurbs Curve), so the Sticky Mod and its falloff follow along as the mesh moves, and only the fix itself needs to be animated.
 
-Sticky Mod 2 is available standalone, and is also built into [AnimPolish](AnimPolish), in the Deformers tab. Both use the same code, so everything in this section applies to both.
-
-## In AnimPolish
-
-The Sticky Mod section in AnimPolish has the same controls as the standalone window, with these differences:
-
-- There's no Delete button. Delete Sticky Mods with the **Delete Deformer/s** common button at the top of the window, with their handles selected.
-- Convert SM2 To SM1 and Convert SM1 To SM2 are in **Utilities > Sticky Mod**, and Settings are AnimPolish's own. See [Settings and Menus](AnimPolish-Settings-and-Menus).
-- Sticky Mods show up in the [Deformer Overview](AnimPolish-Deformer-Overview), count as polish for [Bake-n-Blend](AnimPolish-Bake-n-Blend) and the Select All Polished Meshes common button, and are muted by the Mute Deformer/s common button.
-- After adding other AnimPolish tools to a mesh with Sticky Mods on it, pick them in the Sticky Mod List and press **Move To Top** so the handles sit back on the surface. See [Workflow](AnimPolish-Workflow#deformer-order).
-
 ## Overview
 
 - Works on rigged meshes, Alembic and other caches, and Nurbs Curves, with or without UVs.
 - Only uses stock Maya nodes. No plugins are required, so scenes can be opened on any Maya install.
 - Falloff Radius, Falloff Mode, and Falloff Curve stay live in the channel box, and weights can be painted at any time.
-- Selecting multiple vertices floods and smooths a weight map from the selection.
+- Selecting multiple vertices floods and smooths a weight map from the selection. The Weights menu can flood, smooth, mirror, copy, paste, export, and import maps afterward.
 - Existing Sticky Mods can be mirrored with their pose and weights, or copied and attached to new vertices with their pose, keys, and weights.
 - The offset can be aimed at an object or camera, and blended on and off with a keyable attribute.
 - Multiple meshes can be added to one Sticky Mod, such as for clothing layered over skin.

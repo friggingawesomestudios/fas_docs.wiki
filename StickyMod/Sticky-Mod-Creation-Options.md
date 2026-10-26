@@ -3,11 +3,11 @@ These are for new Sticky Mods. Falloff Radius and Smooth Map are only used when 
 
 | Option | Description |
 | --- | --- |
-| Falloff Radius | Falloff Radius for new Sticky Mods. You can change it in the channel box later, or scale the offset, which multiplies it. |
-| Smooth Map | When you select multiple vertices, the map gets smoothed this many times. Each pass averages every vertex with its neighbors. 0 leaves a hard edge. |
+| Falloff Radius | Falloff Radius for new Sticky Mods. Default is 4. You can change it in the channel box later, or scale the offset, which multiplies it. |
+| Smooth Map | When you select multiple vertices, the map gets smoothed this many times. Default is 3. Each pass averages every vertex with its neighbors. 0 leaves a hard edge. |
 | Show Offset Sphere | Shows the offset circles on new Sticky Mods. Sets the Offset Sphere attribute. |
-| Axis | Shows the local axes of new Sticky Mods. |
-| Force Display | Turns on Nurbs Curves in every visible viewport when you make one, so you can see it. Also turns on Handles if Mod Style is Display Handle or Axis is enabled. |
+| Show Axis | Shows the local axes of new Sticky Mods. Sets the Local Rotation Axis attribute. |
+| Force Display | Turns on Nurbs Curves in every visible viewport when you make one, so you can see it. Also turns on Handles if Mod Style is Display Handle or Show Axis is enabled. |
 | Create Layer | Makes the `stickyMods_Lay` display layer on creation, if it doesn't exist, and adds `stickyMods_Grp` to it. |
 | Hide Data | Hides the Sticky Mod's softMod (`_Dfrm`) and helper nodes from the channel box and outliner, to keep them clean. The **Show/Hide Data** common button at the top of the window shows or hides them again later. |
 | Mod Color | The color new Sticky Mod Controls get. Default is Maya's usual yellow (color index 22), and the others are set as RGB. |
@@ -17,7 +17,7 @@ These are for new Sticky Mods. Falloff Radius and Smooth Map are only used when 
 
 ## Update Selected
 
-Select one or more Sticky Mods and press **Update Selected** to give them Mod Color, Offset Color, Nurbs Scale, Mod Style, Show Offset Sphere, Axis, and Hide Data. Force Display and Create Layer work like they do on Create. Falloff Radius and Smooth Map are left alone.
+Select one or more Sticky Mods and press **Update Selected** to give them Mod Color, Offset Color, Nurbs Scale, Mod Style, Show Offset Sphere, Show Axis, and Hide Data. Force Display and Create Layer work like they do on Create. Falloff Radius and Smooth Map are left alone.
 
 Picking Display Handle keeps the Nurbs Curve's shape, so switching Visualization Mode back to Nurbs Curve shows the same one.
 

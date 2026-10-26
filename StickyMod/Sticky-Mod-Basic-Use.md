@@ -1,8 +1,8 @@
 
 ## Creating a Sticky Mod
 
-1. Select a vertex and press **Create**.
-2. Move, rotate, and scale the Sticky Mod to deform the area. Falloff Radius in the channel box grows or shrinks the affected area, and so does scaling the offset (the three circles). The two multiply together, and the circles grow with both.
+1. Select a vertex and press **Create Sticky Mod**.
+2. Move, rotate, and scale the Sticky Mod to deform the area. Falloff Radius in the channel box grows or shrinks the affected area, and so does scaling the offset (the three circles). The two multiply together, and the circles grow with both. Falloff Radius Total shows the result.
 3. Move the offset Control (the three circles) to determine what area of the mesh the Sticky Mod affects. The falloff is centered on the offset, not the vertex. Scaling the offset only changes the falloff, not the Sticky Mod or its keys.
 
 The Sticky Mod and its offset can be keyed like any other Control. Since the rivet follows deformation, keys are relative to the surface.
@@ -51,6 +51,7 @@ Every Sticky Mod has these in the channel box. They can be changed or keyed afte
 | --- | --- |
 | Envelope | Blends the deformation on and off. |
 | Falloff Radius | Size of the affected area, in scene units. The offset circles scale with it. Scaling the offset multiplies it. |
+| Falloff Radius Total (xOffScl) | Locked. Shows the falloff the softMod really gets: Falloff Radius times the offset's scale. |
 | Follow Rotation | Blends between turning with the surface (1) and holding the rotation it was created with (0). Vertex Sticky Mods only. |
 | Falloff Mode | Volume measures the falloff through space. Surface measures it along the mesh, so it doesn't affect nearby areas that aren't connected, such as the opposite lip. |
 | Falloff Curve | None, Linear, Smooth, or Spline. Default is Smooth. |
@@ -65,8 +66,22 @@ A Sticky Mod can deform multiple meshes, such as a shirt over a body. Select one
 
 The rivet stays on the mesh the Sticky Mod was created on, so that mesh can't be removed. Use Delete instead.
 
+## Common Buttons
+
+The pill of round buttons at the top of the window. Buttons with a small arrow have a right-click menu. Settings can move them into a Common menu, hide them, or hide any one of them. See [Settings and Menus](Sticky-Mod-Settings-and-Menus#common-buttons).
+
+| Button | Description |
+| --- | --- |
+| Paint Deformer Weights | See [Paint Deformer Weights](#paint-deformer-weights). Right-click for the deformers on the selected mesh and Paint Options. |
+| Delete Sticky Mod/s | Deletes the selected Sticky Mods and all associated nodes. |
+| Toggle Mute Sticky Mod/s | Mutes the selected Sticky Mods, or all Sticky Mods on the selected meshes, or all Sticky Mods in the scene if nothing is selected. Click again to unmute them. Right-click to mute or unmute without toggling. |
+| Toggle Show/Hide Data | Hides the softMod and helper nodes of the selected Sticky Mods, or the ones on the selected meshes, from the channel box and outliner. With nothing selected, every Sticky Mod in the scene. If they're all hidden already, shows them again. Right-click to show or hide without toggling. |
+| Select Deformer/s From Attribute | Selects the deformer of the attribute selected in the channel box, or of the selected Sticky Mod. |
+| Select All Meshes With Sticky Mods | Selects every mesh with Sticky Mods on it. Right-click for **Select Sticky Mods On Selected Meshes**. |
+| Settings | Opens the Settings window. |
+
 ## Delete
 
-Select one or more Sticky Mods (or their offsets or rivets) and press **Delete**. This deletes the softMod deformer, the rivet, the offset, and all associated nodes. If the mesh's group, `stickyMods_Grp` or `stickyMods_Lay` are left empty, they're deleted too.
+Select one or more Sticky Mods (or their offsets or rivets) and press the **Delete Sticky Mod/s** common button. This deletes the softMod deformer, the rivet, the offset, and all associated nodes. If the mesh's group, `stickyMods_Grp` or `stickyMods_Lay` are left empty, they're deleted too. Referenced Sticky Mods can't be deleted.
 
 Use this instead of Maya's Delete key, so all associated nodes are cleaned up.

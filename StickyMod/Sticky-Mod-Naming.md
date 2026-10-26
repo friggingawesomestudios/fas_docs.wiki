@@ -23,7 +23,6 @@ For a Sticky Mod named `arm_1_Stky`:
 | Sticky Mod (softMod handle) | `arm_1_Stky` |
 | softMod deformer | `arm_1_Stky_Dfrm` |
 | Offset | `arm_1_Stky_Off` |
-| Scale group | `arm_1_Stky_Scl` |
 | Rivet | `arm_1_Stky_Riv` |
 | Nurbs Curve shape | `arm_1_Stky_CrvShape` |
 | Mesh group | `arm_Stky_Grp`, under `stickyMods_Grp` |

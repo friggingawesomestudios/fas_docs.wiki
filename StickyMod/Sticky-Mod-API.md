@@ -5,12 +5,6 @@ Every button in the UI calls a Python function, so Sticky Mods can be created an
 import stickyMod.stickyMod_funcs as funcs
 ```
 
-In AnimPolish, the same functions are in `animPolish.rivetStuff`:
-
-```python
-import animPolish.rivetStuff as funcs
-```
-
 ## Selection and Undo
 
 - Functions ending in `_sel` use the current selection, the same as the buttons. Each one is a single undo, and prints the same messages and warnings as the UI.
@@ -26,7 +20,7 @@ Creates a Sticky Mod on the selected vertices or curve point, the same as the Cr
 
 | Argument | Default | Description |
 | --- | --- | --- |
-| `falloff` | `1` | Falloff Radius. |
+| `falloff` | `4` | Falloff Radius. |
 | `color` | `22` | Mod Color. An int is a Maya color index, and a list of 3 floats is RGB. |
 | `offsetColor` | `29` | Offset Color, set the same way as `color`. |
 | `sphVis` | `True` | Show Offset Sphere. |
@@ -37,6 +31,7 @@ Creates a Sticky Mod on the selected vertices or curve point, the same as the Cr
 | `naming` | `None` | Naming settings, see below. If `None`, the defaults are used. |
 | `layer` | `True` | Create Layer. |
 | `oldTech` | `False` | Creates it with Sticky Mod 1 Tech. |
+| `hideData` | `True` | Hide Data. Only in `run_sel`. |
 
 ```python
 import maya.cmds as cmds
@@ -48,7 +43,7 @@ dfrm, hdl = funcs.run_sel(falloff=2, lra=False, mode=3)
 
 ### `run_vtx(vtx, surf, ...)` and `run_cp(cp, surf, ...)`
 
-Creates a Sticky Mod on one vertex or one curve point, without using the selection. `surf` is the mesh or curve shape. They take the same arguments as `run_sel`, except `smooth`, and return `[deformer, handle]`.
+Creates a Sticky Mod on one vertex or one curve point, without using the selection. `surf` is the mesh or curve shape. They take the same arguments as `run_sel`, except `smooth` and `hideData`, and return `[deformer, handle]`. The data nodes are left showing, so use `funcs.showData([handle])` to hide them.
 
 ```python
 with funcs.UndoChunk():
@@ -89,7 +84,7 @@ cmds.setAttr(f'{hdl}.falloffRadius', funcs.MULTI_RADIUS)
 cmds.setAttr(f'{hdl}.offsetSphere', 0)
 ```
 
-Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or higher as a multi-vertex Sticky Mod.
+Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or higher as a multi-vertex Sticky Mod. Unless its painted map comes along to the same mesh, the copy gets the `falloff` value instead.
 
 ## Editing
 
@@ -99,7 +94,7 @@ Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or hig
 | `removeGeo(deformer, geo)` | Removes a mesh from the Sticky Mod. The mesh it was created on can't be removed. |
 | `delete(handle)` | Deletes the Sticky Mod and all associated nodes, and deletes the groups and layer if they're left empty. |
 | `attach(handle, point)` | Moves the rivet to another vertex or curve point on the same mesh. |
-| `copy(handle, point, naming=None, layer=True, falloff=1)` | Copies the Sticky Mod to a vertex or curve point on any mesh, and returns the new handle. `falloff` is only used for multi-vertex Sticky Mods. |
+| `copy(handle, point, naming=None, layer=True, falloff=4)` | Copies the Sticky Mod to a vertex or curve point on any mesh, and returns the new handle. `falloff` is only used for multi-vertex Sticky Mods. |
 | `mirror(handle, naming=None, layer=True, axis='x')` | Mirrors across the undeformed mesh's `'x'`, `'y'` or `'z'` axis. Returns the new handle, or `None` if it can't be mirrored. |
 | `aimAtObj(obj, handle)` | Aims the offset at `obj`, with a keyable Aim attr. |
 | `oriToWorld(handle)` | Orients the offset to the world. |
@@ -114,6 +109,7 @@ Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or hig
 | --- | --- |
 | `allHandles()` | Every Sticky Mod in the scene, including in namespaces, as long names. |
 | `selHandles()` | The selected Sticky Mods. Also works if their offsets, rivets, or shapes are selected. |
+| `selectAll_sel()` | Selects and returns the Sticky Mods on the selected meshes, or every one in the scene if no meshes are selected. |
 | `getHandle(node)` | The handle from the handle, its shapes, offset, or rivet, or `None`. |
 | `isHandle(node)` | `True` if the node is a Sticky Mod handle. |
 | `findDeformer(handle)` | The softMod deformer. |
@@ -180,5 +176,3 @@ ui.sm_create()   # Create, with the current options
 ui.sm_mirror()   # Mirror, with the current axis
 ui.sm_copy()     # Copy To New Vertex
 ```
-
-These are only in standalone Sticky Mod. AnimPolish has its own UI functions.
