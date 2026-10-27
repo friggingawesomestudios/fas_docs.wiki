@@ -21,7 +21,7 @@ For both kinds of Smear.
 | --- | --- |
 | Delay | How many frames back the mesh smears towards. |
 | Smooth Map | When running on selected vertices, all others get flooded to 0, and the map gets smoothed this many times. |
-| Hide Data | Hides the cache duplicate and the delay nodes from the outliner and channel box. |
+| Hide Data | Hides the cache duplicate from the outliner, and the blendShape and delay nodes from the channel box. |
 | Frame Range | The frames that get cached. Outside the range, the first and last frames are held. |
 | Blend Start/End | Eases the Smear in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Blend Keys** gives it to the Smears selected in the channel box. |
 | Custom Name | Names new Smears with this instead of a number. IE: `tail` makes `smear_tail`. **Rename** gives it to the Smears selected in the channel box. |

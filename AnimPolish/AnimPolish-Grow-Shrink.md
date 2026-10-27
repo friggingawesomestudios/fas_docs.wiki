@@ -13,7 +13,7 @@ The attribute is named `Grow/Shrink 1`, or `growShrink_<name>` with a Custom Nam
 | --- | --- |
 | Smooth Map | When running on selected vertices, all others get flooded to 0, and the map gets smoothed this many times. |
 | Custom Name | Names new Grow/Shrinks with this instead of a number. IE: `belly` makes `growShrink_belly`. **Rename** gives it to the Grow/Shrinks selected in the channel box. |
-| Hide Data | Keeps the Grow/Shrink's nodes out of the channel box's inputs. |
+| Hide Data | Keeps the Grow/Shrink's blendShape and nodes out of the channel box's inputs. |
 
 ## How It Works
 

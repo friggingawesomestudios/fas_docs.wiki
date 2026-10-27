@@ -39,7 +39,7 @@ import animPolish.quickBake as quickBake
 
 - Functions ending in `_sel` use the current selection, and the channel box where the button does, the same as the UI. Each one is a single undo, and prints the same messages and warnings as the UI.
 - The other functions take node names, and most of them don't open their own undo chunk. Wrap a script in `cmds.undoInfo(openChunk=True)` and `cmds.undoInfo(closeChunk=True)` to make it a single undo.
-- Functions that read the channel box, like Re-Evaluate and Rename, need the tool's attribute picked there. Pick it with `cmds.channelBox('mainChannelBox', e=True, select=['body_GEO.iron_1'])`, or call the lower-level function on the `(mesh, attr)` pair instead.
+- Functions that read the channel box, like Re-Evaluate and Rename, need the tool's attribute picked there. Pick it with `cmds.channelBox('mainChannelBox', e=True, select=['body_GEO.iron_1_envelope'])`, or call the lower-level function on the `(mesh, attr)` pair instead.
 
 ## Attribute Names
 
@@ -55,10 +55,10 @@ The channel box shows Nice names. Scripts use the long names.
 | Simple Smear | `smear_1`, `smear_1_delay` | `Smear 1`, `Smear 1 Delay` |
 | Advanced Smear | `adv_smear_1_ease1`, `adv_smear_1_delay`, `adv_smear_1_autoEase` | `Adv. Smear 1 (Ease 1)` |
 | Grow/Shrink | `growShrink_1` | `Grow/Shrink 1` |
-| Iron | `iron_1` | `Iron 1` |
+| Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1 Envelope`, `Iron 1 Iterations` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
-A Custom Name takes the place of the number, IE: `iron_tail`.
+A Custom Name takes the place of the number, IE: `iron_tail_envelope`.
 
 ## UI Functions
 

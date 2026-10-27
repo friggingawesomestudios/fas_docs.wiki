@@ -5,7 +5,7 @@ import animPolish.ironBake as ironBake
 import animPolish.growShrink as growShrink
 ```
 
-Iron attributes are named `iron_<n>`, and Grow/Shrink attributes `growShrink_<n>`. A Custom Name takes the place of `<n>`. Grow/Shrink is built like Iron, so the two share most of their functions, and the `pattern` and `label` arguments pick which kind a function works on. The defaults cover both.
+Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked Smooth only has the first), and Grow/Shrink attributes `growShrink_<n>`. Functions that take an Iron attribute accept either one, and older `iron_<n>` attributes too. A Custom Name takes the place of `<n>`. Grow/Shrink is built like Iron, so the two share most of their functions, and the `pattern` and `label` arguments pick which kind a function works on. The defaults cover both.
 
 `dfrmverts` and `floodverts` are strings holding a list of vertex names, the way the fields store them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`.
 
@@ -23,13 +23,13 @@ Iron attributes are named `iron_<n>`, and Grow/Shrink attributes `growShrink_<n>
 
 | Function | Description |
 | --- | --- |
-| `ironBake.reevaluate_sel(its=None, live=False)` | Re-Evaluate. Re-bakes the Baked Smooths picked in the channel box, or all of them on the selected meshes, with `its` Iterations. With `live`, Live Smooth Irons get their Iterations set too. |
+| `ironBake.reevaluate_sel(its=None, live=False)` | Re-Evaluate. Re-bakes the Baked Smooths picked in the channel box, or all of them on the selected meshes, with `its` Passes. With `live`, Live Smooth Irons get their Passes set too. |
 | `ironBake.mute_sel()` | Mute Baked Smooth. |
-| `iron.set_its(geo, a, its)` | Rebuilds a Live Smooth Iron's chain with `its` nodes. |
+| `iron.set_its(geo, a, its)` | Rebuilds a Live Smooth Iron's chain with `its` nodes, one per Pass. |
 | `iron.comps_sel(mode, dfrmverts='', pattern=..., label=...)` | The Adjust Deformed Vertices buttons. `mode` is `'all'`, `'painted'`, or `'field'`. |
 | `iron.rename_iron_sel(name, pattern=..., label=...)` | Renames the picked Irons and Grow/Shrinks. |
 | `iron.delete_sel(pattern=..., label=...)` | Deletes the picked Irons and Grow/Shrinks. |
-| `iron.remove(bs)` | Deletes one Iron or Grow/Shrink by its blendShape, with its nodes and attribute. Anything stacked on top of it gets reconnected. |
+| `iron.remove(bs)` | Deletes one Iron or Grow/Shrink by its blendShape, with its nodes, attributes, and their keys. Anything stacked on top of it gets reconnected. |
 
 ## Finding and Helpers
 
@@ -37,6 +37,8 @@ Iron attributes are named `iron_<n>`, and Grow/Shrink attributes `growShrink_<n>
 | --- | --- |
 | `iron.cb_sel(pattern, label)` | `(mesh, attr)` pairs for the attributes picked in the channel box that match `pattern`. Every tool uses this to read the channel box. |
 | `iron.is_baked(geo, a)` | `True` if the Iron is a Baked Smooth. |
+| `iron.main_attr(geo, a)` | The attribute that stands for the whole Iron: the Envelope one, even if `a` is the Iterations one. |
+| `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. |
 | `iron.related(geo, a)` | Everything a Live Smooth Iron or Grow/Shrink drives: all the nodes, the poly nodes, the blendShapes, and any duplicates. |
 | `iron.blended(geo, a)` | The blendShapes, duplicates, bases, and history of a Subdue, Smear, Wrap, or Baked Smooth Iron. |
 | `iron.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |

@@ -11,7 +11,7 @@ Each wrapped mesh gets a hidden duplicate that's driven by a proximity wrap to a
 | --- | --- |
 | Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new wrap's map, smoothed according to Smooth Map. **Clear** empties it. |
 | Smooth Map | How many times the map gets smoothed when flooding vertices. |
-| Hide Data | Hides the duplicates from the outliner. |
+| Hide Data | Hides the duplicates from the outliner, and the blendShape from the channel box. |
 | Proximity Wrap Falloff | The falloff of new proximity wraps, in scene units. The default of 1000 reaches the whole mesh. |
 
 In Maya 2019 and older, Maya's older wrap deformer is used instead of a proximity wrap.

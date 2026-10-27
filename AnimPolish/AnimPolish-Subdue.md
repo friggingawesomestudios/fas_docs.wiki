@@ -17,7 +17,7 @@ Subdue reads the mesh as it is on each frame, with every deformer that's on it, 
 | Mode | **Subdue Motion** blurs the motion. **Denoise** only removes one or two frame pops. **Subdue Motion + Denoise** removes the pops first, then blurs. |
 | Subdue Motion | How many frames the motion gets blurred over. Higher is smoother, but loses more detail. |
 | Smooth Map | When running on selected vertices, all others get flooded to 0, and the map gets smoothed this many times. |
-| Hide Data | Hides the cache duplicate from the outliner. |
+| Hide Data | Hides the cache duplicate from the outliner, and the blendShape from the channel box. |
 
 ## Subdue Utilities
 
