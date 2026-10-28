@@ -13,14 +13,17 @@ The attribute is named `Grow/Shrink 1`, or `growShrink_<name>` with a Custom Nam
 | --- | --- |
 | Smooth Map | When running on selected vertices, all others get flooded to 0, and the map gets smoothed this many times. |
 | Custom Name | Names new Grow/Shrinks with this instead of a number. IE: `belly` makes `growShrink_belly`. **Rename** gives it to the Grow/Shrinks selected in the channel box. |
-| Hide Data | Keeps the Grow/Shrink's blendShape and nodes out of the channel box's inputs. |
+| Hide Data | Keeps the Grow/Shrink's deformer and nodes out of the channel box's inputs, and its target mesh out of the outliner. |
 
 ## How It Works
 
-A `polyMoveVertex` node pushes the vertices along their normals, and its output is a blendShape target on the mesh. The attribute drives the push. When vertices are selected on creation, only the painted area and a couple of rings around it are deformed, which keeps heavy meshes fast.
+On most meshes it's a `morph` deformer in Surface mode at the top of the stack. Its target is a hidden copy of the mesh's Orig shape, pushed along its normals by a `polyMoveVertex` that the attribute drives. The morph carries that push along with the deformed mesh, so it's light on playback, and deformers under it can still be changed, added, or reordered.
+
+On a mesh fed by an animated cache, like an Alembic, the Orig shape moves every frame, so it uses a `textureDeformer` set to push along the normals instead.
 
 ## Extra Tips
 
 - Press **Paint Deformer Weights** and pick the Grow/Shrink from the list to paint where it applies.
 - Delete a Grow/Shrink with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box.
 - Rename needs the Grow/Shrink's attribute selected in the channel box.
+- Very large values on thin parts, like fingers, can push slightly sideways where the mesh folds tightly.

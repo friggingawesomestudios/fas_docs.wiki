@@ -16,8 +16,9 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked
 | `iron.run_sel(hideData=True, smooth=3, its=1, autoComps=True, name='')` | Iron, in Live Smooth mode, on the selected meshes. Reads the Flood Vertices and Deformed Vertices fields from the UI, so it needs AnimPolish open. |
 | `iron.run(geo, dfrmverts='', floodverts='', hideData=True, smooth=3, its=1, autoComps=False, name='')` | A Live Smooth Iron on one mesh. Returns `True` if it was made. Not an undo chunk on its own. |
 | `ironBake.run_sel(hideData=True, smooth=3, its=1, autoComps=True, name='', dfrmverts='', floodverts='')` | Iron, in Baked Smooth mode, on the selected meshes over the playback range. Returns the cache duplicates. |
-| `growShrink.run_sel(hideData=True, smooth=3, autoComps=True, name='', floodverts='', dfrmverts='')` | Grow/Shrink on the selected meshes. |
-| `growShrink.run(geo, dfrmverts='', floodverts='', hideData=True, smooth=3, autoComps=False, name='')` | A Grow/Shrink on one mesh. Not an undo chunk on its own. |
+| `growShrink.run_sel(value=0.1, hideData=True, smooth=3, name='')` | Grow/Shrink on the selected meshes. If vertices, edges, or faces are selected, all other vertices get flooded to 0. |
+| `growShrink.run(geo, value=0.1, verts=None, hideData=True, smooth=3, name='')` | A Grow/Shrink on one mesh. `verts` is a list of vertex names to keep, the rest get flooded to 0. Returns `True` if it was made. Not an undo chunk on its own. |
+| `growShrink.orig_driven(shape)` | `True` if something animated feeds the bottom of the mesh's stack, like an Alembic cache. Those get a `textureDeformer` instead of a `morph`. |
 
 ## Editing
 
@@ -39,7 +40,7 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked
 | `iron.is_baked(geo, a)` | `True` if the Iron is a Baked Smooth. |
 | `iron.main_attr(geo, a)` | The attribute that stands for the whole Iron: the Envelope one, even if `a` is the Iterations one. |
 | `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. |
-| `iron.related(geo, a)` | Everything a Live Smooth Iron or Grow/Shrink drives: all the nodes, the poly nodes, the blendShapes, and any duplicates. |
+| `iron.related(geo, a)` | Everything a Live Smooth Iron or Grow/Shrink drives: all the nodes, the poly nodes, the deformers, and any duplicates (including a Grow/Shrink's morph target). |
 | `iron.blended(geo, a)` | The blendShapes, duplicates, bases, and history of a Subdue, Smear, Wrap, or Baked Smooth Iron. |
 | `iron.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
 | `iron.key_blend(bs, st, end, frames)` | Keys a blendShape's envelope to ease in over `frames` at the start and out at the end. |
