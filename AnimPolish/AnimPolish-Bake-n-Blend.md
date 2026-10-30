@@ -30,7 +30,7 @@ Turn on **Mute Deformers Instead Of Deleting** to mute everything instead, so th
 
 ## How It Works
 
-Each mesh gets a clean duplicate in a hidden `bake_n_blend_Grp` group. The duplicates are geometry cached all at once, the deformers are stripped off the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute. What got muted is remembered on the mesh, so the Mute Deformer/s shortcut button and the Deformer Overview leave it muted until Unmute Deformers brings it back.
+Each mesh gets a clean duplicate in a hidden `bake_n_blend_Grp` group. The rig is stepped through once for all of them, and each duplicate's motion is written to an Alembic (.abc) file, so Cached Playback keeps working with bakes in the scene. Then the deformers are stripped off the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute. What got muted is remembered on the mesh, so the Mute Deformer/s shortcut button and the Deformer Overview leave it muted until Unmute Deformers brings it back.
 
 ## Extra Tips
 
