@@ -45,7 +45,7 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked
 | `iron.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
 | `iron.key_blend(bs, st, end, frames)` | Keys a blendShape's envelope to ease in over `frames` at the start and out at the end. |
 | `iron.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved, with a warning. |
-| `iron.sweep_caches()` | Deletes Smear and Subdue cache files the scene no longer uses. Runs on save with Script Jobs on. |
+| `iron.sweep_caches()` | Deletes Smear, Subdue, and Bake-n-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
 | `iron.custom_name(text)` | Cleans a Custom Name down to letters and numbers. |
 | `iron.next_num(geo, prefix)` | The next free number for a new attribute. |
 

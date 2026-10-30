@@ -39,7 +39,7 @@ Denoise checks each value against the 5 frames around it, and swaps it for their
 
 ## Extra Tips
 
-- Delete a Subdue with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box. The cache files stay on disk, and get cleaned up when the scene is saved.
+- Delete a Subdue with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box. The cache files stay on disk. If no scene was saved with them yet, they get cleaned up when the scene is saved.
 - Re-Evaluate after the animation changes. The Subdue is a cache, so it doesn't follow on its own.
 - Red errors about faces on referenced meshes can be ignored.
 - Re-Evaluate Subdue, Update Keys, and Rename need the Subdue's attribute selected in the channel box.

@@ -89,7 +89,7 @@ The default (Auto) is `{sceneFolder}/animPolish`, an `animPolish` folder next to
 - `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}` stand in for the open scene's folder, its name without the extension, its file name, and the user name.
 - Environment variables work, like `%SHOT%` or `$SHOT`, and so does `~`.
 - The scene's name gets added as a folder unless the path already uses `{sceneName}` or `{sceneFile}`, so two versions of a scene in one folder never share caches.
-- The first scene to use a folder writes an `owner.json` in it. The cache sweep that runs on save only deletes files in a folder the saved scene owns, so a path that sends several scenes to one folder can't lose anyone's caches.
+- The cache sweep that runs on save only deletes files made since Maya was opened that no scene has been saved or exported with, and only in the saved scene's own folder. A file any scene was saved with is kept, so Save As versions and scenes that share a folder never lose their caches.
 - If the folder can't be made, the tool warns and stops, and nothing is baked.
 
 For example, `"sceneDataPath_string": "$SHOT_ROOT/caches/animPolish/{user}"`.

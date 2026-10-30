@@ -47,6 +47,6 @@ An Advanced Smear reads how far the mesh moves each frame from the cache, scores
 
 ## Extra Tips
 
-- Delete a Smear with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box. The cache files stay on disk, and get cleaned up when the scene is saved.
+- Delete a Smear with the **Delete Deformer/s** shortcut button, with its attribute selected in the channel box. The cache files stay on disk. If no scene was saved with them yet, they get cleaned up when the scene is saved.
 - Convert, Re-Evaluate, Rename, and the Update and Toggle buttons need the Smear's attribute selected in the channel box.
 - Smears go on last, so they drag everything under them. Use Move To Top Of Stack On Re-Evaluate if other tools were added after one.
