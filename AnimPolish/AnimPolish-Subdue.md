@@ -14,19 +14,24 @@ Subdue reads the mesh as it is on each frame, with every deformer that's on it, 
 
 | Setting | Description |
 | --- | --- |
+| Re-Evaluate Subdue | Rebuilds the Subdues selected in the channel box from the current animation, over their original frame range, with the current Mode and Subdue Motion settings. Painted weights, blend keys, and the name are kept. |
 | Mode | **Subdue Motion** blurs the motion. **Denoise** only removes one or two frame pops. **Subdue Motion + Denoise** removes the pops first, then blurs. |
 | Subdue Motion | How many frames the motion gets blurred over. Higher is smoother, but loses more detail. |
 | Smooth Map | When running on selected vertices, all others get flooded to 0, and the map gets smoothed this many times. |
 | Hide Data | Hides the cache duplicate from the outliner, and the blendShape from the channel box. |
 
-## Subdue Utilities
+## Frame Range, Blend, And Name
 
 | Control | Description |
 | --- | --- |
 | Frame Range | The frames that get subdued. Outside the range, the first and last frames are held, so use Blend Start/End to ease them out. |
 | Blend Start/End | Eases the Subdue in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Keys** gives it to the Subdues selected in the channel box. |
 | Custom Name | Names new Subdues with this instead of a number. IE: `tail` makes `subdue_tail`. **Rename** gives it to the Subdues selected in the channel box. |
-| Re-Evaluate Subdue | Rebuilds the Subdues selected in the channel box from the current animation, over their original frame range, with the current Mode and Subdue Motion settings. Painted weights, blend keys, and the name are kept. |
+
+## High Frequency Vertices
+
+| Control | Description |
+| --- | --- |
 | Select High Frequency Vertices | Selects the vertices of the selected meshes that jitter or pop over the Frame Range, scoring above the Threshold. Lower the Threshold to catch more. Smooth motion scores about 0.2. Needs at least 10 frames. |
 
 If you press Subdue right after Select High Frequency Vertices, Smooth Map is skipped, so only those vertices get smoothed, with no falloff.
