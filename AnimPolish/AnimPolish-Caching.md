@@ -49,14 +49,14 @@ Attach To Anim finds the original geo by the name it had when it was exported, s
 | Browse | Picks a folder. If it isn't named `polish`, a `polish` folder is added inside it. |
 | Export Subframes | Also saves each mesh a quarter frame before and after every frame, for motion blur in renders. |
 | Adjust Frame Range On Import | Matches the frame range to the cache when importing or swapping. |
-| Shader Management | What shaders imported geo gets. See below. |
+| Shader Mode | What shaders imported geo gets. See below. |
 | Sort Lists | How both lists are ordered, oldest first for the dates. **Date Created** goes by version number in Exported Caches, and by when the cache was imported in Scene Caches. **Date Modified** goes by when the version was last exported, and by when the cache was imported or last swapped. **Alphabetical** goes by the names shown. |
 | List Height | How tall both lists are. |
 | Use Nice Names | Shows both lists without suffixes and underscores, with a capital starting each word. IE: `hands_002_ApCache` shows as `Hands 002`. |
 
 The Directory, Geo/Grp, Cameras, and Custom Name fields are saved in the scene on a hidden `animPolish_cache_Data` node, so they come back when the scene is opened.
 
-## Shader Management
+## Shader Mode
 
 Shader assignments get saved with every export, including per face assignments, so any of these works later.
 
@@ -65,7 +65,7 @@ Shader assignments get saved with every export, including per face assignments, 
 | None | Leaves the default gray. |
 | Auto-Assign Random Colors | Random colors from [Assign Colors](AnimPolish-Assign-Colors), using its Lambert or Blinn setting. |
 | Reassign Textures (Lambert / Blinn) | A lambert or blinn for each material, with its color texture (UDIMs and image sequences are fine) or flat color. Rig driven colors keep their current color. Materials with layered or procedural textures are left gray with a warning. |
-| Recreate Shader Networks (Experimental) | Copies of the full original shaders, with any rig inputs saved at their current values. |
+| Recreate Network (Experimental) | Copies of the full original shaders, with any rig inputs saved at their current values. |
 
 ## Cameras
 

@@ -64,4 +64,4 @@ Select one or more of those controls and press **Transfer Attrs To Transforms**.
 
 ## More Anim Tools
 
-Links to the other fRigging Awesome tools for animators: [Sticky Mod](Sticky-Mod), for soft mods that follow along with the skin, and [AnimPolish](AnimPolish), a collection of mesh deformation tools for polishing finished animation.
+Links to the other fRigging Awesome tools for animators: [Sticky Mod](Sticky-Mod), for soft mods that follow along with the skin, and [AnimPolish](AnimPolish-2), a collection of mesh deformation tools for polishing finished animation.

@@ -1,6 +1,6 @@
 ### [All Tools](Home)
 
-### [AnimPolish 2](AnimPolish)
+### [AnimPolish 2](AnimPolish-2)
 
 - [Installation](AnimPolish-Installation)
 - [Basic Use](AnimPolish-Basic-Use)
