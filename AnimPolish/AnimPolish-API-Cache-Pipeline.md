@@ -3,7 +3,7 @@
 import animPolish2.caching as caching
 ```
 
-`directory` is the Cache Pipeline Directory, IE: `'D:/shots/sh010/apCaches'`, and `asset` is an asset's name in it. `path` is a version folder, IE: `'D:/shots/sh010/apCaches/hero/hero_001'`. `geos` and `cams` are strings holding a list of node names, IE: `"['|char_GRP|body_GEO', '|char_GRP|shirt_GEO']"`. Shader modes are in `caching.SHADER_MODES`.
+`directory` is the Cache Pipeline Directory, IE: `'D:/shots/sh010/ApCaches'`, and `asset` is an asset's name in it. `path` is a version folder, IE: `'D:/shots/sh010/ApCaches/hero/hero_001'`. `geos` and `cams` are strings holding a list of node names, IE: `"['|char_GRP|body_GEO', '|char_GRP|shirt_GEO']"`. Shader modes are in `caching.SHADER_MODES`.
 
 | Function | Description |
 | --- | --- |
@@ -32,7 +32,7 @@ import animPolish2.caching as caching
 ```python
 import animPolish2.caching as caching
 
-directory = 'D:/shots/sh010/apCaches'
+directory = 'D:/shots/sh010/ApCaches'
 roots, problem = caching.asset_roots(directory, 'hero')
 if not problem:
 	caching.exp_geos(caching.asset_folder(directory, 'hero') + '/' + caching.version_name('hero', 4), str(roots), asset='hero')

@@ -17,8 +17,8 @@ These sit at the top of Cache Pipeline.
 | Control | Description |
 | --- | --- |
 | Directory | The folder that gets filled with polish caches. Each asset gets its own folder in it. Paths with spaces don't work. |
-| Default | Sets it to an `apCaches` folder at the top of the Scene Data path from [Settings](AnimPolish-Settings-and-Menus), so the anim and polish scenes share it. By default that's an `animPolish` folder next to the scene. |
-| Browse | Picks a folder. If it isn't named `apCaches` and doesn't already hold caches, an `apCaches` folder inside it gets used. |
+| Default | Sets it to an `ApCaches` folder at the top of the Scene Data path from [Settings](AnimPolish-Settings-and-Menus), so the anim and polish scenes share it. By default that's an `animPolish` folder next to the scene. |
+| Browse | Picks a folder. If it isn't named `ApCaches` and doesn't already hold caches, an `ApCaches` folder inside it gets used. |
 | Asset | The asset to work on. Export Cache, Exported Caches, and Scene Caches all use the one picked here. **(Unsorted)** holds versions from before assets, which can be imported and swapped but not exported to. If the scene's asset isn't in the Directory, it shows as **(Missing)**, so nothing gets exported to another asset by accident. |
 | Add | Adds a new asset to the Directory and picks it. Names can only have letters, numbers, and underscores, and can't start with a number. |
 | Geo/Grp | The geometry, or parent groups, the picked asset caches. **Load** sets it from the selection, and asks first if that changes what it cached before. |
