@@ -31,7 +31,7 @@ After the first Load, Export Cache finds the asset's geo on its own:
 
 Each asset is a folder with an `asset.json` saying what it caches, and its numbered versions next to it. Exported meshes carry the asset's name too.
 
-The sub-sections below start closed. **Exclude From One-At-A-Time UI Focus**, at the bottom, lets them stay open together even with One-At-A-Time UI Focus on in [Settings](AnimPolish-Settings-and-Menus). It's on to start with, and grayed out while that setting is off.
+The sub-sections below start closed.
 
 ## Export & Import
 
@@ -61,6 +61,16 @@ Imported geo is parented under a group named for the version, IE: `hero_001_ApCa
 
 Attach To Anim finds the original geo by the path it had when it was exported, even under another namespace, so run it in the scene the caches came from, with the rigs loaded.
 
+## Cameras
+
+| Control | Description |
+| --- | --- |
+| Cameras | The cameras, or their parent groups, that get cached. **Load** puts the selection in the field, or type their names. |
+| Export Cameras | Exports the loaded cameras to the Directory, after a confirmation if they're already there. |
+| Import Cameras | Imports the cached cameras. |
+
+Cameras belong to the shot, so they don't need an asset. They're saved as `cameras.ma`, or as `cameras.mb` when the scene is a .mb with data from plugins that aren't loaded, since Maya won't switch file types then.
+
 ## Cache Settings
 
 | Control | Description |
@@ -70,6 +80,7 @@ Attach To Anim finds the original geo by the path it had when it was exported, e
 | Sort Lists | How both lists are ordered, oldest first for the dates. **Date Created** goes by version number in Exported Caches, and by when the cache was imported in Scene Caches. **Date Modified** goes by when the version was last exported, and by when the cache was imported or last swapped. **Alphabetical** goes by the names shown. |
 | List Height | How tall both lists are. |
 | Use Nice Names | Shows both lists without suffixes and underscores, with a capital starting each word. IE: `hero_hands_002_ApCache` shows as `Hero Hands 002`. |
+| Exclude From One-At-A-Time UI Focus | Lets Cache Pipeline's sub-sections stay open together, even with One-At-A-Time UI Focus on in [Settings](AnimPolish-Settings-and-Menus). It's on to start with, and grayed out while that setting is off. |
 
 The Directory, the picked asset, Cameras, and Custom Cache Name are saved in the scene on an `animPolish_cache_Data` node, so they come back when the scene is opened.
 
@@ -85,16 +96,6 @@ Shader assignments get saved with every export, including per face assignments, 
 | Auto-Assign Random Colors | Random colors from [Assign Colors](AnimPolish-Assign-Colors), using its Lambert or Blinn setting. |
 | Reassign Textures (Lambert / Blinn) | A lambert or blinn for each material, with its color texture (UDIMs and image sequences are fine) or flat color. Rig driven colors keep their current color. Materials with layered or procedural textures are left gray with a warning. |
 | Recreate Network (Experimental) | Copies of the full original shaders, with any rig inputs saved at their current values. |
-
-## Cameras
-
-| Control | Description |
-| --- | --- |
-| Cameras | The cameras, or their parent groups, that get cached. **Load** puts the selection in the field, or type their names. |
-| Export Cameras | Exports the loaded cameras to the Directory, after a confirmation if they're already there. |
-| Import Cameras | Imports the cached cameras. |
-
-Cameras belong to the shot, so they don't need an asset. They're saved as `cameras.ma`, or as `cameras.mb` when the scene is a .mb with data from plugins that aren't loaded, since Maya won't switch file types then.
 
 ## Extra Tips
 
