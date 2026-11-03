@@ -31,7 +31,7 @@ Clicking a deformer selects its mesh and picks its attribute in the channel box,
 
 Deleting, muting, painting, and showing or hiding data are done with the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window. Clicking a row selects it in the scene and channel box, so the buttons act on it. Deformers muted by Bake-n-Blend are left alone by Mute Deformer/s, so they stay muted until Bake-n-Blend unmutes them.
 
-## Deformer List Options
+## List Settings
 
 | Option | Default | Description |
 | --- | --- | --- |
