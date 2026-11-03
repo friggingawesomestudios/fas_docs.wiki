@@ -26,8 +26,8 @@ Sculpt's Mirror and Blend Sculpt's Mirror Current Sculpt use the rig's rest pose
 ## Playback Got Slow
 
 - Live Smooth Iron playback is tied to its Iterations attribute, and each Pass above 1 adds another smoothing node. Lower Iterations, or switch them to Baked Smooth and press Re-Evaluate.
-- Wraps, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Caching](AnimPolish-Caching).
-- Export Without Normals while working. Export With Normals plays back slower.
+- Wraps, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Pipeline](AnimPolish-Cache-Pipeline).
+- Leave Import Normals off while working in a cached scene. It puts hard edges back on, which plays back a little slower.
 
 ## The Viewport Stopped Updating
 
@@ -37,9 +37,12 @@ A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the vie
 
 Save the scene first. The caches go in the scene's folder in the Scene Data Path, set in Settings.
 
-## Caching Won't Export or Import
+## Cache Pipeline Won't Export or Import
 
 - The Directory can't have spaces in it.
+- Export Cache needs an asset picked in Setup, with its Geo/Grp set by Load. The status line under Geo/Grp says what it would write, or what's missing.
+- If the rig is in the scene twice, select the right copy and press Load again.
+- Swap Version only swaps between versions of the same asset.
 - Swap Version stops if a mesh has a different vertex count in the new version.
 - Attach To Anim needs the original geo in the scene, under the name it was exported with. Run it in the anim scene.
 - Red errors about faces on referenced meshes during Subdue can be ignored.

@@ -20,7 +20,7 @@
   - [Deformer Overview](AnimPolish-Deformer-Overview)
   - [Assign Colors](AnimPolish-Assign-Colors)
   - [Bake-n-Blend](AnimPolish-Bake-n-Blend)
-  - [Caching](AnimPolish-Caching)
+  - [Cache Pipeline](AnimPolish-Cache-Pipeline)
   - [Weights](AnimPolish-Weights)
   - [Utilities Menu](AnimPolish-Utilities-Menu)
 - **[API](AnimPolish-API)**
@@ -32,7 +32,7 @@
   - [Iron and Grow/Shrink](AnimPolish-API-Iron)
   - [Deformer Overview](AnimPolish-API-Deformer-Overview)
   - [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
-  - [Caching](AnimPolish-API-Caching)
+  - [Cache Pipeline](AnimPolish-API-Cache-Pipeline)
   - [Weights](AnimPolish-API-Weights)
   - [Utilities and Settings](AnimPolish-API-Utilities)
 

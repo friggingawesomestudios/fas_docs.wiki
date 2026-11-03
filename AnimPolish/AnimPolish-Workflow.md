@@ -9,7 +9,7 @@ AnimPolish is for finished animation. Each tool is a deformer added on top of th
 
 **In the anim scene.** Add the tools straight onto the rigged meshes. Nothing to set up, and the animation stays editable.
 
-**In a polish scene.** Use [Caching](AnimPolish-Caching) to export the meshes to Alembic, open a new scene, and import the caches. The scene is light, so sculpting and playback are fast, and the rigs aren't at risk. When the polish is done, export a new version and **Attach To Anim** blends it back onto the rigs in the anim scene. This is the better way on heavy shots, or when the animation is locked.
+**In a polish scene.** Use [Cache Pipeline](AnimPolish-Cache-Pipeline) to export the meshes to Alembic, open a new scene, and import the caches. The scene is light, so sculpting and playback are fast, and the rigs aren't at risk. When the polish is done, export a new version and **Attach To Anim** blends it back onto the rigs in the anim scene. This is the better way on heavy shots, or when the animation is locked.
 
 ## A Typical Pass
 
@@ -35,6 +35,6 @@ Most tools have a weight map. Press **Paint Deformer Weights** and pick the tool
 
 - Subdue, Smear, Baked Smooth Irons, and Bake-n-Blend write geometry caches to the scene's folder in the Scene Data Path, under `<scene>/<tool>`. By default that's an `animPolish` folder next to the scene file, so the scene needs to be saved first. Nothing uses the Maya project. With Script Jobs on in Settings, caches made since Maya was opened that the scene no longer uses are cleaned up when the scene is saved. A cache any scene was saved with is kept, so Save As versions keep working. Maya's Alembic node can't read folders with accents or other special letters, so AnimPolish uses Windows' short name for those folders when the drive has one, and otherwise asks you to pick a Scene Data path with plain letters.
 - Cache Handle Frames in Settings adds frames before and after the range to every cache, for shot handles.
-- Caching writes each version to a numbered folder in the polish directory, IE: `polish/001_polish`.
+- Cache Pipeline writes each version to a numbered folder in the polish directory, IE: `polish/001_polish`.
 
 Keep these folders with the scene when it moves between machines.
