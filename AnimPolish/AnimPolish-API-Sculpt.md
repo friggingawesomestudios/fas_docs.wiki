@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.sculptPose as sculptPose
+import animPolish2.sculptPose as sculptPose
 ```
 
 Sculpt meshes end in `_Scu` and have an `origGeo` attribute with the mesh they came from. Sculpt attributes are described in [API](AnimPolish-API#attribute-names).
@@ -34,7 +34,7 @@ Every `_sel` function below is a single undo. `curve` is one of `'Linear'`, `'Sp
 
 ```python
 import maya.cmds as cmds
-import animPolish.sculptPose as sculptPose
+import animPolish2.sculptPose as sculptPose
 
 scu = sculptPose.start_sculpts(['body_GEO'])[0]
 # ... sculpt body_GEO_1_Scu ...

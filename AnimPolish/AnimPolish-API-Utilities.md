@@ -4,7 +4,7 @@ The modules behind the Utilities menu, Assign Colors, and Settings.
 ## Assign Colors
 
 ```python
-import animPolish.assignColors as assignColors
+import animPolish2.assignColors as assignColors
 ```
 
 Color names are the first item of each entry in `assignColors.COLORS`: `red`, `orange`, `yellow`, `yellowGreen`, `green`, `teal`, `lightBlue`, `blue`, `purple`, `lightPink`, `hotPink`, `gray`, `black`, and `white`. `mode` is `'lambert'` or `'blinn'`.
@@ -21,7 +21,7 @@ Color names are the first item of each entry in `assignColors.COLORS`: `red`, `o
 ## Show/Hide Data
 
 ```python
-import animPolish.hideData as hideData
+import animPolish2.hideData as hideData
 ```
 
 | Function | Description |
@@ -33,8 +33,8 @@ import animPolish.hideData as hideData
 ## Rivet + Bake
 
 ```python
-import animPolish.quickBake as quickBake
-import animPolish.rivetStuff as rivetStuff
+import animPolish2.quickBake as quickBake
+import animPolish2.rivetStuff as rivetStuff
 ```
 
 | Function | Description |
@@ -50,9 +50,9 @@ import animPolish.rivetStuff as rivetStuff
 ## Cameras, Smooth Preview, and Attributes
 
 ```python
-import animPolish.cycleCam as cycleCam
-import animPolish.smoothPreview as smoothPreview
-import animPolish.copyPasteAttrs as copyPasteAttrs
+import animPolish2.cycleCam as cycleCam
+import animPolish2.smoothPreview as smoothPreview
+import animPolish2.copyPasteAttrs as copyPasteAttrs
 ```
 
 | Function | Description |
@@ -65,7 +65,7 @@ import animPolish.copyPasteAttrs as copyPasteAttrs
 ## Settings
 
 ```python
-import animPolish.settings as settings
+import animPolish2.settings as settings
 ```
 
 | Function | Description |
@@ -78,6 +78,6 @@ import animPolish.settings as settings
 ## Updates
 
 ```python
-import animPolish.updates as updates
+import animPolish2.updates as updates
 updates.check(manual=True)   # Check For Updates, with a window either way
 ```

@@ -4,21 +4,21 @@ Every button in the UI calls a Python function, so AnimPolish can be run from sc
 Each tool is its own module:
 
 ```python
-import animPolish.sculptPose as sculptPose
-import animPolish.rivetStuff as rivetStuff      # Sticky Mod
-import animPolish.wrap as wrap
-import animPolish.subdue as subdue
-import animPolish.smear as smear
-import animPolish.growShrink as growShrink
-import animPolish.iron as iron
-import animPolish.ironBake as ironBake
-import animPolish.sceneOverview as sceneOverview
-import animPolish.assignColors as assignColors
-import animPolish.bakeNBlend as bakeNBlend
-import animPolish.caching as caching
-import animPolish.paintTools as paintTools
-import animPolish.hideData as hideData
-import animPolish.quickBake as quickBake
+import animPolish2.sculptPose as sculptPose
+import animPolish2.rivetStuff as rivetStuff      # Sticky Mod
+import animPolish2.wrap as wrap
+import animPolish2.subdue as subdue
+import animPolish2.smear as smear
+import animPolish2.growShrink as growShrink
+import animPolish2.iron as iron
+import animPolish2.ironBake as ironBake
+import animPolish2.sceneOverview as sceneOverview
+import animPolish2.assignColors as assignColors
+import animPolish2.bakeNBlend as bakeNBlend
+import animPolish2.caching as caching
+import animPolish2.paintTools as paintTools
+import animPolish2.hideData as hideData
+import animPolish2.quickBake as quickBake
 ```
 
 ## Pages
@@ -62,10 +62,10 @@ A Custom Name takes the place of the number, IE: `iron_tail_envelope`.
 
 ## UI Functions
 
-The functions in `animPolish.ui` read the current options in the UI, so they only work while AnimPolish is open. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
+The functions in `animPolish2.ui` read the current options in the UI, so they only work while AnimPolish is open. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
 
 ```python
-import animPolish.ui as ui
+import animPolish2.ui as ui
 ui.ui()                 # Opens or rebuilds the window
 ```
 
@@ -89,15 +89,15 @@ ui.ui()                 # Opens or rebuilds the window
 A hotkey that applies the sculpt mesh with the current UI options:
 
 ```python
-import animPolish.ui as ui
+import animPolish2.ui as ui
 ui.scu_apply()
 ```
 
 ## Finding Polish
 
 ```python
-import animPolish.bakeNBlend as bakeNBlend
-import animPolish.sceneOverview as sceneOverview
+import animPolish2.bakeNBlend as bakeNBlend
+import animPolish2.sceneOverview as sceneOverview
 
 bakeNBlend.polished_meshes()       # Every mesh with AnimPolish tools or Sticky Mods on it
 bakeNBlend.polished(geo)           # True if the mesh has an AnimPolish attribute

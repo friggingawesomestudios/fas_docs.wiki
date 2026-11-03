@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.subdue as subdue
+import animPolish2.subdue as subdue
 ```
 
 Subdue attributes are named `subdue<n>`, or `subdue_<name>` with a Custom Name. The functions that read the channel box take the attribute picked there.
@@ -19,7 +19,7 @@ Mode in the UI maps to the arguments like this: Subdue Motion is `rate` with `de
 
 ```python
 import maya.cmds as cmds
-import animPolish.subdue as subdue
+import animPolish2.subdue as subdue
 
 cmds.select('cape_GEO')
 subdue.run(rate=6, blend=4, name='cape')

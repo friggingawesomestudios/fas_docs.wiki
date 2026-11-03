@@ -2,13 +2,13 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 
 ## Shared Install
 
-1. Copy the `animPolish` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `animPolish/studio_overrides.json` to force any settings, like a Scene Data Path for your pipeline (below).
+1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
+2. Edit `animPolish2/studio_overrides.json` to force any settings, like a Scene Data Path for your pipeline (below).
 3. Give users the launch code, or a shelf button with it:
 
 ```python
-import animPolish.ui
-animPolish.ui.ui()
+import animPolish2.ui
+animPolish2.ui.ui()
 ```
 
 The installer can also install into a shared folder. Press **Browse** in it, and pick the folder.
@@ -19,7 +19,7 @@ One copy covers every Maya version a user has, so there's no need for a copy per
 
 ### Updating a Shared Install
 
-Replace the files in the `animPolish` folder with the new ones, and keep your `studio_overrides.json`. Users get the new version the next time they start Maya. Reopening the window isn't enough, since Maya keeps the old code loaded until it restarts.
+Replace the files in the `animPolish2` folder with the new ones, and keep your `studio_overrides.json`. Users get the new version the next time they start Maya. Reopening the window isn't enough, since Maya keeps the old code loaded until it restarts.
 
 ## What It Saves and Where
 
@@ -29,7 +29,7 @@ Replace the files in the `animPolish` folder with the new ones, and keep your `s
 | Where the User Data Folder is, and update check dates | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_`. |
 | Geometry caches | The [Scene Data Path](#scene-data-path). |
 | Saved paint maps | Only where the user saves them. |
-| Studio settings | `studio_overrides.json` in the `animPolish` folder. |
+| Studio settings | `studio_overrides.json` in the `animPolish2` folder. |
 | Deformers and setups | In the scene, as stock Maya nodes with a few extra attributes. |
 
 Nothing else is written anywhere.
@@ -48,7 +48,7 @@ If it can't connect, it stays quiet. Turn it off for everyone with `checkForUpda
 
 ## Studio Overrides
 
-`studio_overrides.json` sits in the `animPolish` folder, next to `ui.py`. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:
+`studio_overrides.json` sits in the `animPolish2` folder, next to `ui.py`. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:
 
 - `_bool` settings take `true` or `false`.
 - `_string` settings take the exact text from their menu in the Settings window, in quotes, like `"Left"`.

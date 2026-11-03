@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.bakeNBlend as bakeNBlend
+import animPolish2.bakeNBlend as bakeNBlend
 ```
 
 | Function | Description |
@@ -18,7 +18,7 @@ import animPolish.bakeNBlend as bakeNBlend
 
 ```python
 import maya.cmds as cmds
-import animPolish.bakeNBlend as bakeNBlend
+import animPolish2.bakeNBlend as bakeNBlend
 
 st = cmds.playbackOptions(q=True, min=True)
 end = cmds.playbackOptions(q=True, max=True)

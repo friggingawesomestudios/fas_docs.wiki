@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.smear as smear
+import animPolish2.smear as smear
 ```
 
 Simple Smears are `smear_<n>` with a `smear_<n>_delay`. Advanced Smears are `adv_smear_<n>_ease<e>`, where `<e>` is the Ease In/Out with `p` for the decimal point, IE: `adv_smear_1_ease1p5`, plus `adv_smear_<n>_delay` and `adv_smear_<n>_autoEase`. A Custom Name takes the place of `<n>`. The functions that read the channel box take the attribute picked there.
@@ -39,7 +39,7 @@ Simple Smears are `smear_<n>` with a `smear_<n>_delay`. Advanced Smears are `adv
 
 ```python
 import maya.cmds as cmds
-import animPolish.smear as smear
+import animPolish2.smear as smear
 
 cmds.select('tail_GEO')
 smear.run(delay=2, advanced=True, ease=1.5, stretch=3, blend=2)

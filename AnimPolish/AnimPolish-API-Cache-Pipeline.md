@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.caching as caching
+import animPolish2.caching as caching
 ```
 
 `directory` is the Cache Pipeline Directory, IE: `'D:/shots/sh010/apCaches'`, and `asset` is an asset's name in it. `path` is a version folder, IE: `'D:/shots/sh010/apCaches/hero/hero_001'`. `geos` and `cams` are strings holding a list of node names, IE: `"['|char_GRP|body_GEO', '|char_GRP|shirt_GEO']"`. Shader modes are in `caching.SHADER_MODES`.
@@ -30,7 +30,7 @@ import animPolish.caching as caching
 | `read_info(path)` | The info saved with a version: date, scene, range, frame rate, normals, meshes, and Maya version. |
 
 ```python
-import animPolish.caching as caching
+import animPolish2.caching as caching
 
 directory = 'D:/shots/sh010/apCaches'
 roots, problem = caching.asset_roots(directory, 'hero')

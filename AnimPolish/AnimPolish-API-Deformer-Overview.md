@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.sceneOverview as sceneOverview
+import animPolish2.sceneOverview as sceneOverview
 ```
 
 The Deformer Overview works on items. Each item is a dict for one deformer on one mesh:
@@ -44,7 +44,7 @@ Each of these is a single undo.
 | `data_pairs(items)` | The `(mesh, attr)` pairs for `hideData.run`. |
 
 ```python
-import animPolish.sceneOverview as sceneOverview
+import animPolish2.sceneOverview as sceneOverview
 
 # Mute every Smear in the scene
 items = [i for geo, items in sceneOverview.scene_items() for i in items if i['kind'] in ('Smear', 'Advanced Smear')]

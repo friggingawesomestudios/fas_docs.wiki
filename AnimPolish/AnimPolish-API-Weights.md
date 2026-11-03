@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.paintTools as paintTools
+import animPolish2.paintTools as paintTools
 ```
 
 The weight functions take an object and a map. A map is a dict from `maps(obj)` with the deformer (`node`), the weights attribute (`attr`), the blendShape target index (`tgt`, or `None`), and a `label` for messages. `obj` is the mesh the map is on.
@@ -15,7 +15,7 @@ The weight functions take an object and a map. A map is a dict from `maps(obj)` 
 | `painting()` | `True` if a paint tool is active. |
 | `drivers(obj)` | `{deformer: (nice name, channel box position)}` for the attributes that drive each deformer. |
 
-In the UI, `animPolish.ui.paint_cbMap()` works out `(obj, map)` from the channel box the way the Weights menu does, and `animPolish.ui.paint_target()` prefers the map being painted.
+In the UI, `animPolish2.ui.paint_cbMap()` works out `(obj, map)` from the channel box the way the Weights menu does, and `animPolish2.ui.paint_target()` prefers the map being painted.
 
 ## Editing Maps
 
@@ -38,7 +38,7 @@ Each of these returns `True` if it worked, and is a single undo. `mode` is one o
 | `invert_selection(obj)` | Inverts the vertex, edge, or face selection. |
 
 ```python
-import animPolish.paintTools as paintTools
+import animPolish2.paintTools as paintTools
 
 obj = 'body_GEO'
 for m in paintTools.maps(obj):

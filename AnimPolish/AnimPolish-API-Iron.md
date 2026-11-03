@@ -1,8 +1,8 @@
 
 ```python
-import animPolish.iron as iron
-import animPolish.ironBake as ironBake
-import animPolish.growShrink as growShrink
+import animPolish2.iron as iron
+import animPolish2.ironBake as ironBake
+import animPolish2.growShrink as growShrink
 ```
 
 Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked Smooth only has the first), and Grow/Shrink attributes `growShrink_<n>`. Functions that take an Iron attribute accept either one, and older `iron_<n>` attributes too. A Custom Name takes the place of `<n>`. Grow/Shrink is built like Iron, so the two share most of their functions, and the `pattern` and `label` arguments pick which kind a function works on. The defaults cover both.
@@ -51,7 +51,7 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked
 
 ```python
 import maya.cmds as cmds
-import animPolish.ironBake as ironBake
+import animPolish2.ironBake as ironBake
 
 cmds.select('face_GEO')
 ironBake.run_sel(its=3, name='cheeks', floodverts="['face_GEO.vtx[100:140]']")

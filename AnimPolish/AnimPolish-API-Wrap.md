@@ -1,6 +1,6 @@
 
 ```python
-import animPolish.wrap as wrap
+import animPolish2.wrap as wrap
 ```
 
 Wrap attributes are named `fr<frame>_<n>_wrap`. The `_sel` functions take `verts` as a string holding a list of vertex names, the way the Flood Verts field stores them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`. The lower-level functions take a real list.
@@ -18,7 +18,7 @@ Wrap attributes are named `fr<frame>_<n>_wrap`. The `_sel` functions take `verts
 
 ```python
 import maya.cmds as cmds
-import animPolish.wrap as wrap
+import animPolish2.wrap as wrap
 
 cmds.select(['shirt_GEO', 'body_GEO'])
 wrap.wrapToMesh_sel(falloff=50)
