@@ -22,6 +22,7 @@ import animPolish.caching as caching
 | `swap(grp, path, fit_range=True, shaders='None', color_mode='blinn', normals=False, asset=None)` | Swap Version. Moves the `_ApCache` to the version at `path`, and returns the renamed group. |
 | `attach(fallback=None)` | Attach To Anim, for the selected `_ApCache` nodes, or the groups in `fallback` (every cache in the scene if it's `None`) when nothing is selected. |
 | `delete()` | Delete From Scene, for the selected `_ApCache` nodes. |
+| `clear_leftovers()` | Removes what an undone Import Cache or Swap Version left behind. Alembic imports can't be undone, so undo leaves the raw import, hidden. Import Cache, Swap Version, and Delete Cache Data run this first. |
 | `delete_version(path)` | Delete Cache Data. Permanently deletes a version folder and everything in it. Refuses a version this scene is reading, or one with files open elsewhere. Returns `True` when it's gone. |
 | `scene_caches()` | The `_ApCache` nodes in the scene, in any namespace. |
 | `grp_abc(grp)` | The AlembicNode a cache group plays. |
