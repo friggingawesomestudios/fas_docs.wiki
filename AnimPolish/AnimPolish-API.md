@@ -82,7 +82,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_delete()`, `ov_sortCB()`, `ov_mute()`, `ov_muteAll()`, `ov_jump()`, `ov_selectNodes()`, `ov_showData(hide=False)`, `ov_listInputs()`, `ov_defaults()` |
 | Assign Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
 | Bake-n-Blend | `bnb_addAll()`, `bnb_addSel()`, `bnb_remove()`, `bnb_remove(everything=True)`, `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
-| Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()` |
+| Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()` |
 | Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0, selected=True)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_floodSmooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()`, `paint_transferP2P()`, `paint_selectDeformer()` |
 | General menu | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()` |
 
