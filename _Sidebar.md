@@ -18,7 +18,7 @@
   - [Iron](AnimPolish-Iron)
 - **[Workflows](AnimPolish-Workflows)**
   - [Deformer Overview](AnimPolish-Deformer-Overview)
-  - [Assign Colors](AnimPolish-Assign-Colors)
+  - [Shader Colors](AnimPolish-Shader-Colors)
   - [Bake-n-Blend](AnimPolish-Bake-n-Blend)
   - [Cache Pipeline](AnimPolish-Cache-Pipeline)
   - [Weights](AnimPolish-Weights)

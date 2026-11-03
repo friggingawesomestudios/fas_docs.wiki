@@ -19,7 +19,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 **[Workflows tab](AnimPolish-Workflows)**
 
 - [Deformer Overview](AnimPolish-Deformer-Overview): Every deformer on every mesh, grouped by mesh in deformer stack order, with mute, reorder, and delete.
-- [Assign Colors](AnimPolish-Assign-Colors): Bright materials for spotting interpenetrations.
+- [Shader Colors](AnimPolish-Shader-Colors): Bright materials for spotting interpenetrations.
 - [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bakes heavy meshes to caches so the scene plays back fast.
 - [Cache Pipeline](AnimPolish-Cache-Pipeline): Exports Alembic caches into their own lightweight polish scenes, and blends the result back onto the rigs.
 

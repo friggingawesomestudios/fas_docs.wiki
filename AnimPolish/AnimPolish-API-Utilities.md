@@ -1,7 +1,7 @@
 
-The modules behind the Utilities menu, Assign Colors, and Settings.
+The modules behind the Utilities menu, Shader Colors, and Settings.
 
-## Assign Colors
+## Shader Colors
 
 ```python
 import animPolish2.assignColors as assignColors

@@ -11,7 +11,7 @@ Every `_sel` function below is a single undo. `curve` is one of `'Linear'`, `'Sp
 
 | Function | Description |
 | --- | --- |
-| `sculpt_sel(vis=True, shade=True)` | Starts a sculpt on each selected mesh, like the Sculpt button. `vis` hides the originals. `shade` is a color name from Assign Colors, IE: `'teal'`, or `False` to keep the mesh's shader. Asks to move buried sculpts to the top of the stack first. |
+| `sculpt_sel(vis=True, shade=True)` | Starts a sculpt on each selected mesh, like the Sculpt button. `vis` hides the originals. `shade` is a color name from Shader Colors, IE: `'teal'`, or `False` to keep the mesh's shader. Asks to move buried sculpts to the top of the stack first. |
 | `sculptFromZero_sel(vis=True, shade=True, lv=1, mode=1)` | Sculpt From Zero. `mode` is 1 for All Sculpts, 2 for Standard, 3 for P2P, or 4 for Current P2P Lv, which uses `lv`. |
 | `start_sculpts(geos, vis=True, shade=True, edit=None, without=None)` | Starts sculpts on a list of meshes, selects the sculpt meshes, and returns them, as one undo. |
 | `sculpt(geo, vis=True, shade=True, edit=None, without=None)` | Makes the sculpt mesh for one mesh and returns it. `without` is a list of deformers to leave out, and `edit` is a sculpt attribute to edit. Not an undo chunk on its own. |
