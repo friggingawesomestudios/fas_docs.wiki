@@ -29,6 +29,7 @@ These sit at the top of Cache Pipeline.
 | --- | --- |
 | Asset | The same assets as the main Asset menu. Picking one here picks it there too. |
 | Add | Adds a new asset to the Path folder and picks it. Names can only have letters, numbers, and underscores, and can't start with a number. Windows device names like CON or NUL aren't allowed. |
+| Rename | Renames the picked asset. Its versions named after it get the new name too, like `hero_001` becoming `villain_001`, and so do this scene's caches of them. Other scenes using those versions lose them. Geo tagged with the old name still counts as this asset, so older anim scenes keep exporting and attaching. It can't be undone, so if this scene reads it, the undo queue gets cleared. |
 | Geo/Group | The geometry, or parent groups, the picked asset caches. **Load** sets it from the selection, and asks first if that changes what it cached before. If the asset already has exported versions, it warns that different geo may not line up with them, since Swap, Attach, and overwriting only work when the meshes match. For different geo, add a new asset instead. |
 | Select | Selects the asset's geo in this scene, even under another namespace, and says which parts aren't in the scene. |
 
