@@ -28,7 +28,7 @@ Replace the files in the `stickyMod` folder with the new ones, and keep your `se
 | Settings, remembered UI state, and paint options | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `stickyMod_`. These are kept separately for each Maya version. |
 | Copied paint weights | `<user>_stickyMod_paint_clipboard.json` in the user's temp folder, with their user name on it, so users sharing a machine never share it. |
 | Exported weights and settings | Only where the user saves them. |
-| Studio settings | `settings_overrides.json` in the `stickyMod` folder. |
+| Locked settings | `settings_overrides.json` in the `stickyMod` folder. |
 | Sticky Mods | In the scene, as stock Maya nodes with a few extra attributes. |
 
 Nothing else is written anywhere.
@@ -53,7 +53,7 @@ If it can't connect, it stays quiet. Turn it off for everyone with `checkForUpda
 - `_string` settings take the exact text from their menu in the Settings window, in quotes, like `"Left"`.
 - `_int` and `_float` settings take a number in the range shown below.
 
-Forced settings are greyed out in the Settings window, their tooltips say they're set by the studio, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
+Forced settings are greyed out in the Settings window, their tooltips say they're locked in `settings_overrides.json`, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
 
 This turns off update checks and the AnimPolish ad, and docks to the left at a larger size:
 

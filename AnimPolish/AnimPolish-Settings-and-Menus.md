@@ -109,13 +109,13 @@ Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go and how the p
 
 ### User Data
 
-**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs. Type or **Browse** to a new folder, and your files get copied there when you press Apply or Okay. Clear it to go back to the default. **Open** opens it. Studios can lock it with `user_data_folder` in `settings_overrides.json`.
+**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs. Type or **Browse** to a new folder, and your files get copied there when you press Apply or Okay. Clear it to go back to the default. **Open** opens it. It can be locked with `user_data_folder` in `settings_overrides.json`.
 
 **Scene Data Path** is where each scene's caches go, for Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. **Browse** picks a folder, and **Auto** puts it back to `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables like `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline wants them. The line under it shows where the open scene's caches go. **Refresh** updates it after you save or open a scene with this window up. Nothing here uses the Maya project.
 
 ### Settings Overrides (Advanced)
 
-For studios and schools: locks settings for everyone using this install, with `settings_overrides.json` in the `animPolish2` folder. It covers these settings, the Weights menu's options, and every section's options in the main window.
+Locks settings for everyone using this install, with `settings_overrides.json` in the `animPolish2` folder. It covers these settings, the Weights menu's options, and every section's options in the main window.
 
 | Button | Description |
 | --- | --- |

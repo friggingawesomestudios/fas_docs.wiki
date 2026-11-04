@@ -29,7 +29,7 @@ Replace the files in the `animPolish2` folder with the new ones, and keep your `
 | Where the User Data Folder is, and update check dates | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_`. |
 | Geometry caches | The [Scene Data Path](#scene-data-path). |
 | Saved paint maps | Only where the user saves them. |
-| Studio settings | `settings_overrides.json` in the `animPolish2` folder. |
+| Locked settings | `settings_overrides.json` in the `animPolish2` folder. |
 | Deformers and setups | In the scene, as stock Maya nodes with a few extra attributes. |
 
 Nothing else is written anywhere.
@@ -55,7 +55,7 @@ If it can't connect, it stays quiet. Turn it off for everyone with `main_setting
 - A number, in the range of the field.
 - A path or text, in quotes.
 
-Locked settings are greyed out where they show up, their tooltips say they're set by the studio, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
+Locked settings are greyed out where they show up, their tooltips say they're locked in `settings_overrides.json`, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
 
 The file is nested like the UI: `main_settings` has a section for each part of the Settings window, `menus` has the Weights menu's options, and then each tool has its own section, with its sub-sections inside. This turns off update checks, docks to the left, gives each user their own folder on a server, and keeps Sculpt's Vis Toggle on:
 

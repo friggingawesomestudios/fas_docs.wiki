@@ -94,7 +94,7 @@ Cameras belong to the shot, so they don't need an asset. They're saved as `camer
 
 The Path, the picked asset, Cameras, and Name are saved in the scene on an `animPolish_cache_Data` node, so they come back when the scene is opened.
 
-Studios can force Export Normals and Export Subframes on for everyone with **Cache Pipeline: Always Export Normals** and **Cache Pipeline: Always Export Subframes** in [Settings](AnimPolish-Settings-and-Menus).
+Export Normals and Export Subframes can be forced on for everyone with **Cache Pipeline: Always Export Normals** and **Cache Pipeline: Always Export Subframes** in [Settings](AnimPolish-Settings-and-Menus).
 
 ## Shader Mode
 
