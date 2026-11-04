@@ -76,6 +76,9 @@ New sculpts use the Space menu. **Set To Local** and **Set To World** convert th
 | Move Sculpts To Top of Deformer Stack | If other deformers were added after the sculpts on the selected meshes, moves the sculpts back to the top of the stack. Existing sculpts stop being affected by those deformers. |
 | Export | Saves the sculpts selected in the channel box to a .json file, with their keys. With none selected, saves every sculpt on the mesh. |
 | Import | Loads sculpts from a file onto the selected meshes. The vertex count needs to match the mesh they were exported from. With **Import At Current Frame** on, the sculpts are offset so the first one lands on the current frame. |
+| Update Sculpt Names From Current Frames | Renames sculpts whose keys were moved to another frame, so each name matches the frame it's keyed on now. P2P levels with a moved pose get re-keyed too. Works on the selected meshes, or on every mesh with sculpts if nothing is selected. |
+
+**Update Sculpt Names On Key Shift** renames a sculpt as soon as its keys are moved, instead of waiting for the button. It's off by default, and needs Script Jobs on in Settings. With it off, sculpts also get renamed when a Sculpt tool needs their frames, like Apply Pose-To-Pose, so P2P levels always key the right frames.
 
 ## Blend Sculpt
 
@@ -106,9 +109,11 @@ Switching Mode while a blend is engaged asks whether to commit or abort it first
 
 All the standard sculpts on a mesh share one blendShape, and each P2P level has its own. New deformers go on top of them. If that's happened since you last sculpted, Sculpt asks whether to move the sculpts back to the top of the stack (recommended), so the new sculpts land on the same blendShape and all of them see the other deformers underneath. If you say no, new standard sculpts go on a new blendShape, and a P2P level can't be added to until it's moved.
 
+Moving them back merges any extra blendShapes into one. Painted weights come along, including a blendShape's own base map, so every sculpt looks the same after the merge.
+
 ## Extra Tips
 
 - Edit Sculpt, Delete, Mirror, Set To Local, Set To World, and Export need the sculpt selected in the channel box. Select the mesh, then click the sculpt's attribute.
 - To paint part of a sculpt out, press **Paint Deformer Weights** and pick the sculpt from the list. It paints the sculpt's own target weights.
-- With Script Jobs on in Settings, moving a sculpt's keys to a different frame renames the sculpt to match.
+- Moving a sculpt's keys to a different frame leaves its name on the old frame, until you press **Update Sculpt Names From Current Frames**, or turn on **Update Sculpt Names On Key Shift** to rename it right away.
 - Delete sculpts with the **Delete Deformer/s** shortcut button at the top of the window, on their own, without other attributes picked in the channel box.

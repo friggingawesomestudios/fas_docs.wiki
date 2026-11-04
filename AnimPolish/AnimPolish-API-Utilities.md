@@ -70,7 +70,7 @@ import animPolish2.settings as settings
 
 | Function | Description |
 | --- | --- |
-| `get(key)` | A setting's current value, IE: `settings.get('uiScale')`. The keys are the names in `studio_overrides.json` without their type, and are listed in `settings.DEFAULTS`. |
+| `get(key)` | A setting's current value, IE: `settings.get('uiScale')`. The keys are listed in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
 | `window()` | Opens the Settings window. |
 | `dataFolder()` | The User Data Folder. |
 | `pauseViewport()` and `resumeViewport()` | Pauses and resumes the viewport the way the bakes do, if Pause Viewport On Bakes is on. |

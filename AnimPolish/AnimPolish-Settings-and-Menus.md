@@ -109,11 +109,19 @@ Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go and how the p
 
 ### User Data
 
-**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs. Type or **Browse** to a new folder, and your files get copied there when you press Apply or Okay. Clear it to go back to the default. **Open** opens it. Studios can lock it with `userDataPath_string` in `studio_overrides.json`.
+**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs. Type or **Browse** to a new folder, and your files get copied there when you press Apply or Okay. Clear it to go back to the default. **Open** opens it. Studios can lock it with `user_data_folder` in `settings_overrides.json`.
 
 **Scene Data Path** is where each scene's caches go, for Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. **Browse** picks a folder, and **Auto** puts it back to `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables like `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline wants them. The line under it shows where the open scene's caches go. **Refresh** updates it after you save or open a scene with this window up. Nothing here uses the Maya project.
 
-## Studio Overrides
+### Settings Overrides (Advanced)
 
-Studios and schools can force any of these settings for everyone, and give each user their own User Data Folder, with `studio_overrides.json`. See [Studio Admin](AnimPolish-Studio-Admin).
+For studios and schools: locks settings for everyone using this install, with `settings_overrides.json` in the `animPolish2` folder. It covers these settings, the Weights menu's options, and every section's options in the main window.
+
+| Button | Description |
+| --- | --- |
+| Adjust Settings Overrides JSON Visually | Opens a window that lists everything in the file, nested the same way, with a **Lock** tick and a value for each one. **Commit** saves the locked ones, and sets the rest back to null. **Refresh Values From Current UI State** fills the values in from your UI, and **Update Main UI From Overrides UI** puts them on the UI and rebuilds it, so you can try them out first. The tick in the **Lock** header locks or unlocks everything. |
+| Open Settings Overrides JSON | Opens the file in your default text editor. |
+| Reset Settings Overrides | Sets everything in the file back to null, so nothing is locked. |
+
+Make the file read-only once it's set up, so nobody can change it from here. These buttons grey out on their own while it's read-only. See [Studio Admin](AnimPolish-Studio-Admin).
 
