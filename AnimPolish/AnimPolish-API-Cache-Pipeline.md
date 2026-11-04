@@ -24,6 +24,7 @@ import animPolish2.caching as caching
 | `delete()` | Delete From Scene, for the selected `_ApCache` nodes. |
 | `clear_leftovers()` | Removes what an undone Import Cache or Swap Version left behind. Alembic imports can't be undone, so undo leaves the raw import, hidden. Import Cache, Swap Version, and Delete Cache Data run this first. |
 | `delete_version(path)` | Delete Cache Data. Permanently deletes a version folder and everything in it. Refuses a version this scene is reading, or one with files open elsewhere. Returns `True` when it's gone. |
+| `rename_version(path, version2)` | Rename Cache. Renames a version folder to `version2` (a full version name, like `hero_fix_002`), and renames the caches in this scene that read it, rebuilding their AlembicNodes on the new folder. Refuses a taken name, a version a referenced scene reads, or one with files open elsewhere. Clears the undo queue when this scene reads it. Returns the new path, or `None`. |
 | `scene_caches()` | The `_ApCache` nodes in the scene, in any namespace. |
 | `grp_abc(grp)` | The AlembicNode a cache group plays. |
 | `node_base(asset, version)` | The name a version's nodes start with, which is the version's own name. Older versions like `002_polish_hands` on `hero` give `hero_hands_002`. |
