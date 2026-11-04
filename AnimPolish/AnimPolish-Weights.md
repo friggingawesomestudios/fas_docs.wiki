@@ -49,7 +49,7 @@ While a map is being painted, the Weights menu works on that map instead.
 | Flood Mesh: 0 / 1 | Sets the entire map to 0 or 1. |
 | Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0, then smooths the map according to the Multi-Flood Smooth count. |
 | Multi-Flood Smooth | Floods the Smooth operation on the map multiple times, then puts your brush settings back. The option box sets how many times. 10 by default. |
-| Mirror | Mirrors the map from one side of the mesh to the opposite side, in the direction picked, IE: +X to -X. Works on symmetrical meshes, even while posed, since it matches vertices on the undeformed mesh. |
+| Mirror | Mirrors the map from one side of the mesh to the opposite side, in the direction picked, IE: +X to -X. Works on symmetrical meshes, even while posed, since it matches vertices on the undeformed mesh. On a mesh read from a cache, it goes by the mesh's world space pose on the current frame, so it only comes out right on a frame where the mesh is symmetrical across the axis, and it warns. |
 | Export Weights | Saves the weights of the map to a .json file. |
 | Import Weights | Loads weights from a file onto the map, combined according to Paste Mode. The vertex count needs to match the mesh they were exported from. |
 | Invert Component Selection | Inverts the vertex, edge, or face selection. If nothing is selected, selects all vertices. |

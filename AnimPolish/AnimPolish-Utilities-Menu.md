@@ -42,6 +42,16 @@ The viewport needs to be active. Click the gray area above it if it isn't.
 | Copy Attrs (Keyable) | The same, with only the keyable attributes. |
 | Paste Attrs | Sets the saved attributes on the selected objects. Attributes an object doesn't have are skipped. |
 
+AnimPolish's own cache tags and tool links aren't copied or pasted, since they would make the other object pass for the first one.
+
+## Relink Moved Caches
+
+| Item | Description |
+| --- | --- |
+| Relink Moved Caches | Points Smear, Subdue, and Bake-n-Blend caches whose files are gone at the same files in this scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. |
+
+Smear and Subdue also relink on their own when they're re-evaluated or retimed. When a scene with moved caches opens, a warning says how many.
+
 ## Native Maya Deformers
 
 Maya's own deformers from the Deform menu, with their option boxes, so they're a click away while polishing. Each one works on the selection the way it does in Maya.

@@ -35,6 +35,6 @@ Most tools have a weight map. Press **Paint Deformer Weights** and pick the tool
 
 - Subdue, Smear, Baked Smooth Irons, and Bake-n-Blend write geometry caches to the scene's folder in the Scene Data Path, under `<scene>/<tool>`. By default that's an `animPolish` folder next to the scene file, so the scene needs to be saved first. Nothing uses the Maya project. With Script Jobs on in Settings, caches made since Maya was opened that the scene no longer uses are cleaned up when the scene is saved. A cache any scene was saved with is kept, so Save As versions keep working. Maya's Alembic node can't read folders with accents or other special letters, so AnimPolish uses Windows' short name for those folders when the drive has one, and otherwise asks you to pick a Scene Data path with plain letters.
 - Cache Handle Frames in Settings adds frames before and after the range to every cache, for shot handles.
-- Cache Pipeline writes each version to a numbered folder in its asset's folder in the Directory, IE: `ApCaches/hero/hero_001`.
+- Cache Pipeline writes each version to a numbered folder in its asset's folder in the Directory, IE: `apCaches/hero/hero_001`.
 
 Keep these folders with the scene when it moves between machines.
