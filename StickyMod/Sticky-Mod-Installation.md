@@ -41,7 +41,7 @@ If Check For Updates is enabled in Settings, Sticky Mod checks online for a newe
 
 ## Studio Setup
 
-Installing for a studio or school, on a shared or server install? See [Studio Admin](Sticky-Mod-Studio-Admin), to force settings for everyone with `studio_overrides.json`.
+Installing for a studio or school, on a shared or server install? See [Studio Admin](Sticky-Mod-Studio-Admin), to force settings for everyone with `settings_overrides.json`.
 
 ## Uninstalling
 

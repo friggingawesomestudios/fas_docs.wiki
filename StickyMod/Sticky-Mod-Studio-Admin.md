@@ -3,7 +3,7 @@ For studios, schools, and anyone setting up Sticky Mod for a group of users. Sti
 ## Shared Install
 
 1. Copy the `stickyMod` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `stickyMod/studio_overrides.json` to force any settings (below).
+2. Edit `stickyMod/settings_overrides.json` to force any settings (below).
 3. Give users the launch code, or a shelf button with it:
 
 ```python
@@ -13,13 +13,13 @@ stickyMod.ui.ui()
 
 The installer can also install into a shared folder. Press **Browse** in it, and pick the folder.
 
-Each user's settings are saved in their own Maya prefs, as optionVars starting with `stickyMod_`, so a shared install needs no per-user setup. The install folder can be read-only. Sticky Mod only writes to it to make or update `studio_overrides.json`.
+Each user's settings are saved in their own Maya prefs, as optionVars starting with `stickyMod_`, so a shared install needs no per-user setup. The install folder can be read-only. Sticky Mod only writes to it to make or update `settings_overrides.json`.
 
 One copy covers every Maya version a user has, so there's no need for a copy per version. See [Installation](Sticky-Mod-Installation) for the supported versions.
 
 ### Updating a Shared Install
 
-Replace the files in the `stickyMod` folder with the new ones, and keep your `studio_overrides.json`. Users get the new version the next time they start Maya. Reopening the window isn't enough, since Maya keeps the old code loaded until it restarts.
+Replace the files in the `stickyMod` folder with the new ones, and keep your `settings_overrides.json`. Users get the new version the next time they start Maya. Reopening the window isn't enough, since Maya keeps the old code loaded until it restarts.
 
 ## What It Saves and Where
 
@@ -28,7 +28,7 @@ Replace the files in the `stickyMod` folder with the new ones, and keep your `st
 | Settings, remembered UI state, and paint options | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `stickyMod_`. These are kept separately for each Maya version. |
 | Copied paint weights | `<user>_stickyMod_paint_clipboard.json` in the user's temp folder, with their user name on it, so users sharing a machine never share it. |
 | Exported weights and settings | Only where the user saves them. |
-| Studio settings | `studio_overrides.json` in the `stickyMod` folder. |
+| Studio settings | `settings_overrides.json` in the `stickyMod` folder. |
 | Sticky Mods | In the scene, as stock Maya nodes with a few extra attributes. |
 
 Nothing else is written anywhere.
@@ -45,9 +45,9 @@ https://raw.githubusercontent.com/friggingawesomestudios/fas_updates/main/sticky
 
 If it can't connect, it stays quiet. Turn it off for everyone with `checkForUpdates_bool` (below). The Help menu links only open a web browser when someone clicks them.
 
-## Studio Overrides
+## Settings Overrides
 
-`studio_overrides.json` sits in the `stickyMod` folder. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:
+`settings_overrides.json` sits in the `stickyMod` folder. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:
 
 - `_bool` settings take `true` or `false`.
 - `_string` settings take the exact text from their menu in the Settings window, in quotes, like `"Left"`.
@@ -69,11 +69,11 @@ This turns off update checks and the AnimPolish ad, and docks to the left at a l
 
 Machines with no internet access, or behind a proxy, should have `checkForUpdates_bool` set to `false`, so nobody sees a failed check.
 
-Settings missing from the file are added back as `null`. If it's deleted, Sticky Mod makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The installer keeps it when it reinstalls or updates.
+Settings missing from the file are added back as `null`. If it's deleted, Sticky Mod makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The installer keeps it when it reinstalls or updates. Values from an older `studio_overrides.json` move into it on their own, with the same names.
 
 ## Settings
 
-Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#settings-window). These are their names in `studio_overrides.json`, in the same order as the Settings window.
+Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#settings-window). These are their names in `settings_overrides.json`, in the same order as the Settings window.
 
 | Name | Values | Default |
 | --- | --- | --- |

@@ -390,7 +390,7 @@ The Cache Pipeline section.
 
 ## Sticky Mod
 
-AnimPolish has Sticky Mod built in, and uses its own settings and overrides for it. The standalone Sticky Mod has its own `studio_overrides.json`. See [Sticky Mod Studio Admin](Sticky-Mod-Studio-Admin).
+AnimPolish has Sticky Mod built in, and uses its own settings and overrides for it. The standalone Sticky Mod has its own `settings_overrides.json`. See [Sticky Mod Studio Admin](Sticky-Mod-Studio-Admin).
 
 ## Scenes
 

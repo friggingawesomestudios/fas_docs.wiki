@@ -111,7 +111,7 @@ The common buttons are the pill of round buttons at the top of the window. See [
 | Launch Docked | Off | Opens Sticky Mod docked to the side of Maya. Turn off to open it as a floating window. It can always be dragged in or out of Maya's side docks. |
 | Dock Side | Right | Which side of Maya Sticky Mod docks to. |
 
-### Studio Overrides
+### Settings Overrides
 
-Studios and schools can force any of these settings for everyone with `studio_overrides.json`. See [Studio Admin](Sticky-Mod-Studio-Admin).
+Studios and schools can force any of these settings for everyone with `settings_overrides.json`. See [Studio Admin](Sticky-Mod-Studio-Admin).
 
