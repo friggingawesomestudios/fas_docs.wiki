@@ -40,12 +40,12 @@ Save the scene first. The caches go in the scene's folder in the Scene Data Path
 ## Cache Pipeline Won't Export or Import
 
 - The Directory can't have spaces in it.
-- Export Cache needs an asset picked in the Asset menu, with its Geo/Grp set by Load. If something's missing, Export Cache says what.
+- Export needs an asset picked in the Asset menu, with its Geo/Group set by Load in the Edit Assets window. If something's missing, Export says what.
 - If the rig is in the scene twice, select the right copy and press Load again.
-- Swap Version only swaps between versions of the same asset.
-- Swap Version stops if a mesh has a different vertex count in the new version.
-- Attach To Anim needs the original geo in the scene, under the path it was exported with (another namespace is fine). Run it in the anim scene.
-- If the cache's frames don't line up, check that the anim and polish scenes use the same frame rate. Import Cache warns when they don't.
+- Swap only swaps between versions of the same asset.
+- Swap stops if a mesh has a different vertex count in the new version.
+- Attach needs the original geo in the scene, under the path it was exported with (another namespace is fine). Run it in the anim scene.
+- If the cache's frames don't line up, check that the anim and polish scenes use the same frame rate. Import warns when they don't.
 - Red errors about faces on referenced meshes during Subdue can be ignored.
 
 ## Channel Box Attributes Are Out of Order
