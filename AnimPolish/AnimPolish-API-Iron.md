@@ -32,22 +32,33 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked
 | `iron.delete_sel(pattern=..., label=...)` | Deletes the picked Irons and Grow/Shrinks. |
 | `iron.remove(bs)` | Deletes one Iron or Grow/Shrink by its blendShape, with its nodes, attributes, and their keys. Anything stacked on top of it gets reconnected. |
 
-## Finding and Helpers
+## Finding
 
 | Function | Returns |
 | --- | --- |
-| `iron.cb_sel(pattern, label)` | `(mesh, attr)` pairs for the attributes picked in the channel box that match `pattern`. Every tool uses this to read the channel box. |
 | `iron.is_baked(geo, a)` | `True` if the Iron is a Baked Smooth. |
-| `iron.main_attr(geo, a)` | The attribute that stands for the whole Iron: the Envelope one, even if `a` is the Iterations one. |
 | `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. |
 | `iron.related(geo, a)` | Everything a Live Smooth Iron or Grow/Shrink drives: all the nodes, the poly nodes, the deformers, and any duplicates (including a Grow/Shrink's morph target). |
-| `iron.blended(geo, a)` | The blendShapes, duplicates, bases, and history of a Subdue, Smear, Wrap, or Baked Smooth Iron. |
-| `iron.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
-| `iron.key_blend(bs, st, end, frames)` | Keys a blendShape's envelope to ease in over `frames` at the start and out at the end. |
-| `iron.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved, with a warning. |
-| `iron.sweep_caches()` | Deletes Smear, Subdue, and Bake-n-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
-| `iron.custom_name(text)` | Cleans a Custom Name down to letters and numbers. |
-| `iron.next_num(geo, prefix)` | The next free number for a new attribute. |
+
+## Shared Helpers
+
+Code that most of the tools use lives in its own module:
+
+```python
+import animPolish2.shared as shared
+```
+
+| Function | Returns |
+| --- | --- |
+| `shared.cb_sel(pattern, label)` | `(mesh, attr)` pairs for the attributes picked in the channel box that match `pattern`. Every tool uses this to read the channel box. |
+| `shared.main_attr(geo, a)` | The attribute that stands for the whole Iron: the Envelope one, even if `a` is the Iterations one. Any other attribute comes back as it is. |
+| `shared.blended(geo, a)` | The blendShapes, duplicates, bases, and history of a Subdue, Smear, Wrap, or Baked Smooth Iron. |
+| `shared.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
+| `shared.key_blend(bs, st, end, frames)` | Keys a blendShape's envelope to ease in over `frames` at the start and out at the end. |
+| `shared.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved, with a warning. |
+| `shared.sweep_caches()` | Deletes Smear, Subdue, and Bake-n-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
+| `shared.custom_name(text)` | Cleans a Custom Name down to letters and numbers. |
+| `shared.next_num(geo, prefix)` | The next free number for a new attribute. |
 
 ```python
 import maya.cmds as cmds

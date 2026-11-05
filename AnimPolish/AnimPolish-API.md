@@ -19,6 +19,7 @@ import animPolish2.caching as caching
 import animPolish2.paintTools as paintTools
 import animPolish2.hideData as hideData
 import animPolish2.quickBake as quickBake
+import animPolish2.shared as shared            # Helpers most tools use
 ```
 
 ## Pages
