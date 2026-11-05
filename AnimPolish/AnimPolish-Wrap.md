@@ -24,7 +24,7 @@ The attribute is named the same way, IE: `Wrap | Fr1001_1`, and drives the blend
 
 ## Extract Animated Faces
 
-Select some faces on one mesh and press **Extract Animated Faces**. A new mesh of just those faces is made in `extractFaces_Grp`, named like `body_GEO_1_extractFaces`, and stays connected to the original, so it follows the animation. It makes a simple surface to wrap other meshes to with Wrap To Mesh.
+Select some faces on one mesh and press **Extract Animated Faces**. A new mesh of just those faces is made in `anipol_extractFaces_Grp`, named like `body_GEO_1_extractFaces`, and stays connected to the original, so it follows the animation. It makes a simple surface to wrap other meshes to with Wrap To Mesh.
 
 ## Extra Tips
 

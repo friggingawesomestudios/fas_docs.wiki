@@ -65,7 +65,7 @@ Alembic doesn't save motion from an Offset Parent Matrix below the top of the hi
 
 Swap pairs meshes up by the original geo they came from, so it works even when versions were exported from different groups or under another namespace. Meshes only in the new version get added, and meshes missing from it keep playing their old cache. Meshes that move in one version and stand still in the other follow the new one either way. Tools baked from the old version, like Smear, Subdue, Transform Jiggle, or Wrap To World, don't follow the new one, so Swap lists them for a rebake. A cache from a referenced polish scene gets swapped in that scene, not in the scene referencing it.
 
-Imported geo is parented under a group named for the version, IE: `hero_001_ApCache`, or `hero_hands_002_ApCache` with a Name, inside `ApCaches`. The group's Node State pauses the cache when it's set to Has No Effect.
+Imported geo is parented under a group named for the version, IE: `hero_001_ApCache`, or `hero_hands_002_ApCache` with a Name, inside `anipol_caches_Grp`. The group's Node State pauses the cache when it's set to Has No Effect.
 
 Attach finds the original geo by the path it had when it was exported, even under another namespace, so run it in the scene the caches came from, with the rigs loaded. Meshes whose verts changed since they were cached, like after a rig update, are skipped and listed, since they would come out scrambled.
 
@@ -92,7 +92,7 @@ Cameras belong to the shot, so they don't need an asset. They're saved as `camer
 | List Height | How tall both lists are. |
 | Use Nice Names | Shows both lists without suffixes and underscores, with a capital starting each word. IE: `hero_hands_002_ApCache` shows as `Hero Hands 002`. |
 
-The Path, the picked asset, Cameras, and Name are saved in the scene on an `animPolish_cache_Data` node, so they come back when the scene is opened.
+The Path, the picked asset, Cameras, and Name are saved in the scene on an `anipol_cacheData` node in the hidden `anipol_Grp` group, so they come back when the scene is opened.
 
 Export Normals and Export Subframes can be forced on for everyone with **Cache Pipeline: Always Export Normals** and **Cache Pipeline: Always Export Subframes** in [Settings](AnimPolish-Settings-and-Menus).
 
