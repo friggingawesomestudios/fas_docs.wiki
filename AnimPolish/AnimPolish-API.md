@@ -15,7 +15,13 @@ import animPolish2.ironBake as ironBake
 import animPolish2.sceneOverview as sceneOverview
 import animPolish2.assignColors as assignColors
 import animPolish2.bakeNBlend as bakeNBlend
-import animPolish2.caching as caching
+import animPolish2.caching as caching          # Cache Pipeline, with the cache modules below
+import animPolish2.cacheFiles as cacheFiles
+import animPolish2.cacheExport as cacheExport
+import animPolish2.cacheImport as cacheImport
+import animPolish2.cacheSwap as cacheSwap
+import animPolish2.cacheAttach as cacheAttach
+import animPolish2.cacheCams as cacheCams
 import animPolish2.paintTools as paintTools
 import animPolish2.hideData as hideData
 import animPolish2.quickBake as quickBake
