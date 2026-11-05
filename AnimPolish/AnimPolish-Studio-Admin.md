@@ -80,13 +80,13 @@ The file is nested like the UI: `main_settings` has a section for each part of t
 
 Machines with no internet access, or behind a proxy, should have `check_for_updates` set to `false`, so nobody sees a failed check.
 
-Settings missing from the file are added back as `null`. If it's deleted, AnimPolish makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. The installer keeps the file when it reinstalls or updates. Values from an older `studio_overrides.json` move into it on their own.
+Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. The installer keeps the file when it reinstalls or updates. Values from an older `studio_overrides.json` move into it on their own, and if that file was read-only, the new one is made read-only too.
 
 ### From the Settings Window
 
 The **Settings Overrides (Advanced)** section of the Settings window has buttons for the file:
 
-- **Adjust Settings Overrides JSON Visually** opens a window that lists everything in the file, nested the same way. Tick **Lock** for each setting to lock, set its value, and press **Commit**. **Refresh Values From Current UI State** fills the values in from your UI, so you can set things up in AnimPolish first, and **Update Main UI From Overrides UI** does the opposite, to try values out before committing them. The tick in the **Lock** header locks or unlocks everything.
+- **Adjust Settings Overrides JSON Visually** opens a window that lists everything in the file, nested the same way. Tick **Lock** for each setting to lock, set its value, and press **Commit**. **Refresh Values From Current UI State** fills the values in from your UI, so you can set things up in AnimPolish first, and **Update Main UI From Overrides UI** does the opposite, to try values out before committing them. The tick in the **Lock** header locks or unlocks everything. **Filter** shows only the settings with every word you type in their names, in any order. A value in the file the UI can't use, like a misspelled menu choice, shows unticked, on the UI's own value.
 - **Open Settings Overrides JSON** opens the file in your text editor.
 - **Reset Settings Overrides** sets everything in it back to `null`.
 
@@ -99,6 +99,7 @@ Each user's settings, remembered UI state, copied attributes, and copied paint w
 - Environment variables work, like `%USERNAME%`, `$USER`, or your own, like `$STUDIO_USER_DIR`. So does `~` for the home folder.
 - The folder is made the first time it's used.
 - If it can't be made, AnimPolish warns and uses the default folder instead.
+- Empty quotes (`""`) lock everyone to the default folder.
 
 Users can see where theirs is in **General > Settings > User Data**, and open it with **Open**.
 

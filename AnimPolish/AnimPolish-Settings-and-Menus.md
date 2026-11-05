@@ -119,7 +119,7 @@ Locks settings for everyone using this install, with `settings_overrides.json` i
 
 | Button | Description |
 | --- | --- |
-| Adjust Settings Overrides JSON Visually | Opens a window that lists everything in the file, nested the same way, with a **Lock** tick and a value for each one. **Commit** saves the locked ones, and sets the rest back to null. **Refresh Values From Current UI State** fills the values in from your UI, and **Update Main UI From Overrides UI** puts them on the UI and rebuilds it, so you can try them out first. The tick in the **Lock** header locks or unlocks everything. |
+| Adjust Settings Overrides JSON Visually | Opens a window that lists everything in the file, nested the same way, with a **Lock** tick and a value for each one. **Commit** saves the locked ones, and sets the rest back to null. **Refresh Values From Current UI State** fills the values in from your UI, and **Update Main UI From Overrides UI** puts them on the UI and rebuilds it, so you can try them out first. The tick in the **Lock** header locks or unlocks everything, and **Filter** shows only the settings with every word you type in their names, in any order. |
 | Open Settings Overrides JSON | Opens the file in your default text editor. |
 | Reset Settings Overrides | Sets everything in the file back to null, so nothing is locked. |
 
