@@ -7,7 +7,7 @@ Lists the deformers on the meshes in the scene, grouped by mesh in deformer stac
 2. Click a row to select it in the scene. Shift-click or Ctrl-click to select multiple. Double-click a mesh to pick everything under it.
 3. Use the arrows below the list to reorder the picked rows, or the common buttons at the top to delete, mute, or paint them.
 
-Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Sculpt)`, `(Baked Iron)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and on at the current frame show in yellow.
+Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Sculpt)`, `(Iron)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and on at the current frame show in yellow.
 
 Clicking a deformer selects its mesh and picks its attribute in the channel box, so the shortcut buttons and the tool sections work on it right away. Sticky Mods, clusters, and lattices select their handle instead.
 

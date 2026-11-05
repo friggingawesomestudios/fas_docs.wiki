@@ -105,7 +105,7 @@ Users can see where theirs is in **General > Settings > User Data**, and open it
 
 ## Scene Data Path
 
-Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
+Smear, Subdue, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
 
 The default (Auto) is `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
 

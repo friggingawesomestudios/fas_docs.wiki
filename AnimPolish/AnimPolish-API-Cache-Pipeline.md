@@ -15,11 +15,11 @@ import animPolish2.cacheCams as cacheCams      # Export and Import Cameras
 
 | Function | Description |
 | --- | --- |
-| `cacheFiles.list_assets(directory)` | The assets in the Directory, plus `'(Unsorted)'` when it has loose versions outside any asset. |
+| `cacheFiles.list_assets(directory)` | The assets in the Directory. |
 | `cacheFiles.add_asset(directory, asset)` | Makes a new asset folder with its `asset.json`. Returns `True` if it worked, or warns. |
 | `cacheFiles.asset_folder(directory, asset)` | Where an asset's versions are. |
 | `cacheExport.asset_roots(directory, asset)` | What Export writes for an asset, as `(roots, problem)`. The rig's saved Geo/Group when it's in the scene, or else the children of the scene's cache of that asset. `problem` is a message when it can't tell. |
-| `caching.asset_caches(directory, asset)` | The asset's `_ApCache` groups in the scene. |
+| `caching.asset_caches(asset)` | The asset's `_ApCache` groups in the scene. |
 | `cacheFiles.stored_caches(path)` | The version folders in an asset's folder. |
 | `caching.version_name(asset, num, custom='')` | The name a new version gets. IE: `'hero'` and `4` give `hero_004`, and with `'hands'` it's `hero_hands_004`. |
 | `caching.version_num(version)` | A version's number. |

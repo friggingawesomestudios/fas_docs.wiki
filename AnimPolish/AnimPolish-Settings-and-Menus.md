@@ -53,7 +53,7 @@ Every setting is saved in `settings.json` in the User Data Folder. **Apply** sav
 | Pause Viewport On Bakes | On | Stops the viewport from redrawing while a tool steps through frames, like Smear, Subdue, Iron Bake, Bake-n-Blend, Quick-Bake, and Alembic exports. Much faster on heavy scenes. Turn it off to watch the bake happen. |
 | Cache Pipeline: Always Export Normals | Off | The Cache Pipeline's Export always writes `geometry_normals.abc` with normals baked in, and the Export Normals checkbox gets grayed out. For studios whose renders or other software read the caches directly. Import Normals isn't affected. |
 | Cache Pipeline: Always Export Subframes | Off | The Cache Pipeline's Export always samples a quarter frame before and after every frame, for motion blur in renders, and the Export Subframes checkbox gets grayed out. The caches get about 3 times bigger and take about 3 times as long to export. |
-| Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut too. |
+| Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Smear, Subdue, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut too. |
 | Auto-Envelope Key Tangent | Linear | The tangents used on the envelope keys AnimPolish sets for you, like the blend in and out keys on Smear and Subdue. Also what Sculpt's Key Curves menu starts on. Iron Bake's on and off keys always stay stepped. |
 
 ### Appearance
@@ -111,7 +111,7 @@ Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go and how the p
 
 **User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. By default it's an `animPolish/userData` folder in your Maya application folder, next to your prefs. Type or **Browse** to a new folder, and your files get copied there when you press Apply or Okay. Clear it to go back to the default. **Open** opens it. It can be locked with `user_data_folder` in `settings_overrides.json`.
 
-**Scene Data Path** is where each scene's caches go, for Smear, Subdue, Baked Smooth Iron, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. **Browse** picks a folder, and **Auto** puts it back to `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables like `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline wants them. The line under it shows where the open scene's caches go. **Refresh** updates it after you save or open a scene with this window up. Nothing here uses the Maya project.
+**Scene Data Path** is where each scene's caches go, for Smear, Subdue, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. **Browse** picks a folder, and **Auto** puts it back to `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables like `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline wants them. The line under it shows where the open scene's caches go. **Refresh** updates it after you save or open a scene with this window up. Nothing here uses the Maya project.
 
 ### Settings Overrides (Advanced)
 

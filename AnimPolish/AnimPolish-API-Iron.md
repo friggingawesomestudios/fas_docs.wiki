@@ -36,7 +36,6 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked
 
 | Function | Returns |
 | --- | --- |
-| `iron.is_baked(geo, a)` | `True` if the Iron is a Baked Smooth. |
 | `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. |
 | `iron.related(geo, a)` | Everything a Live Smooth Iron or Grow/Shrink drives: all the nodes, the poly nodes, the deformers, and any duplicates (including a Grow/Shrink's morph target). |
 
@@ -52,7 +51,7 @@ import animPolish2.shared as shared
 | --- | --- |
 | `shared.cb_sel(pattern, label)` | `(mesh, attr)` pairs for the attributes picked in the channel box that match `pattern`. Every tool uses this to read the channel box. |
 | `shared.main_attr(geo, a)` | The attribute that stands for the whole Iron: the Envelope one, even if `a` is the Iterations one. Any other attribute comes back as it is. |
-| `shared.blended(geo, a)` | The blendShapes, duplicates, bases, and history of a Subdue, Smear, Wrap, or Baked Smooth Iron. |
+| `shared.blended(geo, a)` | The blendShapes, duplicates, and history of a Subdue, Smear, or Wrap. |
 | `shared.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
 | `shared.key_blend(bs, st, end, frames)` | Keys a blendShape's envelope to ease in over `frames` at the start and out at the end. |
 | `shared.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved, with a warning. |
