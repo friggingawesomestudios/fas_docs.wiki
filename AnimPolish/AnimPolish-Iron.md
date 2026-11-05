@@ -57,8 +57,6 @@ A Live Smooth Iron is a chain of `polyAverageVertex` nodes, one per Pass, whose 
 
 A Baked Smooth Iron runs the same chain on a hidden duplicate over the playback range, at 15 iterations, writes the result to a geometry cache in the scene's folder in the Scene Data Path (see Settings), under `<scene>/iron`, and blends the duplicate onto the mesh. Its blendShape weight is keyed on over the baked frames and off outside them, with stepped keys, so the cache doesn't hold the first or last pose out there.
 
-Irons made in older versions have one `iron_1` attribute. On a Live Smooth one it sets the iterations, from 0 to 1. They still work with every button.
-
 ## Extra Tips
 
 - Press **Paint Deformer Weights** and pick the Iron from the list to paint where it applies.

@@ -5,7 +5,7 @@ import animPolish2.ironBake as ironBake
 import animPolish2.growShrink as growShrink
 ```
 
-Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked Smooth only has the first), and Grow/Shrink attributes `growShrink_<n>`. Functions that take an Iron attribute accept either one, and older `iron_<n>` attributes too. A Custom Name takes the place of `<n>`. Grow/Shrink is built like Iron, so the two share most of their functions, and the `pattern` and `label` arguments pick which kind a function works on. The defaults cover both.
+Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked Smooth only has the first), and Grow/Shrink attributes `growShrink_<n>`. Functions that take an Iron attribute accept either one. A Custom Name takes the place of `<n>`. Grow/Shrink is built like Iron, so the two share most of their functions, and the `pattern` and `label` arguments pick which kind a function works on. The defaults cover both.
 
 `dfrmverts` and `floodverts` are strings holding a list of vertex names, the way the fields store them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`.
 

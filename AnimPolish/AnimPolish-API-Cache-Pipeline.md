@@ -7,7 +7,7 @@ import animPolish2.caching as caching
 
 | Function | Description |
 | --- | --- |
-| `list_assets(directory)` | The assets in the Directory, plus `'(Unsorted)'` when it has versions from before assets. |
+| `list_assets(directory)` | The assets in the Directory, plus `'(Unsorted)'` when it has loose versions outside any asset. |
 | `add_asset(directory, asset)` | Makes a new asset folder with its `asset.json`. Returns `True` if it worked, or warns. |
 | `asset_folder(directory, asset)` | Where an asset's versions are. |
 | `asset_roots(directory, asset)` | What Export writes for an asset, as `(roots, problem)`. The rig's saved Geo/Group when it's in the scene, or else the children of the scene's cache of that asset. `problem` is a message when it can't tell. |
@@ -28,7 +28,6 @@ import animPolish2.caching as caching
 | `rename_asset(directory, asset, asset2)` | Rename in the Edit Assets window. Renames the asset's folder and the versions named after it, and this scene's caches of them. The old name is kept in `asset.json` under `old_names`, so geo tagged with it still counts. Returns `True` if it worked. |
 | `scene_caches()` | The `_ApCache` nodes in the scene, in any namespace. |
 | `grp_abc(grp)` | The AlembicNode a cache group plays. |
-| `node_base(asset, version)` | The name a version's nodes start with, which is the version's own name. Older versions like `002_polish_hands` on `hero` give `hero_hands_002`. |
 | `read_info(path)` | The info saved with a version: date, scene, range, frame rate, normals, meshes, and Maya version. |
 
 ```python
