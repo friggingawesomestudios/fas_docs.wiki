@@ -52,8 +52,8 @@ The channel box shows Nice names. Scripts use the long names.
 | P2P envelope | `p2pLv1Envelope` | `P2P Envelope \| Lv1` |
 | Wrap | `fr1001_1_wrap` | `Wrap \| Fr1001_1` |
 | Subdue | `subdue1`, or `subdue_tail` | `Subdue1`, or `Subdue Tail` |
-| Simple Smear | `smear_1`, `smear_1_delay` | `Smear 1`, `Smear 1 Delay` |
-| Advanced Smear | `adv_smear_1_ease1`, `adv_smear_1_delay`, `adv_smear_1_autoEase` | `Adv. Smear 1 (Ease 1)` |
+| Simple Smear | `smear_1`, `smear_1_delay` | `Smear 1 (Smpl)`, `Smear 1 Delay` |
+| Advanced Smear | `smear_1`, `smear_1_delay` | `Smear 1 (Adv)`, `Smear 1 Delay` |
 | Grow/Shrink | `growShrink_1` | `Grow/Shrink 1` |
 | Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1 Envelope`, `Iron 1 Iterations` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
@@ -76,7 +76,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror()`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
 | Wrap | `wrap_wrapToMesh()`, `wrap_wrapToWorld()`, `wrap_loadVerts()`, `wrap_clearVerts()` |
 | Subdue | `subdue_run()`, `subdue_hiFreq()`, `subdue_reevaluate()`, `subdue_blend()`, `subdue_rename()` |
-| Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_retime()`, `smear_stretch()`, `smear_directional()`, `smear_showAuto()` |
+| Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_retime()`, `smear_stretch()`, `smear_directional()` |
 | Grow/Shrink | `growShrink_run()`, `grow_rename()` |
 | Iron | `iron_run()`, `misc_ironReevaluate()`, `misc_bakeMute()`, `misc_rename()`, `misc_comps('all')`, `misc_comps('painted')`, `misc_comps('field')`, `misc_loadFloodVerts()`, `misc_clearFloodVerts()`, `misc_loadDfrmVerts()`, `misc_clearDfrmVerts()` |
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_delete()`, `ov_sortCB()`, `ov_mute()`, `ov_muteAll()`, `ov_jump()`, `ov_selectNodes()`, `ov_showData(hide=False)`, `ov_listInputs()`, `ov_defaults()` |

@@ -290,7 +290,6 @@ The Smear section.
 | `advanced_smear_settings > max_stretch` | Max Stretch | A number from 0 up |
 | `advanced_smear_settings > directionally_aware_smearing` | Directionally Aware Smearing | `true`, `false` |
 | `advanced_smear_settings > directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
-| `advanced_smear_settings > show_auto_ease_attribute` | Show Auto-Ease Attribute | `true`, `false` |
 
 ### grow_shrink
 

@@ -7,11 +7,13 @@ Select a mesh, or some of its vertices, and press **Create Simple Smear** or **C
 
 ## Modes
 
-**Simple Smear** is fully manual. It gets a `Smear 1` attribute and a `Smear 1 Delay` attribute. Key `Smear 1` to turn it on where you want it, and key the Delay to change how far back it drags. If the animation changes, delete it and create it again.
+**Simple Smear** is fully manual. It gets a `Smear 1 (Smpl)` attribute and a `Smear 1 Delay` attribute. Key `Smear 1 (Smpl)` to turn it on where you want it, and key the Delay to change how far back it drags. If the animation changes, delete it and create it again.
 
-**Advanced Smear** turns itself on based on speed. Fast motion smears a lot, and slow motion barely at all. It gets an `Adv. Smear 1 (Ease 1)` attribute that can still be keyed or dialed back, and a hidden Auto-Ease attribute that's keyed for you from the speed of the mesh on each frame. If the animation changes, press **Re-Evaluate**.
+**Advanced Smear** turns itself on based on speed. Fast motion smears a lot, and slow motion barely at all. It gets a `Smear 1 (Adv)` attribute that can still be keyed or dialed back. The speed ease is keyed for you on the Smear's blendShape, from the speed of the mesh on each frame, so the attribute stays free to key. If the animation changes, press **Re-Evaluate**.
 
-**Convert Simple <--> Advanced** switches the Smears selected in the channel box between the two. The caches get reused.
+Both kinds use the same attribute names, `smear_1` and `smear_1_delay`. Only the nice name in the channel box shows the type.
+
+**Convert Simple <--> Advanced** switches the Smears selected in the channel box between the two. The caches get reused, and the attribute names stay the same, so keys and scripts that read them keep working.
 
 ## Common Smear Settings
 
@@ -37,13 +39,14 @@ For Advanced Smears only. The fields apply to new Advanced Smears, and the **Upd
 | Ease In/Out | How many frames an Advanced Smear takes to ramp up and settle back. 1 is as fast as a Simple Smear. |
 | Max Stretch | The max distance any vertex can smear, in scene units, so very fast motion doesn't tear the mesh apart. 0 is off. If you change the Delay, press an Update button again. |
 | Directionally Aware Smearing | Only the trailing side of the mesh smears, and the leading side stays put. **Toggle Directional** flips it on the selected Smears, after a confirmation. If they don't all match, they all get turned on. |
-| Show Auto-Ease Result Attribute | Shows the Auto-Ease attribute in the channel box, so it can be viewed in the Graph Editor. **Toggle Auto-Ease Vis** shows or hides it on the selected Smears. |
 
 ## How It Works
 
 Each Smear makes a hidden duplicate of the mesh and caches it over the Frame Range to an Alembic (.abc) file, in the scene's folder in the Scene Data Path (see Settings), under `<scene>/smear`. The cache's time is driven by the current time minus the Delay, clamped to the range, and the duplicate is blended onto the mesh with a blendShape that the Smear attribute drives. Since the cache is Alembic, Cached Playback keeps working with Smears in the scene.
 
-An Advanced Smear reads how far the mesh moves each frame from the cache, scores each frame against the fastest one, and keys Auto-Ease from that. Ease In/Out, Max Stretch, and Directionally Aware Smearing are applied to a processed copy of the cache, which is why the Update buttons are fast and Re-Evaluate isn't.
+An Advanced Smear reads how far the mesh moves each frame from the cache, scores each frame against the fastest one, and keys its blendShape's weight from that. Ease In/Out, Max Stretch, and Directionally Aware Smearing are applied to a processed copy of the cache, which is why the Update buttons are fast and Re-Evaluate isn't.
+
+Processed copies can always be made again from the original cache, so the ones the scene doesn't use get cleaned up when it's saved, even from earlier sessions. If another version of the scene was using one, **Utilities > Relink Moved Caches** makes it again. The original caches are never cleaned up once a scene has been saved with them.
 
 ## Extra Tips
 
