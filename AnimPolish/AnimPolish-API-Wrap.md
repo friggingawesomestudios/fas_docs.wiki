@@ -3,7 +3,7 @@
 import animPolish2.wrap as wrap
 ```
 
-Wrap attributes are named `fr<frame>_<n>_wrap`. The `_sel` functions take `verts` as a string holding a list of vertex names, the way the Flood Verts field stores them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`. The lower-level functions take a real list.
+Wrap attributes are named `fr<frame>_<n>_wrap`. Negative frames use `neg`, IE: `frneg5_1_wrap`. The `_sel` functions take `verts` as a string holding a list of vertex names, the way the Flood Verts field stores them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`. The lower-level functions take a real list.
 
 | Function | Description |
 | --- | --- |
