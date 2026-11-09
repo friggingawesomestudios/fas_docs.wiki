@@ -12,7 +12,7 @@ The installer copies the `animPolish2` folder there, and adds an AnimPolish butt
 
 AnimPolish 2 has its own `animPolish2` folder, so AnimPolish 1 (in an `animPolish` folder) can stay installed next to it.
 
-Tested in Maya 2024+, but may work in 2022+.
+Tested in Maya 2023+, but may work in 2022+.
 
 ## Manual Install
 

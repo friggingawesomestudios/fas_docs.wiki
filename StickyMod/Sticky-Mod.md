@@ -30,7 +30,7 @@ Each Sticky Mod is a Maya softMod parented under a rivet. The rivet follows defo
 
 ## Requirements
 
-- Tested in Maya 2024+, but may work in 2022+.
+- Tested in Maya 2023+, but may work in 2022+.
 - No plugins or admin rights.
 
 ## Links

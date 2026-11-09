@@ -11,7 +11,7 @@ Sticky Mod doesn't use any plugins, so it can be installed at most studios and s
 
 The installer copies the `stickyMod` folder there, and adds the shelf button. Keep the installer next to the `stickyMod` folder from the download, or it won't be able to find it. If you pick a folder Maya doesn't load scripts from on startup, it warns you first, and **Install Anyway** installs there regardless.
 
-Tested in Maya 2024+, but may work in 2022+.
+Tested in Maya 2023+, but may work in 2022+.
 
 ## Manual Install
 
