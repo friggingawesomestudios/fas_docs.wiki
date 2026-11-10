@@ -23,7 +23,7 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | Function | Returns |
 | --- | --- |
 | `mesh_items(geo)` | Everything on one mesh, in deformer order. |
-| `scene_items(geos=None, keep_empty=False, sort='Alphabetical')` | `(geo, items)` for every polished mesh, or for `geos`. `keep_empty` keeps meshes with nothing on them. `sort` is `'Alphabetical'` or `'Hierarchy'`. |
+| `scene_items(geos=None, keep_empty=False, sort='Alphabetical')` | `(geo, items)` for every polished mesh, or for `geos`. `keep_empty` includes meshes with nothing on them. `sort` is `'Alphabetical'` or `'Hierarchy'`. |
 | `all_meshes()` | Every mesh in the scene, skipping Bake-n-Blend's own duplicates. |
 | `kind(a)` | The kind for an AnimPolish attribute name, or `None`. |
 | `is_muted(item)` | `True` if every node of the item is muted. |
@@ -35,10 +35,10 @@ Each of these is a single undo.
 
 | Function | Description |
 | --- | --- |
-| `toggle_mute(items)` | Mutes the items, or unmutes them if they're all muted already. Items Bake-n-Blend muted are left alone. |
+| `toggle_mute(items)` | Mutes the items, or unmutes them if they're all muted already. Items muted by Bake-n-Blend are not affected. |
 | `delete(items)` | Deletes the items with their nodes. |
 | `move(items, how)` | Moves the items' deformers in their mesh's stack. `how` is `'up'`, `'down'`, or `'top'`. |
-| `select(items, geos=(), transforms=True, channel_box=True)` | Selects the items, and picks their attributes in the channel box. `transforms` selects handles when there are any. |
+| `select(items, geos=(), transforms=True, channel_box=True)` | Selects the items, and selects their attributes in the channel box. `transforms` selects handles when there are any. |
 | `select_nodes(items)` | Selects the deformer nodes. |
 | `sort_cb(geos)` | Sorts the AnimPolish attributes in the channel box into deformer order on the meshes. Needs undo on. |
 | `data_pairs(items)` | The `(mesh, attr)` pairs for `hideData.run`. |

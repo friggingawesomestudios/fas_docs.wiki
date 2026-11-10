@@ -5,11 +5,11 @@ Sticky Mod doesn't use any plugins, so it can be installed at most studios and s
 
 1. Unzip the download.
 2. Drag and drop `INSTALL_dragIntoMayaViewport.py` into a Maya viewport.
-3. Choose where to install. The default is `maya/scripts`. **Browse** picks a different folder, and **Default** sets it back to `maya/scripts`.
-4. Pick a shelf in **Add button to shelf**, or None for no shelf button. It starts on your current shelf, or on None if a shelf already has a Sticky Mod button from an earlier install. Picking a different shelf moves that button.
+3. Choose where to install. The default is `maya/scripts`. **Browse** selects a different folder, and **Default** sets it back to `maya/scripts`.
+4. Select a shelf in **Add button to shelf**, or 'None' for no shelf button. If a shelf already has a Sticky Mod button from an earlier install, selecting a different shelf moves it.
 5. Press **Install**, then **Launch Sticky Mod** to open it.
 
-The installer copies the `stickyMod` folder there, and adds the shelf button. Keep the installer next to the `stickyMod` folder from the download, or it won't be able to find it. If you pick a folder Maya doesn't load scripts from on startup, it warns you first, and **Install Anyway** installs there regardless.
+The installer copies the `stickyMod` folder to the chosen folder, and adds the shelf button. Keep the installer next to the `stickyMod` folder from the download, since that's where it copies from. To install into a folder Maya doesn't load scripts from on startup, press **Install Anyway** when asked.
 
 Tested in Maya 2023+, but may work in 2022+.
 
@@ -33,15 +33,15 @@ The `stickyMod` folder can also go in any other folder on Maya's Python path, su
 
 ## Updating
 
-Run the installer from the new download. If Sticky Mod is already installed there, it's replaced with the new version, and the new copy is used right away. To update manually, replace the `stickyMod` folder and restart Maya.
+Run the installer from the new download. If Sticky Mod is already installed in that folder, it's replaced with the new version, and the new copy is used right away. To update manually, replace the `stickyMod` folder and restart Maya.
 
-Settings are stored in Maya's prefs as optionVars, not in the `stickyMod` folder, so they're kept when reinstalling or updating.
+Settings are stored in Maya's prefs as optionVars, not in the `stickyMod` folder, so they're preserved when reinstalling or updating.
 
-If Check For Updates is enabled in Settings, Sticky Mod checks online for a newer version once a day when it opens, and lets you know if there is one. You can always check from **Help > Check For Updates**.
+If Check For Updates is enabled in Settings, Sticky Mod checks for a newer version once a day when it opens. You can also check at any time with **Help > Check For Updates**.
 
 ## Studio Setup
 
-Installing for a studio or school, on a shared or server install? See [Studio Admin](Sticky-Mod-Studio-Admin), to force settings for everyone with `settings_overrides.json`.
+For a shared or server install at a studio or school, see [Studio Admin](Sticky-Mod-Studio-Admin). It also covers forcing settings for everyone with `settings_overrides.json`.
 
 ## Uninstalling
 

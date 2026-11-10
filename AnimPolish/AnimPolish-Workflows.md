@@ -1,6 +1,6 @@
 # Workflows
 
-The tools in the Workflows tab manage a shot instead of changing the mesh, plus the Weights and Utilities menus.
+The tools in the Workflows tab manage a shot instead of changing the mesh. This page also covers the Weights and Utilities menus.
 
 **Workflows tab**
 

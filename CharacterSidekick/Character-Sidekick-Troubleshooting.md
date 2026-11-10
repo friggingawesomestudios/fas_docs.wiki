@@ -9,9 +9,9 @@ Warnings about the last two show in Maya's command line.
 
 ## A button works on the wrong character
 
-With Auto-Update From Object Selection on, buttons use the character of the last selected object. Select a control on the character you want first, or turn it off and pick the character from the menu.
+With Auto-Update From Object Selection on, buttons use the character of the last selected object. Select a control on the character you want first, or turn it off and select the character from the menu.
 
-Character Presets always use the character picked in the menu.
+Character Presets always use the character selected in the menu.
 
 ## The Selection or Appearance sections are empty
 
@@ -23,7 +23,7 @@ Undo, turn on **FK To IK Flip Fix** in the IK/FK Matching section, and swap agai
 
 ## Customization handles don't show
 
-Turn on **Show > Handles** in the viewport. If they still don't show, reopen the scene, which is a general Maya bug.
+Turn on **Show > Handles** in the viewport. If they still don't show, reopen the scene. This is a general Maya bug.
 
 ## Textures don't show
 

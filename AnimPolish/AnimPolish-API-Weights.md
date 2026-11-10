@@ -30,7 +30,7 @@ Each of these returns `True` if it worked, and is a single undo. `mode` is one o
 | `invert(obj, m)` | Inverts the map. |
 | `flood(obj, m, v, selected=False)` | Sets the map, or just the selected vertices, to `v`. |
 | `from_verts(obj, m, smooth=0)` | Sets the selected vertices to 1 and the rest to 0, smoothed `smooth` times. |
-| `flood_smooth(cnt)` | Floods Smooth `cnt` times on the map being painted, then puts the brush back. |
+| `flood_smooth(cnt)` | Floods Smooth `cnt` times on the map being painted, then restores the brush. |
 | `mirror(obj, m, direction)` | Mirrors the map. Directions are in `paintTools.MIRRORS`, IE: `'+X to -X'`. |
 | `transfer(obj, m, others)` | Copies the map onto other maps. Returns how many. |
 | `save(obj, m, path)` | Saves the map to a .json file. |

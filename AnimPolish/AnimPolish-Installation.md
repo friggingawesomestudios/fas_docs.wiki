@@ -5,10 +5,10 @@ AnimPolish doesn't use any plugins, so it can be installed at most studios and s
 
 1. Unzip the download.
 2. Drag and drop `INSTALL_dragIntoMayaViewport.py` into a Maya viewport.
-3. Choose where to install. The default is `maya/scripts`. **Browse** picks a different folder, and **Default** sets it back to `maya/scripts`.
+3. Choose where to install. The default is `maya/scripts`. **Browse** selects a different folder, and **Default** sets it back to `maya/scripts`.
 4. Press **Install**.
 
-The installer copies the `animPolish2` folder there, and adds an AnimPolish button to your current shelf. Keep the installer next to the `animPolish2` folder from the download, or it won't be able to find it.
+The installer copies the `animPolish2` folder there, and adds an AnimPolish button to your current shelf. The installer needs to stay next to the `animPolish2` folder from the download.
 
 AnimPolish 2 has its own `animPolish2` folder, so AnimPolish 1 (in an `animPolish` folder) can stay installed next to it.
 
@@ -36,13 +36,13 @@ The `animPolish2` folder can also go in any other folder on Maya's Python path, 
 
 Run the installer from the new download. If AnimPolish is already installed there, it's replaced with the new version, and the new copy is used right away. To update manually, replace the `animPolish2` folder and restart Maya.
 
-Your settings, remembered UI state, and copied attributes are kept in your User Data Folder, which is an `animPolish/userData` folder in your Maya application folder (next to your prefs), so reinstalling never touches them. Locked settings are in `animPolish2/settings_overrides.json`, which the installer keeps when it reinstalls. If you replace the folder by hand, copy it over first.
+Your settings, remembered UI state, and copied attributes are saved in your User Data Folder, which is an `animPolish/userData` folder in your Maya application folder (next to your prefs), so reinstalling doesn't affect them. Locked settings are in `animPolish2/settings_overrides.json`, which the installer preserves when it reinstalls. If you replace the folder manually, copy that file over first.
 
-If Check For Updates is enabled in Settings, AnimPolish checks online for a newer version once a day when it opens, and lets you know if there is one. You can always check from **Help > Check For Updates**.
+If Check For Updates is enabled in Settings, AnimPolish checks for a newer version once a day when it opens. You can also check with **Help > Check For Updates**.
 
 ## Studio Setup
 
-Installing for a studio or school, on a shared or server install? See [Studio Admin](AnimPolish-Studio-Admin), to give each user their own settings folder, and lock settings for everyone with `settings_overrides.json`.
+For a shared or server install at a studio or school, see [Studio Admin](AnimPolish-Studio-Admin). It covers giving each user their own settings folder, and locking settings for everyone with `settings_overrides.json`.
 
 ## Sticky Mod
 
@@ -50,4 +50,4 @@ AnimPolish includes Sticky Mod 2 in its Deformers tab, so the standalone version
 
 ## Uninstalling
 
-Delete the `animPolish2` folder, and the shelf button. Existing scenes keep working, since the tools only use stock Maya nodes.
+Delete the `animPolish2` folder and the shelf button. Existing scenes keep working, since the tools only use stock Maya nodes.

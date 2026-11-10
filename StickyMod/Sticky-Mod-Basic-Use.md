@@ -20,11 +20,18 @@ If you select multiple vertices:
 - The weights are smoothed according to the Smooth Map value.
 - Falloff Radius is set to 5000, and the offset is hidden, since those features aren't very useful when relying on a painted map.
 
-These can be adjusted after creation. The weights can also be painted at any time: select the Sticky Mod or its mesh, press **Paint Deformer Weights**, and pick the Sticky Mod from the list, which opens Maya's Paint Attributes Tool on its softMod deformer.
+These can be adjusted after creation. The weights can also be painted at any time: Select the Sticky Mod or its mesh, press **Paint Deformer Weights**, and select the Sticky Mod from the list. This opens Maya's Paint Attributes Tool on its softMod deformer.
+
+To know which vertex was selected last, Sticky Mod enables Maya's Track Selection Order, and leaves it enabled. If symmetry is enabled, only the vertices you selected are used, not the ones on the opposite side.
 
 ## Paint Deformer Weights
 
-Paint Deformer Weights always opens a list of the deformers on the selected mesh, even if there's only one, and paints the one you pick. With more than one mesh selected, each mesh's deformers are listed under its name. It opens even with nothing selected or nothing to paint, so the options are always there. With Sticky Mods selected, it lists just those, even on different meshes. With no mesh selected, it lists the deformers on the mesh of the selected deformer, or the one picked in the channel box. Sticky Mods are always listed. Right-click the button for the same list as a menu.
+Lists the paintable deformers on the selected meshes or Sticky Mods, and paints the one you select from the list. Right-click the button for the same list as a menu.
+
+- With multiple meshes selected, each mesh's deformers are listed under its name.
+- With Sticky Mods selected, only those are listed, even if they're on different meshes.
+- With a deformer selected in the scene or the channel box instead of a mesh, the deformers on its mesh are listed.
+- Sticky Mods are always listed.
 
 The **Paint Options** at the bottom of the list, and in the Weights menu, are all off by default. Changing one saves it and closes the list.
 
@@ -32,16 +39,14 @@ The **Paint Options** at the bottom of the list, and in the Weights menu, are al
 | --- | --- |
 | Include Referenced Deformers | Lists deformers from a referenced file, such as the rig's own. Once anything is added on top of a referenced mesh, Maya can't paint them anymore, so they're greyed out. |
 | Include Pre-Skin Deformers | Lists deformers below the skinCluster in the deformer stack, such as a rig's corrective blend shapes. |
-| Include Other AnimPolish Deformers | Lists deformers that AnimPolish made, such as sculpts and smears. |
+| Include Other AnimPolish Deformers | Lists deformers that AnimPolish made, such as Sculpts and Smears. |
 | Include Non-AnimPolish Deformers | Lists deformers that AnimPolish and Sticky Mod didn't make, such as clusters and delta mushes. |
 | Categorize | Groups the list by deformer type, such as Blend Shape, Cluster, and Soft Mod. Each group follows the Sort order. |
-| Sort | **Deformation Order** goes from the top of the deformer stack down, like INPUTS in the channel box. **Alphabetical** goes by name. |
-
-To know which vertex was selected last, Sticky Mod enables Maya's Track Selection Order, and leaves it enabled. If symmetry is enabled, only the vertices you selected are used, not the ones on the opposite side.
+| Sort | The order of the deformers in the list. **Deformation Order** goes from the top of the deformer stack down, like INPUTS in the channel box. **Alphabetical** goes by name. |
 
 ## Nurbs Curves
 
-Also works on a single point on a Nurbs Curve (IE: `curve1.u[2.5]`), such as for hair. Since a curve has no surface to get a rotation from, curve Sticky Mods only follow the point's position. They don't have a Follow Rotation attribute, and can't be mirrored.
+A Sticky Mod can also be created on a single point on a Nurbs Curve (IE: `curve1.u[2.5]`), such as for hair. Since a curve has no surface to get a rotation from, curve Sticky Mods only follow the point's position. They don't have a Follow Rotation attribute, and can't be mirrored.
 
 ## Channel Box Attributes
 
@@ -56,7 +61,7 @@ Every Sticky Mod has these in the channel box. They can be changed or keyed afte
 | Falloff Mode | Volume measures the falloff through space. Surface measures it along the mesh, so it doesn't affect nearby areas that aren't connected, such as the opposite lip. |
 | Falloff Curve | None, Linear, Smooth, or Spline. Default is Smooth. |
 | Offset Sphere | Shows or hides the offset circles. Called Offset Ctrl in older Sticky Mods, and renamed when they're updated. |
-| Local Rotation Axis | Shows the Sticky Mod's local axes. |
+| Local Rotation Axis | Shows or hides the Sticky Mod's local axes. |
 | Visualization Mode | Displays the Sticky Mod as a Handle or a Nurbs Curve. The curve's shape and size come from Mod Style and Nurbs Scale, and can be changed with Update Selected. |
 | Aim | Only added after using Aim Offset At Selection. Blends the aim on and off. See [Utilities](Sticky-Mod-Utilities). |
 
@@ -68,20 +73,20 @@ The rivet stays on the mesh the Sticky Mod was created on, so that mesh can't be
 
 ## Common Buttons
 
-The pill of round buttons at the top of the window. Buttons with a small arrow have a right-click menu. Settings can move them into a Common menu, hide them, or hide any one of them. See [Settings and Menus](Sticky-Mod-Settings-and-Menus#common-buttons).
+The shortcut buttons pinned at the top of the window. Buttons with a small arrow have a right-click menu. In Settings, they can be moved into a Common menu, hidden all together, or hidden one at a time. See [Settings and Menus](Sticky-Mod-Settings-and-Menus#common-buttons).
 
 | Button | Description |
 | --- | --- |
 | Paint Deformer Weights | See [Paint Deformer Weights](#paint-deformer-weights). Right-click for the deformers on the selected mesh and Paint Options. |
 | Delete Sticky Mod/s | Deletes the selected Sticky Mods and all associated nodes. |
-| Toggle Mute Sticky Mod/s | Mutes the selected Sticky Mods, or all Sticky Mods on the selected meshes, or all Sticky Mods in the scene if nothing is selected. Click again to unmute them. Right-click to mute or unmute without toggling. |
-| Toggle Show/Hide Data | Hides the softMod and helper nodes of the selected Sticky Mods, or the ones on the selected meshes, from the channel box and outliner. With nothing selected, every Sticky Mod in the scene. If they're all hidden already, shows them again. Right-click to show or hide without toggling. |
-| Select Deformer/s From Attribute | Selects the deformer of the attribute selected in the channel box, or of the selected Sticky Mod. |
+| Toggle Mute Sticky Mod/s | Mutes or unmutes the selected Sticky Mods, or all Sticky Mods on the selected meshes. With nothing selected, it runs on every Sticky Mod in the scene. Right-click to mute or unmute without toggling. |
+| Toggle Show/Hide Data | Shows or hides the softMod and helper nodes of the selected Sticky Mods, or of all Sticky Mods on the selected meshes, in the channel box and outliner. With nothing selected, it runs on every Sticky Mod in the scene. Right-click to show or hide without toggling. |
+| Select Deformer/s From Attribute | Selects the deformer node of the attribute selected in the channel box, or of the selected Sticky Mod. |
 | Select All Meshes With Sticky Mods | Selects every mesh with Sticky Mods on it. Right-click for **Select Sticky Mods On Selected Meshes**. |
-| Settings | Opens the Settings window. |
+| Settings | Opens the Sticky Mod Settings window. |
 
 ## Delete
 
-Select one or more Sticky Mods (or their offsets or rivets) and press the **Delete Sticky Mod/s** common button. This deletes the softMod deformer, the rivet, the offset, and all associated nodes. If the mesh's group, `stickyMods_Grp` or `stickyMods_Lay` are left empty, they're deleted too. Referenced Sticky Mods can't be deleted.
+Select one or more Sticky Mods (or their offsets or rivets) and press the **Delete Sticky Mod/s** common button. This deletes the softMod deformer, the rivet, the offset, and all associated nodes. If the mesh's group, `stickyMods_Grp`, or `stickyMods_Lay` is left empty, it's deleted too. Referenced Sticky Mods can't be deleted.
 
 Use this instead of Maya's Delete key, so all associated nodes are cleaned up.

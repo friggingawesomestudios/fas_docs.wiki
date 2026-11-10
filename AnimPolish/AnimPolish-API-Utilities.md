@@ -26,7 +26,7 @@ import animPolish2.hideData as hideData
 
 | Function | Description |
 | --- | --- |
-| `run_sel(hide=True)` | Hides or shows the data nodes of the attributes picked in the channel box. |
+| `run_sel(hide=True)` | Shows or hides the data nodes of the attributes selected in the channel box. |
 | `run(pairs, hide=True)` | The same for a list of `(mesh, attr)` pairs. One undo. |
 | `data(geo, a)` | The nodes an attribute hides from the channel box, and the ones it hides from the outliner. |
 

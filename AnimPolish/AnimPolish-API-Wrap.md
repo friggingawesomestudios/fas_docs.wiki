@@ -13,7 +13,7 @@ Wrap attributes are named `fr<frame>_<n>_wrap`. Negative frames use `neg`, IE: `
 | `wrapToWorld_sel(verts='', smooth=3, hideData=True)` | Wrap To World on the selected meshes. |
 | `wrapToWorld(drvn, verts=[], smooth=3, hideData=True)` | The same for one mesh. |
 | `extractFaces()` | Extract Animated Faces, from the selected faces. |
-| `delete_sel()` | Deletes the Wraps picked in the channel box. |
+| `delete_sel()` | Deletes the Wraps selected in the channel box. |
 | `proximityWrap(drvn, drvr, falloff=1000, wrapAtPose=False, baseVisibleInOutliner=True)` | Makes a plain proximity wrap from one mesh to another, without the duplicates or the attribute, and returns the deformer. |
 
 ```python

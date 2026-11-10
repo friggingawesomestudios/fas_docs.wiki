@@ -15,7 +15,7 @@ Character Sidekick reads each rig's own control sets, shaders, and options, so i
 
 - Only uses stock Maya nodes and commands. No plugins are required.
 - Works on referenced and imported characters, with or without a namespace.
-- Loads the right character on its own from whatever control you have selected.
+- Loads the correct character automatically from the selected control.
 - Selection buttons support Maya's usual modifier keys, to add, toggle, or deselect.
 - Hover over any button for its instructions.
 

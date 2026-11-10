@@ -46,7 +46,7 @@ import animPolish2.shared as shared            # Helpers most tools use
 
 - Functions ending in `_sel` use the current selection, and the channel box where the button does, the same as the UI. Each one is a single undo, and prints the same messages and warnings as the UI.
 - The other functions take node names, and most of them don't open their own undo chunk. Wrap a script in `cmds.undoInfo(openChunk=True)` and `cmds.undoInfo(closeChunk=True)` to make it a single undo.
-- Functions that read the channel box, like Re-Evaluate and Rename, need the tool's attribute picked there. Pick it with `cmds.channelBox('mainChannelBox', e=True, select=['body_GEO.iron_1_envelope'])`, or call the lower-level function on the `(mesh, attr)` pair instead.
+- Functions that read the channel box, such as Re-Evaluate and Rename, need the tool's attribute selected there. Select it with `cmds.channelBox('mainChannelBox', e=True, select=['body_GEO.iron_1_envelope'])`, or call the lower-level function on the `(mesh, attr)` pair instead.
 
 ## Attribute Names
 

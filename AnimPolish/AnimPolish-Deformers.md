@@ -1,6 +1,6 @@
 # Deformers
 
-The tools in the Deformers tab change the mesh. Each one adds a deformer on top of the rig's own deformation, with a keyable attribute in the channel box, so every fix can be dialed in, keyed, painted, muted, or deleted on its own.
+The tools in the Deformers tab change the mesh. Each one adds a deformer on top of the rig's own deformation, with a keyable attribute in the channel box, so every fix can be dialed in, keyed, painted, muted, or deleted individually.
 
 - [Sculpt](AnimPolish-Sculpt): Sculpt fixes by hand on any frame, as standard sculpts keyed in and out, or as Pose-To-Pose sculpts that blend from one pose to the next.
 - [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for bulges, divots, and contact squash.

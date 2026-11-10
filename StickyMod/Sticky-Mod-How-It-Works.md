@@ -27,7 +27,7 @@ Each Sticky Mod is one `softMod` deformer (`arm_1_Stky_Dfrm`) on the whole mesh.
 - `falloffAroundSelection` is disabled, so the falloff comes from `falloffCenter`, which follows the offset's world position.
 - The deformer's `bindPreMatrix` is the inverse of where the handle sits with no local transforms: the offset's `worldInverseMatrix` times its scale, through a `composeMatrix` (`arm_1_Stky_Bind_Cmp`) and a `multMatrix` (`arm_1_Stky_Bind_Mult`). So only the handle's local transforms deform the mesh, and the rivet and offset can move it without deforming anything.
 - Each mesh's `worldMatrix` is connected to the deformer's `geomMatrix`.
-- Envelope, Falloff Mode, and Falloff Curve on the handle are connected to the deformer. Falloff Radius goes through a `multiplyDivide` (`arm_1_Stky_falloff_Mult`) that multiplies it by the offset's Scale Y. Its output also drives the locked Falloff Radius Total attr, so the channel box shows the real falloff.
+- Envelope, Falloff Mode, and Falloff Curve on the handle are connected to the deformer. Falloff Radius goes through a `multiplyDivide` (`arm_1_Stky_falloff_Mult`) that multiplies it by the offset's Scale Y. Its output also drives the locked Falloff Radius Total attribute, so the channel box shows the real falloff.
 
 ## Rivet (Sticky Mod 2 Tech)
 
@@ -59,7 +59,7 @@ The node setup from Sticky Mod 1, available with **Convert SM2 To SM1**, or for 
 - A `normalConstraint` orients the rivet to the surface, with X along the edge. It aims down the normal instead when the normal points into the mesh. Its rotation goes through a `pairBlend` for Follow Rotation.
 - The falloff center comes from a hidden `_Inf` transform, point constrained to the offset.
 
-Sticky Mods converted to Sticky Mod 1 Tech get a `stickyModTech` attr, and can be converted back at any time.
+Sticky Mods converted to Sticky Mod 1 Tech get a `stickyModTech` attribute, and can be converted back at any time.
 
 ## Aim Offset At Selection
 
@@ -68,7 +68,7 @@ The first time a Sticky Mod is aimed, these nodes are added:
 ```
 arm_1_Stky_Aim        aimMatrix, from the rivet's worldMatrix, aims Z at the target with Y up in world space
 arm_1_Stky_Aim_Mult   multMatrix, puts it back in the rivet's space
-arm_1_Stky_Aim_Blend  blendMatrix, weight driven by the Aim attr
+arm_1_Stky_Aim_Blend  blendMatrix, weight driven by the Aim attribute
     arm_1_Stky_Off.offsetParentMatrix
 ```
 
@@ -76,13 +76,13 @@ The offset's translate and rotate still work on top of the aim.
 
 ## Drive Offset Rotation With Selected
 
-Makes an orientConstraint called `arm_1_Stky_Off_Ori_Cnst` under the offset, driving its rotate, and marks it with a `stickyDriveRot` attr. If the offset's rotate is keyed, Maya puts a `pairBlend` between the keys and the offset, with the keys on its first input. Break Offset Rotation disconnects the constraint, hooks the keys back up to the offset, and deletes the constraint and `pairBlend`.
+Makes an orientConstraint called `arm_1_Stky_Off_Ori_Cnst` under the offset, driving its rotate, and marks it with a `stickyDriveRot` attribute. If the offset's rotate is keyed, Maya puts a `pairBlend` between the keys and the offset, with the keys on its first input. Break Offset Rotation disconnects the constraint, hooks the keys back up to the offset, and deletes the constraint and `pairBlend`.
 
 ## Display
 
 - Visualization Mode (Handle or Nurbs Curve) is connected to the Nurbs Curve's visibility, and through a `reverse` node (`arm_1_Stky_Hdl_Rev`) to the handle's `displayHandle`.
 - The curve's shape is set by Create and Update Selected, which swaps in a new curve shape with the same name and connections. Nothing live drives it, and no history is left on it.
-- Sticky Mods from earlier Sticky Mod 2 builds, with a shape per style, get brought up to date by Update Selected, Rename, and Convert.
+- Sticky Mods from earlier Sticky Mod 2 builds, with a shape per style, are updated by Update Selected, Rename, and Convert.
 - The offset circles are three circle shapes on the offset (`arm_1_Stky_Off_XYShape`, `_XZShape`, and `_YZShape`), from `makeNurbCircle` nodes with their radius driven by Falloff Radius. The offset's scale scales them too, so they always match the falloff on the deformer. Offset Sphere drives their visibility.
 - All associated nodes have `isHistoricallyInteresting` set to 0, so they don't clutter the channel box's inputs.
 
@@ -90,9 +90,9 @@ Makes an orientConstraint called `arm_1_Stky_Off_Ori_Cnst` under the offset, dri
 
 These are on the handle, but not in the channel box. Sticky Mod's tools rely on them, so don't delete them.
 
-| Attr | Type | Description |
+| Attribute | Type | Description |
 | --- | --- | --- |
-| `stickyModVersion` | long | Marks a Sticky Mod made in Sticky Mod 2. Currently 2. Sticky Mods are found by this attr, not by name. |
+| `stickyModVersion` | long | Marks a Sticky Mod made in Sticky Mod 2. Currently 2. Sticky Mods are found by this attribute, not by name. |
 | `stickyModTech` | long | Only exists if it uses Sticky Mod 1 Tech. |
 | `stickyVertex` | long | The vertex the rivet is on. Used by Mirror, Attach, and Convert. Not on curve Sticky Mods. |
 | `stickyNodes` | message, multi | All associated nodes. Delete, Rename, and Convert use this. |
@@ -101,4 +101,4 @@ These are on the handle, but not in the channel box. Sticky Mod's tools rely on 
 
 ## Sticky Mod 1
 
-Sticky Mods made in Sticky Mod 1 don't have a `stickyModVersion` attr, and are found by their `_MOD` suffix. Sticky Mod 2 can list, select, delete, orient, and recolor them, and aim them once. Attach, Copy, Mirror, and Convert only work on Sticky Mods made in Sticky Mod 2.
+Sticky Mods made in Sticky Mod 1 don't have a `stickyModVersion` attribute, and are found by their `_MOD` suffix. Sticky Mod 2 can list, select, delete, orient, and recolor them, and aim them once. Attach, Copy, Mirror, and Convert only work on Sticky Mods made in Sticky Mod 2.

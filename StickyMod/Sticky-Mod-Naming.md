@@ -27,6 +27,6 @@ For a Sticky Mod named `arm_1_Stky`:
 | Nurbs Curve shape | `arm_1_Stky_CrvShape` |
 | Mesh group | `arm_Stky_Grp`, under `stickyMods_Grp` |
 
-Sticky Mods made in Sticky Mod 2 are found by their `stickyModVersion` attr, not by name, so any Suffix works. Sticky Mods made in Sticky Mod 1 are found by their `_MOD` suffix.
+Sticky Mods made in Sticky Mod 2 are found by their `stickyModVersion` attribute, not by name, so any Suffix works. Sticky Mods made in Sticky Mod 1 are found by their `_MOD` suffix.
 
 With Remember UI State enabled in Settings, Suffix, Custom Stripping, and Underscore Stripping are stored in memory.

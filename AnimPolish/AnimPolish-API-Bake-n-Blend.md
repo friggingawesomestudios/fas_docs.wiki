@@ -7,7 +7,7 @@ import animPolish2.bakeNBlend as bakeNBlend
 | --- | --- |
 | `run(geos, st, end, mute_all=False)` | Bakes the meshes to a geometry cache from `st` to `end`, deletes (or mutes, with `mute_all`) their deformers, and blends the cache back on with a `bakeNBlend` attribute. One undo. The scene has to be saved. Returns the cache duplicates. |
 | `unmute(geos)` | Unmute Deformers on the meshes. |
-| `delete_sel()` | Deletes the bakes picked in the channel box, and unmutes what they muted. |
+| `delete_sel()` | Deletes the bakes selected in the channel box, and unmutes the deformers they muted. |
 | `polished_meshes()` | Every mesh in the scene with AnimPolish tools or Sticky Mods on it. |
 | `polished(geo)` | `True` if the mesh has an AnimPolish attribute. |
 | `sticky_meshes()` | Every mesh with a Sticky Mod on it. |

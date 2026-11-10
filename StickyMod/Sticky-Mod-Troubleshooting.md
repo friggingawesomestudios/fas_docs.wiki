@@ -1,7 +1,7 @@
 
 ## Doesn't Follow a Deformer
 
-The rivet reads the mesh as it comes into the softMod, so it only follows deformers before the Sticky Mod in the deformation order. A deformer added after the Sticky Mod, or reordered above it, won't move the Sticky Mod, so the handle sits off the surface. Pick the Sticky Mods in the List and press **Move To Top**. See [Deformer Order](Sticky-Mod-Utilities#deformer-order).
+The rivet reads the mesh as it comes into the softMod, so it only follows deformers before the Sticky Mod in the deformation order. A deformer added after the Sticky Mod, or reordered above it, won't move the Sticky Mod, so it sits off the surface. Select the Sticky Mods in the List and press **Move To Top**. See [Deformer Order](Sticky-Mod-Utilities#deformer-order).
 
 ## No Deformation
 

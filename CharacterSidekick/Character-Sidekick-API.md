@@ -34,7 +34,7 @@ import fas_charSidekick.shading as shading
 | Function | Description |
 | --- | --- |
 | `selection.selCtrls(ctrls)` | Selects the controls or sets in the list, IE: `['L_arm_CTRL_SET']` or `['*_CTRL']`. Holding Ctrl or Shift changes how it selects, the same as the buttons. |
-| `selection.selOpposite()` | Selects the control on the other side of each selected control. |
+| `selection.selOpposite()` | Selects the control on the opposite side of each selected control. |
 
 ## Anim
 

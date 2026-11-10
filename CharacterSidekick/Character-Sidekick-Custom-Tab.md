@@ -21,7 +21,7 @@ Built for the loaded character, so it only shows what that character has.
 
 One button per preset look, such as `Black Business` or `Tan Female Teen`. Each preset sets the attributes on `options_CTRL`, `color_CTRL`, and the customization handles. Start from the closest preset, then adjust from there.
 
-Presets are applied to the character picked in the menu at the top, even with Auto-Update From Object Selection on. Load the right character before pressing one.
+Presets are applied to the character selected in the menu at the top, even with Auto-Update From Object Selection on. Load the right character before pressing one.
 
 The Mecha-Mechs have **Flat Shader Presets** instead, which set the shader colors, such as `Mech Red` or `Human Tan`.
 

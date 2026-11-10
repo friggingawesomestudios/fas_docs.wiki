@@ -1,22 +1,22 @@
 
-Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order, so you can see what's on a shot at a glance. That's everything AnimPolish added (sculpts, Sticky Mods, Wraps, Subdues, Smears, Grow/Shrinks, and Irons) plus other deformers like clusters, lattices, and skin clusters. From here you can select and reorder any of it without digging through the channel box, and the common buttons at the top delete, mute, or paint what you pick.
+Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order. That includes everything AnimPolish added (Sculpts, Sticky Mods, Wraps, Subdues, Smears, Grow/Shrinks, and Irons), plus other deformers such as clusters, lattices, and skin clusters. From the list, you can select and reorder deformers, and the common buttons at the top of the window delete, mute, or paint whatever is selected.
 
 ## Basic Use
 
 1. Open the section, or press **Refresh List**.
-2. Click a row to select it in the scene. Shift-click or Ctrl-click to select multiple. Double-click a mesh to pick everything under it.
-3. Use the arrows below the list to reorder the picked rows, or the common buttons at the top to delete, mute, or paint them.
+2. Click a row to select it in the scene. Shift-click or Ctrl-click to select multiple. Double-click a mesh to select all of its deformers.
+3. Use the arrows below the list to reorder the selected rows, or the common buttons at the top of the window to delete, mute, or paint them.
 
-Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Sculpt)`, `(Iron)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and on at the current frame show in yellow.
+Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Sculpt)`, `(Iron)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and above 0 on the current frame show in yellow.
 
-Clicking a deformer selects its mesh and picks its attribute in the channel box, so the shortcut buttons and the tool sections work on it right away. Sticky Mods, clusters, and lattices select their handle instead.
+Clicking a deformer selects its mesh and its attribute in the channel box, so the common buttons and the tool sections run on it right away. Sticky Mods, clusters, and lattices select their handle instead.
 
 ## Filters
 
 | Control | Description |
 | --- | --- |
-| Meshes | **All** lists every mesh, even ones with nothing on them. **All Deformed** lists every deformed mesh, leaving out meshes whose only deformers are hidden by the list options, like skin clusters. **All Polished** is every mesh with AnimPolish or Sticky Mod deformers on it. **Selected** shows the meshes that were selected when you last pressed Refresh List. |
-| Deformers | Shows only one type of deformer. **All AP** shows only AnimPolish deformers. **Non-AP** shows every other deformer on the meshes, like skin clusters, rig deformers, and plugin deformers. |
+| Meshes | Determines which meshes the list shows. **All** lists every mesh. **All Deformed** lists every mesh with deformers, except meshes whose only deformers are hidden by the List Settings, such as skin clusters. **All Polished** lists every mesh with AnimPolish deformers or Sticky Mods. **Selected** lists the meshes that were selected when you last pressed Refresh List. |
+| Deformers | Determines which type of deformer the list shows. **All AP** shows only AnimPolish deformers, and **Non-AP** shows all others, such as skin clusters, rig deformers, and plugin deformers. |
 | Filter Meshes | Only shows meshes with this text in their name. |
 | Filter Deformers | Only shows deformers with this text in their name or type. |
 
@@ -24,37 +24,36 @@ Clicking a deformer selects its mesh and picks its attribute in the channel box,
 
 | Button | Description |
 | --- | --- |
-| Up / Down arrows | Moves the picked deformers one spot up or down their mesh's deformer stack. |
-| Move To Top | Moves the picked deformers to the top of their mesh's deformer stack, so they're evaluated last. Multiple picked deformers keep their order, and sculpts sharing a blendShape move together. |
-| Sort Channel Box From Deformation Order | Puts the AnimPolish attributes on the picked meshes in the channel box in the same order as the list, so the top one is the last deformer evaluated. Pick a mesh row or any of its deformers. |
-| Launch Maya's List All Inputs Window | Opens Maya's List of input operations window for the first picked mesh, where deformers can also be dragged into a new order. Deformers with their data hidden don't show in it. |
+| Up / Down arrows | Moves the selected deformers one spot up or down their mesh's deformer stack. |
+| Move To Top | Moves the selected deformers to the top of their mesh's deformer stack, so they're evaluated last. The order of multiple selected deformers is preserved, and sculpts that share a blendShape move together. |
+| Sort Channel Box From Deformation Order | Sorts the AnimPolish attributes in the channel box of the selected meshes to match the order of the list, so the top one is the last deformer evaluated. Runs on a selected mesh row, or any of its deformers. |
+| Launch Maya's List All Inputs Window | Opens Maya's List of input operations window for the first selected mesh, where deformers can also be dragged into a new order. Deformers with hidden data don't show in it. |
 
-Deleting, muting, painting, and showing or hiding data are done with the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window. Clicking a row selects it in the scene and channel box, so the buttons act on it. Deformers muted by Bake-n-Blend are left alone by Mute Deformer/s, so they stay muted until Bake-n-Blend unmutes them.
+Deleting, muting, painting, and showing or hiding data are done with the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window, which run on the rows selected in the list. Deformers muted by Bake-n-Blend are not affected by Toggle Mute Deformer/s, and stay muted until Bake-n-Blend unmutes them.
 
 ## List Settings
 
 | Option | Default | Description |
 | --- | --- | --- |
-| Show Deformer Type | On | Shows what each deformer is after its name, like (Sculpt) or (Skin Cluster). |
-| Show Keyed Range | Off | Shows the first and last key of each deformer in a second set of parentheses, like (1001-1024). AnimPolish deformers use their attribute on the mesh. Sticky Mods and Non-AP deformers use their envelope. |
-| Show Referenced Deformers | Off | Shows deformers that come from a referenced file, like the skin clusters and blend shapes in a referenced rig. |
+| Show Deformer Type | On | Shows each deformer's type after its name, such as (Sculpt) or (Skin Cluster). |
+| Show Keyed Range | Off | Shows the first and last key of each deformer after its name, such as (1001-1024). AnimPolish deformers use their attribute on the mesh. Sticky Mods and Non-AP deformers use their envelope. |
+| Show Referenced Deformers | Off | Shows deformers from referenced files, such as the skin clusters and blendShapes on a referenced rig. |
 | Show Skin Clusters | Off | Shows skin clusters. |
-| Show Front-Of-Chain Blend Shapes | Off | Shows blendShapes that have a skin cluster after them in the stack, like a rig's face shapes. BlendShapes with no skin cluster after them always show, as do AnimPolish sculpts. |
-| Show Namespaces On Name Conflict | On | Shows the namespace on names that would look the same without it, like the same rig loaded twice. |
-| Always Show Namespaces | Off | Shows namespaces on everything. |
-| Gray Out Muted Deformers | On | Muted deformers show in gray. |
-| Highlight Active On Current Frame | On | Deformers that are keyed and above 0 on the current frame show in yellow. Updates when the frame changes, and when playback stops. |
-| Select In List Selects In Scene | On | Clicking rows also selects them in the scene. Turn it off to pick rows for the buttons without changing your selection. |
-| Select In List Selects In Channel Box | On | Clicking rows also picks their attributes in the channel box. Only works while Select In List Selects In Scene is on. |
-| Select Deformer Transforms When Available | On | Clicking a deformer selects its handle when it has one, like Sticky Mod handles, cluster handles, and lattices. When it's off, it selects the deformer and picks its envelope in the channel box. |
-| Sort Channel Box On Re-Order | Off | Sorts the channel box on the meshes you re-order with the arrows or Move To Top. |
-| Sort Meshes | Alphabetical | **Alphabetical** sorts the meshes by name. **Hierarchy** lists them in the order the Outliner shows them. |
-| List Height | Medium | How tall the list is. Short is half of Medium, and Tall is half again. |
+| Show Front-Of-Chain Blend Shapes | Off | Shows blendShapes below a skin cluster in the deformer stack, such as a rig's face shapes. BlendShapes with no skin cluster above them always show, as do AnimPolish sculpts. |
+| Show Namespaces On Name Conflict | On | Shows the namespace on names that would otherwise look identical, such as the same rig loaded twice. |
+| Always Show Namespaces | Off | Shows the namespace on every name. |
+| Gray Out Muted Deformers | On | Shows muted deformers in gray. |
+| Highlight Active On Current Frame | On | Shows deformers in yellow when they're keyed and above 0 on the current frame. Updates when the frame changes, and when playback stops. |
+| Select In List Selects In Scene | On | Clicking rows in the list also selects them in the scene. Turn it off to select rows for the buttons without changing your scene selection. |
+| Select In List Selects In Channel Box | On | Clicking rows in the list also selects their attributes in the channel box. Only works while Select In List Selects In Scene is on. |
+| Select Deformer Transforms When Available | On | Clicking a deformer selects its transform if it has one, such as a Sticky Mod, cluster handle, or lattice. When off, it selects the deformer node and its envelope in the channel box. |
+| Sort Channel Box On Re-Order | Off | Sorts the channel box of a mesh whenever its deformers are reordered with the arrows or Move To Top. |
+| Sort Meshes | Alphabetical | **Alphabetical** sorts the meshes by name. **Hierarchy** sorts them in outliner order. |
+| List Height | Medium | How tall the list is. Short is half the height of Medium, and Tall is one and a half times the height. |
 
-**Defaults** puts the options back to how they start. The options are remembered between sessions with Remember UI State.
+**Defaults** resets the List Settings to their defaults. With Remember UI State on, the options are stored between sessions.
 
 ## Extra Tips
 
-- The list refreshes when the section is opened and after most AnimPolish actions. Press **Refresh List** after changing the scene in other ways, or to pick up the current selection for the Selected menu choice.
-- The Show checkboxes for referenced, skin, and front-of-chain deformers only affect Non-AP deformers.
-- Deleting with undo on puts everything back in one step.
+- The list refreshes when the section is opened, and after most AnimPolish actions. Press **Refresh List** after changing the scene in other ways, or to update the **Selected** filter from the current selection.
+- The Show checkboxes for referenced deformers, skin clusters, and front-of-chain blendShapes only affect Non-AP deformers.

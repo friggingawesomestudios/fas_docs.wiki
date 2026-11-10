@@ -3,7 +3,7 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 ## Shared Install
 
 1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `animPolish2/settings_overrides.json` to lock any settings, like a Scene Data Path for your pipeline (below), then make it read-only.
+2. Edit `animPolish2/settings_overrides.json` to lock any settings, such as a Scene Data Path for your pipeline (below), then make it read-only.
 3. Give users the launch code, or a shelf button with it:
 
 ```python
@@ -11,7 +11,7 @@ import animPolish2.ui
 animPolish2.ui.ui()
 ```
 
-The installer can also install into a shared folder. Press **Browse** in it, and pick the folder.
+The installer can also install into a shared folder. Press **Browse** in it, and select the folder.
 
 The install folder can be read-only. AnimPolish only writes to it to make or update `settings_overrides.json`.
 
@@ -44,20 +44,20 @@ The only internet access is the update check. At most once a day, when the windo
 https://raw.githubusercontent.com/friggingawesomestudios/fas_updates/main/animPolish.json
 ```
 
-If it can't connect, it stays quiet. Turn it off for everyone with `main_settings > general > check_for_updates` (below). The Help menu links only open a web browser when someone clicks them.
+If it can't connect, nothing is shown. Turn it off for everyone with `main_settings > general > check_for_updates` (below). The Help menu links only open a web browser when someone clicks them.
 
 ## Settings Overrides
 
 `settings_overrides.json` sits in the `animPolish2` folder, next to `ui.py`. It lists every setting, menu option, and section option, all set to `null`, which changes nothing. Put a value in place of `null` to lock it for everyone:
 
-- `true` and `false` for ticks and on/off settings.
-- The exact text from the menu, in quotes, like `"Left"`.
+- `true` and `false` for checkboxes and on/off settings.
+- The exact text from the menu, in quotes, IE: `"Left"`.
 - A number, in the range of the field.
 - A path or text, in quotes.
 
-Locked settings are greyed out where they show up, their tooltips say they're locked in `settings_overrides.json`, and Restore Defaults leaves them alone. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
+Locked settings are greyed out in the UI, their tooltips say they're locked in `settings_overrides.json`, and Restore Defaults doesn't change them. Anything misspelled or out of range is skipped, with a warning in the Script Editor.
 
-The file is nested like the UI: `main_settings` has a section for each part of the Settings window, `menus` has the Weights menu's options, and then each tool has its own section, with its sub-sections inside. This turns off update checks, docks to the left, gives each user their own folder on a server, and keeps Sculpt's Vis Toggle on:
+The file is nested like the UI: `main_settings` has a section for each part of the Settings window, `menus` has the Weights menu's options, and each tool has its own section, with its sub-sections inside. This example turns off update checks, docks to the left, gives each user their own folder on a server, and keeps Sculpt's Vis Toggle on:
 
 ```json
 {
@@ -80,25 +80,25 @@ The file is nested like the UI: `main_settings` has a section for each part of t
 
 Machines with no internet access, or behind a proxy, should have `check_for_updates` set to `false`, so nobody sees a failed check.
 
-Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish makes a fresh one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. The installer keeps the file when it reinstalls or updates. Values from an older `studio_overrides.json` move into it on their own, and if that file was read-only, the new one is made read-only too.
+Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish creates a new one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. The installer preserves the file when it reinstalls or updates. Values from an older `studio_overrides.json` move into it on their own, and if that file was read-only, the new one is made read-only too.
 
 ### From the Settings Window
 
 The **Settings Overrides (Advanced)** section of the Settings window has buttons for the file:
 
-- **Adjust Settings Overrides JSON Visually** opens a window that lists everything in the file, nested the same way. Tick **Lock** for each setting to lock, set its value, and press **Commit**. **Refresh Values From Current UI State** fills the values in from your UI, so you can set things up in AnimPolish first, and **Update Main UI From Overrides UI** does the opposite, to try values out before committing them. The tick in the **Lock** header locks or unlocks everything. **Filter** shows only the settings with every word you type in their names, in any order. A value in the file the UI can't use, like a misspelled menu choice, shows unticked, on the UI's own value.
-- **Open Settings Overrides JSON** opens the file in your text editor.
+- **Adjust Settings Overrides JSON Visually** opens a window that lists everything in the file, nested the same way. Check **Lock** for each setting to lock, set its value, and press **Commit**. **Refresh Values From Current UI State** fills the values in from your UI, so you can set things up in AnimPolish first. **Update Main UI From Overrides UI** does the opposite, to try values out before committing them. The checkbox in the **Lock** header locks or unlocks everything. **Filter** shows only the settings with every word you type in their names, in any order.
+- **Open Settings Overrides JSON** opens the file in your default text editor.
 - **Reset Settings Overrides** sets everything in it back to `null`.
 
-Once it's set up, make `settings_overrides.json` read-only (or the whole install folder). The buttons grey out on their own when the file can't be written to, so nobody can change the locks from the Settings window.
+Once it's set up, make `settings_overrides.json` read-only (or the whole install folder). The buttons are greyed out when the file is read-only, so the locks can't be changed from the Settings window.
 
 ## User Data Folder
 
-Each user's settings, remembered UI state, copied attributes, and copied paint weights are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one place for everyone, like a server, set `main_settings > user_data > user_data_folder`:
+Each user's settings, remembered UI state, copied attributes, and copied paint weights are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one location for everyone, such as a server, set `main_settings > user_data > user_data_folder`:
 
-- Environment variables work, like `%USERNAME%`, `$USER`, or your own, like `$STUDIO_USER_DIR`. So does `~` for the home folder.
-- The folder is made the first time it's used.
-- If it can't be made, AnimPolish warns and uses the default folder instead.
+- Environment variables work, such as `%USERNAME%`, `$USER`, or your own, IE: `$STUDIO_USER_DIR`. So does `~` for the home folder.
+- The folder is created the first time it's used.
+- If it can't be created, the default folder is used instead, with a warning.
 - Empty quotes (`""`) lock everyone to the default folder.
 
 Users can see where theirs is in **General > Settings > User Data**, and open it with **Open**.
@@ -110,12 +110,12 @@ Smear, Subdue, and Bake-n-Blend write geometry caches to the Scene Data Path. No
 The default (Auto) is `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
 
 - `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}` stand in for the open scene's folder, its name without the extension, its file name, and the user name.
-- Environment variables work, like `%SHOT%` or `$SHOT`, and so does `~`.
-- The scene's name gets added as a folder unless the path already uses `{sceneName}` or `{sceneFile}`, so two versions of a scene in one folder never share caches.
-- The cache sweep that runs on save only deletes files made since Maya was opened that no scene has been saved or exported with, and only in the saved scene's own folder. A file any scene was saved with is kept, so Save As versions and scenes that share a folder never lose their caches.
-- If the folder can't be made, the tool warns and stops, and nothing is baked.
+- Environment variables work, such as `%SHOT%` or `$SHOT`, and so does `~`.
+- The scene's name is added as a folder unless the path already uses `{sceneName}` or `{sceneFile}`, so two versions of a scene in one folder don't share caches.
+- The cache cleanup that runs on save only deletes files made since Maya was opened that no scene has been saved or exported with, and only in the saved scene's own folder. A file any scene was saved with is preserved, so Save As versions and scenes that share a folder don't lose their caches.
+- If the folder can't be created, the tool stops with a warning, and nothing is baked.
 
-For example, `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{user}"`.
+IE: `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{user}"`.
 
 `main_settings > general > cache_handle_frames` adds frames before and after the range to every cache, for shot handles.
 

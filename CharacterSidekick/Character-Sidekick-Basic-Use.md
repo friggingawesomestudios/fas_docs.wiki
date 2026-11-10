@@ -2,13 +2,13 @@ The Character Sidekick window has the character menu at the top, then four tabs:
 
 ## Loading a Character
 
-The menu at the top lists every fRigging Awesome character in the scene, by asset name and namespace, IE: `ricardo (ricardo1)`. Pick one to load it. The Selection, IK/FK Matching, and Appearance sections are rebuilt for that character, so they only show the buttons it has.
+The menu at the top lists every fRigging Awesome character in the scene, by asset name and namespace, IE: `ricardo (ricardo1)`. Select one to load it. The Selection, IK/FK Matching, and Appearance sections are rebuilt for that character, so they only show the buttons it has.
 
 | Control | Description |
 | --- | --- |
-| Refresh | Looks for characters that were added to the scene since the window opened. |
+| Refresh | Refreshes the menu with any characters added to the scene since the window opened. |
 | Update From Object Selection | Loads the character of the last selected object. |
-| Auto-Update From Object Selection | When on (the default), every button loads the character of the last selected object first, so you can jump between characters without touching the menu. |
+| Auto-Update From Object Selection | When on (the default), every button loads the character of the last selected object first, so you can switch between characters without using the menu. |
 
 Characters are found by the `METADATA` node each rig has. Reference them, or import them with a namespace. Only one character in the scene can be without a namespace.
 

@@ -10,7 +10,7 @@ import stickyMod.stickyMod_funcs as funcs
 - Functions ending in `_sel` use the current selection, the same as the buttons. Each one is a single undo, and prints the same messages and warnings as the UI.
 - All other functions take node names, and don't open their own undo chunk. Wrap them in `funcs.UndoChunk()` to make the whole script a single undo.
 
-Most functions take the Sticky Mod's handle, IE: `arm_1_Stky`. `funcs.getHandle(node)` gets the handle from its offset, rivet, or shapes. `addGeo`, `removeGeo` and `setWeights` take the softMod deformer instead, which `funcs.findDeformer(handle)` gets.
+Most functions take the Sticky Mod's handle, IE: `arm_1_Stky`. `funcs.getHandle(node)` gets the handle from its offset, rivet, or shapes. `addGeo`, `removeGeo`, and `setWeights` take the softMod deformer instead, which `funcs.findDeformer(handle)` gets.
 
 ## Creating
 
@@ -72,7 +72,7 @@ dfrm, hdl = funcs.run_vtx('face_GEO.vtx[88]', 'face_GEOShape', naming=naming)
 
 ### `setWeights(deformer, shape, vids, smooth=3)`
 
-Floods the weights of the listed vertex ids to 1, and all others 0, then smooths the map `smooth` times. This is what Create does when multiple vertices are selected. The weights are set directly, so the selection and current tool aren't changed.
+Floods the weights of the listed vertex ids to 1, and all others to 0, then smooths the map `smooth` times. This is what Create does when multiple vertices are selected. The weights are set directly, so the selection and current tool aren't changed.
 
 To match what Create does with multiple vertices, also set the Falloff Radius and hide the offset:
 
@@ -95,7 +95,7 @@ Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or hig
 | `delete(handle)` | Deletes the Sticky Mod and all associated nodes, and deletes the groups and layer if they're left empty. |
 | `attach(handle, point)` | Moves the rivet to another vertex or curve point on the same mesh. |
 | `copy(handle, point, naming=None, layer=True, falloff=4)` | Copies the Sticky Mod to a vertex or curve point on any mesh, and returns the new handle. `falloff` is only used for multi-vertex Sticky Mods. |
-| `mirror(handle, naming=None, layer=True, axis='x')` | Mirrors across the undeformed mesh's `'x'`, `'y'` or `'z'` axis. Returns the new handle, or `None` if it can't be mirrored. |
+| `mirror(handle, naming=None, layer=True, axis='x')` | Mirrors across the undeformed mesh's `'x'`, `'y'`, or `'z'` axis. Returns the new handle, or `None` if it can't be mirrored. |
 | `aimAtObj(obj, handle)` | Aims the offset at `obj`, with a keyable Aim attr. |
 | `oriToWorld(handle)` | Orients the offset to the world. |
 | `rename(handle, naming=None)` | Renames the Sticky Mod and all associated nodes, and returns the new long name. |
