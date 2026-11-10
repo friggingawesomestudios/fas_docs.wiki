@@ -78,7 +78,7 @@ New Version always uses a number the asset has never had, so the number of a del
 - Meshes hidden for the whole frame range are skipped. Meshes hidden by LOD Visibility or a drawing override are still exported, since rigs use those to switch between proxy and render geo.
 - Each mesh's hard edges are saved next to the cache. Import Normals determines whether they're applied on import.
 - A version where nothing moves can't be imported as a cache.
-- Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, such as from Transform Jiggle. Bake that motion to the channels before exporting.
+- Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, such as from [Transform Jiggle](AnimPolish-Transform-Jiggle). Bake that motion to the channels before exporting.
 
 ### Imported Caches
 

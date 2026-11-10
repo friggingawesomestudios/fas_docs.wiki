@@ -6,6 +6,7 @@ The tools in the Workflows tab manage a shot instead of changing the mesh. This 
 
 - [Deformer Overview](AnimPolish-Deformer-Overview): Every deformer on every mesh, grouped by mesh in deformer stack order, with mute, reorder, and delete.
 - [Shader Colors](AnimPolish-Shader-Colors): Bright materials for spotting interpenetrations.
+- [Transform Jiggle](AnimPolish-Transform-Jiggle): Delays the animation of a transform, such as a Sticky Mod or a control, with optional overlap and settle.
 - [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bakes heavy meshes to caches so the scene plays back fast.
 - [Cache Pipeline](AnimPolish-Cache-Pipeline): Exports Alembic caches into their own lightweight polish scenes, and blends the result back onto the rigs.
 

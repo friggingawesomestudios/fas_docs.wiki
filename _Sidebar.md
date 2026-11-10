@@ -19,6 +19,7 @@
 - **[Workflows](AnimPolish-Workflows)**
   - [Deformer Overview](AnimPolish-Deformer-Overview)
   - [Shader Colors](AnimPolish-Shader-Colors)
+  - [Transform Jiggle](AnimPolish-Transform-Jiggle)
   - [Bake-n-Blend](AnimPolish-Bake-n-Blend)
   - [Cache Pipeline](AnimPolish-Cache-Pipeline)
   - [Weights](AnimPolish-Weights)
