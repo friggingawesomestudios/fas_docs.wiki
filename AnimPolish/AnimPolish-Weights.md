@@ -43,28 +43,37 @@ While a map is being painted, the Weights menu runs on that map instead.
 | --- | --- |
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes. Same as the common button. See [Paint Deformer Weights](#paint-deformer-weights). |
 | Paint Options | The options for that list. See [Paint Options](#paint-options). |
-| Select Deformer From Paint Tool | Selects the deformer of the map being painted, and switches to the Select tool. |
 | Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
 | Copy | Copies the weights of the map. |
 | Paste | Pastes the copied weights onto the map, combined according to Paste Mode. Works across meshes with the same vertex count, and across Maya sessions. |
 | Paste Mode | How pasted or imported weights combine with the existing weights on the map: Replace, Add, Subtract, Multiply, or Max. |
-| Flood Selected: 0 / 1 | Sets the selected vertices to 0 or 1. |
-| Flood Mesh: 0 / 1 | Sets the entire map to 0 or 1. |
-| Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0, then smooths the map according to the Multi-Flood Smooth count. |
-| Multi-Flood Smooth | Smooths the map multiple times, set in the option box. The default is 10. |
+| Flood: 0 / Flood: 1 | Sets the map to 0 or 1. |
+| Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0. |
+| Flood Curve Gradient 0-1 / 1-0 | Ramps the map along a Nurbs Curve, from 0 at the first CV to 1 at the last, or from 1 to 0. See [Flood Curve Gradient](#flood-curve-gradient). |
+| Smooth | Smooths the map multiple times. The count is set in the option box, and defaults to 10. |
 | Mirror | Mirrors the map from one side of the mesh to the opposite side, in the chosen direction, IE: +X to -X. Works on symmetrical meshes, even while posed. See [Mirror](#mirror). |
 | Export Weights | Saves the weights of the map to a .json file. |
 | Import Weights | Loads weights from a file onto the map, combined according to Paste Mode. The vertex count needs to match the mesh they were exported from. |
 | Invert Component Selection | Inverts the vertex, edge, or face selection. If nothing is selected, selects all vertices. |
-| Transfer Map To All Sculpt P2P Maps | Copies the map of the selected P2P sculpt onto all other P2P sculpts of the same P2P Lv on the mesh. |
 
-Paste Mode and the Multi-Flood Smooth count are stored in Maya's prefs.
+Paste Mode and the Smooth count are stored in Maya's prefs.
+
+### Selected Components
+
+With components selected on the mesh, Invert, Paste, Flood, Smooth, Mirror, and Import Weights only change those vertices. With no components selected, they change the whole map. Copy and Export Weights always use the whole map.
+
+### Flood Curve Gradient
+
+The ramp goes by distance along the CVs, so uneven spacing still ramps evenly. With CVs selected, only those change, and the ramp runs from the selected CV nearest the start of the curve to the one nearest the end.
+
+Maya can't paint weights on curves, so use the Flood items to edit a curve's maps.
 
 ### Mirror
 
-Mirror matches vertices on the undeformed mesh, which is why it works while the mesh is posed. On a mesh read from a cache, it goes by the mesh's world space pose on the current frame, so it only comes out right on a frame where the mesh is symmetrical across the axis.
+Mirror matches vertices on the undeformed mesh, which is why it works while the mesh is posed. With components selected, it changes those vertices and the ones across from them, so either side can be selected.
+
+On a mesh read from a cache, it goes by the mesh's world space pose on the current frame, so it only comes out right on a frame where the mesh is symmetrical across the axis.
 
 ## Extra Tips
 
 - Selecting vertices before creating a deformer floods its map to those vertices, smoothed according to the tool's Smooth Map. The Weights menu is for editing the map afterwards.
-- The paint tool only works with the mesh selected, not the deformer, so Select Deformer From Paint Tool leaves the paint tool.

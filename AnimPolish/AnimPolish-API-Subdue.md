@@ -3,7 +3,7 @@
 import animPolish2.subdue as subdue
 ```
 
-Subdue attributes are named `subdue<n>`, or `subdue_<name>` with a Custom Name. The functions that read the channel box take the attribute selected there.
+Subdue attributes are named `subdue<n>`, or `subdue_<name>` with a Name. The functions that read the channel box take the attribute selected there.
 
 | Function | Description |
 | --- | --- |

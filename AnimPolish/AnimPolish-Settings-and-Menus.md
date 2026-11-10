@@ -55,12 +55,14 @@ Settings that have no effect with your other choices are greyed out. Hover over 
 | Check For Updates | On | Checks for a newer version once a day when AnimPolish opens. |
 | Show Help Sections | On | Shows the Help section at the bottom of each tool. |
 | One-At-A-Time UI Focus | On | Opening a tool's section closes the other sections on that tab, and scrolls the open one to the top. |
+| Use Subframes For In-Scene Caches | Off | Smear and Subdue also cache a sample halfway between each frame, for smoother motion blur in renders. Caching takes about twice as long, and the cache files are about twice as large. |
 | Use Sticky Mod 1 Tech | Off | Builds new Sticky Mods with the Sticky Mod 1 node setup, for scenes that have to stay compatible with Sticky Mod 1. Existing Sticky Mods are not affected. **Utilities > Sticky Mod > Convert SM2 To SM1** and **Convert SM1 To SM2** convert them. |
-| Pause Viewport On Bakes | On | Stops the viewport from redrawing while a tool steps through frames, such as Smear, Subdue, Iron Bake, Bake-n-Blend, Quick-Bake, and Alembic exports. Much faster on heavy scenes. |
+| Pause Viewport On Bakes | On | Stops the viewport from redrawing while a tool steps through frames, such as Smear, Subdue, Bake-n-Blend, Quick-Bake, and Alembic exports. Much faster on heavy scenes. |
 | Cache Pipeline: Always Export Normals | Off | Cache Pipeline's Export always writes `geometry_normals.abc` with normals baked in, and the Export Normals checkbox is greyed out. For studios whose renders or other software read the caches directly. Import Normals is not affected. |
 | Cache Pipeline: Always Export Subframes | Off | Cache Pipeline's Export always samples a quarter frame before and after every frame, for motion blur in renders, and the Export Subframes checkbox is greyed out. The caches are about 3 times bigger and take about 3 times as long to export. |
+| Never Hide Data | Off | Every AnimPolish tool leaves its data nodes visible in the channel box and outliner. The Hide Data checkboxes are greyed out, and the Toggle Show/Hide Data common button can only show data. |
 | Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Smear, Subdue, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut. |
-| Auto-Envelope Key Tangent | Linear | The tangents of the envelope keys AnimPolish sets automatically, such as the blend in and out keys on Smear and Subdue. Also the default for Sculpt's Key Curves menu. Iron Bake's on and off keys are always stepped. |
+| Auto-Envelope Key Tangent | Linear | The tangents of the envelope keys AnimPolish sets automatically, such as the blend in and out keys on Smear and Subdue. Also the default for Sculpt's Key Curves menu. |
 
 ### Appearance
 
@@ -82,7 +84,10 @@ Settings that have no effect with your other choices are greyed out. Hover over 
 | Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
 | Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below 60% of Font Scale, or 80% with Compact Layout on. |
 | Darken Sub-Sections % | 0 | Darkens the headers of sections nested inside other sections. Some palettes darken them already, and whichever is darker is used. |
+| Rounded Edges - Buttons % | 50 | How round the corners of buttons and menus are, from 0 to 100. 0 is square, and 100 is fully round. |
+| Rounded Edges - Misc % | 50 | How round the corners of tabs, section headers, and section shading are, from 0 to 100. 0 is square. |
 | Compact Layout | Off | Reduces the spacing inside sections and around the separators between them, so more fits on screen. |
+| Only Use Short Buttons | Off | Makes the tall buttons the same height as the short ones. Always on while Compact Layout is on. |
 
 ### Common Buttons
 
@@ -95,6 +100,7 @@ Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go, and how they
 | Pill Scale % | 100 | Scales the buttons, the spacing between them, and the padding around them together, from 50 to 200. |
 | Button Scale % | 100 | Scales only the buttons, from 50 to 200. The spacing and padding are not affected. |
 | Padding | 4 | The space between the buttons and the edge of their background, in pixels at 100%. Compact Layout halves it. |
+| Rounded Edges - Common Buttons % | 100 | How round the common buttons and their background are, from 0 to 100. 0 is square, and 100 is fully round. |
 | Buttons | All on | One checkbox per button. Unchecked buttons are hidden from the top of the UI and from the Common menu. |
 
 ### Help Messages

@@ -3,17 +3,18 @@ Inflates or deflates vertices along their normals, such as for restoring lost vo
 
 ## Basic Use
 
-Select a mesh and press **Create Grow/Shrink**. To only affect part of it, select those vertices instead. All other vertices are flooded to 0, smoothed according to Smooth Map.
+Select a mesh and press **Create Grow/Shrink**. To only affect part of it, select those vertices, edges, or faces instead. All other vertices are flooded to 0, smoothed according to Smooth Map.
 
-The attribute is named `Grow/Shrink 1`, or `growShrink_<name>` with a Custom Name. Its value is how far the vertices move along their normals, in scene units. Positive values grow, negative values shrink, and it starts at 0.1.
+The attribute is named `growShrink_1`, shown as `Grow/Shrink 1` in the channel box, or `growShrink_<name>` with a Name. Its value is how far the vertices move along their normals, in scene units. Positive values grow, and negative values shrink. It starts at the Value field, which is 0.1 by default.
 
 ## Options
 
 | Option | Description |
 | --- | --- |
+| Value | The starting value of new Grow/Shrinks. It can be changed afterward on the mesh's Grow/Shrink attribute. |
 | Smooth Map | When running on selected vertices, all others are flooded to 0, and the map is smoothed this many times. |
-| Custom Name | Names new Grow/Shrinks with this instead of a number. IE: `belly` makes `growShrink_belly`. **Rename** applies it to the Grow/Shrinks selected in the channel box. |
 | Hide Data | Hides the Grow/Shrink's deformer and nodes from the channel box's inputs, and its target mesh from the outliner. |
+| Name | Names new Grow/Shrinks with this instead of a number. IE: `belly` makes `growShrink_belly`. Letters and numbers only. **Rename** applies it to the Grow/Shrinks selected in the channel box, and **Clear** empties the field. |
 
 ## How It Works
 

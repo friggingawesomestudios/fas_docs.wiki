@@ -1,5 +1,5 @@
 
-Bakes your polished meshes to caches, so a heavy scene plays back fast. Each mesh is baked to a cache, and its deformers are deleted, or muted if Mute Deformers Instead Of Deleting is on. The cache is blended back on with a `Bake-n-Blend` attribute that can be turned down.
+Bakes your polished meshes to caches, so a heavy scene plays back fast. Each mesh is baked to an Alembic cache, and its deformers are deleted, or muted if Mute Deformers Instead Of Deleting is on. The cache is blended back on with a `Bake-n-Blend` attribute that can be turned down.
 
 ## Basic Use
 
@@ -30,7 +30,7 @@ Turn on **Mute Deformers Instead Of Deleting** to mute everything instead, so th
 
 ## How It Works
 
-Each mesh gets a clean duplicate in the `anipol_bakeNBlend_Grp` group, inside the hidden `anipol_Grp` group. Each duplicate's motion is written to an Alembic (.abc) file, so Cached Playback keeps working with bakes in the scene. The deformers are then stripped from the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute.
+Each mesh gets a clean duplicate, named like `body_GEO_1_Bnb`, in the `anipol_bakeNBlend_Grp` group, inside the hidden `anipol_Grp` group. Each duplicate's motion is written to an Alembic (.abc) file, so Cached Playback keeps working with bakes in the scene. The deformers are then stripped from the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute. That's the attribute's name in the channel box. Its long name is `bakeNBlend`.
 
 Deformers muted by a bake are not affected by the Toggle Mute Deformer/s common button or the Deformer Overview. They stay muted until Unmute Deformers restores them.
 

@@ -36,10 +36,10 @@ Most tools share these.
 | --- | --- |
 | Smooth Map | When a tool runs on selected vertices, all other vertices are flooded to 0, and the map is smoothed this many times. 0 leaves a hard edge. |
 | Hide Data | Hides the tool's extra nodes from the outliner, channel box, and attribute editor. They can be shown again with the **Toggle Show/Hide Data** common button. |
-| Custom Name | Names the new deformer with this text instead of a number. IE: `tail` makes `subdue_tail`. **Rename** applies it to the deformers selected in the channel box. |
+| Name | Names the new deformer with this text instead of a number. IE: `tail` makes `subdue_tail`. **Rename** applies it to the deformers selected in the channel box. |
 | Flood Verts / Flood Vertices | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new deformer's map, smoothed by Smooth Map. **Clear** empties it. |
 | Frame Range | **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** puts the current frame in a field. |
-| Re-Evaluate | Rebuilds a cached deformer (Subdue, Smear, or a Baked Smooth Iron) from the current animation. Its weights, keys, and name are preserved. |
+| Re-Evaluate | Rebuilds a cached deformer (Subdue or Smear) from the current animation. Its weights, keys, and name are preserved. |
 
 ## Button Colors
 

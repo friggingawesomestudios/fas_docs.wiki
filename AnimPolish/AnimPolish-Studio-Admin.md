@@ -44,7 +44,7 @@ The only internet access is the update check. At most once a day, when the windo
 https://raw.githubusercontent.com/friggingawesomestudios/fas_updates/main/animPolish.json
 ```
 
-If it can't connect, nothing is shown. Turn it off for everyone with `main_settings > general > check_for_updates` (below). The Help menu links only open a web browser when someone clicks them.
+If the daily check can't connect, nothing is shown. A check run from **Help > Check For Updates** shows a message if it fails. Turn the daily check off for everyone with `main_settings > general > check_for_updates` (below). The Help menu links only open a web browser when someone clicks them.
 
 ## Settings Overrides
 
@@ -78,9 +78,9 @@ The file is nested like the UI: `main_settings` has a section for each part of t
 }
 ```
 
-Machines with no internet access, or behind a proxy, should have `check_for_updates` set to `false`, so nobody sees a failed check.
+On machines with no internet access, or behind a proxy, set `check_for_updates` to `false` to skip the daily check.
 
-Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish creates a new one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. The installer preserves the file when it reinstalls or updates. Values from an older `studio_overrides.json` move into it on their own, and if that file was read-only, the new one is made read-only too.
+Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish creates a new one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. The installer preserves the file when it reinstalls or updates.
 
 ### From the Settings Window
 
@@ -154,7 +154,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > section_header_text_color` | Section Header Text Color | `"Auto"`, `"Black"` |
 | `appearance > lock_horizontal_resizing` | Lock Horizontal Resizing | `true`, `false` |
 | `appearance > native_maya_styling` | Native Maya Styling | `true`, `false` |
-| `appearance > force_black_button_text` | Force Black Button Text | `true`, `false` |
+| `appearance > force_black_button_text` | Force Black Button Text (Native) | `true`, `false` |
 | `appearance > force_colored_warnings` | Force Colored Warnings | `true`, `false` |
 | `appearance > ui_scale` | UI Scale % | 75 to 200 |
 | `appearance > font_scale` | Font Scale % | 75 to 200 |
@@ -179,8 +179,8 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `common_buttons > common_button_close_all_sections` | Close All Sections | `true`, `false` |
 | `common_buttons > common_button_settings` | Settings | `true`, `false` |
 | `help_messages > viewport_messages` | Viewport Messages | `true`, `false` |
-| `help_messages > message_position` | Message Position | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` |
-| `help_messages > message_time` | Message Time | 1 to 10 |
+| `help_messages > message_position` | Position | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` |
+| `help_messages > message_time` | Message Time (sec) | 1 to 10 |
 | `help_messages > help_messages_on_ui_hover` | Help Messages On UI Hover | `true`, `false` |
 | `docking > launch_docked` | Launch Docked | `true`, `false` |
 | `docking > dock_side` | Dock Side | `"Right"`, `"Left"` |

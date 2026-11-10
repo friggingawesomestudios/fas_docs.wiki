@@ -8,6 +8,6 @@ The tools in the Deformers tab change the mesh. Each one adds a deformer on top 
 - [Subdue](AnimPolish-Subdue): Smooths jitter and pops out of vertex motion over time.
 - [Smear](AnimPolish-Smear): Drags a mesh behind itself on fast motion, like a smear frame.
 - [Grow/Shrink](AnimPolish-Grow-Shrink): Inflates or deflates vertices along their normals.
-- [Iron](AnimPolish-Iron): Smooths out lumps and pinches, live or baked.
+- [Iron](AnimPolish-Iron): Smooths out lumps and pinches.
 
 See [Workflow](AnimPolish-Workflow) for what order to use them in, and [Basic Use](AnimPolish-Basic-Use#common-controls) for the controls they share.

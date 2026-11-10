@@ -11,7 +11,6 @@ import animPolish2.subdue as subdue
 import animPolish2.smear as smear
 import animPolish2.growShrink as growShrink
 import animPolish2.iron as iron
-import animPolish2.ironBake as ironBake
 import animPolish2.sceneOverview as sceneOverview
 import animPolish2.assignColors as assignColors
 import animPolish2.bakeNBlend as bakeNBlend
@@ -62,10 +61,10 @@ The channel box shows Nice names. Scripts use the long names.
 | Simple Smear | `smear_1`, `smear_1_delay` | `Smear 1 (Smpl)`, `Smear 1 Delay` |
 | Advanced Smear | `smear_1`, `smear_1_delay` | `Smear 1 (Adv)`, `Smear 1 Delay` |
 | Grow/Shrink | `growShrink_1` | `Grow/Shrink 1` |
-| Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1 Envelope`, `Iron 1 Iterations` |
+| Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1`, `Iron 1 Iterations` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
-A Custom Name takes the place of the number, IE: `iron_tail_envelope`.
+A Name takes the place of the number, IE: `iron_tail_envelope`.
 
 ## UI Functions
 
@@ -78,19 +77,19 @@ ui.ui()                 # Opens or rebuilds the window
 
 | Section | Functions |
 | --- | --- |
-| Shortcut buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `mute_polish()`, `select_polished()`, `select_localDeformed()`, `select_stickyOnMeshes()`, `jump_to_section()`, `select_deformer()`, `collapse_all()` |
+| Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `mute_polish()`, `select_polished()`, `select_localDeformed()`, `select_stickyOnMeshes()`, `jump_to_section()`, `select_deformer()`, `collapse_all()` |
 | Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete(allP2P=False)`, `scu_mirror()`, `scu_setSpace(local)`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()` |
 | Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror()`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
 | Wrap | `wrap_wrapToMesh()`, `wrap_wrapToWorld()`, `wrap_loadVerts()`, `wrap_clearVerts()` |
 | Subdue | `subdue_run()`, `subdue_hiFreq()`, `subdue_reevaluate()`, `subdue_blend()`, `subdue_rename()` |
 | Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_retime()`, `smear_stretch()`, `smear_directional()` |
 | Grow/Shrink | `growShrink_run()`, `grow_rename()` |
-| Iron | `iron_run()`, `misc_ironReevaluate()`, `misc_bakeMute()`, `misc_rename()`, `misc_comps('all')`, `misc_comps('painted')`, `misc_comps('field')`, `misc_loadFloodVerts()`, `misc_clearFloodVerts()`, `misc_loadDfrmVerts()`, `misc_clearDfrmVerts()` |
-| Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_delete()`, `ov_sortCB()`, `ov_mute()`, `ov_muteAll()`, `ov_jump()`, `ov_selectNodes()`, `ov_showData(hide=False)`, `ov_listInputs()`, `ov_defaults()` |
+| Iron | `iron_run()`, `misc_rename()` |
+| Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
 | Bake-n-Blend | `bnb_addAll()`, `bnb_addSel()`, `bnb_remove()`, `bnb_remove(everything=True)`, `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
 | Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()` |
-| Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0, selected=True)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_floodSmooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()`, `paint_transferP2P()`, `paint_selectDeformer()` |
+| Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_gradient()`, `paint_gradient(reverse=True)`, `paint_smooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()` |
 | General menu | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()` |
 
 A hotkey that applies the sculpt mesh with the current UI options:

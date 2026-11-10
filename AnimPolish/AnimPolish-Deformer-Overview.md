@@ -7,7 +7,9 @@ Lists the deformers on the meshes in the scene, grouped by mesh in deformer stac
 2. Click a row to select it in the scene. Shift-click or Ctrl-click to select multiple. Double-click a mesh to select all of its deformers.
 3. Use the arrows below the list to reorder the selected rows, or the common buttons at the top of the window to delete, mute, or paint them.
 
-Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Sculpt)`, `(Iron)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and above 0 on the current frame show in yellow.
+Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Iron)`, `(Sticky Mod)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and above 0 on the current frame show in yellow.
+
+Sculpts are listed by their blendShape, with one row for a mesh's standard sculpts and one row for each P2P level, IE: `Standard Sculpts` and `P2P Lv1 Sculpts`. Selecting one of those rows selects every sculpt on it. Turn on List Sculpts Individually to see each sculpt under its row.
 
 Clicking a deformer selects its mesh and its attribute in the channel box, so the common buttons and the tool sections run on it right away. Sticky Mods, clusters, and lattices select their handle instead.
 
@@ -15,35 +17,44 @@ Clicking a deformer selects its mesh and its attribute in the channel box, so th
 
 | Control | Description |
 | --- | --- |
-| Meshes | Determines which meshes the list shows. **All** lists every mesh. **All Deformed** lists every mesh with deformers, except meshes whose only deformers are hidden by the List Settings, such as skin clusters. **All Polished** lists every mesh with AnimPolish deformers or Sticky Mods. **Selected** lists the meshes that were selected when you last pressed Refresh List. |
-| Deformers | Determines which type of deformer the list shows. **All AP** shows only AnimPolish deformers, and **Non-AP** shows all others, such as skin clusters, rig deformers, and plugin deformers. |
+| Meshes | Determines which meshes the list shows. **All** lists every mesh. **All Deformed** lists every mesh with deformers, except meshes whose only deformers are hidden by the List Settings, such as skin clusters. **All Polished** lists every mesh with AnimPolish deformers or Sticky Mods. **Selected** lists the selected meshes, and is the default. |
+| Deformers | Determines which type of deformer the list shows. **All AP** shows only AnimPolish deformers, and **Non-AP** shows all others, such as skin clusters, rig deformers, and plugin deformers. The other choices show a single type, such as Sculpt or Sticky Mod. |
 | Filter Meshes | Only shows meshes with this text in their name. |
 | Filter Deformers | Only shows deformers with this text in their name or type. |
+
+With Script Jobs on in Settings, **Selected** follows the scene selection while the section is open. Selecting rows in the list doesn't change which meshes are listed. With Script Jobs off, press **Refresh List** to update it.
 
 ## Buttons
 
 | Button | Description |
 | --- | --- |
 | Up / Down arrows | Moves the selected deformers one spot up or down their mesh's deformer stack. |
-| Move To Top | Moves the selected deformers to the top of their mesh's deformer stack, so they're evaluated last. The order of multiple selected deformers is preserved, and sculpts that share a blendShape move together. |
-| Sort Channel Box From Deformation Order | Sorts the AnimPolish attributes in the channel box of the selected meshes to match the order of the list, so the top one is the last deformer evaluated. Runs on a selected mesh row, or any of its deformers. |
+| Move To Top | Moves the selected deformers to the top of their mesh's deformer stack, so they're evaluated last. The order of multiple selected deformers is preserved. |
+| Jump To Selected | Refreshes the list, then selects and scrolls to the rows of the meshes and Sticky Mods selected in the scene. |
 | Launch Maya's List All Inputs Window | Opens Maya's List of input operations window for the first selected mesh, where deformers can also be dragged into a new order. Deformers with hidden data don't show in it. |
+| Sort Channel Box From Deformation Order | Sorts the AnimPolish attributes in the channel box of the selected meshes to match the order of the list, so the top one is the last deformer evaluated. Runs on a selected mesh row, or any of its deformers. |
+
+The arrows and Move To Top run on deformer rows, not mesh rows. Referenced deformers can't be moved, and nothing can be moved below them.
 
 Deleting, muting, painting, and showing or hiding data are done with the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window, which run on the rows selected in the list. Deformers muted by Bake-n-Blend are not affected by Toggle Mute Deformer/s, and stay muted until Bake-n-Blend unmutes them.
 
 ## List Settings
 
+The options are grouped under Contents, Appearance, and Behavior.
+
 | Option | Default | Description |
 | --- | --- | --- |
-| Show Deformer Type | On | Shows each deformer's type after its name, such as (Sculpt) or (Skin Cluster). |
-| Show Keyed Range | Off | Shows the first and last key of each deformer after its name, such as (1001-1024). AnimPolish deformers use their attribute on the mesh. Sticky Mods and Non-AP deformers use their envelope. |
 | Show Referenced Deformers | Off | Shows deformers from referenced files, such as the skin clusters and blendShapes on a referenced rig. |
 | Show Skin Clusters | Off | Shows skin clusters. |
-| Show Front-Of-Chain Blend Shapes | Off | Shows blendShapes below a skin cluster in the deformer stack, such as a rig's face shapes. BlendShapes with no skin cluster above them always show, as do AnimPolish sculpts. |
+| Show Pre-Skin Blend Shapes | Off | Shows blendShapes below a skin cluster in the deformer stack, such as a rig's corrective blend shapes. BlendShapes with no skin cluster above them always show, as do AnimPolish sculpts. |
+| List Sculpts Individually | Off | Lists each sculpt in italics under its sculpt blendShape. Those rows are for display only, and can't be selected. |
+| Use Nice Names | On | Shows deformers by their channel box names, such as `Iron 1` instead of `iron_1_envelope`. Turn it off to see the real attribute and node names. |
+| Show Deformer Type | On | Shows each deformer's type after its name, such as (Iron) or (Skin Cluster). |
+| Show Keyed Range | On | Shows the first and last key of each deformer after its name, such as (1001-1024). AnimPolish deformers use their attribute on the mesh. Sticky Mods and Non-AP deformers use their envelope. |
 | Show Namespaces On Name Conflict | On | Shows the namespace on names that would otherwise look identical, such as the same rig loaded twice. |
 | Always Show Namespaces | Off | Shows the namespace on every name. |
 | Gray Out Muted Deformers | On | Shows muted deformers in gray. |
-| Highlight Active On Current Frame | On | Shows deformers in yellow when they're keyed and above 0 on the current frame. Updates when the frame changes, and when playback stops. |
+| Highlight Active On Current Frame | On | Shows deformers in yellow when they're keyed and above 0 on the current frame. With Script Jobs on in Settings, it updates when the frame changes, and when playback stops. |
 | Select In List Selects In Scene | On | Clicking rows in the list also selects them in the scene. Turn it off to select rows for the buttons without changing your scene selection. |
 | Select In List Selects In Channel Box | On | Clicking rows in the list also selects their attributes in the channel box. Only works while Select In List Selects In Scene is on. |
 | Select Deformer Transforms When Available | On | Clicking a deformer selects its transform if it has one, such as a Sticky Mod, cluster handle, or lattice. When off, it selects the deformer node and its envelope in the channel box. |
@@ -55,5 +66,5 @@ Deleting, muting, painting, and showing or hiding data are done with the [common
 
 ## Extra Tips
 
-- The list refreshes when the section is opened, and after most AnimPolish actions. Press **Refresh List** after changing the scene in other ways, or to update the **Selected** filter from the current selection.
-- The Show checkboxes for referenced deformers, skin clusters, and front-of-chain blendShapes only affect Non-AP deformers.
+- The list refreshes when the section is opened, and after most AnimPolish actions. Press **Refresh List** after changing the scene in other ways.
+- The Show checkboxes for referenced deformers, skin clusters, and pre-skin blendShapes only affect Non-AP deformers.

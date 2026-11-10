@@ -43,7 +43,7 @@ The only internet access is the update check. At most once a day, when the windo
 https://raw.githubusercontent.com/friggingawesomestudios/fas_updates/main/stickyMod.json
 ```
 
-If it can't connect, nothing is shown. Turn it off for everyone with `checkForUpdates_bool` (below). The Help menu links only open a web browser when clicked.
+If the daily check can't connect, nothing is shown. A check run from **Help > Check For Updates** shows a message if it fails. Turn the daily check off for everyone with `checkForUpdates_bool` (below). The Help menu links only open a web browser when clicked.
 
 ## Settings Overrides
 
@@ -67,7 +67,7 @@ This turns off update checks and the AnimPolish ad, and docks to the left at a l
 }
 ```
 
-Machines with no internet access, or behind a proxy, should have `checkForUpdates_bool` set to `false`, so nobody sees a failed check.
+On machines with no internet access, or behind a proxy, set `checkForUpdates_bool` to `false` to skip the daily check.
 
 Settings missing from the file are added back as `null`, including settings added in new versions. If the file is deleted, Sticky Mod makes a new one the next time it opens. The installer preserves it when reinstalling or updating. Values from an older `studio_overrides.json` are moved into it automatically, with the same names.
 

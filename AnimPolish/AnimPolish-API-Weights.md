@@ -21,18 +21,20 @@ In the UI, `animPolish2.ui.paint_cbMap()` works out `(obj, map)` from the channe
 
 Each of these returns `True` if it worked, and is a single undo. `mode` is one of `paintTools.PASTE_MODES`: `'Replace'`, `'Add'`, `'Subtract'`, `'Multiply'`, or `'Max'`.
 
+With components selected on `obj`, `paste`, `invert`, `flood`, `smooth`, `gradient`, `mirror`, and `load` only change those vertices.
+
 | Function | Description |
 | --- | --- |
 | `paint(obj, m)` | Opens the paint tool on the map, with Tool Settings. |
 | `copy(obj, m)` | Copies the map to the clipboard file, `paint_clipboard.json` in the User Data Folder. `clipboardPath()` gives its path. |
 | `paste(obj, m, mode='Replace')` | Pastes the clipboard onto the map. |
-| `clipboard()` | The copied map, as `{label, verts, weights}`, or `None`. |
+| `clipboard()` | The copied map, as `{label, weights}`, or `None`. |
 | `invert(obj, m)` | Inverts the map. |
-| `flood(obj, m, v, selected=False)` | Sets the map, or just the selected vertices, to `v`. |
+| `flood(obj, m, v)` | Sets the map to `v`. |
 | `from_verts(obj, m, smooth=0)` | Sets the selected vertices to 1 and the rest to 0, smoothed `smooth` times. |
-| `flood_smooth(cnt)` | Floods Smooth `cnt` times on the map being painted, then restores the brush. |
-| `mirror(obj, m, direction)` | Mirrors the map. Directions are in `paintTools.MIRRORS`, IE: `'+X to -X'`. |
-| `transfer(obj, m, others)` | Copies the map onto other maps. Returns how many. |
+| `gradient(obj, m, reverse=False)` | Ramps the map along a curve, from 0 at the first CV to 1 at the last. `reverse` ramps from 1 to 0. |
+| `smooth(obj, m, cnt)` | Smooths the map `cnt` times. |
+| `mirror(obj, m, direction)` | Mirrors the map. Directions are in `paintTools.MIRRORS`, IE: `'+X to -X'`. Returns `'cache'` instead of `True` on a mesh read from a cache. |
 | `save(obj, m, path)` | Saves the map to a .json file. |
 | `load(obj, m, path, mode='Replace')` | Loads a file onto the map. |
 | `invert_selection(obj)` | Inverts the vertex, edge, or face selection. |

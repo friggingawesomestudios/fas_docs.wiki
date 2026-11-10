@@ -23,30 +23,26 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | Function | Returns |
 | --- | --- |
 | `mesh_items(geo)` | Everything on one mesh, in deformer order. |
-| `scene_items(geos=None, keep_empty=False, sort='Alphabetical')` | `(geo, items)` for every polished mesh, or for `geos`. `keep_empty` includes meshes with nothing on them. `sort` is `'Alphabetical'` or `'Hierarchy'`. |
-| `all_meshes()` | Every mesh in the scene, skipping Bake-n-Blend's own duplicates. |
+| `scene_items(geos=None, keep_empty=False, sort='Alphabetical', quick=False, changed=())` | `(geo, items)` for every polished mesh, or for `geos`. `keep_empty` includes meshes with nothing on them. `sort` is `'Alphabetical'` or `'Hierarchy'`. `quick` reuses the last scan, except on the meshes in `changed` and on meshes with deformers added or removed since. |
+| `all_meshes()` | Every mesh and curve in the scene, skipping Bake-n-Blend's own duplicates and Swap's hidden copies. |
+| `group_sculpts(items)` | The items with a mesh's sculpts swapped for one `'Sculpt Blend Shape'` item per sculpt blendShape, the way the list shows them. Each one has its sculpts under `members`. |
+| `expand(items)` | The reverse: The items with each `'Sculpt Blend Shape'` item swapped for its sculpts. |
 | `kind(a)` | The kind for an AnimPolish attribute name, or `None`. |
 | `is_muted(item)` | `True` if every node of the item is muted. |
 | `is_active(item)` | `True` if the item is keyed and above 0 on the current frame. |
 
 ## Acting On Items
 
-Each of these is a single undo.
-
 | Function | Description |
 | --- | --- |
-| `toggle_mute(items)` | Mutes the items, or unmutes them if they're all muted already. Items muted by Bake-n-Blend are not affected. |
-| `delete(items)` | Deletes the items with their nodes. |
-| `move(items, how)` | Moves the items' deformers in their mesh's stack. `how` is `'up'`, `'down'`, or `'top'`. |
-| `select(items, geos=(), transforms=True, channel_box=True)` | Selects the items, and selects their attributes in the channel box. `transforms` selects handles when there are any. |
-| `select_nodes(items)` | Selects the deformer nodes. |
+| `move(items, how)` | Moves the items' deformers in their mesh's stack, as a single undo. `how` is `'up'`, `'down'`, or `'top'`. |
+| `select(items, geos=(), transforms=True, channel_box=True)` | Selects the items, and selects their attributes in the channel box. `transforms` selects handles when there are any. `geos` are extra meshes to select. |
 | `sort_cb(geos)` | Sorts the AnimPolish attributes in the channel box into deformer order on the meshes. Needs undo on. |
-| `data_pairs(items)` | The `(mesh, attr)` pairs for `hideData.run`. |
 
 ```python
 import animPolish2.sceneOverview as sceneOverview
 
-# Mute every Smear in the scene
+# Select every Smear in the scene
 items = [i for geo, items in sceneOverview.scene_items() for i in items if i['kind'] in ('Smear', 'Advanced Smear')]
-sceneOverview.toggle_mute(items)
+sceneOverview.select(items)
 ```

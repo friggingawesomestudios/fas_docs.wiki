@@ -14,7 +14,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Subdue](AnimPolish-Subdue): Smooths jitter and pops out of vertex motion over time.
 - [Smear](AnimPolish-Smear): Drags a mesh behind itself on fast motion, like a smear frame.
 - [Grow/Shrink](AnimPolish-Grow-Shrink): Inflates or deflates vertices along their normals.
-- [Iron](AnimPolish-Iron): Smooths out lumps and pinches, live or baked.
+- [Iron](AnimPolish-Iron): Smooths out lumps and pinches.
 
 **[Workflows tab](AnimPolish-Workflows)**
 

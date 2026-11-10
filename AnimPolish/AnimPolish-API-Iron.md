@@ -1,43 +1,38 @@
 
 ```python
 import animPolish2.iron as iron
-import animPolish2.ironBake as ironBake
 import animPolish2.growShrink as growShrink
 ```
 
-Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations` (a Baked Smooth only has the first), and Grow/Shrink attributes `growShrink_<n>`. Functions that take an Iron attribute accept either one. A Custom Name takes the place of `<n>`. Grow/Shrink is built like Iron, so the two share most of their functions, and the `pattern` and `label` arguments determine which kind a function works on. The defaults cover both.
-
-`dfrmverts` and `floodverts` are strings holding a list of vertex names, the way the fields store them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`.
+Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations`, and Grow/Shrink attributes `growShrink_<n>`. Functions that take an Iron attribute accept either one. A Name takes the place of `<n>`. Grow/Shrink uses Iron's rename, delete, and lookup functions, and the `pattern` and `label` arguments determine which kind a function works on. The defaults cover both.
 
 ## Creating
 
 | Function | Description |
 | --- | --- |
-| `iron.run_sel(hideData=True, smooth=3, its=1, autoComps=True, name='')` | Iron, in Live Smooth mode, on the selected meshes. Reads the Flood Vertices and Deformed Vertices fields from the UI, so it needs AnimPolish open. |
-| `iron.run(geo, dfrmverts='', floodverts='', hideData=True, smooth=3, its=1, autoComps=False, name='')` | A Live Smooth Iron on one mesh. Returns `True` if it was made. Not an undo chunk on its own. |
-| `ironBake.run_sel(hideData=True, smooth=3, its=1, autoComps=True, name='', dfrmverts='', floodverts='')` | Iron, in Baked Smooth mode, on the selected meshes over the playback range. Returns the cache duplicates. |
+| `iron.run_sel(hideData=True, smooth=3, its=10, name='')` | Create Iron, on the selected meshes or curves. If vertices, edges, faces, or CVs are selected, all other vertices are flooded to 0. |
+| `iron.run(geo, verts=None, hideData=True, smooth=3, its=10, name='')` | An Iron on one mesh or curve. `verts` is a list of vertex or CV names to keep. The rest are flooded to 0. Returns `True` if it was made. Not an undo chunk on its own. |
 | `growShrink.run_sel(value=0.1, hideData=True, smooth=3, name='')` | Grow/Shrink on the selected meshes. If vertices, edges, or faces are selected, all other vertices are flooded to 0. |
 | `growShrink.run(geo, value=0.1, verts=None, hideData=True, smooth=3, name='')` | A Grow/Shrink on one mesh. `verts` is a list of vertex names to keep. The rest are flooded to 0. Returns `True` if it was made. Not an undo chunk on its own. |
 | `growShrink.orig_driven(shape)` | `True` if something animated feeds the bottom of the mesh's stack, such as an Alembic cache. Those get a `textureDeformer` instead of a `morph`. |
+
+`its` is the starting value of the Iron's Iterations attribute, and `smooth` is Smooth Map.
 
 ## Editing
 
 | Function | Description |
 | --- | --- |
-| `ironBake.reevaluate_sel(its=None, live=False)` | Re-Evaluate. Re-bakes the Baked Smooths selected in the channel box, or all of them on the selected meshes, with `its` Passes. With `live`, Live Smooth Irons get their Passes set too. |
-| `ironBake.mute_sel()` | Mute Baked Smooth. |
-| `iron.set_its(geo, a, its)` | Rebuilds a Live Smooth Iron's chain with `its` nodes, one per Pass. |
-| `iron.comps_sel(mode, dfrmverts='', pattern=..., label=...)` | The Adjust Deformed Vertices buttons. `mode` is `'all'`, `'painted'`, or `'field'`. |
-| `iron.rename_iron_sel(name, pattern=..., label=...)` | Renames the Irons and Grow/Shrinks selected in the channel box. |
+| `iron.rename_iron_sel(name, pattern=..., label=...)` | Renames the Irons and Grow/Shrinks selected in the channel box, along with their nodes. Returns the `(mesh, attr)` pairs that were renamed. |
 | `iron.delete_sel(pattern=..., label=...)` | Deletes the Irons and Grow/Shrinks selected in the channel box. |
-| `iron.remove(bs)` | Deletes one Iron or Grow/Shrink by its blendShape, with its nodes, attributes, and their keys. Anything stacked on top of it is reconnected. |
+| `iron.delete_attr(geo, a)` | Deletes one Iron or Grow/Shrink by its attribute, with its nodes, attributes, and their keys. An Iron or Grow/Shrink stacked on top of it is reconnected. Not an undo chunk on its own. |
 
 ## Finding
 
 | Function | Returns |
 | --- | --- |
-| `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. |
-| `iron.related(geo, a)` | Everything a Live Smooth Iron or Grow/Shrink drives: all the nodes, the poly nodes, the deformers, and any duplicates (including a Grow/Shrink's morph target). |
+| `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. Any other attribute is returned on its own. |
+| `iron.related(geo, a)` | Everything an Iron or Grow/Shrink drives, as `(nodes, polys, deformers, dups)`: All the driven nodes, the `polyMoveVertex` of a morph Grow/Shrink, the deformers (an Iron's deltaMush or curve blendShape, or a Grow/Shrink's morph or textureDeformer), and any duplicates (a Grow/Shrink's morph target). |
+| `iron.nice_name(a)` | The channel box name of an Iron or Grow/Shrink attribute, IE: `'Iron 1'` or `'Iron 1 Iterations'`. |
 
 ## Shared Helpers
 
@@ -52,17 +47,17 @@ import animPolish2.shared as shared
 | `shared.cb_sel(pattern, label)` | `(mesh, attr)` pairs for the attributes selected in the channel box that match `pattern`. Every tool uses this to read the channel box. |
 | `shared.main_attr(geo, a)` | The attribute that represents the whole Iron: The Envelope one, even if `a` is the Iterations one. Any other attribute is returned as it is. |
 | `shared.blended(geo, a)` | The blendShapes, duplicates, and history of a Subdue, Smear, or Wrap. |
-| `shared.flood(verts, bs, smooth=3)` | Sets a blendShape's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
-| `shared.key_blend(bs, st, end, frames)` | Keys a blendShape's envelope to ease in over `frames` at the start and out at the end. |
+| `shared.flood(verts, bs, smooth=3)` | Sets a deformer's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
+| `shared.key_blend(bs, st, end, frames)` | Keys a blendShape's weight to ease in over `frames` at the start and out at the end. |
 | `shared.cache_dir(tool, make=True)` | The cache folder for a tool, IE: `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved. |
 | `shared.sweep_caches()` | Deletes Smear, Subdue, and Bake-n-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
-| `shared.custom_name(text)` | Strips a Custom Name down to letters and numbers. |
+| `shared.custom_name(text)` | Strips a Name down to letters and numbers. |
 | `shared.next_num(geo, prefix)` | The next free number for a new attribute. |
 
 ```python
 import maya.cmds as cmds
-import animPolish2.ironBake as ironBake
+import animPolish2.iron as iron
 
-cmds.select('face_GEO')
-ironBake.run_sel(its=3, name='cheeks', floodverts="['face_GEO.vtx[100:140]']")
+cmds.select('face_GEO.vtx[100:140]')
+iron.run_sel(its=5, name='cheeks')
 ```

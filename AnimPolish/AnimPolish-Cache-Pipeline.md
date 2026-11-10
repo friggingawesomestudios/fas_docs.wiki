@@ -130,7 +130,7 @@ Shader assignments are saved with every export, including per-face assignments, 
 | Mode | Description |
 | --- | --- |
 | None | Leaves the default gray shader. |
-| Auto-Assign Random Colors | Assigns random colors from [Shader Colors](AnimPolish-Shader-Colors), using its Lambert or Blinn setting. |
+| Random Colors (Lambert / Blinn) | Assigns random colors from [Shader Colors](AnimPolish-Shader-Colors), as Lambert or Blinn shaders. |
 | Reassign Textures (Lambert / Blinn) | Creates a Lambert or Blinn for each material, with its color texture or flat color. UDIMs and image sequences are supported. Rig-driven colors use their current value. Materials with layered or procedural textures are left gray. |
 | Recreate Network (Experimental) | Copies the full original shaders, with any rig inputs set to their current values. |
 

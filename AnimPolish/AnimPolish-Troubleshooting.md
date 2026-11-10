@@ -5,7 +5,7 @@ Most tools need the mesh selected and the tool's attribute selected in the chann
 
 ## The Fix Doesn't Follow the Animation
 
-Subdue, Smear, and Baked Smooth Irons are cached. Press **Re-Evaluate** after the animation changes. A Simple Smear has no Re-Evaluate, so delete it and create it again. Sculpts, Sticky Mods, Wraps, Grow/Shrinks, and Live Smooth Irons are live.
+Subdue and Smear are cached. Press **Re-Evaluate** after the animation changes. A Simple Smear has no Re-Evaluate, so delete it and create it again. Sculpts, Sticky Mods, Wraps, Grow/Shrinks, and Irons are live.
 
 ## Sticky Mods Sit Off the Surface
 
@@ -23,9 +23,13 @@ Local sculpts need Maya 2025+. In older versions, the option is disabled, and im
 
 Sculpt's Mirror and Blend Sculpt's Mirror Current Sculpt use the rig's rest pose to match up the vertices, so they only work on symmetrical, rigged meshes, not caches. Sticky Mod's Mirror uses the undeformed mesh, across the axis set in Across Undeformed Axis. See [Sticky Mod Troubleshooting](Sticky-Mod-Troubleshooting).
 
+## Subdue Shows Red Errors
+
+Red errors about faces on referenced meshes during Subdue can be ignored.
+
 ## Playback Got Slow
 
-- Live Smooth Iron playback speed depends on its Iterations attribute, and each Pass above 1 adds another smoothing node. Lower Iterations, or switch the Irons to Baked Smooth and press Re-Evaluate.
+- Iron playback speed depends on its Iterations attribute. Lower it until the mesh plays back fast enough.
 - Wraps, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Pipeline](AnimPolish-Cache-Pipeline).
 - Leave Import Normals off while working in a cached scene. It restores hard edges, which plays back slightly slower.
 
@@ -46,7 +50,6 @@ Save the scene first. The caches go in the scene's folder in the Scene Data Path
 - Swap stops if a mesh has a different vertex count in the new version.
 - Attach needs the original geo in the scene, under the path it was exported with (a different namespace is fine). Run it in the anim scene.
 - If the cache's frames don't line up, check that the anim and polish scenes use the same frame rate.
-- Red errors about faces on referenced meshes during Subdue can be ignored.
 
 ## Channel Box Attributes Are Out of Order
 

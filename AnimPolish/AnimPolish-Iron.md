@@ -1,65 +1,47 @@
 
-Smooths out lumps and pinches. It adds keyable attributes to the mesh and a paintable map. Multiple can be stacked.
+Smooths out lumps and pinches on meshes and Nurbs Curves. Each Iron adds keyable attributes to the mesh, and has a paintable map. Multiple Irons can be stacked.
 
 ## Basic Use
 
-Select a mesh and press **Create Iron**. To only affect part of it, load those vertices into Flood Vertices first. All other vertices are flooded to 0, smoothed according to Smooth Map.
+1. Select a mesh. To only affect part of it, select vertices, edges, or faces instead.
+2. Set Iterations, then press **Create Iron**.
+3. Adjust or key the Iron's attributes in the channel box.
+
+With components selected, all other vertices are flooded to 0 on the Iron's map, and the edge of the map is smoothed according to Smooth Map.
 
 ## Attributes
 
 | Attribute | Description |
 | --- | --- |
-| Iron 1 Envelope | Blends the Iron in and out, from 0 to 1. Key it to fade the smoothing on and off. |
-| Iron 1 Iterations | Live Smooth only. How much each pass smooths, from 0 to 15. It starts at 15, which matches Baked Smooth. |
+| Iron 1 | Blends the Iron in and out, from 0 to 1. Key it to fade the smoothing on and off. |
+| Iron 1 Iterations | How many times the Iron smooths the mesh. It starts at the value of the Iterations field. Higher values smooth out larger lumps, but slow down playback. |
 
-Playback speed of a Live Smooth Iron is tied to its Iterations. On a heavy mesh, lower it until it plays back fast enough, or switch to Baked Smooth.
-
-With a Custom Name, the name replaces the number, IE: `Iron Tail Envelope`. A Baked Smooth only gets the Envelope attribute.
-
-## Modes
-
-| Mode | Description |
-| --- | --- |
-| Live Smooth | Iron runs its smoothing every frame. Fast to create, but heavy meshes play back slower. Updates with changes to the animation. |
-| Baked Smooth | Iron steps through the playback range once and caches the smoothed mesh. Slower to create, but plays back fast. Press **Re-Evaluate** after the animation changes. |
-
-Passes is how many times it smooths, and it's the same amount of smoothing in both modes. In Live Smooth mode, each pass above 1 adds another smoothing node, which can slow playback. In Baked Smooth mode it only makes the bake take a bit longer.
+The long names are `iron_1_envelope` and `iron_1_iterations`. A Name replaces the number, IE: `Iron Tail` and `Iron Tail Iterations`.
 
 ## Options
 
 | Control | Description |
 | --- | --- |
-| Re-Evaluate | Updates the Irons selected in the channel box to the current Passes, in either mode. Baked Smooths also get re-baked from the current animation. With none selected, it runs on all Irons on the selected meshes. |
-| Mute Baked Smooth | Mutes or unmutes the Baked Smooths selected in the channel box, so the animation can be viewed without them. With none selected, it runs on all Baked Smooths on the selected meshes. |
-| Flood Vertices | **Load** puts the selected vertices in the field. If it's filled, all other vertices are flooded to 0 on the new Iron's map, smoothed according to Smooth Map. |
-| Deformed Vertices | If it's filled, only these vertices get deformed at all, which keeps heavy meshes fast. This is separate from the paintable map. |
-| Smooth Map | How many times the map is smoothed when flooding vertices. |
-| Passes | How many times it smooths. See Modes. Not the same as the Iterations attribute, which determines how much each pass smooths. |
-| Custom Name | Names new Irons with this instead of a number. IE: `tail` makes `iron_tail_envelope`. **Rename** applies it to the Irons selected in the channel box. |
-| Hide Data | Hides the Iron's blendShape and smoothing nodes from the channel box's inputs. |
-| Auto-Apply Deformed Vertices On Creation | On creation, only deforms the flooded vertices and a couple of rings around them, instead of using the Deformed Vertices field. Keeps it fast on heavy meshes. |
-
-## Adjust Deformed Vertices
-
-Changes which vertices the Irons selected in the channel box deform at all, after creation.
-
-| Button | Description |
-| --- | --- |
-| Deform All Vertices | Makes them deform every vertex again. |
-| Apply Deformed Vertices From Painted | Makes them only deform the painted area, plus a couple of rings around it so the edges still smooth properly. Faster on heavy meshes. |
-| Reapply Deformed Vertices From Field | Makes them only deform the vertices loaded in the Deformed Vertices field. |
-
-On a Baked Smooth, the change is saved and used on the next Re-Evaluate.
+| Create Iron | Creates an Iron on the selected meshes or curves, or on the selected components. |
+| Iterations | The starting Iterations value for new Irons. The default is 10. |
+| Smooth Map | If components are selected, the edge of the map is smoothed this many times. |
+| Hide Data | Hides the Iron's deformer node from the channel box's inputs. |
+| Name | Names new Irons with this instead of a number. IE: `tail` makes `iron_tail_envelope`. Letters and numbers only. |
+| Rename | Renames the Irons selected in the channel box, and all associated nodes, to the text in Name. |
+| Clear | Clears the Name field, so new Irons are numbered. |
 
 ## How It Works
 
-A Live Smooth Iron is a chain of `polyAverageVertex` nodes, one per Pass, whose output is a blendShape target on the mesh. The Envelope attribute drives the blendShape's envelope, and the Iterations attribute drives each node's iterations, up to 15, since one node barely changes past that.
+On a mesh, an Iron is a deltaMush at the top of the deformer stack, named like `body_GEO_iron_1_DeltaMush`, with its Displacement set to 0. That makes it smooth the deformed mesh without pulling it back toward the rest shape. The Iron attribute drives the deltaMush's envelope, and the Iterations attribute drives its Smoothing Iterations.
 
-A Baked Smooth Iron runs the same chain on a hidden duplicate over the playback range, at 15 iterations, writes the result to a geometry cache in the scene's folder in the Scene Data Path (see Settings), under `<scene>/iron`, and blends the duplicate onto the mesh. Its blendShape weight is keyed on over the baked frames and off outside them, with stepped keys, so the cache doesn't hold the first or last pose out there.
+On a Nurbs Curve, an Iron is a blendShape named like `tail_CRV_iron_1_Bs`, since a deltaMush doesn't smooth curves. Its target is the curve rebuilt with fewer spans, then rebuilt back to its original span count, so the CVs are preserved. Each iteration removes one span, down to 1. Select CVs to only affect part of the curve.
+
+Irons are live, and only use standard Maya nodes, so the rig still evaluates in parallel.
 
 ## Extra Tips
 
 - Press **Paint Deformer Weights** and select the Iron from the list to paint where it applies.
+- Playback speed is tied to the Iterations attribute. On a heavy mesh, lower it until the mesh plays back fast enough.
+- The deltaMush's other attributes, such as Smoothing Step and Pin Border Vertices, can be changed on the deformer node in the Attribute Editor.
 - Delete an Iron with the **Delete Deformer/s** common button, with either of its attributes selected in the channel box. Both attributes and their keys are deleted.
-- Rename and the Adjust buttons run on the Irons with either attribute selected in the channel box. Re-Evaluate and Mute Baked Smooth use the ones selected in the channel box, or all of them on the selected meshes.
-- Use Baked Smooth on heavy meshes, and set Pause Viewport On Bakes in Settings to make the bake faster.
+- Rename runs on the Irons with either attribute selected in the channel box.

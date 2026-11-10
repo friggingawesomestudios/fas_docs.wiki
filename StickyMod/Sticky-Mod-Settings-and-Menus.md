@@ -27,6 +27,7 @@ Runs on the deformer map being painted, or the one selected with Paint Deformer 
 | Paste Mode | How pasted or imported weights combine with the existing weights: Replace, Add, Subtract, Multiply, or Max. |
 | Flood: 0 and Flood: 1 | Sets the map to 0 or 1. |
 | Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0. |
+| Flood Curve Gradient 0-1 / 1-0 | Ramps the map along a Nurbs Curve, from 0 at the first CV to 1 at the last, or from 1 to 0. With CVs selected, only those change. |
 | Smooth | Smooths the map. The option box sets how many times. |
 | Mirror | Mirrors the map from one side of the mesh to the other, IE: +X to -X. Works on symmetrical meshes, even while posed. With components selected, only mirrors those vertices and the ones across from them, so either side can be selected. |
 | Export Weights | Saves the weights of the map to a file. |
@@ -82,7 +83,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | Force Black Button Text (Native) | On | Only used while Native Maya Styling is on. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives them black or white text the way older versions of Maya did, so light buttons get black text. |
 | Color Palette | Rainbow - Default | Colors for the section headers and buttons. **Choose With Preview** opens a preview of every palette. Clicking one applies it right away. |
 | Section Header Text Color | Auto | The text color on the colored section bars. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
-| UI Scale % | 100 | Scales the text, buttons, fields, and tabs together, from 75 to 200. UI Scale times Font Scale can't go over 250%. |
+| UI Scale % | 100 | Scales the text, buttons, and fields together, from 75 to 200. UI Scale times Font Scale can't go over 250%. |
 | Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
 | Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below 60% of Font Scale, or 80% with Compact Layout on, so the text still fits. |
 | Compact Layout | Off | Reduces the padding inside sections and around the separators between them, so more fits on screen. |

@@ -6,7 +6,7 @@ Smooths out jittery or poppy motion on a mesh by blurring each vertex's motion o
 1. Select a mesh and press **Create Subdue**. To only affect part of it, select those vertices instead.
 2. Subdue steps through the Frame Range once, smooths the motion, and blends the result back onto the mesh.
 
-The attribute is named `Subdue1`, or `subdue_<name>` with a Custom Name. Key it to turn the Subdue on and off, or lower it to preserve some of the original motion.
+The attribute is named `subdue1`, or `subdue_<name>` with a Name. Key it to turn the Subdue on and off, or lower it to preserve some of the original motion.
 
 Subdue reads the mesh as it is on each frame, with every deformer on it, so create it after the other deformers.
 
@@ -26,7 +26,7 @@ Subdue reads the mesh as it is on each frame, with every deformer on it, so crea
 | --- | --- |
 | Frame Range | The frames that get subdued. Outside the range, the first and last frames are held, so use Blend Start/End to ease them out. |
 | Blend Start/End | Eases the Subdue in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Keys** applies it to the Subdues selected in the channel box. |
-| Custom Name | Names new Subdues with this instead of a number. IE: `tail` makes `subdue_tail`. **Rename** applies it to the Subdues selected in the channel box. |
+| Name | Names new Subdues with this instead of a number. IE: `tail` makes `subdue_tail`. Letters and numbers only. **Rename** applies it to the Subdues selected in the channel box, and **Clear** empties the field. |
 
 ## High Frequency Vertices
 
