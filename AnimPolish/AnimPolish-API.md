@@ -13,6 +13,7 @@ import animPolish2.growShrink as growShrink
 import animPolish2.iron as iron
 import animPolish2.sceneOverview as sceneOverview
 import animPolish2.assignColors as assignColors
+import animPolish2.transformJiggle as transformJiggle
 import animPolish2.bakeNBlend as bakeNBlend
 import animPolish2.caching as caching          # Cache Pipeline, with the cache modules below
 import animPolish2.cacheFiles as cacheFiles
@@ -36,6 +37,7 @@ import animPolish2.shared as shared            # Helpers most tools use
 - [Smear](AnimPolish-API-Smear)
 - [Iron and Grow/Shrink](AnimPolish-API-Iron)
 - [Deformer Overview](AnimPolish-API-Deformer-Overview)
+- [Transform Jiggle](AnimPolish-API-Transform-Jiggle)
 - [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
 - [Cache Pipeline](AnimPolish-API-Cache-Pipeline)
 - [Weights](AnimPolish-API-Weights)
@@ -62,6 +64,8 @@ The channel box shows Nice names. Scripts use the long names.
 | Advanced Smear | `smear_1`, `smear_1_delay` | `Smear 1 (Adv)`, `Smear 1 Delay` |
 | Grow/Shrink | `growShrink_1` | `Grow/Shrink 1` |
 | Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1`, `Iron 1 Iterations` |
+| Simple Transform Jiggle | `jiggle_1`, `jiggle_1_delay` | `Jiggle 1`, `Jiggle 1 Delay` |
+| Advanced Transform Jiggle | `adv_jiggle_1`, `adv_jiggle_1_delay` | `Adv. Jiggle 1`, `Adv. Jiggle 1 Delay` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
 A Name takes the place of the number, IE: `iron_tail_envelope`.
@@ -87,6 +91,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Iron | `iron_run()`, `misc_rename()` |
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
+| Transform Jiggle | `jiggle_run(advanced=False)`, `jiggle_convert()`, `jiggle_update()`, `jiggle_settings('overlap')`, `jiggle_blend()`, `jiggle_limits(add)`, `jiggle_rename()` |
 | Bake-n-Blend | `bnb_addAll()`, `bnb_addSel()`, `bnb_remove()`, `bnb_remove(everything=True)`, `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
 | Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()` |
 | Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_gradient()`, `paint_gradient(reverse=True)`, `paint_smooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()` |

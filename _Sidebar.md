@@ -32,6 +32,7 @@
   - [Smear](AnimPolish-API-Smear)
   - [Iron and Grow/Shrink](AnimPolish-API-Iron)
   - [Deformer Overview](AnimPolish-API-Deformer-Overview)
+  - [Transform Jiggle](AnimPolish-API-Transform-Jiggle)
   - [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
   - [Cache Pipeline](AnimPolish-API-Cache-Pipeline)
   - [Weights](AnimPolish-API-Weights)
