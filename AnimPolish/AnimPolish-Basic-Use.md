@@ -76,7 +76,8 @@ Changes the attributes selected in the channel box, or every keyable number attr
 | Mode | **Replace** sets the attributes to the Value. **Multiply** and **Divide** multiply or divide them by it. **Add** and **Subtract** add or subtract it. Each mode remembers its own Value and Amount. |
 | Value | The number the Mode uses. The buttons under it set it to a common number, from -1 to 2. |
 | Amount | How much of the result to apply, from 0 to 200%, blending from the current values. 50 goes halfway, and **Default** sets it back to 100. |
-| Reset Default Values | Puts every mode back to its default: Replace 0, Multiply 2, Divide 2, Add 0.25, and Subtract 0.25, all at 100%. |
+| Reset (Mode) To Default | Puts the current mode's Value and Amount back to its default. |
+| Reset All To Default | Puts every mode back to its default: Replace 0, Multiply 2, Divide 2, Add 0.25, and Subtract 0.25, all at 100%. |
 | Zero, Invert, Round, Average | The same as those items in the Modify Attributes menu. They don't use the Value or Amount. |
 | Apply | Does the math on the selected objects. |
 
