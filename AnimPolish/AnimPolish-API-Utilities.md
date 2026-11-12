@@ -78,6 +78,9 @@ Each one runs on the selection, and only uses the attributes selected in the cha
 | `multiPaste(path='')` | Multi-Object Paste, matched by the current Multi-Object Paste Mode. |
 | `setMultiMode(mode)` | Sets the Multi-Object Paste Mode, `'By Names'` or `'By Selection Order'`. It's stored in Maya's prefs. |
 | `zero()` | Zero on the selected objects. |
+| `invert()` | Invert on the selected objects. |
+| `roundAttrs()` | Round on the selected objects. |
+| `average()` | Average on the selected objects. |
 | `mathWindow()` | Opens the Attribute Math Utils window. |
 
 ## Duplicate Deformer/s

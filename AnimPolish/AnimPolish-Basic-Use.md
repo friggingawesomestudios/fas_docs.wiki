@@ -45,7 +45,7 @@ A Smear or Subdue copy goes on top of the deformer stack, and its cache holds th
 
 ### Modify Attributes
 
-The copied values are saved to a file in the User Data Folder (see Settings), so they work across Maya sessions. If attributes are selected in the channel box, every item only uses those.
+The copied values are saved to a file in the User Data Folder (see Settings), so they work across Maya sessions. If attributes are selected in the channel box, every item only uses those. With Auto Key on, attributes that already have keys get keyed, the same as Maya's Auto Key.
 
 | Item | Description |
 | --- | --- |
@@ -60,13 +60,16 @@ The copied values are saved to a file in the User Data Folder (see Settings), so
 | Multi-Object Paste | Pastes the attributes saved with Multi-Object Copy onto the selected objects, matched by the Multi-Object Paste Mode. |
 | Multi-Object Paste Mode | **By Names** pastes onto selected objects with the same names, ignoring namespaces, so it works across rigs. With nothing selected, it pastes back onto the objects they came from. **By Selection Order** pastes the first copied object onto the first selected one, and so on. |
 | Zero | Resets the keyable attributes on the selected objects to their default values. |
+| Invert | Flips the sign of the attributes selected in the channel box. |
+| Round | Rounds the attributes selected in the channel box to whole numbers. |
+| Average | Sets the attributes selected in the channel box to their average across the selected objects. With one object, its selected attributes are averaged together, like evening out scale. |
 | Attribute Math Utils | Opens a window that does math on the attributes of the selected objects. See [Attribute Math Utils](#attribute-math-utils). |
 
 AnimPolish's own cache tags and tool links are not copied or pasted.
 
 #### Attribute Math Utils
 
-Changes the attributes selected in the channel box, or every keyable number attribute when none are selected, on the selected objects. Each **Apply** is one undo. Switches, enums, and locked or connected attributes are skipped. Keyed attributes get the new value, but aren't keyed.
+Changes the attributes selected in the channel box, or every keyable number attribute when none are selected, on the selected objects. Each **Apply** is one undo. Switches, enums, and locked or connected attributes are skipped. With Auto Key on, attributes that already have keys get keyed.
 
 | Control | Description |
 | --- | --- |
@@ -74,6 +77,7 @@ Changes the attributes selected in the channel box, or every keyable number attr
 | Value | The number the Mode uses. The buttons under it set it to a common number, from -1 to 2. |
 | Amount | How much of the result to apply, from 0 to 200%, blending from the current values. 50 goes halfway, and **Default** sets it back to 100. |
 | Reset Default Values | Puts every mode back to its default: Replace 0, Multiply 2, Divide 2, Add 0.25, and Subtract 0.25, all at 100%. |
+| Zero, Invert, Round, Average | The same as those items in the Modify Attributes menu. They don't use the Value or Amount. |
 | Apply | Does the math on the selected objects. |
 
 ## Common Controls
