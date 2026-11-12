@@ -13,7 +13,7 @@ Each function below that changes the scene is a single undo.
 | `build(meshes=None, prefix='test', sections=None)` | Builds a Flutter system on the meshes, or the selected meshes, with the bounds cube fit to them. `sections` is a list of section keys, or all of them if left out. Returns the bounds cube. Always pass `prefix`, and check it with `name_problem` first. |
 | `set_sections(prefix, sections)` | Adds and removes sections to match the list. Removed sections' values and keys are saved on the bounds cube, and restored when they're added again. Update System calls this. |
 | `rebuild(prefix)` | Builds the system again on the same meshes, preserving its values, keys, placement, Text Color, and Hide Data. |
-| `delete(prefix)` | Deletes the whole system, its deformers, and the envelope proxies on its meshes. |
+| `delete(prefix)` | Deletes the whole system, its deformers, and the envelope and section proxies on its meshes. |
 
 `build` leaves the data shown and the labels white. Call `set_hidden` and `set_text_color` after it, the same as Create Flutter System does.
 
@@ -23,7 +23,7 @@ Each function below that changes the scene is a single undo.
 | --- | --- |
 | `add_geo(prefix, meshes)` | Adds the meshes to every deformer in the system. Returns the ones it added. |
 | `remove_geo(prefix, meshes)` | Takes the meshes off every deformer in the system. Returns the ones it removed. Raises a `RuntimeError` if it would leave the system with no meshes. |
-| `rename(prefix, new)` | Renames every node in the system, and its envelope attribute. Raises a `RuntimeError` if `name_problem(new)` finds a problem. Returns the new name. |
+| `rename(prefix, new)` | Renames every node in the system, and its envelope and section attributes. Raises a `RuntimeError` if `name_problem(new)` finds a problem. Returns the new name. |
 | `constrain(prefix, target, kind='Parent', offset=True)` | Constrains the system's top group to `target`. `kind` is `'Parent'`, `'Point'`, or `'Orient'`, and `offset` is Maintain Offset. Replaces any constraint it has. Returns the constraint. |
 | `unconstrain(prefix)` | Deletes the system's constraint, leaving it where it is now. Returns the deleted constraint, or `None`. |
 | `reset_values(prefix, nodes=None)` | Puts the controls back to their default values, deleting their keys, and their arrows back to no rotation. With no `nodes`, it resets every control in the system. |
@@ -45,6 +45,7 @@ Each function below that changes the scene is a single undo.
 | `map_info(node, prefixes=None)` | A dict describing a Flutter deformer, with its `prefix`, `sec`, `tag`, and `label` (like `Flap Vertical`), or `None` if it isn't one. `prefixes` is `all_prefixes()`, passed in to save time in loops. |
 | `picked_sections(nodes=None)` | What the nodes point to, as `{prefix: sections}`. A section's control or arrow gives that section, and the panel, bounds cube, or top group give `None`, for the whole system. Uses the selection if no nodes are given. |
 | `master_attr(prefix)` | The name of the system's envelope attribute, IE: `flutter1`, or `tree_Flut` for `tree`. |
+| `section_attr(prefix, sec, kind)` | The name of a section's envelope or scale attribute on the bounds cube, IE: `tree_Flut_flap` or `tree_Flut_flap_scale`. `kind` is `'envelope'` or `'scale'`. |
 | `constraint_info(prefix)` | `(target, kind)` for the system's constraint, or `None`. |
 | `name_problem(prefix)` | Why a name can't be used for a new system, or `None` if it's fine. |
 | `next_prefix(base='flutter')` | The first free name, IE: `flutter2`. |

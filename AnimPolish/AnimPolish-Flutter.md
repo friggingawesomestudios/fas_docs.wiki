@@ -19,6 +19,8 @@ The **panel** sits next to the cube and scales with it. It has a row for each se
 
 Each system has one envelope attribute that turns the whole system down, from 0 to 1. It lives on the bounds cube, with proxies on the panel and on every mesh in the system, so it can be keyed from any of them. It's named after the system: `flutter1` shows as `Flutter1`, and a system named `tree` gets `tree_Flut`, shown as `Tree Flut`. Each section's own Envelope is multiplied by it.
 
+Each section also gets an envelope and a scale attribute there, named after the system and the section, such as `Tree Flut Flap` and `Tree Flut Flap Scale`. The section envelope turns down every deformer in that section, on top of its control's Envelope. The section scale multiplies the Scale on the section's control. Both default to 1, and they come and go with their section.
+
 ## Sections
 
 | Section | Description |
@@ -35,7 +37,7 @@ Each system has one envelope attribute that turns the whole system down, from 0 
 
 ## Attributes
 
-Every section control has an Envelope, from 0 to 1, plus the settings below. Most of them are passed straight through to Maya's nonlinear deformers, with the same names and limits.
+Every section control has an Envelope, from 0 to 1, and a Scale, plus the settings below. Most of them are passed straight through to Maya's nonlinear deformers, with the same names and limits.
 
 | Section | Attributes |
 | --- | --- |
@@ -47,6 +49,7 @@ Every section control has an Envelope, from 0 to 1, plus the settings below. Mos
 | Flare | Manual Flare X, Manual Flare Z, Auto-Flare X, Auto-Flare Z, Auto-Flare Speed, Auto-Flare Offset, Start Flare X, Start Flare Z, Curve, Low Bound, High Bound |
 | Twist | Manual Twist, Auto-Twist, Auto-Twist Speed, Auto-Twist Offset, Start Angle, Low Bound, High Bound |
 
+- **Scale:** Scales the section's hidden deformer handles, not its control. They scale from the root, or from the middle of the cube for Flutter Y, Turbulence, and Ripple, so the waves, bends, and bounds all grow with it. Defaults to 1.
 - **Speed and Offset:** Speed determines how fast the waves travel on their own, and Offset shifts them.
 - **Manual and Auto:** Manual is a steady value you key yourself. Auto plays on its own around it, back and forth, at the Auto Speed. Auto Offset shifts where it starts.
 - **Flutter's arrows:** Each of the X, Y, and Z arrows has its own copy of Flutter's attributes, which multiply the values on the Flutter control. They default to 1. Use them to set one sine apart from the others. Y starts at an Amplitude of 0.25, and has no Dropoff or bounds, since it runs across the cube.
@@ -56,14 +59,14 @@ Every section control has an Envelope, from 0 to 1, plus the settings below. Mos
 | Control | Description |
 | --- | --- |
 | Create Flutter System | Creates a Flutter system on the selected meshes, with the enabled sections. |
-| Add Geo | Adds the selected meshes to the selected Flutter system. They get all of its deformers, and a proxy of its envelope attribute. |
+| Add Geo | Adds the selected meshes to the selected Flutter system. They get all of its deformers, and proxies of its envelope and section attributes. |
 | Remove Geo | Removes the selected meshes from the selected Flutter system. A system can't be left with no meshes, so use the **Delete Deformer/s** common button to delete it instead. |
 | Update System | Adds or removes sections on the selected Flutter system to match the enabled ones, and sets its Text Color. Removed sections' values and keys are preserved, and come back if the section is added again. |
 | Sections | The sections that Create Flutter System and Update System build. See [Sections](#sections). |
 | Text Color | The color of the labels in the panel, 'White' or 'Black'. Used by Create Flutter System and Update System. |
 | Hide Data | Hides the deformers and math nodes of new systems from the channel box. They can still be found in the Node Editor. |
 | Name | The name new systems start with, IE: `tree` makes nodes named like `tree_bounds_Flut`. If empty, they're named flutter1, flutter2, and so on. Letters, numbers, and underscores only. **Clear** empties the field. |
-| Rename | Renames the selected Flutter system, all associated nodes, and its envelope attribute, to the text in Name. |
+| Rename | Renames the selected Flutter system, all associated nodes, and its envelope and section attributes, to the text in Name. |
 | Load Settings From Selected | Enables the sections the selected Flutter system has, and sets Text Color to match it. |
 | Reset Settings | Sets the sections, Text Color, Hide Data, and Name back to their defaults. |
 
@@ -87,15 +90,15 @@ The buttons that run on a system find it from the selection: Any of its controls
 
 The constraint goes on the system's top group, `<name>_grp_Flut`, so the cube, the panel, and the hidden deformer handles move together.
 
-Reset Selected Values works like changing the values by hand: Keyed values get a key if Auto Key is on, and locked, muted, or otherwise connected values are skipped. With the envelope attribute selected in the channel box, it's set back to 1. Selecting the bounds cube alone doesn't reset anything.
+Reset Selected Values works like changing the values by hand: Keyed values get a key if Auto Key is on, and locked, muted, or otherwise connected values are skipped. With the envelope or section attributes selected in the channel box, they're set back to 1. Selecting the bounds cube alone doesn't reset anything.
 
 ## Common Buttons and Other Tools
 
-- **Delete Deformer/s:** With a section's control or arrow selected, deletes that section. Its values and keys are preserved, so enabling it again in Update System brings them back. With the panel, the bounds cube, or the envelope attribute selected, deletes the whole system. A selected mesh doesn't count, so deleting a Sculpt on a mesh with Flutter keeps the Flutter.
+- **Delete Deformer/s:** With a section's control or arrow selected, deletes that section. Its values and keys are preserved, so enabling it again in Update System brings them back. With the panel, the bounds cube, or the envelope attribute selected, deletes the whole system. With a section's envelope or scale attribute selected in the channel box, deletes just that section. A selected mesh doesn't count, so deleting a Sculpt on a mesh with Flutter keeps the Flutter.
 - **Toggle Mute Deformer/s:** Mutes or unmutes Flutter with the other AnimPolish deformers. A system's deformers are shared by all its meshes, so muting it on one mesh mutes it on all of them.
 - **Toggle Show/Hide Data:** Shows or hides the system's data, the same as Hide Data.
 - **Duplicate Deformer/s:** Copies the whole system, even with only one section's control selected. See [Duplicate Deformer/s](AnimPolish-Basic-Use#duplicate-deformers).
-- **Select Deformer/s From Attribute**, in the **Select All Polished Meshes** common button's right-click menu: Selects the deformers of the selected Flutter controls. Each of Flutter's arrows selects its own sine, and the envelope attribute selects every deformer in the system.
+- **Select Deformer/s From Attribute**, in the **Select All Polished Meshes** common button's right-click menu: Selects the deformers of the selected Flutter controls. Each of Flutter's arrows selects its own sine, the envelope attribute selects every deformer in the system, and a section's envelope or scale attribute selects that section's deformers.
 - [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights): Each system gets its own submenu, with a map for each deformer, named after its part of the panel, such as Flutter X, Flap Vertical, or Turbulence Y.
 - [Deformer Overview](AnimPolish-Deformer-Overview): Lists each system under every mesh it deforms, with its maps in italics under it.
 - [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bakes Flutter meshes like any other. See [What Gets Removed](AnimPolish-Bake-n-Blend#what-gets-removed).
@@ -112,4 +115,5 @@ The bounds cube stores the list of meshes, and the values and keys of removed se
 
 - Changing Constraint Type or Maintain Offset needs Create Constraint again.
 - Paint one map, then use **Copy Current Weight Map To All Maps** to give every section the same mask, such as to hold the attached edge of a flag still.
-- Key the envelope attribute to blend the wind in and out, from the mesh's channel box.
+- Key the envelope attribute to blend the wind in and out, from the mesh's channel box. Key a section's envelope attribute to blend just that section.
+- Use a section's Scale to make its waves and bends bigger or smaller without touching the bounds cube.
