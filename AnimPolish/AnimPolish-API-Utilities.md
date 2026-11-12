@@ -67,7 +67,7 @@ import animPolish2.smoothPreview as smoothPreview
 import animPolish2.copyPasteAttrs as copyPasteAttrs
 ```
 
-Each one runs on the selection, and only uses the attributes selected in the channel box if any are. `path` is a folder for the file, instead of the User Data Folder. Copy saves to `user_copyPasteAttrs.json`, and Multi-Object Copy to `user_copyPasteAttrsMulti.json`.
+Each one runs on the selection, and only uses the attributes selected in the channel box if any are. `path` is a folder for the file, instead of the User Data Folder. Copy saves to `user_copyPasteAttrs.json`, and Multi-Object Copy to `user_copyPasteAttrsMulti.json`. `invert()`, `roundAttrs()`, and `average()` need attributes selected in the channel box. With Auto Key on, attributes that already have keys get keyed.
 
 | Function | Description |
 | --- | --- |
