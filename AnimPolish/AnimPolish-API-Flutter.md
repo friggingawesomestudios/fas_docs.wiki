@@ -12,7 +12,7 @@ Each function below that changes the scene is a single undo.
 | --- | --- |
 | `build(meshes=None, prefix='test', sections=None)` | Builds a Flutter system on the meshes, or the selected meshes, with the bounds cube fit to them. `sections` is a list of section keys, or all of them if left out. Returns the bounds cube. Always pass `prefix`, and check it with `name_problem` first. |
 | `set_sections(prefix, sections)` | Adds and removes sections to match the list. Removed sections' values and keys are saved on the bounds cube, and restored when they're added again. Update System calls this. |
-| `rebuild(prefix)` | Builds the system again on the same meshes, preserving its values, keys, placement, painted maps, Text Color, and Hide Data. |
+| `rebuild(prefix)` | Builds the system again on the same meshes, preserving its values, keys, placement, constraint, painted maps, spot in each mesh's deformer stack, Text Color, and Hide Data. Rebuild Flutter calls this. |
 | `delete(prefix)` | Deletes the whole system, its deformers, and the envelope and section proxies on its meshes. |
 
 `build` leaves the data shown and the labels white. Call `set_hidden` and `set_text_color` after it, the same as Create Flutter System does.

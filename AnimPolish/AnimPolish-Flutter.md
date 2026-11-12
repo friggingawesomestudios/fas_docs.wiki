@@ -87,6 +87,7 @@ The buttons that run on a system find it from the selection: Any of its controls
 | Delete Constraint | Deletes the selected Flutter system's constraint. The system stays where it is on the current frame. |
 | Reset Selected Values | Resets the selected Flutter controls to their default values on the current frame, and their arrows to no rotation. If attributes are selected in the channel box, only those are reset. |
 | Copy Current Weight Map To All Maps | Copies the Flutter map you're painting onto every other map in the same system, so all the features in the Flutter system deform the same areas. Requires painting one of the system's maps. |
+| Rebuild Flutter | Rebuilds the selected Flutter system from scratch, keeping its values, keys, placement, constraint, painted maps, and spot in each mesh's deformer stack. Use it to give older systems new Flutter features. |
 
 The constraint goes on the system's top group, `<name>_grp_Flut`, so the cube, the panel, and the hidden deformer handles move together.
 
