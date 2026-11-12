@@ -125,8 +125,8 @@ Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go, and how they
 
 **Scene Data Path** is where each scene's caches go, for Smear, Subdue, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. The Maya project isn't used.
 
-- **Browse** selects a folder, and **Auto** sets it back to `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file.
-- The path can use `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}`, and environment variables such as `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline needs them.
+- **Browse** selects a folder, and **Auto** sets it back to `{anipol_sceneFolder}/animPolish`, an `animPolish` folder next to the scene file.
+- The path can use `{anipol_sceneFolder}`, `{anipol_sceneName}`, `{anipol_sceneFile}`, and `{anipol_user}`, and environment variables such as `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline needs them.
 - The line under the field shows where the current scene's caches go. **Refresh** updates it after you save or open a scene with this window open.
 
 ### Settings Overrides (Advanced)

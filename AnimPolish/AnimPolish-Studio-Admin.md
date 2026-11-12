@@ -107,15 +107,15 @@ Users can see where theirs is in **General > Settings > User Data**, and open it
 
 Smear, Subdue, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
 
-The default (Auto) is `{sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
+The default (Auto) is `{anipol_sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
 
-- `{sceneFolder}`, `{sceneName}`, `{sceneFile}`, and `{user}` stand in for the open scene's folder, its name without the extension, its file name, and the user name.
+- `{anipol_sceneFolder}`, `{anipol_sceneName}`, `{anipol_sceneFile}`, and `{anipol_user}` stand in for the open scene's folder, its name without the extension, its file name, and the user name.
 - Environment variables work, such as `%SHOT%` or `$SHOT`, and so does `~`.
-- The scene's name is added as a folder unless the path already uses `{sceneName}` or `{sceneFile}`, so two versions of a scene in one folder don't share caches.
+- The scene's name is added as a folder unless the path already uses `{anipol_sceneName}` or `{anipol_sceneFile}`, so two versions of a scene in one folder don't share caches.
 - The cache cleanup that runs on save only deletes files made since Maya was opened that no scene has been saved or exported with, and only in the saved scene's own folder. A file any scene was saved with is preserved, so Save As versions and scenes that share a folder don't lose their caches.
 - If the folder can't be created, the tool stops with a warning, and nothing is baked.
 
-IE: `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{user}"`.
+IE: `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{anipol_user}"`.
 
 `main_settings > general > cache_handle_frames` adds frames before and after the range to every cache, for shot handles.
 
