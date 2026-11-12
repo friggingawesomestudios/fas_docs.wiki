@@ -63,11 +63,11 @@ The copied values are saved to a file in the User Data Folder (see Settings), so
 | Invert | Flips the sign of the attributes selected in the channel box. |
 | Round | Rounds the attributes selected in the channel box to whole numbers. |
 | Average | Sets the attributes selected in the channel box to their average across the selected objects. With one object, its selected attributes are averaged together, like evening out scale. |
-| Attribute Math Utils | Opens a window that does math on the attributes of the selected objects. See [Attribute Math Utils](#attribute-math-utils). |
+| Attribute Math Tools | Opens a window that does math on the attributes of the selected objects. See [Attribute Math Tools](#attribute-math-tools). |
 
 AnimPolish's own cache tags and tool links are not copied or pasted.
 
-#### Attribute Math Utils
+#### Attribute Math Tools
 
 Changes the attributes selected in the channel box, or every keyable number attribute when none are selected, on the selected objects. Each **Apply** is one undo. Switches, enums, and locked or connected attributes are skipped. With Auto Key on, attributes that already have keys get keyed.
 
@@ -76,10 +76,10 @@ Changes the attributes selected in the channel box, or every keyable number attr
 | Mode | **Replace** sets the attributes to the Value. **Multiply** and **Divide** multiply or divide them by it. **Add** and **Subtract** add or subtract it. Each mode remembers its own Value and Amount. |
 | Value | The number the Mode uses. The buttons under it set it to a common number, from -1 to 2. |
 | Amount | How much of the result to apply, from 0 to 200%, blending from the current values. 50 goes halfway, and **Default** sets it back to 100. |
-| Reset (Mode) To Default | Puts the current mode's Value and Amount back to its default. |
-| Reset All To Default | Puts every mode back to its default: Replace 0, Multiply 2, Divide 2, Add 0.25, and Subtract 0.25, all at 100%. |
-| Zero, Invert, Round, Average | The same as those items in the Modify Attributes menu. They don't use the Value or Amount. |
 | Apply | Does the math on the selected objects. |
+| Extra > Reset Current Mode | Puts the current mode's Value and Amount back to its default. |
+| Extra > Reset All Modes | Puts every mode back to its default: Replace 0, Multiply 2, Divide 2, Add 0.25, and Subtract 0.25, all at 100%. |
+| Extra > the rest | Everything in the Modify Attributes menu, like Zero, Invert, Round, and Average. They don't use the Value or Amount. |
 
 ## Common Controls
 

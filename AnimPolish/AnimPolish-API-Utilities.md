@@ -81,7 +81,7 @@ Each one runs on the selection, and only uses the attributes selected in the cha
 | `invert()` | Invert on the selected objects. |
 | `roundAttrs()` | Round on the selected objects. |
 | `average()` | Average on the selected objects. |
-| `mathWindow()` | Opens the Attribute Math Utils window. |
+| `mathWindow()` | Opens the Attribute Math Tools window. |
 
 ## Duplicate Deformer/s
 
