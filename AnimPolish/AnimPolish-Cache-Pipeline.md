@@ -119,7 +119,7 @@ Cameras belong to the shot, so they don't need an asset. They're saved as `camer
 | List Height | The height of both lists. |
 | Use Nice Names | Shows both lists without suffixes and underscores, with each word capitalized. IE: `hero_hands_002_ApCache` shows as `Hero Hands 002`. |
 
-The Path, the current asset, Cameras, and Name are stored in the scene on an `anipol_cacheData` node in the hidden `anipol_Grp` group, so they're restored when the scene is opened.
+The Path, the current asset, Cameras, and Name are stored in the scene on an `anipol_cacheData` node in the `anipol_Grp` group, so they're restored when the scene is opened.
 
 Export Normals and Export Subframes can be forced on for all users with **Cache Pipeline: Always Export Normals** and **Cache Pipeline: Always Export Subframes** in [Settings](AnimPolish-Settings-and-Menus).
 

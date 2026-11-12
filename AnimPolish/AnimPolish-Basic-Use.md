@@ -6,7 +6,7 @@ The AnimPolish window opens docked to the side of Maya. It has shortcut buttons 
 Every tool adds a keyable attribute to the mesh, from 0 to 1, IE: `Sculpt | Fr1001_1`, `Iron 1`, or `Smear 1`. That attribute is how you control the tool:
 
 - Key it to blend the fix in and out, or lower it to reduce the fix.
-- Select it in the channel box to paint its weights, mute it, delete it, rename it, re-evaluate it, or jump to its section in the UI.
+- Select it in the channel box to paint its weights, mute it, delete it, duplicate it, rename it, re-evaluate it, or jump to its section in the UI.
 - Set the channel box to show 'Nice' names (**Channel Box > Edit > Channel Names > Nice**) to see the full names.
 
 Sticky Mods are the one exception. They have a handle in the viewport, so select the Sticky Mod instead of an attribute.
@@ -19,14 +19,49 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 | --- | --- |
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes, so you can select one to paint. Right-click for the same list as a menu. See [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights). More weight tools are in the [Weights](AnimPolish-Weights) menu. |
 | Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes. |
-| Delete Deformer/s | Deletes the deformers selected in the channel box, along with their keys, and any selected Sticky Mods. Delete sculpts separately, without other attributes selected. |
-| Toggle Mute Deformer/s | Mutes or unmutes every AnimPolish deformer and Sticky Mod on the selected meshes, or on all meshes if nothing is selected. Rig deformers, and anything muted by Bake-n-Blend, are not affected. |
-| Toggle Show/Hide Data | Shows or hides the data nodes of the AnimPolish deformers selected in the channel box or on the selected meshes, and of the selected Sticky Mods, in the channel box and outliner. With nothing selected, it runs on every AnimPolish deformer and Sticky Mod in the scene. Right-click for **Show Data** and **Hide Data**, which don't toggle. |
-| Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod, and closes the others. |
-| Select Deformer/s From Attribute | Selects the deformer node of the attribute selected in the channel box. |
-| Select All Polished Meshes | Selects every mesh with AnimPolish deformers or Sticky Mods on it. Right-click to select meshes with non-referenced deformers instead, or the Sticky Mods on the selected meshes. |
-| Close All UI Sections | Closes every section on both tabs. |
+| Delete Deformer/s | Deletes the deformers selected in the channel box, along with their keys and associated nodes, and any selected Sticky Mods. Delete sculpts separately, without other attributes selected. A selected Flutter control deletes its section, and the panel, bounds cube, or envelope attribute deletes the whole system. |
+| Toggle Show/Hide Data | Shows or hides the data nodes of the AnimPolish deformers on the selected meshes, and of the selected Sticky Mods and Flutter systems, in the channel box and outliner. If deformers are selected in the channel box or scene, those become the targets instead. With nothing selected, it runs on every AnimPolish deformer, Sticky Mod, and Flutter system in the scene. Right-click for **Show Data** and **Hide Data**, which don't toggle. |
+| Duplicate Deformer/s | Copies the deformers selected in the channel box, or the selected Sticky Mods, Flutter systems, clusters, soft mods, and nonlinears. Each copy gets the same settings, keys, and painted maps. See [Duplicate Deformer/s](#duplicate-deformers). |
+| Toggle Mute Deformer/s | Mutes or unmutes every AnimPolish deformer, Sticky Mod, and Flutter system on the selected meshes, or on all meshes if nothing is selected. Rig deformers, and anything muted by Bake-n-Blend, are not affected. Right-click for **Mute** and **Unmute**, which don't toggle. |
+| Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod or Flutter control, and closes the others. |
+| Select All Polished Meshes | Selects every mesh with AnimPolish deformers, Sticky Mods, or Flutter systems on it. Right-click for **Select Deformer/s From Attribute**, **Select Meshes With Non-Referenced Deformers**, and **Select Sticky Mods On Selected Meshes**. |
+| Copy/Paste Attributes | Copies attribute values from the selected object and pastes them onto other objects. Click or right-click for its menu. See [Copy/Paste Attributes](#copypaste-attributes). |
 | Settings | Opens the [Settings](AnimPolish-Settings-and-Menus) window. |
+
+**Select Deformer/s From Attribute** selects the deformer node of the attribute selected in the channel box, or of the selected Sticky Mods. Selected Flutter controls select their deformers.
+
+### Duplicate Deformer/s
+
+Duplicates Sculpts, Irons, Grow/Shrinks, Wraps, Subdues, Smears, Transform Jiggles, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. Deformers selected in the channel box come first. With none selected there, it duplicates the selected Sticky Mods, Flutter controls, and Maya deformers. The copies are selected when it's done.
+
+- A Sculpt copy is made on the same frame, or the same P2P level.
+- A Wrap To Mesh copy is wrapped to the same mesh, on the frame the original was made on.
+- Smear and Subdue copies play the original's cache, so nothing is baked again.
+- Transform Jiggle copies are baked again, on top of the original.
+- Sticky Mod copies sit on the same vertex, use the naming options from the Sticky Mod section, and bring their Transform Jiggles with them.
+- A Flutter copy is the whole system, even with only one section's control selected. It's named with the next number, IE: `flutter2`, and gets the same meshes, placement, values, keys, maps, and constraint.
+
+A Smear or Subdue copy goes on top of the deformer stack, and its cache holds the whole mesh as it was when baked. If other deformers sit on top of the original, a note asks to **Continue** or **Cancel**, since the copy would override them.
+
+### Copy/Paste Attributes
+
+The copied values are saved to a file in the User Data Folder (see Settings), so they work across Maya sessions. If attributes are selected in the channel box, every item only uses those.
+
+| Item | Description |
+| --- | --- |
+| Copy | Saves the attribute values of the selected object. Runs on one selected object. |
+| Copy Keyable | The same, with only the keyable attributes. |
+| Paste | Pastes the copied values onto the selected objects. Attributes that an object doesn't have are skipped. |
+| Paste Add | Adds the copied values to the current values on the selected objects. Only works on numeric attributes. |
+| Paste Subtract | Subtracts the copied values from the current values on the selected objects. Only works on numeric attributes. |
+| Paste Multiply | Multiplies the current values on the selected objects by the copied values. Only works on numeric attributes. |
+| Paste Tween | Opens a slider that blends the selected objects from their current values toward the copied values. Type past 0 or 100 in the field to overshoot. |
+| Multi-Object Copy | Saves the keyable attribute values of every selected object, so Multi-Object Paste can put them on other objects. |
+| Multi-Object Paste | Pastes the attributes saved with Multi-Object Copy onto the selected objects, matched by the Multi-Object Paste Mode. |
+| Multi-Object Paste Mode | **By Names** pastes onto selected objects with the same names, ignoring namespaces, so it works across rigs. With nothing selected, it pastes back onto the objects they came from. **By Selection Order** pastes the first copied object onto the first selected one, and so on. |
+| Zero | Resets the keyable attributes on the selected objects to their default values. |
+
+AnimPolish's own cache tags and tool links are not copied or pasted.
 
 ## Common Controls
 

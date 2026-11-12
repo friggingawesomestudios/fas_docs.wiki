@@ -13,6 +13,6 @@ The tools in the Workflows tab manage a shot instead of changing the mesh. This 
 **Menus**
 
 - [Weights](AnimPolish-Weights): Paint, copy, paste, flood, mirror, and export the weight map of any deformer.
-- [Utilities Menu](AnimPolish-Utilities-Menu): Rivets, Quick-Bake, Smooth Preview, Copy and Paste Attrs, and Maya's own deformers.
+- [Utilities Menu](AnimPolish-Utilities-Menu): Rivets, Quick-Bake, Smooth Preview, and Maya's own deformers.
 
 For where polish sits in the pipeline, and in what order to do it, see [Workflow](AnimPolish-Workflow).

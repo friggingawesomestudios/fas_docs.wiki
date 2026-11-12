@@ -16,6 +16,7 @@
   - [Smear](AnimPolish-Smear)
   - [Grow/Shrink](AnimPolish-Grow-Shrink)
   - [Iron](AnimPolish-Iron)
+  - [Flutter](AnimPolish-Flutter)
 - **[Workflows](AnimPolish-Workflows)**
   - [Deformer Overview](AnimPolish-Deformer-Overview)
   - [Shader Colors](AnimPolish-Shader-Colors)
@@ -31,6 +32,7 @@
   - [Subdue](AnimPolish-API-Subdue)
   - [Smear](AnimPolish-API-Smear)
   - [Iron and Grow/Shrink](AnimPolish-API-Iron)
+  - [Flutter](AnimPolish-API-Flutter)
   - [Deformer Overview](AnimPolish-API-Deformer-Overview)
   - [Transform Jiggle](AnimPolish-API-Transform-Jiggle)
   - [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)

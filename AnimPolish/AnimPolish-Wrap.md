@@ -5,7 +5,7 @@ Wraps a mesh to another mesh, or pins it in world space. Each Wrap adds a keyabl
 
 Select the meshes to wrap, then the mesh to wrap them to last, and press **Wrap To Mesh**, such as for clothes or props that need to follow a body. Nurbs Curves can be wrapped too, but the target has to be a mesh.
 
-Each wrapped mesh gets a hidden duplicate that's driven by a proximity wrap to a duplicate of the target, and blended back onto the original. The attribute is named for the frame it was created on, IE: `fr1001_1_wrap`, shown as `Wrap | Fr1001_1` in the channel box, and drives the proximity wrap's envelope.
+Each wrapped mesh gets a hidden duplicate that's driven by a proximity wrap to a duplicate of the target, and blended back onto the original. The attribute is named for the frame it was created on, IE: `fr1001_1_wrap`, shown as `Wrap | Fr1001_1` in the channel box, and drives the proximity wrap's envelope. Each Wrap's two duplicates go in a group of their own, named like `shirt_GEO_wrap_1_Grp`, inside the hidden `anipol_wrap_Grp` group.
 
 ## Wrap To World
 

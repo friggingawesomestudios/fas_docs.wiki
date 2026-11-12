@@ -9,5 +9,6 @@ The tools in the Deformers tab change the mesh. Each one adds a deformer on top 
 - [Smear](AnimPolish-Smear): Drags a mesh behind itself on fast motion, like a smear frame.
 - [Grow/Shrink](AnimPolish-Grow-Shrink): Inflates or deflates vertices along their normals.
 - [Iron](AnimPolish-Iron): Smooths out lumps and pinches.
+- [Flutter](AnimPolish-Flutter): Adds wind motion that plays on its own, such as for flags and leaves.
 
 See [Workflow](AnimPolish-Workflow) for what order to use them in, and [Basic Use](AnimPolish-Basic-Use#common-controls) for the controls they share.

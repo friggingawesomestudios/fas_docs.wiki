@@ -1,5 +1,5 @@
 
-Smaller tools that don't need a section. Every submenu can be torn off. Data nodes are shown or hidden with the Toggle Show/Hide Data [common button](AnimPolish-Basic-Use#common-buttons) at the top of the window.
+Smaller tools that don't need a section. Every submenu can be torn off. Data nodes are shown or hidden with the Toggle Show/Hide Data [common button](AnimPolish-Basic-Use#common-buttons) at the top of the window, and attribute values are copied with the [Copy/Paste Attributes](AnimPolish-Basic-Use#copypaste-attributes) common button.
 
 ## Cameras
 
@@ -34,24 +34,6 @@ The viewport needs to be active. If it isn't, click the gray area above it.
 | Smooth Preview + (1-Div) | Turns on Smooth Mesh Preview with 1 division on the selected objects and everything under them, and switches the smoothing algorithm to one that prevents inaccurate clipping. |
 | Smooth Preview + (2-Div) | The same, with 2 divisions. |
 
-## Attributes
-
-| Item | Description |
-| --- | --- |
-| Copy Attrs | Saves the attribute values of the selected object to a file in the User Data Folder, so Paste Attrs can put them on other objects. Works across Maya sessions. Runs on one selected object. |
-| Copy Attrs (Keyable) | The same, with only the keyable attributes. |
-| Paste Attrs | Pastes the attribute values saved with Copy Attrs onto the selected objects. Attributes that an object doesn't have are skipped. |
-
-AnimPolish's own cache tags and tool links are not copied or pasted.
-
-## Relink Moved Caches
-
-| Item | Description |
-| --- | --- |
-| Relink Moved Caches | Relinks missing Smear, Subdue, and Bake-n-Blend caches to the same files in the current scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. |
-
-Smear and Subdue also relink automatically when they're re-evaluated or retimed. When a scene with moved caches opens, a warning says how many there are.
-
 ## Native Maya Deformers
 
 Maya's own deformers from the Deform menu, with their option boxes. Each one runs on the selection the same way it does in Maya.
@@ -82,3 +64,11 @@ Deformers that your version of Maya doesn't have are left out of the menu.
 | Item | Description |
 | --- | --- |
 | Parent Cluster Inverse Matrix | Connects the parent inverse matrix of each selected cluster handle to its cluster, so it only deforms when the handle itself moves, not when its parents move. Runs on selected cluster handles. |
+
+## Relink Moved Caches
+
+| Item | Description |
+| --- | --- |
+| Relink Moved Caches | Relinks missing Smear, Subdue, and Bake-n-Blend caches to the same files in the current scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. |
+
+Smear and Subdue also relink automatically when they're re-evaluated or retimed. When a scene with moved caches opens, a warning says how many there are.

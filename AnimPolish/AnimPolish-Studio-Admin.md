@@ -171,12 +171,12 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `common_buttons > common_button_paint_deformer_weights` | Paint Deformer Weights | `true`, `false` |
 | `common_buttons > common_button_sculpt_geometry_tool` | Sculpt Geometry Tool | `true`, `false` |
 | `common_buttons > common_button_delete_deformers` | Delete Deformers | `true`, `false` |
-| `common_buttons > common_button_mute_deformers` | Mute Deformers | `true`, `false` |
-| `common_buttons > common_button_select_polished_meshes` | Select Polished Meshes | `true`, `false` |
-| `common_buttons > common_button_jump_to_section` | Jump To Section | `true`, `false` |
-| `common_buttons > common_button_select_deformer` | Select Deformer | `true`, `false` |
 | `common_buttons > common_button_show_hide_data` | Show/Hide Data | `true`, `false` |
-| `common_buttons > common_button_close_all_sections` | Close All Sections | `true`, `false` |
+| `common_buttons > common_button_duplicate_deformers` | Duplicate Deformers | `true`, `false` |
+| `common_buttons > common_button_mute_deformers` | Mute Deformers | `true`, `false` |
+| `common_buttons > common_button_jump_to_section` | Jump To Section | `true`, `false` |
+| `common_buttons > common_button_select_polished_meshes` | Select Polished Meshes | `true`, `false` |
+| `common_buttons > common_button_copy_paste_attributes` | Copy/Paste Attributes | `true`, `false` |
 | `common_buttons > common_button_settings` | Settings | `true`, `false` |
 | `help_messages > viewport_messages` | Viewport Messages | `true`, `false` |
 | `help_messages > message_position` | Position | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` |
@@ -311,6 +311,24 @@ The Iron section.
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
 
+### flutter
+
+The Flutter section.
+
+| Name | Option | Values |
+| --- | --- | --- |
+| `flutter` | Flutter | `true`, `false` |
+| `flap` | Flap | `true`, `false` |
+| `turbulence` | Turbulence | `true`, `false` |
+| `ripple` | Ripple | `true`, `false` |
+| `squash` | Squash | `true`, `false` |
+| `flare` | Flare | `true`, `false` |
+| `twist` | Twist | `true`, `false` |
+| `text_color` | Text Color | `"White"`, `"Black"` |
+| `hide_data` | Hide Data | `true`, `false` |
+| `flutter_utilities > constraint_type` | Constraint Type | `"Parent"`, `"Point"`, `"Orient"` |
+| `flutter_utilities > maintain_offset` | Maintain Offset | `true`, `false` |
+
 ### deformer_overview
 
 The Deformer Overview section.
@@ -323,6 +341,7 @@ The Deformer Overview section.
 | `list_settings > show_skin_clusters` | Show Skin Clusters | `true`, `false` |
 | `list_settings > show_pre_skin_blend_shapes` | Show Pre-Skin Blend Shapes | `true`, `false` |
 | `list_settings > list_sculpts_individually` | List Sculpts Individually | `true`, `false` |
+| `list_settings > list_flutter_maps_individually` | List Flutter Maps Individually | `true`, `false` |
 | `list_settings > use_nice_names` | Use Nice Names | `true`, `false` |
 | `list_settings > show_deformer_type` | Show Deformer Type | `true`, `false` |
 | `list_settings > show_keyed_range` | Show Keyed Range | `true`, `false` |

@@ -3,7 +3,7 @@ Bakes your polished meshes to caches, so a heavy scene plays back fast. Each mes
 
 ## Basic Use
 
-1. Add meshes to the list. **Add All Polished Meshes** adds every mesh with AnimPolish deformers or Sticky Mods on it, and **Add Selected Meshes** adds the selected meshes.
+1. Add meshes to the list. **Add All Polished Meshes** adds every mesh with AnimPolish deformers, Sticky Mods, or Flutter systems on it, and **Add Selected Meshes** adds the selected meshes.
 2. Set the Frame Range.
 3. Save your scene, then press **Bake-n-Blend Loaded Meshes**.
 
@@ -11,7 +11,7 @@ The caches are saved in the scene's folder in the Scene Data Path (see Settings)
 
 ## What Gets Removed
 
-Every deformer on each baked mesh is deleted, not only the AnimPolish ones, since the cache holds the result of all of them. Referenced deformers, such as a referenced rig's skin cluster, can't be deleted, so they're muted instead. A deformer shared with other meshes is only removed from the baked mesh.
+Every deformer on each baked mesh is deleted, not only the AnimPolish ones, since the cache holds the result of all of them. Referenced deformers, such as a referenced rig's skin cluster, can't be deleted, so they're muted instead. A deformer shared with other meshes is only removed from the baked mesh. That includes Flutter systems: A baked mesh is taken off its Flutter systems, and a system with no meshes left is deleted.
 
 Turn on **Mute Deformers Instead Of Deleting** to mute everything instead, so the deformers can be restored later with **Unmute Deformers**. Deleted deformers don't come back.
 
@@ -30,7 +30,7 @@ Turn on **Mute Deformers Instead Of Deleting** to mute everything instead, so th
 
 ## How It Works
 
-Each mesh gets a clean duplicate, named like `body_GEO_1_Bnb`, in the `anipol_bakeNBlend_Grp` group, inside the hidden `anipol_Grp` group. Each duplicate's motion is written to an Alembic (.abc) file, so Cached Playback keeps working with bakes in the scene. The deformers are then stripped from the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute. That's the attribute's name in the channel box. Its long name is `bakeNBlend`.
+Each mesh gets a clean duplicate, named like `body_GEO_1_Bnb`, in the hidden `anipol_bakeNBlend_Grp` group, inside the `anipol_Grp` group. Each duplicate's motion is written to an Alembic (.abc) file, so Cached Playback keeps working with bakes in the scene. The deformers are then stripped from the originals, and each duplicate is blended onto its original with a blendShape driven by the `Bake-n-Blend` attribute. That's the attribute's name in the channel box. Its long name is `bakeNBlend`.
 
 Deformers muted by a bake are not affected by the Toggle Mute Deformer/s common button or the Deformer Overview. They stay muted until Unmute Deformers restores them.
 

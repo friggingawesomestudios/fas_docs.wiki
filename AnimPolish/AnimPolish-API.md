@@ -11,6 +11,7 @@ import animPolish2.subdue as subdue
 import animPolish2.smear as smear
 import animPolish2.growShrink as growShrink
 import animPolish2.iron as iron
+import animPolish2.flutter as flutter
 import animPolish2.sceneOverview as sceneOverview
 import animPolish2.assignColors as assignColors
 import animPolish2.transformJiggle as transformJiggle
@@ -23,6 +24,8 @@ import animPolish2.cacheSwap as cacheSwap
 import animPolish2.cacheAttach as cacheAttach
 import animPolish2.cacheCams as cacheCams
 import animPolish2.paintTools as paintTools
+import animPolish2.duplicateDeformer as duplicateDeformer
+import animPolish2.copyPasteAttrs as copyPasteAttrs
 import animPolish2.hideData as hideData
 import animPolish2.quickBake as quickBake
 import animPolish2.shared as shared            # Helpers most tools use
@@ -36,6 +39,7 @@ import animPolish2.shared as shared            # Helpers most tools use
 - [Subdue](AnimPolish-API-Subdue)
 - [Smear](AnimPolish-API-Smear)
 - [Iron and Grow/Shrink](AnimPolish-API-Iron)
+- [Flutter](AnimPolish-API-Flutter)
 - [Deformer Overview](AnimPolish-API-Deformer-Overview)
 - [Transform Jiggle](AnimPolish-API-Transform-Jiggle)
 - [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
@@ -66,6 +70,7 @@ The channel box shows Nice names. Scripts use the long names.
 | Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1`, `Iron 1 Iterations` |
 | Simple Transform Jiggle | `jiggle_1`, `jiggle_1_delay` | `Jiggle 1`, `Jiggle 1 Delay` |
 | Advanced Transform Jiggle | `adv_jiggle_1`, `adv_jiggle_1_delay` | `Adv. Jiggle 1`, `Adv. Jiggle 1 Delay` |
+| Flutter envelope | `flutter1`, or `tree_Flut` | `Flutter1`, or `Tree Flut` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
 A Name takes the place of the number, IE: `iron_tail_envelope`.
@@ -81,7 +86,7 @@ ui.ui()                 # Opens or rebuilds the window
 
 | Section | Functions |
 | --- | --- |
-| Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `mute_polish()`, `select_polished()`, `select_localDeformed()`, `select_stickyOnMeshes()`, `jump_to_section()`, `select_deformer()`, `collapse_all()` |
+| Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `toggle_data()`, `duplicate_deformer()`, `mute_polish()`, `jump_to_section()`, `select_polished()`, `select_deformer()`, `select_localDeformed()`, `select_stickyOnMeshes()` |
 | Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete(allP2P=False)`, `scu_mirror()`, `scu_setSpace(local)`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()` |
 | Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror()`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
 | Wrap | `wrap_wrapToMesh()`, `wrap_wrapToWorld()`, `wrap_loadVerts()`, `wrap_clearVerts()` |
@@ -89,6 +94,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_retime()`, `smear_stretch()`, `smear_directional()` |
 | Grow/Shrink | `growShrink_run()`, `grow_rename()` |
 | Iron | `iron_run()`, `misc_rename()` |
+| Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_resetSettings()`, `flutter_loadTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()` |
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
 | Transform Jiggle | `jiggle_run(advanced=False)`, `jiggle_convert()`, `jiggle_update()`, `jiggle_settings('overlap')`, `jiggle_blend()`, `jiggle_limits(add)`, `jiggle_rename()` |

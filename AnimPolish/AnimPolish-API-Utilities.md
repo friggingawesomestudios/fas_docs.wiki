@@ -1,5 +1,5 @@
 
-The modules behind the Utilities menu, Shader Colors, and Settings.
+The modules behind the Utilities menu, the Copy/Paste Attributes and Duplicate Deformer/s common buttons, Shader Colors, and Settings.
 
 ## Shader Colors
 
@@ -30,6 +30,8 @@ import animPolish2.hideData as hideData
 | `run(pairs, hide=True)` | The same for a list of `(mesh, attr)` pairs. One undo. |
 | `data(geo, a)` | The nodes an attribute hides from the channel box, and the ones it hides from the outliner. |
 
+Flutter systems use `flutter.set_hidden(prefix, hide)` instead. See [API: Flutter](AnimPolish-API-Flutter).
+
 ## Rivet + Bake
 
 ```python
@@ -47,20 +49,46 @@ import animPolish2.rivetStuff as rivetStuff
 | `rivetStuff.deleteRivet(riv)` | Deletes a rivet with the nodes that drive it. |
 | `rivetStuff.rivetMatrix(vtx, geom, name)` | Only the rivet nodes, for driving any object's `offsetParentMatrix`. See [Sticky Mod API](Sticky-Mod-API#rivets). |
 
-## Cameras, Smooth Preview, and Attributes
+## Cameras and Smooth Preview
 
 ```python
 import animPolish2.cycleCam as cycleCam
 import animPolish2.smoothPreview as smoothPreview
-import animPolish2.copyPasteAttrs as copyPasteAttrs
 ```
 
 | Function | Description |
 | --- | --- |
 | `cycleCam.run(skipOrtho=False)` | Cycles the active viewport to the next camera. |
 | `smoothPreview.run(div=2)` | Smooth Mesh Preview with `div` divisions on the selected objects and everything under them. |
-| `copyPasteAttrs.copy(path='', k=False)` | Copy Attrs from the one selected object. `k` copies only keyable attributes. `path` is a folder for the file, instead of the User Data Folder. The file is `user_copyPasteAttrs.json`. |
-| `copyPasteAttrs.paste(path='')` | Paste Attrs onto the selected objects. |
+
+## Copy/Paste Attributes
+
+```python
+import animPolish2.copyPasteAttrs as copyPasteAttrs
+```
+
+Each one runs on the selection, and only uses the attributes selected in the channel box if any are. `path` is a folder for the file, instead of the User Data Folder. Copy saves to `user_copyPasteAttrs.json`, and Multi-Object Copy to `user_copyPasteAttrsMulti.json`.
+
+| Function | Description |
+| --- | --- |
+| `copy(path='', k=False)` | Copy, from the one selected object. `k` is Copy Keyable. |
+| `paste(path='', op=None)` | Paste onto the selected objects. `op` is `'add'`, `'subtract'`, or `'multiply'` for Paste Add, Paste Subtract, and Paste Multiply. |
+| `tweenWindow()` | Opens the Paste Tween window. |
+| `multiCopy(path='')` | Multi-Object Copy. |
+| `multiPaste(path='')` | Multi-Object Paste, matched by the current Multi-Object Paste Mode. |
+| `setMultiMode(mode)` | Sets the Multi-Object Paste Mode, `'By Names'` or `'By Selection Order'`. It's stored in Maya's prefs. |
+| `zero()` | Zero on the selected objects. |
+
+## Duplicate Deformer/s
+
+```python
+import animPolish2.duplicateDeformer as duplicateDeformer
+```
+
+| Function | Description |
+| --- | --- |
+| `run_sel(naming=None, layer=True, falloff=4)` | Duplicate Deformer/s on the deformers selected in the channel box, or the selected Sticky Mods, Flutter controls, and Maya deformers, as one undo. `naming`, `layer`, and `falloff` are the Sticky Mod options used for Sticky Mod copies. Returns what it made, as `(kind, result)` pairs. |
+| `picked()` | What `run_sel` would duplicate, as `(kind, node, attr)` items. |
 
 ## Settings
 
