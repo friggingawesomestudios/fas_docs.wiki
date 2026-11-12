@@ -10,7 +10,7 @@ Paint Deformer Weights lists the paintable deformers on the selected meshes, Sti
 - With no mesh selected, it lists the deformers on the mesh of the selected deformer node, or of the deformer selected in the channel box.
 - AnimPolish deformers are listed by their attribute name, and each sculpt gets its own entry. Sticky Mods and other soft mods are listed by the name of their handle.
 - A deformer with multiple maps gets a submenu, with its main weights map first.
-- Each Flutter system gets a submenu, with a map for each of its deformers in panel order, named like Flutter X, Flap Vertical, or Turbulence Y.
+- Each Flutter system gets a submenu with its maps in panel order. Flutter, Flap, and Turbulence each have one map that all of their deformers share, and the other sections have one map each, such as Twist.
 - The map being painted has a check mark.
 - Deformers that Maya can't paint are grayed out. If AnimPolish can move them so Maya can paint them, the list has a **Fix Stack So Maya Can Paint Them** item.
 - Right-click the button for the same list as a menu.

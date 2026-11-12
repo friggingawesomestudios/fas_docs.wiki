@@ -28,7 +28,8 @@ Each function below that changes the scene is a single undo.
 | `unconstrain(prefix)` | Deletes the system's constraint, leaving it where it is now. Returns the deleted constraint, or `None`. |
 | `reset_values(prefix, nodes=None)` | Puts the controls back to their default values, deleting their keys, and their arrows back to no rotation. With no `nodes`, it resets every control in the system. |
 | `reset_at_frame(prefix, nodes, attrs=None)` | Reset Selected Values. Sets the controls in `nodes` back to their defaults on the current frame. Keyed values get a key if Auto Key is on. With `attrs`, only those are reset. Returns how many values it reset. |
-| `copy_map(src, meshes=None)` | Copies the weights of the Flutter deformer `src` onto every other deformer in its system, on `meshes`, or all of the system's meshes. Returns how many maps it changed. |
+| `copy_map(src, meshes=None)` | Copies the weights of the Flutter map `src` onto every other map you paint in its system (the other section maps, and the deformers of sections without one), on `meshes`, or all of the system's meshes. Returns how many maps it changed. |
+| `place_maps(prefix)` | Moves the deformer holding each section map back above the others it drives on every mesh, IE: after reordering them by hand. Returns how many moves it made. |
 | `set_hidden(prefix, hide)` | Hides or shows the system's deformers and math nodes in the channel box. |
 | `set_text_color(prefix, color)` | Colors the panel's labels. `color` is `'White'` or `'Black'`, the keys of `flutter.TEXT_COLORS`. |
 | `rebuild_gui(prefix)` | Redraws the bounds cube and panel curves. Transforms, attributes, and keys are not changed. |
@@ -42,7 +43,10 @@ Each function below that changes the scene is a single undo.
 | `built(prefix)` | The system's sections, in panel order. |
 | `system_meshes(prefix)` | The meshes the system deforms, as long names. |
 | `section_deformers(prefix, sec=None, tag=None)` | The system's deformers in panel order. Only one section's if `sec` is given, and only one part's if `tag` is, IE: `'x'` for Flutter X. |
-| `map_info(node, prefixes=None)` | A dict describing a Flutter deformer, with its `prefix`, `sec`, `tag`, and `label` (like `Flap Vertical`), or `None` if it isn't one. `prefixes` is `all_prefixes()`, passed in to save time in loops. |
+| `map_info(node, prefixes=None)` | A dict describing a Flutter deformer, with its `prefix`, `sec`, `tag`, `label` (like `Flap Vertical`), `master` (`True` when it holds its section's map), `driven` (`True` when a section map drives its weights), and `paint_label` (its name in the paint menu, like `Flap`), or `None` if it isn't one. `prefixes` is `all_prefixes()`, passed in to save time in loops. |
+| `paint_nodes(prefix, sec=None)` | The deformers whose maps you paint, in panel order: the ones holding the Flutter, Flap, and Turbulence section maps, and the deformers of the other sections. Only one section's if `sec` is given. |
+| `map_node(prefix, sec)` | The deformer holding a section's map, IE: `flutter1_flap_horizontal_bend_Flut`. Only the sections in `flutter.MAP_SECS` (`'flutter'`, `'flap'`, and `'turb'`) have one. |
+| `map_plug(node, geo)` | A deformer's weights plug for `geo`, IE: `flutter1_flap_horizontal_bend_Flut.weightList[0].weights`, or `None` if it isn't on `geo`. |
 | `picked_sections(nodes=None)` | What the nodes point to, as `{prefix: sections}`. A section's control or arrow gives that section, and the panel, bounds cube, or top group give `None`, for the whole system. Uses the selection if no nodes are given. |
 | `master_attr(prefix)` | The name of the system's envelope attribute, IE: `flutter1`, or `tree_Flut` for `tree`. |
 | `section_attr(prefix, sec, kind)` | The name of a section's envelope or scale attribute on the bounds cube, IE: `tree_Flut_flap` or `tree_Flut_flap_scale`. `kind` is `'envelope'` or `'scale'`. |

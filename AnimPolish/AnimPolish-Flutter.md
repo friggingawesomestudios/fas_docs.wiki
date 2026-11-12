@@ -100,7 +100,7 @@ Reset Selected Values works like changing the values by hand: Keyed values get a
 - **Toggle Show/Hide Data:** Shows or hides the system's data, the same as Hide Data.
 - **Duplicate Deformer/s:** Copies the whole system, even with only one section's control selected. See [Duplicate Deformer/s](AnimPolish-Basic-Use#duplicate-deformers).
 - **Select Deformer/s From Attribute**, in the **Select All Polished Meshes** common button's right-click menu: Selects the deformers of the selected Flutter controls. Each of Flutter's arrows selects its own sine, the envelope attribute selects every deformer in the system, and a section's envelope or scale attribute selects that section's deformers.
-- [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights): Each system gets its own submenu, with a map for each deformer, named after its part of the panel, such as Flutter X, Flap Vertical, or Turbulence Y.
+- [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights): Each system gets its own submenu. Flutter, Flap, and Turbulence each have one map that all of their deformers share, so painting Flap paints both of its bends. The other sections have one map each, such as Twist.
 - [Deformer Overview](AnimPolish-Deformer-Overview): Lists each system under every mesh it deforms, with its maps in italics under it.
 - [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bakes Flutter meshes like any other. See [What Gets Removed](AnimPolish-Bake-n-Blend#what-gets-removed).
 
@@ -109,6 +109,8 @@ Reset Selected Values works like changing the values by hand: Keyed values get a
 Every node in a system is named `<name>_<part>_Flut`, IE: `flutter1_bounds_Flut` (the bounds cube), `flutter1_guiFrame_Flut` (the panel), `flutter1_flap_main_Flut` (the Flap control), and `flutter1_flap_vertical_bend_Flut` (one of Flap's deformers). Each system's top group goes in `anipol_flutter_Grp`, inside `anipol_Grp`, and stays shown.
 
 The deformer handles are hidden under the bounds cube, and turn with the arrows. The deformers go on top of each mesh's deformer stack, so they deform after the rig. Their motion is driven by the scene time, so it plays and scrubs without keys.
+
+Flutter, Flap, and Turbulence each paint one map: the weights of the section's first deformer, IE: `flutter1_flap_horizontal_bend_Flut`, connected into the section's other deformers. That deformer has to stay above the others in each mesh's deformer stack: below them, Maya sees a cycle, and playback slows down a lot. Moving deformers in the Deformer Overview puts it back.
 
 The bounds cube stores the list of meshes, and the values and keys of removed sections, as string attributes, so a removed section comes back with its values and keys when it's added again.
 
