@@ -176,7 +176,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `common_buttons > common_button_mute_deformers` | Mute Deformers | `true`, `false` |
 | `common_buttons > common_button_jump_to_section` | Jump To Section | `true`, `false` |
 | `common_buttons > common_button_select_polished_meshes` | Select Polished Meshes | `true`, `false` |
-| `common_buttons > common_button_copy_paste_attributes` | Copy/Paste Attributes | `true`, `false` |
+| `common_buttons > common_button_modify_attributes` | Modify Attributes | `true`, `false` |
 | `common_buttons > common_button_settings` | Settings | `true`, `false` |
 | `help_messages > viewport_messages` | Viewport Messages | `true`, `false` |
 | `help_messages > message_position` | Position | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` |

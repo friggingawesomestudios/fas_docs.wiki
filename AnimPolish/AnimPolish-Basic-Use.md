@@ -25,7 +25,7 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 | Toggle Mute Deformer/s | Mutes or unmutes every AnimPolish deformer, Sticky Mod, and Flutter system on the selected meshes, or on all meshes if nothing is selected. Rig deformers, and anything muted by Bake-n-Blend, are not affected. Right-click for **Mute** and **Unmute**, which don't toggle. |
 | Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod or Flutter control, and closes the others. |
 | Select All Polished Meshes | Selects every mesh with AnimPolish deformers, Sticky Mods, or Flutter systems on it. Right-click for **Select Deformer/s From Attribute**, **Select Meshes With Non-Referenced Deformers**, and **Select Sticky Mods On Selected Meshes**. |
-| Copy/Paste Attributes | Copies attribute values from the selected object and pastes them onto other objects. Click or right-click for its menu. See [Copy/Paste Attributes](#copypaste-attributes). |
+| Modify Attributes | Copies, pastes, blends, zeroes, and does math on attribute values. Click or right-click for its menu. See [Modify Attributes](#modify-attributes). |
 | Settings | Opens the [Settings](AnimPolish-Settings-and-Menus) window. |
 
 **Select Deformer/s From Attribute** selects the deformer node of the attribute selected in the channel box, or of the selected Sticky Mods. Selected Flutter controls select their deformers.
@@ -43,7 +43,7 @@ Duplicates Sculpts, Irons, Grow/Shrinks, Wraps, Subdues, Smears, Transform Jiggl
 
 A Smear or Subdue copy goes on top of the deformer stack, and its cache holds the whole mesh as it was when baked. If other deformers sit on top of the original, a note asks to **Continue** or **Cancel**, since the copy would override them.
 
-### Copy/Paste Attributes
+### Modify Attributes
 
 The copied values are saved to a file in the User Data Folder (see Settings), so they work across Maya sessions. If attributes are selected in the channel box, every item only uses those.
 
@@ -60,8 +60,21 @@ The copied values are saved to a file in the User Data Folder (see Settings), so
 | Multi-Object Paste | Pastes the attributes saved with Multi-Object Copy onto the selected objects, matched by the Multi-Object Paste Mode. |
 | Multi-Object Paste Mode | **By Names** pastes onto selected objects with the same names, ignoring namespaces, so it works across rigs. With nothing selected, it pastes back onto the objects they came from. **By Selection Order** pastes the first copied object onto the first selected one, and so on. |
 | Zero | Resets the keyable attributes on the selected objects to their default values. |
+| Attribute Math Utils | Opens a window that does math on the attributes of the selected objects. See [Attribute Math Utils](#attribute-math-utils). |
 
 AnimPolish's own cache tags and tool links are not copied or pasted.
+
+#### Attribute Math Utils
+
+Changes the attributes selected in the channel box, or every keyable number attribute when none are selected, on the selected objects. Each **Apply** is one undo. Switches, enums, and locked or connected attributes are skipped. Keyed attributes get the new value, but aren't keyed.
+
+| Control | Description |
+| --- | --- |
+| Mode | **Replace** sets the attributes to the Value. **Multiply** and **Divide** multiply or divide them by it. **Add** and **Subtract** add or subtract it. Each mode remembers its own Value and Amount. |
+| Value | The number the Mode uses. The buttons under it set it to a common number, from -1 to 2. |
+| Amount | How much of the result to apply, from 0 to 200%, blending from the current values. 50 goes halfway, and **Default** sets it back to 100. |
+| Reset Default Values | Puts every mode back to its default: Replace 0, Multiply 2, Divide 2, Add 0.25, and Subtract 0.25, all at 100%. |
+| Apply | Does the math on the selected objects. |
 
 ## Common Controls
 

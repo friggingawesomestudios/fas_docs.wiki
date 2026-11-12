@@ -1,5 +1,5 @@
 
-The modules behind the Utilities menu, the Copy/Paste Attributes and Duplicate Deformer/s common buttons, Shader Colors, and Settings.
+The modules behind the Utilities menu, the Modify Attributes and Duplicate Deformer/s common buttons, Shader Colors, and Settings.
 
 ## Shader Colors
 
@@ -61,7 +61,7 @@ import animPolish2.smoothPreview as smoothPreview
 | `cycleCam.run(skipOrtho=False)` | Cycles the active viewport to the next camera. |
 | `smoothPreview.run(div=2)` | Smooth Mesh Preview with `div` divisions on the selected objects and everything under them. |
 
-## Copy/Paste Attributes
+## Modify Attributes
 
 ```python
 import animPolish2.copyPasteAttrs as copyPasteAttrs
@@ -78,6 +78,7 @@ Each one runs on the selection, and only uses the attributes selected in the cha
 | `multiPaste(path='')` | Multi-Object Paste, matched by the current Multi-Object Paste Mode. |
 | `setMultiMode(mode)` | Sets the Multi-Object Paste Mode, `'By Names'` or `'By Selection Order'`. It's stored in Maya's prefs. |
 | `zero()` | Zero on the selected objects. |
+| `mathWindow()` | Opens the Attribute Math Utils window. |
 
 ## Duplicate Deformer/s
 

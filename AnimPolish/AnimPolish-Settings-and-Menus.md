@@ -11,7 +11,7 @@
 
 ## Common menu
 
-Only shown while Common Button Placement in Settings is 'Common Menu'. It has the same buttons as the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window, with their icons, in the same order. Buttons with a right-click menu become submenus: The click action first, then the right-click items under a divider. Copy/Paste Attributes has no click action, so its submenu is just its menu.
+Only shown while Common Button Placement in Settings is 'Common Menu'. It has the same buttons as the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window, with their icons, in the same order. Buttons with a right-click menu become submenus: The click action first, then the right-click items under a divider. Modify Attributes has no click action, so its submenu is just its menu.
 
 ## Weights menu
 
