@@ -77,7 +77,7 @@ Each shell of the mesh counts as one card, so vertex order doesn't matter. The e
 | Option | Description |
 | --- | --- |
 | Scalp Mesh | The scalp or head mesh used to find each card's root. A whole body mesh works too. Required. |
-| Preset | Starting curves: Smooth (0-1), Linear (0-1), Exclude Roots (only the root vertices get 0), Roots Only - Hard and Soft (0 near the roots, then 1), and Tips Only - Hard and Soft (1 near the tips, 0 elsewhere). Editing the graph switches it to 'Custom'. |
+| Preset | Starting curves: Smooth (0-1), Linear (0-1), Exclude Roots (only the root vertices get 0), Roots Only - Hard and Soft (1 near the roots, 0 elsewhere), and Tips Only - Hard and Soft (1 near the tips, 0 elsewhere). Editing the graph switches it to 'Custom'. |
 | Graph | The weight from the root, on the left, to the tip, on the right. Click to add a point, drag to move one, and click the box under a point to delete it. |
 | Position / Value / Interpolation | The selected point's place along the card, its weight, and how the curve gets to the next point: None, Linear, Smooth, or Spline. |
 | Flip Curve | Mirrors the curve, so the root side becomes the tip side. |
