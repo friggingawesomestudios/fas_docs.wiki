@@ -28,6 +28,7 @@ Runs on the deformer map being painted, or the one selected with Paint Deformer 
 | Flood: 0 and Flood: 1 | Sets the map to 0 or 1. |
 | Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0. |
 | Flood Curve Gradient 0-1 / 1-0 | Ramps the map along a Nurbs Curve, from 0 at the first CV to 1 at the last, or from 1 to 0. With CVs selected, only those change. |
+| Flood Hair Gradient | Floods a root to tip gradient on hair cards combined into one mesh, shaped by a curve. Each shell is a card, and the end closest to the scalp mesh is its root. The option box holds the scalp mesh, the curve presets, and the graph. See [Flood Hair Gradient](AnimPolish-Weights#flood-hair-gradient) in the AnimPolish docs. |
 | Smooth | Smooths the map. The option box sets how many times. |
 | Mirror | Mirrors the map from one side of the mesh to the other, IE: +X to -X. Works on symmetrical meshes, even while posed. With components selected, only mirrors those vertices and the ones across from them, so either side can be selected. |
 | Export Weights | Saves the weights of the map to a file. |

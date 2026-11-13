@@ -51,6 +51,7 @@ While a map is being painted, the Weights menu runs on that map instead.
 | Flood: 0 / Flood: 1 | Sets the map to 0 or 1. |
 | Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0. |
 | Flood Curve Gradient 0-1 / 1-0 | Ramps the map along a Nurbs Curve, from 0 at the first CV to 1 at the last, or from 1 to 0. See [Flood Curve Gradient](#flood-curve-gradient). |
+| Flood Hair Gradient | Floods a root to tip gradient on hair cards combined into one mesh, shaped by a curve. The option box holds the scalp mesh, the curve presets, and the graph. See [Flood Hair Gradient](#flood-hair-gradient). |
 | Smooth | Smooths the map multiple times. The count is set in the option box, and defaults to 10. |
 | Mirror | Mirrors the map from one side of the mesh to the opposite side, in the chosen direction, IE: +X to -X. Works on symmetrical meshes, even while posed. See [Mirror](#mirror). |
 | Export Weights | Saves the weights of the map to a .json file. |
@@ -68,6 +69,23 @@ With components selected on the mesh, Invert, Paste, Flood, Smooth, Mirror, and 
 The ramp goes by distance along the CVs, so uneven spacing still ramps evenly. With CVs selected, only those change, and the ramp runs from the selected CV nearest the start of the curve to the one nearest the end.
 
 Maya can't paint weights on curves, so use the Flood items to edit a curve's maps.
+
+### Flood Hair Gradient
+
+Each shell of the mesh counts as one card, so vertex order doesn't matter. The end of each card closest to the scalp mesh is its root, and an end buried inside the scalp counts as closer. The whole root edge of a flat card, or the whole open end of a tube, starts at 0. Each vertex gets its distance along the card's edges from the root, scaled so the tip is 1, and the curve turns that into the weight. It works on flat cards, tubes, and closed clumps.
+
+| Option | Description |
+| --- | --- |
+| Scalp Mesh | The scalp or head mesh used to find each card's root. A whole body mesh works too. Required. |
+| Preset | Starting curves: Smooth (0-1), Linear (0-1), Exclude Roots (only the root vertices get 0), Roots Only - Hard and Soft (0 near the roots, then 1), and Tips Only - Hard and Soft (1 near the tips, 0 elsewhere). Editing the graph switches it to 'Custom'. |
+| Graph | The weight from the root, on the left, to the tip, on the right. Click to add a point, drag to move one, and click the box under a point to delete it. |
+| Position / Value / Interpolation | The selected point's place along the card, its weight, and how the curve gets to the next point: None, Linear, Smooth, or Spline. |
+| Flip Curve | Mirrors the curve, so the root side becomes the tip side. |
+| Reset Curve | Puts the selected preset's curve back. |
+
+Clicking the menu item floods with the last settings from the option box. The settings are stored in Maya's prefs.
+
+Cards whose tips rest on the skin, such as bangs lying on the forehead, can come out backwards. To fix those, select a vertex on each one, use Select > Convert Selection > To Shell, click Flip Curve, and flood again. Only the selected cards change.
 
 ### Mirror
 
