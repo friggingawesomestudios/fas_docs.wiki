@@ -64,6 +64,7 @@ Deformers that your version of Maya doesn't have are left out of the menu.
 | Item | Description |
 | --- | --- |
 | Parent Cluster Inverse Matrix | Connects the parent inverse matrix of each selected cluster handle to its cluster, so it only deforms when the handle itself moves, not when its parents move. Runs on selected cluster handles. |
+| Select Intersecting Vertices | Selects the vertices of the other selected meshes or groups that are inside the first selected mesh, such as clothing intersecting a body. It checks the current deformed pose, and works with holes, overlapping shells, and flipped normals. Vertices lying exactly on the surface aren't selected. |
 
 ## Relink Moved Caches
 
