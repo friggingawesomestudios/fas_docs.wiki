@@ -14,7 +14,7 @@ Subdue reads the mesh as it is on each frame, with every deformer on it, so crea
 
 | Setting | Description |
 | --- | --- |
-| Re-Evaluate Subdue | Rebuilds the Subdues selected in the channel box from the current animation, over their original frame range, with the current Mode and Subdue Motion settings. Painted weights, blend keys, and the name are preserved. |
+| Re-Evaluate | Rebuilds the Subdues selected in the channel box from the current animation, over their original frame range, with the current Mode and Subdue Motion settings. Painted weights, blend keys, and the name are preserved. |
 | Mode | **Subdue Motion** blurs the motion. **Denoise** only removes one or two frame pops. **Subdue Motion + Denoise** removes the pops first, then blurs. |
 | Subdue Motion | How many frames the motion is blurred over. Higher values are smoother, but lose more detail. |
 | Smooth Map | When running on selected vertices, all others are flooded to 0, and the map is smoothed this many times. |
@@ -44,7 +44,7 @@ Denoise compares each value to the 5 frames around it, and replaces it with thei
 
 ## Extra Tips
 
-- Re-Evaluate Subdue, Update Keys, and Rename run on the Subdue attributes selected in the channel box.
+- Re-Evaluate, Update Keys, and Rename run on the Subdue attributes selected in the channel box.
 - Re-Evaluate after the animation changes. A Subdue is a cache, so it doesn't update with the animation.
 - Delete a Subdue with the **Delete Deformer/s** common button, with its attribute selected in the channel box. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.
 - Red errors about faces on referenced meshes can be ignored.
