@@ -5,7 +5,9 @@ Glues a mesh to another mesh, or pins it in world space. Each Glue adds a keyabl
 
 Select the meshes to glue, then the mesh to glue them to last, and press **Glue To Mesh**, such as for clothes or props that need to follow a body. Nurbs Curves can be glued too, but the target has to be a mesh.
 
-Each glued mesh gets a hidden duplicate, named like `shirt_GEO_glueDriven_1`, that's driven by a proximity wrap to a duplicate of the target, named like `body_GEO_glueDriver_1`, and blended back onto the original. The proximity wrap is named like `body_GEO_glueDriver_1__shirt_GEO_glueDriven_1__1_Glue`. The attribute is named for the frame it was created on, IE: `fr1001_1_glue`, shown as `Glue | Fr1001_1` in the channel box, and drives the proximity wrap's envelope. Each Glue's two duplicates go in a group of their own, named like `shirt_GEO_glue_1_Grp`, inside the hidden `anipol_glue_Grp` group.
+To glue onto just part of a mesh, load verts on it as **Target Verts**, then select the meshes to glue and press **Glue To Mesh**. The target mesh doesn't need to be selected. Only the faces inside those verts are glued to, so the meshes follow that part and ignore the rest. With Include Shrink Wrap, they snap onto that part too. A mesh can't glue onto part of itself; use Cling for that.
+
+Each glued mesh gets a hidden duplicate, named like `shirt_GEO_glueDriven_1`, that's driven by a proximity wrap to a duplicate of the target, named like `body_GEO_glueDriver_1`, and blended back onto the original. The proximity wrap is named like `body_GEO_glueDriver_1__shirt_GEO_glueDriven_1__1_Glue`. The attribute is named for the frame it was created on, IE: `fr1001_1_glue`, shown as `Glue | Fr1001_1` in the channel box, and drives the proximity wrap's envelope. Each Glue's two duplicates go in a group of their own, named like `shirt_GEO_glue_1_Grp`, inside the hidden `anipol_glue_Grp` group. With Target Verts, the target's duplicate keeps only those faces, and a still copy of them, named like `body_GEO_glueBind_1`, holds its rest pose.
 
 ## Glue To World
 
@@ -19,10 +21,11 @@ Select faces on one mesh and press **Extract Animated Faces**. A new mesh of onl
 
 ## Options
 
-These apply to both Glue To Mesh and Glue To World, except Include Shrink Wrap and Glue Falloff.
+These apply to both Glue To Mesh and Glue To World, except Target Verts, Include Shrink Wrap, and Glue Falloff.
 
 | Option | Description |
 | --- | --- |
+| Target Verts | Glue To Mesh only. **Load** puts the selected vertices, edges, or faces on one mesh in the field, or a whole mesh if a mesh is selected. If it's filled, every selected mesh is glued onto just that part of the Target mesh. **Clear** empties it, so Glue To Mesh glues onto the whole last selected mesh again. |
 | Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. **Clear** empties it. |
 | Smooth Map | How many times the map is smoothed when flooding vertices. |
 | Hide Data | Hides the duplicates from the outliner, and the blendShape from the channel box. |

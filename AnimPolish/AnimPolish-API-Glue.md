@@ -9,8 +9,9 @@ The `_sel` functions take `verts` as a string holding a list of vertex names, th
 
 | Function | Description |
 | --- | --- |
-| `glueToMesh_sel(verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False)` | Glue To Mesh. Glues every selected mesh to the last selected one. `shrink` is Include Shrink Wrap. |
-| `glueToMesh_proximity(drvn, drvr, verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False)` | Glues one mesh to another with a proximity wrap. |
+| `glueToMesh_sel(verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False, target='')` | Glue To Mesh. Glues every selected mesh to the last selected one. `shrink` is Include Shrink Wrap. `target` is Target Verts text, like `'body.vtx[0:40] body.vtx[80]'` or a mesh name; when it's set, every selected mesh is glued onto just that part of the target mesh. |
+| `glueToMesh_proximity(drvn, drvr, verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False, faces=None)` | Glues one mesh to another with a proximity wrap. `faces` limits it to those face numbers on the driver. |
+| `target_faces(wrap)` | The face numbers a Glue To Mesh proximity wrap glues onto, saved in its `glueTargetFaces` attribute, or None for the whole mesh. |
 | `glueToWorld_sel(verts=[], smooth=3, hideData=True, name='')` | Glue To World on the selected meshes. |
 | `glueToWorld(drvn, verts=[], smooth=3, hideData=True, name='')` | The same for one mesh. |
 | `extractFaces()` | Extract Animated Faces, from the selected faces. |
