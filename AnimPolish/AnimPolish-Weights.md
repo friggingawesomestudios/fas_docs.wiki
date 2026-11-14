@@ -78,6 +78,8 @@ Both gradient windows pick their map from a **Map** menu instead of the channel 
 
 The window's **Options** menu has the same [Paint Options](#paint-options), so Native Map List and the rest change the Map menu too. With Native Map List on, each blendShape target is its own item, and maps that aren't deformer weights, like vertex colors, are left out.
 
+The windows, titled Proximity Gradient and Projection Gradient, can be resized. Dragging one taller gives the graph more room, and each window reopens at the size it was left at.
+
 ### Flood Gradient From Proximity
 
 On a mesh, each shell counts as one card, so vertex order doesn't matter. The end of each card closest to the Proximity Mesh is its root, and an end buried inside it counts as closer. The whole root edge of a flat card, or the whole open end of a tube, starts at 0. Each vertex gets its distance along the card's edges from the root, scaled so the tip is 1, and the curve turns that into the weight. It works on flat cards, tubes, and closed clumps.
