@@ -52,7 +52,7 @@ While a map is being painted, the Weights menu runs on that map instead.
 | Flood: 0 / Flood: 1 | Sets the map to 0 or 1. |
 | Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0. |
 | Flood Curve Gradient 0-1 / 1-0 | Ramps the map along a Nurbs Curve, from 0 at the first CV to 1 at the last, or from 1 to 0. See [Flood Curve Gradient](#flood-curve-gradient). |
-| Flood Gradient From Proximity | Opens a window that floods a root to tip gradient on hair cards combined into one mesh, or on Nurbs Curves, shaped by a curve graph. The end closest to the scalp mesh is the root. See [Flood Gradient From Proximity](#flood-gradient-from-proximity). |
+| Flood Gradient From Proximity | Opens a window that floods a root to tip gradient on hair cards combined into one mesh, or on Nurbs Curves, shaped by a curve graph. The end closest to the Proximity Mesh is the root. See [Flood Gradient From Proximity](#flood-gradient-from-proximity). |
 | Flood Gradient From Projection | Opens a window that floods a root to tip gradient from a projection control placed in the scene, shaped by a curve graph. Works on meshes and Nurbs Curves. See [Flood Gradient From Projection](#flood-gradient-from-projection). |
 | Smooth | Smooths the map multiple times. The count is set in the option box, and defaults to 10. |
 | Mirror | Mirrors the map from one side of the mesh to the opposite side, in the chosen direction, IE: +X to -X. Works on symmetrical meshes, even while posed. See [Mirror](#mirror). |
@@ -80,15 +80,15 @@ The window's **Options** menu has the same [Paint Options](#paint-options), so N
 
 ### Flood Gradient From Proximity
 
-On a mesh, each shell counts as one card, so vertex order doesn't matter. The end of each card closest to the scalp mesh is its root, and an end buried inside the scalp counts as closer. The whole root edge of a flat card, or the whole open end of a tube, starts at 0. Each vertex gets its distance along the card's edges from the root, scaled so the tip is 1, and the curve turns that into the weight. It works on flat cards, tubes, and closed clumps.
+On a mesh, each shell counts as one card, so vertex order doesn't matter. The end of each card closest to the Proximity Mesh is its root, and an end buried inside it counts as closer. The whole root edge of a flat card, or the whole open end of a tube, starts at 0. Each vertex gets its distance along the card's edges from the root, scaled so the tip is 1, and the curve turns that into the weight. It works on flat cards, tubes, and closed clumps.
 
-On a Nurbs Curve, the whole curve is one strand, and the end closest to the scalp mesh is its root. Each CV gets its distance along the CVs from the root, scaled so the tip is 1.
+On a Nurbs Curve, the whole curve is one strand, and the end closest to the Proximity Mesh is its root. Each CV gets its distance along the CVs from the root, scaled so the tip is 1.
 
 | Control | Description |
 | --- | --- |
 | Map / Refresh | The map to flood. See [Gradient Window Map Menu](#gradient-window-map-menu). |
-| Scalp Mesh | The scalp or head mesh used to find each card's root. A whole body mesh works too. **Load** puts the selected mesh in the field. Required. |
-| Preset | Starting curves: Smooth (0-1), Linear (0-1), Exclude Roots (only the root vertices get 0), Roots Only - Hard and Soft (1 near the roots, 0 elsewhere), and Tips Only - Hard and Soft (1 near the tips, 0 elsewhere). Editing the graph switches it to 'Custom'. |
+| Proximity Mesh | The mesh used to find each card's root, like the scalp or head. A whole body mesh works too. **Load** puts the selected mesh in the field. Required. |
+| Preset | Starting curves: Smooth (0-1), Linear (0-1), Smooth (1-0), Linear (1-0), Exclude Roots (only the root vertices get 0), Roots Only - Hard and Soft (1 near the roots, 0 elsewhere), and Tips Only - Hard and Soft (1 near the tips, 0 elsewhere). Editing the graph switches it to 'Custom'. |
 | Graph | The weight from the root, on the left, to the tip, on the right. Click to add a point, drag to move one, and click the box under a point to delete it. |
 | Position / Value / Interpolation | The selected point's place along the card, its weight, and how the curve gets to the next point: None, Linear, Smooth, or Spline. |
 | Flip Curve | Mirrors the curve, so the root side becomes the tip side. |
