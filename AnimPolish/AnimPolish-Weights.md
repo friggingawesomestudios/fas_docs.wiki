@@ -76,7 +76,7 @@ Maya can't paint weights on curves, so use the Flood items to edit a curve's map
 
 Both gradient windows pick their map from a **Map** menu instead of the channel box or the paint tool. **Refresh** lists the maps on the selected meshes, curves, or Sticky Mods, the same way Paint Deformer Weights lists them. Opening a window lists what's selected, or keeps the last list if nothing is. Submenus become items like `Hurricane Flutter: Flap`, and mesh names and Categorize groups show as headers like `- pSphere1 -`.
 
-The window's **Options** menu has the same [Paint Options](#paint-options), so Native Map List and the rest change the Map menu too. With Native Map List on, each blendShape target is its own item, and maps that aren't deformer weights, like vertex colors, are left out.
+The window's **Map List Options** menu has the same [Paint Options](#paint-options), so Native Map List and the rest change the Map menu too. With Native Map List on, each blendShape target is its own item, and maps that aren't deformer weights, like vertex colors, are left out.
 
 The windows, titled Proximity Gradient and Projection Gradient, can be resized. Dragging one taller gives the graph more room, and each window reopens at the size it was left at.
 
