@@ -13,7 +13,7 @@ Each glued mesh gets a hidden duplicate, named like `shirt_GEO_glueDriven_1`, th
 
 Select one or more meshes and press **Glue To World**. Each one gets a duplicate frozen in place on the current frame, blended back onto the original, so the mesh holds still while the rig moves, such as for planting feet on the floor, or a hand on a table.
 
-The attribute is named the same way, IE: `fr1001_1_glue`, and drives the blendShape. Key it on over the frames the mesh should hold, and use Flood Verts to only hold part of it.
+The attribute is named the same way, IE: `fr1001_1_glue`, and drives the blendShape. Key it on over the frames the mesh should hold, and use Source Flood Verts to only hold part of it.
 
 ## Extract Animated Faces
 
@@ -26,7 +26,7 @@ These apply to both Glue To Mesh and Glue To World, except Target Verts, Include
 | Option | Description |
 | --- | --- |
 | Target Verts | Glue To Mesh only. **Load** puts the selected vertices, edges, or faces on one mesh in the field, or a whole mesh if a mesh is selected. If it's filled, every selected mesh is glued onto just that part of the Target mesh. **Clear** empties it, so Glue To Mesh glues onto the whole last selected mesh again. |
-| Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. **Clear** empties it. |
+| Source Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. **Clear** empties it. |
 | Smooth Map | How many times the map is smoothed when flooding vertices. |
 | Hide Data | Hides the duplicates from the outliner, and the blendShape from the channel box. |
 | Include Shrink Wrap | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. |

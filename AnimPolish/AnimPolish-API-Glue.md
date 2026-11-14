@@ -5,7 +5,7 @@ import animPolish2.glue as glue
 
 Glue attributes are named `fr<frame>_<n>_glue`, with a Name in place of the number if there is one. Negative frames use `neg`, IE: `frneg5_1_glue`. A Glue To Mesh made with Include Shrink Wrap also gets `fr<frame>_<n>_glue_shrink`. `glue.PATTERN` matches Glue attributes, `glue.ATTRS` matches them and their Shrink attributes, and `glue.SHRINK` is the `'_shrink'` ending.
 
-The `_sel` functions take `verts` as a string holding a list of vertex names, the way the Flood Verts field stores them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`. The lower-level functions take a real list.
+The `_sel` functions take `verts` as a string holding a list of vertex names, the way the Source Flood Verts field stores them, IE: `"['body_GEO.vtx[12]', 'body_GEO.vtx[13]']"`. The lower-level functions take a real list.
 
 | Function | Description |
 | --- | --- |
