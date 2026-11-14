@@ -92,7 +92,7 @@ Attach finds the original geo by the path it had on export, even under a differe
 
 - Meshes are matched by the original geo they were exported from, so versions exported from different groups or namespaces still swap.
 - Meshes that are only in the new version are added. Meshes missing from it keep playing the old cache.
-- Deformers baked from the old version, such as Smear, Subdue, Transform Jiggle, or Wrap To World, don't follow the new one. Swap lists them so you can re-bake them.
+- Deformers baked from the old version, such as Smear, Subdue, Transform Jiggle, or Glue To World, don't follow the new one. Swap lists them so you can re-bake them.
 - A cache from a referenced polish scene has to be swapped in that scene, not in the scene referencing it.
 - A hidden copy of the new version is kept in the `anipol_swapTmp` namespace until the cache is swapped again or deleted, so the swap can be undone.
 

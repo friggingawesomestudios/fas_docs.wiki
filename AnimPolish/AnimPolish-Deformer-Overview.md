@@ -1,5 +1,5 @@
 
-Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order. That includes everything AnimPolish added (Sculpts, Sticky Mods, Wraps, Subdues, Smears, Grow/Shrinks, Irons, and Flutter systems), plus other deformers such as clusters, lattices, and skin clusters. From the list, you can select and reorder deformers, and the common buttons at the top of the window delete, mute, or paint whatever is selected.
+Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order. That includes everything AnimPolish added (Sculpts, Sticky Mods, Glues, Irons, Grow/Shrinks, Subdues, Smears, and Flutter systems), plus other deformers such as clusters, lattices, and skin clusters. From the list, you can select and reorder deformers, and the common buttons at the top of the window delete, mute, or paint whatever is selected.
 
 ## Basic Use
 

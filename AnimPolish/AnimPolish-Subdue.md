@@ -20,14 +20,6 @@ Subdue reads the mesh as it is on each frame, with every deformer on it, so crea
 | Smooth Map | When running on selected vertices, all others are flooded to 0, and the map is smoothed this many times. |
 | Hide Data | Hides the cache duplicate from the outliner, and the blendShape from the channel box. |
 
-## Frame Range, Blend, And Name
-
-| Control | Description |
-| --- | --- |
-| Frame Range | The frames that get subdued. Outside the range, the first and last frames are held, so use Blend Start/End to ease them out. |
-| Blend Start/End | Eases the Subdue in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Keys** applies it to the Subdues selected in the channel box. |
-| Name | Names new Subdues with this instead of a number. IE: `tail` makes `subdue_tail`. Letters and numbers only. **Rename** applies it to the Subdues selected in the channel box, and **Clear** empties the field. |
-
 ## High Frequency Vertices
 
 | Control | Description |
@@ -35,6 +27,19 @@ Subdue reads the mesh as it is on each frame, with every deformer on it, so crea
 | Select High Frequency Vertices | Selects the vertices on the selected meshes that jitter or pop over the Frame Range, scoring above the Threshold. Lower the Threshold to select more. Smooth motion scores about 0.2. Needs at least 10 frames. |
 
 If you press Create Subdue right after Select High Frequency Vertices, Smooth Map is skipped, so only those vertices are smoothed, with no falloff.
+
+## Frame Range
+
+| Control | Description |
+| --- | --- |
+| Frame Range | The frames that get subdued. Outside the range, the first and last frames are held, so use Blend Start/End to ease them out. |
+| Blend Start/End | Eases the Subdue in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Keys** applies it to the Subdues selected in the channel box. |
+
+## Naming
+
+| Control | Description |
+| --- | --- |
+| Name | Names new Subdues with this instead of a number. IE: `tail` makes `subdue_tail`. Letters and numbers only. **Rename** applies it to the Subdues selected in the channel box, and **Clear** empties the field. |
 
 ## How It Works
 

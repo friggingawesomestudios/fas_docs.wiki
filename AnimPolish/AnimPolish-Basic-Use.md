@@ -32,10 +32,10 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 
 ### Duplicate Deformer/s
 
-Duplicates Sculpts, Irons, Grow/Shrinks, Wraps, Subdues, Smears, Transform Jiggles, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. Deformers selected in the channel box come first. With none selected there, it duplicates the selected Sticky Mods, Flutter controls, and Maya deformers. The copies are selected when it's done.
+Duplicates Sculpts, Irons, Grow/Shrinks, Glues, Subdues, Smears, Transform Jiggles, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. Deformers selected in the channel box come first. With none selected there, it duplicates the selected Sticky Mods, Flutter controls, and Maya deformers. The copies are selected when it's done.
 
 - A Sculpt copy is made on the same frame, or the same P2P level.
-- A Wrap To Mesh copy is wrapped to the same mesh, on the frame the original was made on.
+- A Glue To Mesh copy is glued to the same mesh, on the frame the original was made on.
 - Smear and Subdue copies play the original's cache, so nothing is baked again.
 - Transform Jiggle copies are baked again, on top of the original.
 - Sticky Mod copies sit on the same vertex, use the naming options from the Sticky Mod section, and bring their Transform Jiggles with them.

@@ -3,7 +3,7 @@ Where AnimPolish fits in a shot, and the order things usually go in.
 
 ## Polish Comes Last
 
-AnimPolish is for finished animation. Each tool is a deformer added on top of the rig's deformation, so the rig keeps working, and the animation can still be changed. Tools that read the animation over time (Subdue, Smear, and Bake-n-Blend) are cached, so they need **Re-Evaluate** after the animation changes. Sculpts, Sticky Mods, Wraps, Grow/Shrinks, and Irons are live, and update with the animation.
+AnimPolish is for finished animation. Each tool is a deformer added on top of the rig's deformation, so the rig keeps working, and the animation can still be changed. Tools that read the animation over time (Subdue, Smear, and Bake-n-Blend) are cached, so they need **Re-Evaluate** after the animation changes. Sculpts, Sticky Mods, Glues, Grow/Shrinks, and Irons are live, and update with the animation.
 
 ## Two Ways To Work
 
@@ -13,7 +13,7 @@ AnimPolish is for finished animation. Each tool is a deformer added on top of th
 
 ## A Typical Pass
 
-1. **Big fixes first:** [Sculpt](AnimPolish-Sculpt) and [Sticky Mod](Sticky-Mod) handle most of it, such as interpenetrations, lost volume, contact, and shapes the rig can't make. [Wrap](AnimPolish-Wrap) pins clothes and props, and [Grow/Shrink](AnimPolish-Grow-Shrink) restores volume.
+1. **Big fixes first:** [Sculpt](AnimPolish-Sculpt) and [Sticky Mod](Sticky-Mod) handle most of it, such as interpenetrations, lost volume, contact, and shapes the rig can't make. [Glue](AnimPolish-Glue) pins clothes and props, and [Grow/Shrink](AnimPolish-Grow-Shrink) restores volume.
 2. **Then the motion:** [Subdue](AnimPolish-Subdue) removes jitter and pops, [Smear](AnimPolish-Smear) adds drag on fast motion, and [Iron](AnimPolish-Iron) smooths lumps and pinches.
 3. **Check and manage:** [Deformer Overview](AnimPolish-Deformer-Overview) lists everything on every mesh, so you can mute, reorder, or delete it. The **Toggle Mute Deformer/s** common button at the top of the window mutes or unmutes all the polish at once, for a before and after.
 4. **Keep it fast:** Lower the Iterations on Irons, and when the scene gets heavy, [Bake-n-Blend](AnimPolish-Bake-n-Blend) caches the polished meshes so they play back fast.

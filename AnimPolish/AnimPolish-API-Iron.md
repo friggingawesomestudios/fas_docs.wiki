@@ -46,7 +46,7 @@ import animPolish2.shared as shared
 | --- | --- |
 | `shared.cb_sel(pattern, label)` | `(mesh, attr)` pairs for the attributes selected in the channel box that match `pattern`. Every tool uses this to read the channel box. |
 | `shared.main_attr(geo, a)` | The attribute that represents the whole Iron: The Envelope one, even if `a` is the Iterations one. Any other attribute is returned as it is. |
-| `shared.blended(geo, a)` | The blendShapes, duplicates, and history of a Subdue, Smear, or Wrap. |
+| `shared.blended(geo, a)` | The blendShapes, duplicates, and history of a Subdue, Smear, or Glue. |
 | `shared.flood(verts, bs, smooth=3)` | Sets a deformer's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
 | `shared.key_blend(bs, st, end, frames)` | Keys a blendShape's weight to ease in over `frames` at the start and out at the end. |
 | `shared.cache_dir(tool, make=True)` | The cache folder for a tool, IE: `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved. |

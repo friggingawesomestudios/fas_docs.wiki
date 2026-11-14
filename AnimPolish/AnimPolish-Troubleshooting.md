@@ -5,7 +5,7 @@ Most tools need the mesh selected and the tool's attribute selected in the chann
 
 ## The Fix Doesn't Follow the Animation
 
-Subdue and Smear are cached. Press **Re-Evaluate** after the animation changes. A Simple Smear has no Re-Evaluate, so delete it and create it again. Sculpts, Sticky Mods, Wraps, Grow/Shrinks, and Irons are live.
+Subdue and Smear are cached. Press **Re-Evaluate** after the animation changes. A Simple Smear has no Re-Evaluate, so delete it and create it again. Sculpts, Sticky Mods, Glues, Grow/Shrinks, and Irons are live.
 
 ## Sticky Mods Sit Off the Surface
 
@@ -30,7 +30,7 @@ Red errors about faces on referenced meshes during Subdue can be ignored.
 ## Playback Got Slow
 
 - Iron playback speed depends on its Iterations attribute. Lower it until the mesh plays back fast enough.
-- Wraps, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Pipeline](AnimPolish-Cache-Pipeline).
+- Glues, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Pipeline](AnimPolish-Cache-Pipeline).
 - Leave Import Normals off while working in a cached scene. It restores hard edges, which plays back slightly slower.
 
 ## The Viewport Stopped Updating

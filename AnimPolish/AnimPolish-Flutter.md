@@ -65,12 +65,8 @@ Every section control has an Envelope, from 0 to 1, and a Scale, plus the settin
 | Sections | The sections that Create Flutter System and Update System build. See [Sections](#sections). |
 | Text Color | The color of the labels in the panel, 'White' or 'Black'. Used by Create Flutter System and Update System. |
 | Hide Data | Hides the deformers and math nodes of new systems from the channel box. They can still be found in the Node Editor. |
-| Name | The name new systems start with, IE: `tree` makes nodes named like `tree_bounds_Flut`. If empty, they're named flutter1, flutter2, and so on. Letters, numbers, and underscores only. **Clear** empties the field. |
-| Rename | Renames the selected Flutter system, all associated nodes, and its envelope and section attributes, to the text in Name. |
 | Load Settings From Selected | Enables the sections the selected Flutter system has, and sets Text Color to match it. |
 | Reset Settings | Sets the sections, Text Color, Hide Data, and Name back to their defaults. |
-
-A name can't be one that would mix up nodes with another system's, such as `tree` next to an existing `tree_b`.
 
 ### The Selected Flutter System
 
@@ -92,6 +88,15 @@ The buttons that run on a system find it from the selection: Any of its controls
 The constraint goes on the system's top group, `<name>_grp_Flut`, so the cube, the panel, and the hidden deformer handles move together.
 
 Reset Selected Values works like changing the values by hand: Keyed values get a key if Auto Key is on, and locked, muted, or otherwise connected values are skipped. With the envelope or section attributes selected in the channel box, they're set back to 1. Selecting the bounds cube alone doesn't reset anything.
+
+## Naming
+
+| Control | Description |
+| --- | --- |
+| Name | The name new systems start with, IE: `tree` makes nodes named like `tree_bounds_Flut`. If empty, they're named flutter1, flutter2, and so on. Letters, numbers, and underscores only. **Clear** empties the field. |
+| Rename | Renames the selected Flutter system, all associated nodes, and its envelope and section attributes, to the text in Name. |
+
+A name can't be one that would mix up nodes with another system's, such as `tree` next to an existing `tree_b`.
 
 ## Common Buttons and Other Tools
 

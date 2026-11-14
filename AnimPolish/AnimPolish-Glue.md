@@ -1,0 +1,37 @@
+
+Glues a mesh to another mesh, or pins it in world space. Each Glue adds a keyable attribute to the mesh, from 0 to 1, with a paintable map.
+
+## Glue To Mesh
+
+Select the meshes to glue, then the mesh to glue them to last, and press **Glue To Mesh**, such as for clothes or props that need to follow a body. Nurbs Curves can be glued too, but the target has to be a mesh.
+
+Each glued mesh gets a hidden duplicate, named like `shirt_GEO_glueDriven_1`, that's driven by a proximity wrap to a duplicate of the target, named like `body_GEO_glueDriver_1`, and blended back onto the original. The proximity wrap is named like `body_GEO_glueDriver_1__shirt_GEO_glueDriven_1__1_Glue`. The attribute is named for the frame it was created on, IE: `fr1001_1_glue`, shown as `Glue | Fr1001_1` in the channel box, and drives the proximity wrap's envelope. Each Glue's two duplicates go in a group of their own, named like `shirt_GEO_glue_1_Grp`, inside the hidden `anipol_glue_Grp` group.
+
+## Glue To World
+
+Select one or more meshes and press **Glue To World**. Each one gets a duplicate frozen in place on the current frame, blended back onto the original, so the mesh holds still while the rig moves, such as for planting feet on the floor, or a hand on a table.
+
+The attribute is named the same way, IE: `fr1001_1_glue`, and drives the blendShape. Key it on over the frames the mesh should hold, and use Flood Verts to only hold part of it.
+
+## Extract Animated Faces
+
+Select faces on one mesh and press **Extract Animated Faces**. A new mesh of only those faces is created in `anipol_extractFaces_Grp`, named like `body_GEO_1_extractFaces`. It stays connected to the original, so it follows the animation, and makes a simple surface to glue other meshes to with Glue To Mesh.
+
+## Options
+
+These apply to both Glue To Mesh and Glue To World, except Include Shrink Wrap and Glue Falloff.
+
+| Option | Description |
+| --- | --- |
+| Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. **Clear** empties it. |
+| Smooth Map | How many times the map is smoothed when flooding vertices. |
+| Hide Data | Hides the duplicates from the outliner, and the blendShape from the channel box. |
+| Include Shrink Wrap | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. |
+| Glue Falloff | The falloff of new proximity wraps, in scene units. The default of 1000 reaches the whole mesh. **Update** sets it on the Glues selected in the channel box. Only Glue To Mesh Glues have a falloff. |
+| Name | Names new Glues with this instead of a number. IE: `tail` on frame 1001 makes `fr1001_tail_glue`. Letters and numbers only. **Rename** applies it to the Glues selected in the channel box, with the frame number preserved, and **Clear** empties the field. |
+
+## Extra Tips
+
+- Press **Paint Deformer Weights** and select the Glue from the list to paint it, or select its attribute in the channel box and use the [Weights](AnimPolish-Weights) menu.
+- Delete a Glue with the **Delete Deformer/s** common button, with its attribute selected in the channel box. Its duplicates are deleted with it.
+- Glues are live, so they update with changes to the animation.

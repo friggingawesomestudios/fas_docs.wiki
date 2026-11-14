@@ -4,7 +4,7 @@ Delays the animation of a transform, such as a Sticky Mod or a control, so it la
 ## Basic Use
 
 1. Select one or more transforms, such as Sticky Mods or controls.
-2. Set the Delay and Frame Range in Common Jiggle Settings, then press **Create Simple Transform Jiggle** or **Create Advanced Transform Jiggle**.
+2. Set the Delay in Common Jiggle Settings, and the Frame Range, then press **Create Simple Transform Jiggle** or **Create Advanced Transform Jiggle**.
 3. Adjust or key the Transform Jiggle's attributes in the channel box.
 4. Press **Re-Evaluate** whenever the animation of the transform or its parents changes, or the frame range changes.
 
@@ -44,12 +44,6 @@ These apply to both Simple and Advanced Transform Jiggles.
 | --- | --- |
 | Delay | How many frames new Transform Jiggles delay the animation. The default is 1. It can be changed later with the Delay attribute. |
 | Hide Data | Hides the Transform Jiggle's data nodes from the outliner and the channel box's inputs. |
-| Frame Range | The frames that are baked. See [Common Controls](AnimPolish-Basic-Use#common-controls). Outside the range, the transform holds the first or last baked pose. |
-| Blend Start/End | Eases the Transform Jiggle in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. The default is 2. |
-| Update Blend Keys | Applies Blend Start/End to the Transform Jiggles selected in the channel box. |
-| Name | Names new Transform Jiggles with this instead of a number. IE: `tail` makes `jiggle_tail`. Letters and numbers only. |
-| Rename | Renames the Transform Jiggles selected in the channel box, and all associated nodes, to the text in Name. |
-| Clear | Clears the Name field, so new Transform Jiggles are numbered. |
 | Add Translate Limits | Adds Min and Max translate limit attributes to the Transform Jiggles selected in the channel box. |
 | Remove Translate Limits | Removes the translate limit attributes, and their keys, from the Transform Jiggles selected in the channel box. |
 | Default Translate Limit | The starting value of new translate limits, as plus or minus this amount. The default is 100. |
@@ -71,6 +65,22 @@ These apply to Advanced Transform Jiggles only.
 | Re-Eval Overlap, Re-Eval Settle, Re-Eval Bounces | Applies that field's value to the Advanced Transform Jiggles selected in the channel box. The existing bake is reused. Simple Transform Jiggles are skipped. |
 
 Settle only reacts to changes in speed, so steady motion doesn't drag behind.
+
+## Frame Range
+
+| Control | Description |
+| --- | --- |
+| Frame Range | The frames that are baked. See [Common Controls](AnimPolish-Basic-Use#common-controls). Outside the range, the transform holds the first or last baked pose. |
+| Blend Start/End | Eases the Transform Jiggle in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. The default is 2. |
+| Update Blend Keys | Applies Blend Start/End to the Transform Jiggles selected in the channel box. |
+
+## Naming
+
+| Control | Description |
+| --- | --- |
+| Name | Names new Transform Jiggles with this instead of a number. IE: `tail` makes `jiggle_tail`. Letters and numbers only. |
+| Rename | Renames the Transform Jiggles selected in the channel box, and all associated nodes, to the text in Name. |
+| Clear | Clears the Name field, so new Transform Jiggles are numbered. |
 
 ## What Can't Be Jiggled
 

@@ -61,7 +61,6 @@ New sculpts use the Space menu. **Set To Local** and **Set To World** convert th
 | From Zero | Which sculpts Sculpt From Zero zeroes out. |
 | Vis Toggle | Hides the original mesh while its sculpt mesh is out, and shows it again on apply. |
 | Hide Data | Hides the sculpt blendShapes from the channel box's inputs. |
-| Prefix | Replaces 'Sculpt' in the names of new standard sculpts. |
 | Space | World or Local, for new sculpts. |
 | Key Curves | The tangents of the keys sculpts get: Linear, Spline, Ease In/Out, or Stepped. Starts on the Auto-Envelope Key Tangent from Settings. |
 
@@ -102,6 +101,12 @@ While a sculpt mesh is out, Blend Sculpt blends it towards another shape with an
 | Undeformed | The mesh with no deformers on it at all. |
 
 **Blend In Smeared** determines which frame Smeared smears from. **Last Frame** is one frame back, **Last Sculpt** is the frame of the closest sculpt before the current one, and **Custom** uses the **Frame** field. The mesh's world space motion counts, so a character moving through the shot smears too.
+
+## Naming
+
+| Control | Description |
+| --- | --- |
+| Prefix | Replaces 'Sculpt' in the names of new standard sculpts. **Rename** gives the standard sculpts selected in the channel box the Prefix, IE: `Sculpt \| Fr12_1` becomes `Smile \| Fr12_1`. Only the Nice name changes, and P2P sculpts are skipped. **Reset** puts the field back to 'Sculpt'. |
 
 ## Deformer Stack
 

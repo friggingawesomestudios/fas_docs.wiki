@@ -250,46 +250,26 @@ The Sticky Mod section.
 | `naming > underscore_stripping` | Underscore Stripping | A whole number from 0 up |
 | `naming > custom_stripping` | Custom Stripping | Text in quotes |
 
-### wrap
+### glue
 
-The Wrap section.
+The Glue section.
 
 | Name | Option | Values |
 | --- | --- | --- |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
-| `wrap_falloff` | Wrap Falloff | A whole number from 0 up |
+| `include_shrink_wrap` | Include Shrink Wrap | `true`, `false` |
+| `glue_falloff` | Glue Falloff | A whole number from 0 up |
 
-### subdue
+### iron
 
-The Subdue section.
+The Iron section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `mode` | Mode | `"Subdue Motion"`, `"Denoise"`, `"Subdue Motion + Denoise"` |
-| `subdue_motion` | Subdue Motion | A whole number from 1 up |
+| `iterations` | Iterations | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
-| `frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
-| `blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `select_high_frequency_vertices` | Select High Frequency Vertices | A number from 0 up |
-
-### smear
-
-The Smear section.
-
-| Name | Option | Values |
-| --- | --- | --- |
-| `move_to_top_of_stack_on_re_evaluate` | Move To Top Of Stack On Re-Evaluate | `true`, `false` |
-| `common_smear_settings > delay` | Delay | A number from 0.1 up |
-| `common_smear_settings > smooth_map` | Smooth Map | A whole number from 0 up |
-| `common_smear_settings > hide_data` | Hide Data | `true`, `false` |
-| `common_smear_settings > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
-| `common_smear_settings > blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `advanced_smear_settings > ease_in_out` | Ease In/Out | A number from 1 up |
-| `advanced_smear_settings > max_stretch` | Max Stretch | A number from 0 up |
-| `advanced_smear_settings > directionally_aware_smearing` | Directionally Aware Smearing | `true`, `false` |
-| `advanced_smear_settings > directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
 
 ### grow_shrink
 
@@ -301,15 +281,36 @@ The Grow/Shrink section.
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
 
-### iron
+### subdue
 
-The Iron section.
+The Subdue section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `iterations` | Iterations | A whole number from 1 up |
+| `mode` | Mode | `"Subdue Motion"`, `"Denoise"`, `"Subdue Motion + Denoise"` |
+| `subdue_motion` | Subdue Motion | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
+| `select_high_frequency_vertices` | Select High Frequency Vertices | A number from 0 up |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
+| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+
+### smear
+
+The Smear section.
+
+| Name | Option | Values |
+| --- | --- | --- |
+| `move_to_top_of_stack_on_re_evaluate` | Move To Top Of Stack On Re-Evaluate | `true`, `false` |
+| `common_smear_settings > delay` | Delay | A number from 0.1 up |
+| `common_smear_settings > smooth_map` | Smooth Map | A whole number from 0 up |
+| `common_smear_settings > hide_data` | Hide Data | `true`, `false` |
+| `advanced_smear_settings > ease_in_out` | Ease In/Out | A number from 1 up |
+| `advanced_smear_settings > max_stretch` | Max Stretch | A number from 0 up |
+| `advanced_smear_settings > directionally_aware_smearing` | Directionally Aware Smearing | `true`, `false` |
+| `advanced_smear_settings > directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
+| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 
 ### flutter
 
@@ -372,13 +373,13 @@ The Transform Jiggle section.
 | --- | --- | --- |
 | `common_jiggle_settings > delay` | Delay | A number from 0 up |
 | `common_jiggle_settings > hide_data` | Hide Data | `true`, `false` |
-| `common_jiggle_settings > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
-| `common_jiggle_settings > blend_start_end` | Blend Start/End | A whole number from 0 up |
 | `common_jiggle_settings > default_translate_limit` | Default Translate Limit | A number from 0 up |
 | `common_jiggle_settings > add_translate_limits_on_create` | Add Translate Limits On Create | `true`, `false` |
 | `advanced_jiggle_settings > overlap` | Overlap | A number from 0 up |
 | `advanced_jiggle_settings > settle` | Settle | A number from 0 up |
 | `advanced_jiggle_settings > bounces` | Bounces | A number from 0 up |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
+| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 
 ### bake_n_blend
 
@@ -386,9 +387,9 @@ The Bake-n-Blend section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `remove_meshes_from_list_after_bake` | Remove Meshes From List After Bake | `true`, `false` |
 | `mute_deformers_instead_of_deleting` | Mute Deformers Instead Of Deleting | `true`, `false` |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 
 ### cache_pipeline
 

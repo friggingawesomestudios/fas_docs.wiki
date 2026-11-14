@@ -11,11 +11,11 @@
 - **[Deformers](AnimPolish-Deformers)**
   - [Sculpt](AnimPolish-Sculpt)
   - [Sticky Mod](Sticky-Mod)
-  - [Wrap](AnimPolish-Wrap)
+  - [Glue](AnimPolish-Glue)
+  - [Iron](AnimPolish-Iron)
+  - [Grow/Shrink](AnimPolish-Grow-Shrink)
   - [Subdue](AnimPolish-Subdue)
   - [Smear](AnimPolish-Smear)
-  - [Grow/Shrink](AnimPolish-Grow-Shrink)
-  - [Iron](AnimPolish-Iron)
   - [Flutter](AnimPolish-Flutter)
 - **[Workflows](AnimPolish-Workflows)**
   - [Deformer Overview](AnimPolish-Deformer-Overview)
@@ -28,10 +28,10 @@
 - **[API](AnimPolish-API)**
   - [Sculpt](AnimPolish-API-Sculpt)
   - [Sticky Mod](Sticky-Mod-API)
-  - [Wrap](AnimPolish-API-Wrap)
+  - [Glue](AnimPolish-API-Glue)
+  - [Iron and Grow/Shrink](AnimPolish-API-Iron)
   - [Subdue](AnimPolish-API-Subdue)
   - [Smear](AnimPolish-API-Smear)
-  - [Iron and Grow/Shrink](AnimPolish-API-Iron)
   - [Flutter](AnimPolish-API-Flutter)
   - [Deformer Overview](AnimPolish-API-Deformer-Overview)
   - [Transform Jiggle](AnimPolish-API-Transform-Jiggle)

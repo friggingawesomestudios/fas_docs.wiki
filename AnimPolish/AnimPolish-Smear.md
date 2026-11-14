@@ -33,9 +33,6 @@ For both types of Smear.
 | Delay | How many frames back the mesh smears towards. Sets the Delay attribute of new Smears. |
 | Smooth Map | When running on selected vertices, all others are flooded to 0, and the map is smoothed this many times. |
 | Hide Data | Hides the cache duplicate from the outliner, and the blendShape and delay nodes from the channel box. |
-| Frame Range | The frames that get cached. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. |
-| Blend Start/End | Eases the Smear in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Blend Keys** applies it to the Smears selected in the channel box. |
-| Name | Names new Smears with this instead of a number. IE: `tail` makes `smear_tail`. Letters and numbers only. **Rename** applies it to the Smears selected in the channel box, and **Clear** empties the field. |
 
 ## Advanced Smear Settings
 
@@ -48,6 +45,19 @@ For Advanced Smears only. The fields apply to new Advanced Smears, and the **Re-
 | Directionally Aware Smearing | Only the trailing side of the mesh smears, and the leading side stays in place. Not available on Nurbs Curves. |
 | Directional Shaping Smoothness | How gradually Directionally Aware Smearing fades from the trailing side to the leading side, from 0 to 1. 1 fades across the whole mesh, and 0 is a hard cut. |
 | Re-Evaluate Directionality | Applies the current Directionally Aware Smearing and Directional Shaping Smoothness settings to the selected Smears. |
+
+## Frame Range
+
+| Control | Description |
+| --- | --- |
+| Frame Range | The frames that get cached. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. |
+| Blend Start/End | Eases the Smear in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Blend Keys** applies it to the Smears selected in the channel box. |
+
+## Naming
+
+| Control | Description |
+| --- | --- |
+| Name | Names new Smears with this instead of a number. IE: `tail` makes `smear_tail`. Letters and numbers only. **Rename** applies it to the Smears selected in the channel box, and **Clear** empties the field. |
 
 ## How It Works
 
