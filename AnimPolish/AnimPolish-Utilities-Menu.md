@@ -1,5 +1,5 @@
 
-Smaller tools that don't need a section. Every submenu can be torn off. Data nodes are shown or hidden with the Toggle Show/Hide Data [common button](AnimPolish-Basic-Use#common-buttons) at the top of the window, and attribute values are copied and changed with the [Modify Attributes](AnimPolish-Basic-Use#modify-attributes) common button.
+Smaller tools that don't need a section, grouped under labeled dividers, with Maya's own deformers in a submenu at the bottom. The menu and the submenu can both be torn off. Data nodes are shown or hidden with the Toggle Show/Hide Data [common button](AnimPolish-Basic-Use#common-buttons) at the top of the window, and attribute values are copied and changed with the [Modify Attributes](AnimPolish-Basic-Use#modify-attributes) common button.
 
 ## Cameras
 
@@ -34,6 +34,16 @@ The viewport needs to be active. If it isn't, click the gray area above it.
 | Smooth Preview + (1-Div) | Turns on Smooth Mesh Preview with 1 division on the selected objects and everything under them, and switches the smoothing algorithm to one that prevents inaccurate clipping. |
 | Smooth Preview + (2-Div) | The same, with 2 divisions. |
 
+## Other
+
+| Item | Description |
+| --- | --- |
+| Parent Cluster Inverse Matrix | Connects the parent inverse matrix of each selected cluster handle to its cluster, so it only deforms when the handle itself moves, not when its parents move. Runs on selected cluster handles. |
+| Select Intersecting Vertices | Selects the vertices of the other selected meshes or groups that are inside the first selected mesh, such as clothing intersecting a body. It checks the current deformed pose, and works with holes, overlapping shells, and flipped normals. Vertices lying exactly on the surface aren't selected. |
+| Relink Moved Caches | Relinks missing Smear, Subdue, and Bake-n-Blend caches to the same files in the current scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. |
+
+Smear and Subdue also relink automatically when they're re-evaluated or retimed. When a scene with moved caches opens, a warning says how many there are.
+
 ## Native Maya Deformers
 
 Maya's own deformers from the Deform menu, with their option boxes. Each one runs on the selection the same way it does in Maya.
@@ -58,18 +68,3 @@ Maya's own deformers from the Deform menu, with their option boxes. Each one run
 | Twist | Twists the selected geo around an axis. |
 
 Deformers that your version of Maya doesn't have are left out of the menu.
-
-## Misc.
-
-| Item | Description |
-| --- | --- |
-| Parent Cluster Inverse Matrix | Connects the parent inverse matrix of each selected cluster handle to its cluster, so it only deforms when the handle itself moves, not when its parents move. Runs on selected cluster handles. |
-| Select Intersecting Vertices | Selects the vertices of the other selected meshes or groups that are inside the first selected mesh, such as clothing intersecting a body. It checks the current deformed pose, and works with holes, overlapping shells, and flipped normals. Vertices lying exactly on the surface aren't selected. |
-
-## Relink Moved Caches
-
-| Item | Description |
-| --- | --- |
-| Relink Moved Caches | Relinks missing Smear, Subdue, and Bake-n-Blend caches to the same files in the current scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. |
-
-Smear and Subdue also relink automatically when they're re-evaluated or retimed. When a scene with moved caches opens, a warning says how many there are.
