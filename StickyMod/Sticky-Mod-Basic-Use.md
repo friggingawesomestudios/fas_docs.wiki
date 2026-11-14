@@ -37,6 +37,7 @@ The **Paint Options** at the bottom of the list, and in the Weights menu, are al
 
 | Option | Description |
 | --- | --- |
+| Native Map List | Lists the maps the way Maya's own paint menu does: a submenu per node type, with maps named like `cluster1-weights`. Greys out the other options. With Sticky Mods selected, it lists their meshes. |
 | Include Referenced Deformers | Lists deformers from a referenced file, such as the rig's own. Once anything is added on top of a referenced mesh, Maya can't paint them anymore, so they're greyed out. |
 | Include Pre-Skin Deformers | Lists deformers below the skinCluster in the deformer stack, such as a rig's corrective blend shapes. |
 | Include Other AnimPolish Deformers | Lists deformers that AnimPolish made, such as Sculpts and Smears. |

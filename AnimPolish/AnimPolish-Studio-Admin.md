@@ -193,6 +193,7 @@ The Weights menu's options. Paint Options are in its Paint Options submenu.
 
 | Name | Option | Values |
 | --- | --- | --- |
+| `weights > paint_options > native_map_list` | Native Map List | `true`, `false` |
 | `weights > paint_options > include_referenced_deformers` | Include Referenced Deformers | `true`, `false` |
 | `weights > paint_options > include_pre_skin_deformers` | Include Pre-Skin Deformers | `true`, `false` |
 | `weights > paint_options > include_non_animpolish_deformers` | Include Non-AnimPolish Deformers | `true`, `false` |

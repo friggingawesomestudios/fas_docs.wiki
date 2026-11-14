@@ -21,6 +21,7 @@ These options are at the bottom of the list, and in the Weights menu. They deter
 
 | Option | Default | Description |
 | --- | --- | --- |
+| Native Map List | Off | Lists the maps the way Maya's own paint menu does: a submenu per node type, with maps named like `cluster1-weights`. Turns off AnimPolish's names, grouping, and Recent maps, and grays out the other options. With Sticky Mods selected, it lists their meshes. |
 | Include Referenced Deformers | Off | Lists deformers from referenced files, such as skin clusters on a rig. Once a deformer is added on top of a referenced mesh, Maya can't paint them, so they're grayed out. |
 | Include Pre-Skin Deformers | Off | Lists deformers below the skinCluster in the deformer stack, such as a rig's corrective blend shapes. |
 | Include Non-AnimPolish Deformers | On | Lists deformers that weren't made by AnimPolish or Sticky Mod, such as clusters and Delta Mushes. |
@@ -52,7 +53,7 @@ While a map is being painted, the Weights menu runs on that map instead.
 | Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0. |
 | Flood Curve Gradient 0-1 / 1-0 | Ramps the map along a Nurbs Curve, from 0 at the first CV to 1 at the last, or from 1 to 0. See [Flood Curve Gradient](#flood-curve-gradient). |
 | Flood Gradient From Proximity | Opens a window that floods a root to tip gradient on hair cards combined into one mesh, or on Nurbs Curves, shaped by a curve graph. The end closest to the scalp mesh is the root. See [Flood Gradient From Proximity](#flood-gradient-from-proximity). |
-| Flood Gradient From Projection | Opens a window that floods a root to tip gradient from a square placed in the scene, shaped by a curve graph. Works on meshes and Nurbs Curves. See [Flood Gradient From Projection](#flood-gradient-from-projection). |
+| Flood Gradient From Projection | Opens a window that floods a root to tip gradient from a projection control placed in the scene, shaped by a curve graph. Works on meshes and Nurbs Curves. See [Flood Gradient From Projection](#flood-gradient-from-projection). |
 | Smooth | Smooths the map multiple times. The count is set in the option box, and defaults to 10. |
 | Mirror | Mirrors the map from one side of the mesh to the opposite side, in the chosen direction, IE: +X to -X. Works on symmetrical meshes, even while posed. See [Mirror](#mirror). |
 | Export Weights | Saves the weights of the map to a .json file. |
@@ -71,6 +72,12 @@ The ramp goes by distance along the CVs, so uneven spacing still ramps evenly. W
 
 Maya can't paint weights on curves, so use the Flood items to edit a curve's maps.
 
+### Gradient Window Map Menu
+
+Both gradient windows pick their map from a **Map** menu instead of the channel box or the paint tool. **Refresh** lists the maps on the selected meshes, curves, or Sticky Mods, the same way Paint Deformer Weights lists them. Opening a window lists what's selected, or keeps the last list if nothing is. Submenus become items like `Hurricane Flutter: Flap`, and mesh names and Categorize groups show as headers like `- pSphere1 -`.
+
+The window's **Options** menu has the same [Paint Options](#paint-options), so Native Map List and the rest change the Map menu too. With Native Map List on, each blendShape target is its own item, and maps that aren't deformer weights, like vertex colors, are left out.
+
 ### Flood Gradient From Proximity
 
 On a mesh, each shell counts as one card, so vertex order doesn't matter. The end of each card closest to the scalp mesh is its root, and an end buried inside the scalp counts as closer. The whole root edge of a flat card, or the whole open end of a tube, starts at 0. Each vertex gets its distance along the card's edges from the root, scaled so the tip is 1, and the curve turns that into the weight. It works on flat cards, tubes, and closed clumps.
@@ -79,13 +86,14 @@ On a Nurbs Curve, the whole curve is one strand, and the end closest to the scal
 
 | Control | Description |
 | --- | --- |
+| Map / Refresh | The map to flood. See [Gradient Window Map Menu](#gradient-window-map-menu). |
 | Scalp Mesh | The scalp or head mesh used to find each card's root. A whole body mesh works too. **Load** puts the selected mesh in the field. Required. |
 | Preset | Starting curves: Smooth (0-1), Linear (0-1), Exclude Roots (only the root vertices get 0), Roots Only - Hard and Soft (1 near the roots, 0 elsewhere), and Tips Only - Hard and Soft (1 near the tips, 0 elsewhere). Editing the graph switches it to 'Custom'. |
 | Graph | The weight from the root, on the left, to the tip, on the right. Click to add a point, drag to move one, and click the box under a point to delete it. |
 | Position / Value / Interpolation | The selected point's place along the card, its weight, and how the curve gets to the next point: None, Linear, Smooth, or Spline. |
 | Flip Curve | Mirrors the curve, so the root side becomes the tip side. |
 | Reset Curve | Puts the selected preset's curve back. |
-| Flood | Floods the gradient on the map. With vertices or CVs selected, only those change. |
+| Flood | Floods the gradient on the map picked in the Map menu. With vertices or CVs selected, only those change. |
 
 The window's settings are stored in Maya's prefs.
 
@@ -93,23 +101,25 @@ Cards whose tips rest on the skin, such as bangs lying on the forehead, can come
 
 ### Flood Gradient From Projection
 
-Floods a gradient that goes by where each vertex or CV sits in the scene, measured from a flat square, instead of along the mesh. Works on meshes and Nurbs Curves.
+Floods a gradient that goes by where each vertex or CV sits in the scene, measured from a flat projection control, instead of along the mesh. Works on meshes and Nurbs Curves.
 
-1. Select the meshes, curves, or vertices, and select the map in the channel box or the paint tool (see [Which Map](#which-map)).
-2. Press **Create Square**. A flat Nurbs square is made around the selection, facing front, with ROOT on its top edge and TIP on its bottom edge.
-3. Move, rotate, and scale the square to aim the gradient.
-4. Press **Apply**.
+1. Select the meshes, curves, or vertices.
+2. Press **Create Projection Control**. A flat Nurbs square is made around the selection, facing front, with ROOT on its top edge and TIP on its bottom edge. The Map menu lists the selection's maps.
+3. Pick the map in the Map menu.
+4. Move, rotate, and scale the control to aim the gradient.
+5. Press **Apply**.
 
 Each vertex or CV gets how far it is from ROOT toward TIP, 0 at ROOT and 1 at TIP, and the curve turns that into the weight. Past either edge, it holds that edge's value. How far to the side it sits doesn't matter.
 
 | Control | Description |
 | --- | --- |
-| Create Square | Makes the square around the selected meshes, curves, or vertices, as tall as the selection, on the front of its bounding box. It saves the selected map and the selected vertices. There's one square at a time, named `gradientProjection_Guide`, so a new one replaces the old one. |
-| Delete Square | Deletes the square. |
+| Map / Refresh | The map to flood. See [Gradient Window Map Menu](#gradient-window-map-menu). |
+| Create Projection Control | Makes the control around the selected meshes, curves, or vertices, as tall as the selection, on the front of its bounding box. It saves the selected vertices. There's one control at a time, named `gradientProjection_Guide`, so a new one replaces the old one. |
+| Delete Projection Control | Deletes the control. |
 | Preset, Graph, Position, Value, Interpolation, Flip Curve, Reset Curve | The same as in [Flood Gradient From Proximity](#flood-gradient-from-proximity), with ROOT on the left of the graph and TIP on the right. Each window keeps its own curve. |
-| Apply | Floods the gradient on the map saved with the square, only changing the vertices saved with it, if any. If a mesh or curve is selected and a map is selected for it, that map is used instead, and saved on the square for the next Apply. |
+| Apply | Floods the gradient on the map picked in the Map menu. With vertices selected, only those change. Otherwise only the vertices saved with the control change, or the whole map if none were saved. |
 
-Since the map is saved on the square, Apply still works after the square is selected and moved. The square stays after Apply, so it can be adjusted and applied again.
+Since the vertices are saved on the control, Apply still works after the control is selected and moved. The control stays after Apply, so it can be adjusted and applied again.
 
 ### Mirror
 
