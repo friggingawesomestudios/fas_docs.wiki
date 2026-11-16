@@ -23,6 +23,8 @@ A standard sculpt is a single fix. It gets an attribute named like `Sculpt | Fr1
 
 If Blend In and Blend Out are both 0, the sculpt stays on at all times, and can be keyed by hand. If only one of them is 0, the sculpt stays on that side. Key Curves sets the tangents of the keys.
 
+**Update Blend/Hold** re-keys the standard sculpts selected in the channel box with the current Blend In, Hold, Blend Out, and Key Curves, around the frame each one is fully on. With Blend In and Blend Out at 0, their keys are removed and they stay on at all times. P2P sculpts are skipped.
+
 ## Pose-To-Pose Sculpts
 
 A Pose-To-Pose (P2P) sculpt is a whole pose, named like `P2P Sculpt | Lv1 | Fr1001_1`. Each pose is keyed to 1 on its frame and 0 on the frames of the other poses, so the mesh blends from one pose to the next automatically. Add a pose on any frame and the keys around it are redone.
@@ -30,7 +32,8 @@ A Pose-To-Pose (P2P) sculpt is a whole pose, named like `P2P Sculpt | Lv1 | Fr10
 - **P2P Lv** determines which level a new pose is added to. The automatic keying only takes poses on the same level into account, so use separate levels to keep sets of poses from affecting each other. Each level gets a `P2P Envelope | Lv1` attribute to dial the whole level back.
 - **Create P2P Zero** adds a pose with no deformation on the current frame, skipping the sculpt step. Use it to return to the rig's own shape between poses.
 - **Create P2P Hold** adds a pose that holds the previous pose on this level until the current frame.
-- **Delete All P2P** deletes every pose and the envelope of the current P2P Lv.
+- **Update**, next to Key Curves, re-keys every pose on the current P2P Lv of the selected meshes with the Key Curves type.
+- To delete a whole level, select its `P2P Envelope | Lv1` attribute in the channel box and press the **Delete Deformer/s** common button. Every pose on the level goes with it.
 
 The From Zero menu and Sculpt From Zero (below) decide what you see when you start a P2P sculpt.
 
@@ -120,3 +123,4 @@ Moving them back merges any extra blendShapes into one. Painted weights are pres
 - To paint part of a sculpt out, press **Paint Deformer Weights** and select the sculpt from the list. It paints the sculpt's own target weights.
 - Moving a sculpt's keys to a different frame leaves its name on the old frame, until you press **Update Sculpt Names From Current Frames**, or turn on **Update Sculpt Names On Key Shift** to rename it right away.
 - Delete sculpts with the **Delete Deformer/s** common button at the top of the window, without other attributes selected in the channel box.
+- Sculpt buttons that can't do anything with the current selection are grayed out, such as Sculpt while a sculpt mesh is selected. This needs Script Jobs on in Settings. With them off, or after reopening AnimPolish or using Reset UI State, every button is on until the selection changes.
