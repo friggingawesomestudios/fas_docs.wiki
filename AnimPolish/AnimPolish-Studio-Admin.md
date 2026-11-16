@@ -213,11 +213,12 @@ The Sculpt section.
 | `vis_toggle` | Vis Toggle | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `space` | Space | `"World"`, `"Local"` |
+| `mode` | Mode | `"Standard"`, `"Pose-To-Pose"` |
+| `key_curves` | Key Curves | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
 | `blend_in` | Blend In | A whole number from 0 up |
 | `hold` | Hold | A whole number from 0 up |
 | `blend_out` | Blend Out | A whole number from 0 up |
 | `p2p_lv` | P2P Lv | A whole number from 1 up |
-| `key_curves` | Key Curves | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
 | `sculpt_utilities > mirror` | Mirror | `"+X to -X"`, `"-X to +X"`, `"+Y to -Y"`, `"-Y to +Y"`, `"+Z to -Z"`, `"-Z to +Z"` |
 | `sculpt_utilities > import_at_current_frame` | Import At Current Frame | `true`, `false` |
 | `sculpt_utilities > update_sculpt_names_on_key_shift` | Update Sculpt Names On Key Shift | `true`, `false` |

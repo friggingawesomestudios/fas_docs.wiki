@@ -5,7 +5,9 @@ Sculpt fixes by hand on any frame. You sculpt a duplicate of the mesh with Maya'
 
 1. Select a mesh and press **Sculpt**. The mesh is swapped for a sculptable duplicate, named like `body_GEO_1_Scu`, in the Sculpt Color. With Vis Toggle on, the original is hidden while you work.
 2. Sculpt the duplicate with Maya's sculpting tools. The Sculpt Geometry Tool common button at the top of the window has them in its right-click menu.
-3. Press **Apply Standard** or **Apply Pose-To-Pose**. The duplicate is deleted, the original comes back, and the sculpt is in the channel box.
+3. Pick a **Mode**, Standard or Pose-To-Pose, then press **Apply Standard** or **Apply Pose-To-Pose**. The duplicate is deleted, the original comes back, and the sculpt is in the channel box.
+
+The Mode menu only changes which apply buttons and options show under it. Key Curves sits next to it, since both modes use it.
 
 Multiple meshes can be sculpted at once. Each one gets its own duplicate.
 
@@ -32,7 +34,7 @@ A Pose-To-Pose (P2P) sculpt is a whole pose, named like `P2P Sculpt | Lv1 | Fr10
 - **P2P Lv** determines which level a new pose is added to. The automatic keying only takes poses on the same level into account, so use separate levels to keep sets of poses from affecting each other. Each level gets a `P2P Envelope | Lv1` attribute to dial the whole level back.
 - **Create P2P Zero** adds a pose with no deformation on the current frame, skipping the sculpt step. Use it to return to the rig's own shape between poses.
 - **Create P2P Hold** adds a pose that holds the previous pose on this level until the current frame.
-- **Update**, next to Key Curves, re-keys every pose on the current P2P Lv of the selected meshes with the Key Curves type.
+- **Update**, next to P2P Lv, re-keys every pose on the current P2P Lv of the selected meshes with the Key Curves type.
 - To delete a whole level, select its `P2P Envelope | Lv1` attribute in the channel box and press the **Delete Deformer/s** common button. Every pose on the level goes with it.
 
 The From Zero menu and Sculpt From Zero (below) decide what you see when you start a P2P sculpt.
