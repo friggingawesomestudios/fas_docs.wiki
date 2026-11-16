@@ -5,9 +5,9 @@ Glues a mesh to another mesh, or pins it in world space. Each Glue adds a keyabl
 
 Select the meshes to glue, then the mesh to glue them to last, and press **Glue To Mesh**, such as for clothes or props that need to follow a body. Nurbs Curves can be glued too, but the target has to be a mesh.
 
-To glue onto just part of a mesh, load verts on it as **Target Verts**, then select the meshes to glue and press **Glue To Mesh**. The target mesh doesn't need to be selected. Only the faces inside those verts are glued to, so the meshes follow that part and ignore the rest. With Include Shrink Wrap, they snap onto that part too. A mesh can't glue onto part of itself; use Slide for that.
+To glue onto just part of a mesh, load faces on it as **Target Faces**, then select the meshes to glue and press **Glue To Mesh**. The target mesh doesn't need to be selected. Only those faces are glued to, so the meshes follow that part and ignore the rest. With Include Shrink Wrap Attribute, they can snap onto that part too. A mesh can't glue onto part of itself.
 
-Each glued mesh gets a hidden duplicate, named like `shirt_GEO_glueDriven_1`, that's driven by a proximity wrap to a duplicate of the target, named like `body_GEO_glueDriver_1`, and blended back onto the original. The proximity wrap is named like `body_GEO_glueDriver_1__shirt_GEO_glueDriven_1__1_Glue`. The attribute is named for the frame it was created on, IE: `fr1001_1_glue`, shown as `Glue | Fr1001_1` in the channel box, and drives the proximity wrap's envelope. Each Glue's two duplicates go in a group of their own, named like `shirt_GEO_glue_1_Grp`, inside the hidden `anipol_glue_Grp` group. With Target Verts, the target's duplicate keeps only those faces, and a still copy of them, named like `body_GEO_glueBind_1`, holds its rest pose.
+Each glued mesh gets a hidden duplicate, named like `shirt_GEO_glueDriven_1`, that's driven by a proximity wrap to a duplicate of the target, named like `body_GEO_glueDriver_1`, and blended back onto the original. The proximity wrap is named like `body_GEO_glueDriver_1__shirt_GEO_glueDriven_1__1_Glue`. The attribute is named for the frame it was created on, IE: `fr1001_1_glue`, shown as `Glue | Fr1001_1` in the channel box, and drives the proximity wrap's envelope. Each Glue's two duplicates go in a group of their own, named like `shirt_GEO_glue_1_Grp`, inside the hidden `anipol_glue_Grp` group. With Target Faces, the target's duplicate keeps only those faces, and a still copy of them, named like `body_GEO_glueBind_1`, holds its rest pose.
 
 ## Glue To World
 
@@ -21,16 +21,18 @@ Select faces on one mesh and press **Extract Animated Faces**. A new mesh of onl
 
 ## Options
 
-These apply to both Glue To Mesh and Glue To World, except Target Verts, Include Shrink Wrap, and Glue Falloff.
+These apply to both Glue To Mesh and Glue To World, except Target Faces, Include Shrink Wrap Attribute, Glue Falloff, and Re-Evaluate Target Faces.
 
 | Option | Description |
 | --- | --- |
-| Target Verts | Glue To Mesh only. **Load** puts the selected vertices, edges, or faces on one mesh in the field, or a whole mesh if a mesh is selected. If it's filled, every selected mesh is glued onto just that part of the Target mesh. **Clear** empties it, so Glue To Mesh glues onto the whole last selected mesh again. |
+| Target Faces | Glue To Mesh only. **Load** puts the faces fully inside the selected vertices, edges, or faces on one mesh in the field, or a whole mesh if a mesh is selected. If it's filled, every selected mesh is glued onto just those faces. **Clear** empties it, so Glue To Mesh glues onto the whole last selected mesh again. |
 | Source Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. **Clear** empties it. |
 | Smooth Map | How many times the map is smoothed when flooding vertices. |
 | Hide Data | Hides the duplicates from the outliner, and the blendShape from the channel box. |
-| Include Shrink Wrap | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. |
+| Include Shrink Wrap Attribute | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. It starts at 0. |
 | Glue Falloff | The falloff of new proximity wraps, in scene units. The default of 1000 reaches the whole mesh. **Update** sets it on the Glues selected in the channel box. Only Glue To Mesh Glues have a falloff. |
+| Re-Evaluate Target Faces | Rebuilds the Glues selected in the channel box onto the Target Faces, on each Glue's own frame. If the field is empty, they keep the faces they have, rebuilt from the current animation. Keys, painted maps, and the Shrink attribute are preserved. The faces have to be on the mesh the Glue already glues to. |
+| Re-Evaluate From Current Frame | Re-Evaluate Target Faces rebuilds on the current frame instead of each Glue's own frame, and the frame in the attribute name changes to match, IE: `fr1001_1_glue` becomes `fr1010_1_glue`. Off by default. |
 | Name | Names new Glues with this instead of a number. IE: `tail` on frame 1001 makes `fr1001_tail_glue`. Letters and numbers only. **Rename** applies it to the Glues selected in the channel box, with the frame number preserved, and **Clear** empties the field. |
 
 ## Extra Tips

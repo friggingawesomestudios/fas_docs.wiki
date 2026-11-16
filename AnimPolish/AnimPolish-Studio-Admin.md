@@ -259,8 +259,9 @@ The Glue section.
 | --- | --- | --- |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
-| `include_shrink_wrap` | Include Shrink Wrap | `true`, `false` |
+| `include_shrink_wrap_attribute` | Include Shrink Wrap Attribute | `true`, `false` |
 | `glue_falloff` | Glue Falloff | A whole number from 0 up |
+| `re_evaluate_from_current_frame` | Re-Evaluate From Current Frame | `true`, `false` |
 
 ### iron
 
