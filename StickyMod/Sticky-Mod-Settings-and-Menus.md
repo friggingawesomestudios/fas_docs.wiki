@@ -83,7 +83,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
 | Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use are greyed out. |
 | Force Black Button Text (Native) | On | Only used while Native Maya Styling is on. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives them black or white text the way older versions of Maya did, so light buttons get black text. |
-| Color Palette | Rainbow - Default | Colors for the section headers and buttons. **Choose With Preview** opens a preview of every palette. Clicking one applies it right away. |
+| Color Palette | Colorful - Default | Colors for the section headers and buttons. **Choose With Preview** opens a preview of every palette. Clicking one applies it right away. |
 | Section Header Text Color | Auto | The text color on the colored section bars. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
 | UI Scale % | 100 | Scales the text, buttons, and fields together, from 75 to 200. UI Scale times Font Scale can't go over 250%. |
 | Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |

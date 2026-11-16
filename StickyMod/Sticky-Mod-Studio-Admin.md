@@ -91,7 +91,7 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `lockHorizontalResizing_bool` | `true`, `false` | `false` |
 | `useNativeMayaStyling_bool` | `true`, `false` | `false` |
 | `forceBlackButtonText_bool` | `true`, `false` | `true` |
-| `colorPalette_string` | Any name from the Color Palette menu | `"Rainbow - Default"` |
+| `colorPalette_string` | Any name from the Color Palette menu | `"Colorful - Default"` |
 | `frameTextColor_string` | `"Auto"`, `"Black"` | `"Auto"` |
 | `uiScale_int` | 75 to 200 | 100 |
 | `fontScale_int` | 75 to 200 | 100 |

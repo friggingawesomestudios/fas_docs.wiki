@@ -150,7 +150,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > bold_font` | Bold Font | `true`, `false` |
 | `appearance > compact_layout` | Compact Layout | `true`, `false` |
 | `appearance > only_use_short_buttons` | Only Use Short Buttons | `true`, `false` |
-| `appearance > color_palette` | Color Palette | A name from its menu, like `"Rainbow - Default"`, `"Rainbow - Vibrant"`, `"Rainbow - Faded"` |
+| `appearance > color_palette` | Color Palette | A name from its menu, like `"Colorful - Default"`, `"Colorful - Vibrant"`, `"Colorful - Faded"` |
 | `appearance > section_header_text_color` | Section Header Text Color | `"Auto"`, `"Black"` |
 | `appearance > lock_horizontal_resizing` | Lock Horizontal Resizing | `true`, `false` |
 | `appearance > native_maya_styling` | Native Maya Styling | `true`, `false` |
