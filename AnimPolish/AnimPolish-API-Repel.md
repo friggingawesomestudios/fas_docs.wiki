@@ -26,7 +26,7 @@ Each one is a single undo, and returns the meshes that got a Repel.
 | `rename_sel(name)` | Renames the selected Repels, along with their nodes. |
 | `delete_sel()` | Deletes the selected Repels. The cache files stay on disk. |
 
-**stage.** `'bake'` steps through the rig again. `'repel'` is the Update button at the end of the Gap row, and `'subdue'` is the one at the end of the Subdue row: they start from the files the last bake saved and keep the frame range. If a saved file is missing, it does a full bake instead.
+**stage.** `'bake'` steps through the rig again. `'repel'` is Re-Evaluate Post-Processing: it starts from the files the last bake saved, keeps the frame range, and skips to `'subdue'` on its own when Gap, Softness, and the neutral pose didn't change. `'subdue'` only redoes Subdue Jitter and Subdue Motion. If a saved file is missing, it does a full bake instead.
 
 **points.** A dict of the Mode and its field text, IE: `{'mode': 'multi', 'deform': '', 'flood': ''}`, or `'sideA'` and `'sideB'` in place of `'deform'` for `'single'`. Only Repels made with that Mode get the new verts. Collision Faces can't be changed this way.
 

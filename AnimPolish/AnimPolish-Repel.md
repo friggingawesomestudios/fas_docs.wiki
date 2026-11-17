@@ -47,7 +47,7 @@ Each Mode only shows the fields and settings it uses, and keeps its own field te
 | Subdue Jitter | Smooths out spiky or folded vertices and one or two frame pops in the push, such as where a dense mesh wraps over a nose and lips. On by default. |
 | Subdue Motion | Blurs the push over this many frames, so it moves smoothly between frames instead of popping. Off by default, at 4 frames. |
 
-The small button at the end of the Gap row updates the selected Repels with the current Custom Neutral Frame, Gap, Softness, Ease, Subdue Jitter, and Subdue Motion, without baking the animation again. The one at the end of the Subdue row only redoes Subdue Jitter and Subdue Motion, so it's the quickest. Use Re-Evaluate after the animation or the frame range changes.
+**Re-Evaluate Post-Processing** updates the Repels selected in the channel box with the current settings, without baking the animation again. It only redoes the steps the changed settings need, so it's quickest when only Ease, Subdue Jitter, or Subdue Motion changed. Use Re-Evaluate after the animation or the frame range changes.
 
 ## Frame Range
 
@@ -65,7 +65,7 @@ The small button at the end of the Gap row updates the selected Repels with the 
 
 ## How It Works
 
-Each Repel creates a hidden duplicate of the mesh, named like `body_GEO_1_Rpl`, in `anipol_repel_Grp`, and writes the push to Alembic (.abc) caches in the scene's folder in the Scene Data Path (see Settings), under `<scene>/repel`. The duplicate is blended onto the mesh with a blendShape named like `body_GEO_1_Rpl_Bs`, and the attribute drives its weight. The bake also saves the mesh's poses, the collision mesh's poses, and the push before Subdue, so the Update buttons can skip stepping through the rig. Since the caches are Alembic, Cached Playback still works with Repels in the scene.
+Each Repel creates a hidden duplicate of the mesh, named like `body_GEO_1_Rpl`, in `anipol_repel_Grp`, and writes the push to Alembic (.abc) caches in the scene's folder in the Scene Data Path (see Settings), under `<scene>/repel`. The duplicate is blended onto the mesh with a blendShape named like `body_GEO_1_Rpl_Bs`, and the attribute drives its weight. The bake also saves the mesh's poses, the collision mesh's poses, and the push before Subdue, so Re-Evaluate Post-Processing can skip stepping through the rig. Since the caches are Alembic, Cached Playback still works with Repels in the scene.
 
 The progress bar shows each step: Baking steps through the rig, Repelling works out the push, and Subduing runs Subdue Jitter and Subdue Motion, when either is on. Press Esc to cancel.
 
@@ -75,5 +75,5 @@ The progress bar shows each step: Baking steps through the rig, Repelling works 
 - Repel Self (Auto) leaves alone parts that sit close together in the neutral pose, such as fingers, lips, and eyelids, so they can still touch. Use Manual for those.
 - Where one part of a mesh sinks deep into another, such as a hand through a thigh, anything caught between them can't be pushed clear.
 - Press **Paint Deformer Weights** and select the Repel from the list to paint where it pushes.
-- Re-Evaluate, the Update buttons, Update Keys, and Rename run on the Repel attributes selected in the channel box.
+- Re-Evaluate, Re-Evaluate Post-Processing, Update Keys, and Rename run on the Repel attributes selected in the channel box.
 - Delete a Repel with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.
