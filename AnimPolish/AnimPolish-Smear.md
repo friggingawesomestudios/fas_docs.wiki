@@ -3,7 +3,7 @@ Makes a mesh drag behind itself on fast motion, like a smear frame in 2D animati
 
 ## Basic Use
 
-Select a mesh, or some of its vertices, and press **Create Simple Smear** or **Create Advanced Smear**. The mesh is cached over the Frame Range, and the cache is played back Delay frames late and blended onto the mesh.
+Choose **Simple** or **Advanced** at the top of the section, select a mesh or Nurbs Curve, and press **Create Simple Smear** or **Create Advanced Smear**. The button's label follows the choice. To only affect part of the mesh, load those vertices into **Evaluated Verts** first. The mesh is cached over the Frame Range, and the cache is played back Delay frames late and blended onto the mesh.
 
 ## Modes
 
@@ -21,28 +21,32 @@ A Smear is a cache, so it doesn't update with the animation.
 
 | Control | Description |
 | --- | --- |
-| Re-Evaluate | Re-caches the Smears selected in the channel box over the current Frame Range. Run it after the animation, painted weights, or frame range change. Keys are preserved, and Advanced Smears also get the current Advanced Smear Settings. |
-| Move To Top Of Stack On Re-Evaluate | When re-evaluating, moves the Smear to the top of the deformer stack, so it's evaluated after all other deformers. |
+| Re-Evaluate | Re-caches the Smears selected in the channel box, such as after the animation, painted weights, or frame range change. Each keeps its own frame range and Evaluated Verts, unless Update Frame Range On Re-Evaluate or Update Evaluated Verts On Re-Evaluate is on. Keys are preserved, and Advanced Smears also get the current Advanced Settings. |
 
-## Common Smear Settings
+## Settings
 
 For both types of Smear.
 
 | Control | Description |
 | --- | --- |
+| Evaluated Verts | Optional. If filled, only these vertices are smeared, and all other vertices are flooded to 0 on the map. It also speeds up Advanced Smears. |
+| Flood Verts | Optional. If filled, the map is flooded to 1 on these vertices and smoothed by Smooth Map. If empty, the Evaluated Verts are flooded. |
 | Delay | How many frames back the mesh smears towards. Sets the Delay attribute of new Smears. |
-| Smooth Map | When running on selected vertices, all others are flooded to 0, and the map is smoothed this many times. |
+| Smooth Map | How many times the map is smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
+| Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the Evaluated Verts and Flood Verts fields instead of the ones saved on each Smear. If they changed, the map is flooded again with the current Smooth Map, which replaces painted weights. Off by default. |
 | Hide Data | Hides the cache duplicate from the outliner, and the blendShape and delay nodes from the channel box. |
 
-## Advanced Smear Settings
+On the Evaluated Verts and Flood Verts rows, **Load** puts the selected vertices in the field, and selected edges and faces load their vertices. The menu button next to it has **Select In Scene**, **Load From Selected Deformer**, which loads the vertices saved on the Smear selected in the channel box, and **Clear**.
 
-For Advanced Smears only. The fields apply to new Advanced Smears, and the **Re-Eval** buttons apply them to the Advanced Smears selected in the channel box. The Re-Eval buttons are quick, since the caches are reused.
+## Advanced Settings
+
+These only show when **Advanced** is chosen, and only apply to Advanced Smears. The fields apply to new Advanced Smears, and the **Re-Eval** buttons apply them to the Advanced Smears selected in the channel box. The Re-Eval buttons are quick, since the caches are reused.
 
 | Control | Description |
 | --- | --- |
 | Ease In/Out | How many frames an Advanced Smear takes to ramp up and settle back. 1 is as fast as a Simple Smear. **Re-Eval Ease** applies it to the selected Smears. |
 | Max Stretch | The maximum distance any vertex can smear, in scene units, so very fast motion doesn't tear the mesh apart. 0 is off. **Re-Eval Stretch** applies it to the selected Smears. If you change the Delay, press it again. |
-| Directionally Aware Smearing | Only the trailing side of the mesh smears, and the leading side stays in place. Not available on Nurbs Curves. |
+| Directionally Aware Smearing | Only the trailing side of the mesh smears, and the leading side stays in place. On by default. Not available on Nurbs Curves. |
 | Directional Shaping Smoothness | How gradually Directionally Aware Smearing fades from the trailing side to the leading side, from 0 to 1. 1 fades across the whole mesh, and 0 is a hard cut. |
 | Re-Evaluate Directionality | Applies the current Directionally Aware Smearing and Directional Shaping Smoothness settings to the selected Smears. |
 
@@ -52,6 +56,7 @@ For Advanced Smears only. The fields apply to new Advanced Smears, and the **Re-
 | --- | --- |
 | Frame Range | The frames that get cached. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. |
 | Blend Start/End | Eases the Smear in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Blend Keys** applies it to the Smears selected in the channel box. |
+| Update Frame Range On Re-Evaluate | If enabled, Re-Evaluate uses the Frame Range above. Otherwise, each Smear keeps the frame range it already has. Off by default. |
 
 ## Naming
 
@@ -61,14 +66,16 @@ For Advanced Smears only. The fields apply to new Advanced Smears, and the **Re-
 
 ## How It Works
 
-Each Smear creates a hidden duplicate of the mesh and caches it over the Frame Range to an Alembic (.abc) file, in the scene's folder in the Scene Data Path (see Settings), under `<scene>/smear`. The cache's time is driven by the current time minus the Delay, clamped to the range, and the duplicate is blended onto the mesh with a blendShape that the Smear attribute drives. Since the cache is Alembic, Cached Playback still works with Smears in the scene.
+Each Smear creates a hidden duplicate of the mesh and caches it over the Frame Range to an Alembic (.abc) file, in the scene's folder in the Scene Data Path (see Settings), under `<scene>/smear`. The scene has to be saved first. The cache's time is driven by the current time minus the Delay, clamped to the range, and the duplicate is blended onto the mesh with a blendShape that the Smear attribute drives. Since the cache is Alembic, Cached Playback still works with Smears in the scene.
 
 An Advanced Smear reads how far the mesh moves each frame from the cache, scores each frame against the fastest one, and keys its blendShape's weight from that. Ease In/Out, Max Stretch, and Directionally Aware Smearing are applied to a processed copy of the cache, which is why the Re-Eval buttons are fast and Re-Evaluate isn't.
+
+The Evaluated Verts and Flood Verts are saved on the blendShape as `smearDeformVerts` and `smearFloodVerts`, for Re-Evaluate and Load From Selected Deformer.
 
 Processed copies that the scene doesn't use are removed when it's saved, since they can be rebuilt from the original cache. If another version of the scene was using one, **Utilities > Relink Moved Caches** rebuilds it. The original caches are never removed once a scene has been saved with them.
 
 ## Extra Tips
 
-- Convert, Re-Evaluate, Rename, Update Blend Keys, and the Re-Eval buttons run on the Smear attributes selected in the channel box.
-- Smears are applied last, so they drag everything under them. Use Move To Top Of Stack On Re-Evaluate if other deformers were added after one.
-- Delete a Smear with the **Delete Deformer/s** common button, with its attribute selected in the channel box. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.
+- Convert, Re-Evaluate, Rename, Update Blend Keys, Load From Selected Deformer, and the Re-Eval buttons run on the Smear attributes selected in the channel box.
+- Smears go on top of the deformer stack, so they drag everything under them. If other deformers are added on top of one later, move the Smear back to the top in the [Deformer Overview](AnimPolish-Deformer-Overview), then Re-Evaluate it.
+- Delete a Smear with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.

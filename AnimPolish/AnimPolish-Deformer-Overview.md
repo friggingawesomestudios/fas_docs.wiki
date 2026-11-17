@@ -1,5 +1,5 @@
 
-Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order. That includes everything AnimPolish added (Sculpts, Sticky Mods, Glues, Irons, Grow/Shrinks, Subdues, Smears, and Flutter systems), plus other deformers such as clusters, lattices, and skin clusters. From the list, you can select and reorder deformers, and the common buttons at the top of the window delete, mute, or paint whatever is selected.
+Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order. That includes everything AnimPolish added (Sculpts, Sticky Mods, Glues, Repels, Irons, Grow/Shrinks, Subdues, Smears, and Flutter systems), plus other deformers such as clusters, lattices, and skin clusters. From the list, you can select and reorder deformers, and the common buttons at the top of the window delete, mute, or paint whatever is selected.
 
 ## Basic Use
 
@@ -50,7 +50,7 @@ The options are grouped under Contents, Appearance, and Behavior.
 | Show Skin Clusters | Off | Shows skin clusters. |
 | Show Pre-Skin Blend Shapes | Off | Shows blendShapes below a skin cluster in the deformer stack, such as a rig's corrective blend shapes. BlendShapes with no skin cluster above them always show, as do AnimPolish sculpts. |
 | List Sculpts Individually | Off | Lists each sculpt in italics under its sculpt blendShape. Those rows are for display only, and can't be selected. |
-| List Flutter Maps Individually | On | Lists each Flutter system's maps in italics under it, such as Flap Vertical, in the same order as its control panel. Clicking one selects it, but moving one moves the whole system. |
+| List Flutter Maps Individually | Off | Lists each Flutter system's maps in italics under it, such as Flap Vertical, in the same order as its control panel. Clicking one selects it, but moving one moves the whole system. |
 | Use Nice Names | On | Shows deformers by their channel box names, such as `Iron 1` instead of `iron_1_envelope`. Turn it off to see the real attribute and node names. |
 | Show Deformer Type | On | Shows each deformer's type after its name, such as (Iron) or (Skin Cluster). |
 | Show Keyed Range | On | Shows the first and last key of each deformer after its name, such as (1001-1024). AnimPolish deformers use their attribute on the mesh. Sticky Mods and Non-AP deformers use their envelope. |
@@ -62,6 +62,7 @@ The options are grouped under Contents, Appearance, and Behavior.
 | Select In List Selects In Channel Box | On | Clicking rows in the list also selects their attributes in the channel box. Only works while Select In List Selects In Scene is on. |
 | Select Deformer Transforms When Available | On | Clicking a deformer selects its transform if it has one, such as a Sticky Mod, cluster handle, or lattice. When off, it selects the deformer node and its envelope in the channel box. |
 | Sort Channel Box On Re-Order | Off | Sorts the channel box of a mesh whenever its deformers are reordered with the arrows or Move To Top. |
+| Re-Order Grouped Deformers Together | On | Moves each Flutter system as one block when reordering. Off lists every deformer flat, so each Flutter map gets its own row and can be moved on its own. Sculpts on the same blendShape always move together. |
 | Sort Meshes | Alphabetical | **Alphabetical** sorts the meshes by name. **Hierarchy** sorts them in outliner order. |
 | List Height | Medium | How tall the list is. Short is half the height of Medium, and Tall is one and a half times the height. |
 

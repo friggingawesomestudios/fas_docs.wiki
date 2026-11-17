@@ -49,17 +49,19 @@ import animPolish2.rivetStuff as rivetStuff
 | `rivetStuff.deleteRivet(riv)` | Deletes a rivet with the nodes that drive it. |
 | `rivetStuff.rivetMatrix(vtx, geom, name)` | Only the rivet nodes, for driving any object's `offsetParentMatrix`. See [Sticky Mod API](Sticky-Mod-API#rivets). |
 
-## Cameras and Smooth Preview
+## Cameras, Smooth Preview, and Intersecting Vertices
 
 ```python
 import animPolish2.cycleCam as cycleCam
 import animPolish2.smoothPreview as smoothPreview
+import animPolish2.intersectingVerts as intersectingVerts
 ```
 
 | Function | Description |
 | --- | --- |
 | `cycleCam.run(skipOrtho=False)` | Cycles the active viewport to the next camera. |
 | `smoothPreview.run(div=2)` | Smooth Mesh Preview with `div` divisions on the selected objects and everything under them. |
+| `intersectingVerts.run()` | Select Intersecting Vertices. Selects the vertices of the other selected meshes that are inside the first selected mesh. |
 
 ## Modify Attributes
 
@@ -103,7 +105,7 @@ import animPolish2.settings as settings
 | Function | Description |
 | --- | --- |
 | `get(key)` | A setting's current value, IE: `settings.get('uiScale')`. The keys are listed in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
-| `window()` | Opens the Settings window. |
+| `window(keep_place=False)` | Opens the AnimPolish Settings window. `keep_place` rebuilds an open window in the same spot. |
 | `dataFolder()` | The User Data Folder. |
 | `pauseViewport()` and `resumeViewport()` | Pauses and resumes the viewport the way the bakes do, if Pause Viewport On Bakes is on. |
 

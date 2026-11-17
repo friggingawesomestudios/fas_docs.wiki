@@ -61,7 +61,7 @@ Settings that have no effect with your other choices are greyed out. Hover over 
 | Cache Pipeline: Always Export Normals | Off | Cache Pipeline's Export always writes `geometry_normals.abc` with normals baked in, and the Export Normals checkbox is greyed out. For studios whose renders or other software read the caches directly. Import Normals is not affected. |
 | Cache Pipeline: Always Export Subframes | Off | Cache Pipeline's Export always samples a quarter frame before and after every frame, for motion blur in renders, and the Export Subframes checkbox is greyed out. The caches are about 3 times bigger and take about 3 times as long to export. |
 | Never Hide Data | Off | Every AnimPolish tool leaves its data nodes visible in the channel box and outliner. The Hide Data checkboxes are greyed out, and the Toggle Show/Hide Data common button can only show data. |
-| Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Smear, Subdue, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut. |
+| Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Repel, Subdue, Smear, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut. |
 | Auto-Envelope Key Tangent | Linear | The tangents of the envelope keys AnimPolish sets automatically, such as the blend in and out keys on Smear and Subdue. Also the default for Sculpt's Key Curves menu. |
 
 ### Appearance
@@ -82,7 +82,7 @@ Settings that have no effect with your other choices are greyed out. Hover over 
 | Section Header Text Color | Auto | The text color on the colored section headers. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
 | UI Scale % | 100 | Scales the text, buttons, fields, and tabs together, from 75 to 200. UI Scale times Font Scale can't go over 250%. |
 | Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
-| Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below 60% of Font Scale, or 80% with Compact Layout on. |
+| Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below the height the text needs at the current Font Scale, which is higher with Compact Layout on. |
 | Darken Sub-Sections % | 0 | Darkens the headers of sections nested inside other sections. Some palettes darken them already, and whichever is darker is used. |
 | Rounded Edges - Buttons % | 50 | How round the corners of buttons and menus are, from 0 to 100. 0 is square, and 100 is fully round. |
 | Rounded Edges - Misc % | 50 | How round the corners of tabs, section headers, and section shading are, from 0 to 100. 0 is square. |
@@ -121,13 +121,17 @@ Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go, and how they
 
 ### User Data
 
-**User Data Folder** is where your settings, remembered UI state, and copied attributes are saved. By default, it's an `animPolish/userData` folder in your Maya application folder, next to your prefs. Type a new folder or **Browse** to one, and your files are copied there when you press Apply or Okay. Clear the field to go back to the default. **Open** opens the folder. It can be locked with `user_data_folder` in `settings_overrides.json`.
+Each path has three icon buttons next to it: **Browse** selects a folder, **Explore** opens it with your default OS file browser, and **Reset** puts it back to its default. The line under each field shows the real folder the path points to, and the small refresh icon before it updates it, such as after you save or open a scene with this window open.
 
-**Scene Data Path** is where each scene's caches go, for Smear, Subdue, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. The Maya project isn't used.
+Every path can use `{anipol_user}`, environment variables such as `%SHOT%` or `$SHOT`, and `~`. Scene Data Path and Flutter Presets Folder can also use `{anipol_userDataFolder}`, and Scene Data Path can use `{anipol_sceneFolder}`, `{anipol_sceneName}`, and `{anipol_sceneFile}`.
 
-- **Browse** selects a folder, and **Auto** sets it back to `{anipol_sceneFolder}/animPolish`, an `animPolish` folder next to the scene file.
-- The path can use `{anipol_sceneFolder}`, `{anipol_sceneName}`, `{anipol_sceneFile}`, and `{anipol_user}`, and environment variables such as `%SHOT%` or `$SHOT`, so a studio can send caches wherever its pipeline needs them.
-- The line under the field shows where the current scene's caches go. **Refresh** updates it after you save or open a scene with this window open.
+| Setting | Default | Description |
+| --- | --- | --- |
+| User Data Folder | `animPolish/userData` in your Maya application folder | Where your settings, remembered UI state, copied attributes, and copied weights are saved. Type a new folder or browse to one, and your files are copied there when you press Apply or Okay. Clear the field to go back to the default. |
+| Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Smear, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. The default is an `animPolish` folder next to the scene file, and the Maya project isn't used. |
+| Flutter Presets Folder | `{anipol_userDataFolder}/flutterPresets` | Where Flutter presets are saved and read. Point everyone at the same network folder to share presets. The default moves with the User Data Folder. |
+
+Each one can be locked in `settings_overrides.json`. See [Studio Admin](AnimPolish-Studio-Admin).
 
 ### Settings Overrides (Advanced)
 

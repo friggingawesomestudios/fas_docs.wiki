@@ -28,8 +28,6 @@ Runs on the deformer map being painted, or the one selected with Paint Deformer 
 | Flood: 0 and Flood: 1 | Sets the map to 0 or 1. |
 | Flood Selected: 1 / Unselected: 0 | Sets the selected vertices to 1 and all others to 0. |
 | Flood Curve Gradient 0-1 / 1-0 | Ramps the map along a Nurbs Curve, from 0 at the first CV to 1 at the last, or from 1 to 0. With CVs selected, only those change. |
-| Flood Gradient From Proximity | Opens a window that floods a root to tip gradient on hair cards combined into one mesh, or on Nurbs Curves, shaped by a curve graph. Each shell or curve is a card, and the end closest to the Proximity Mesh is its root. See [Flood Gradient From Proximity](AnimPolish-Weights#flood-gradient-from-proximity) in the AnimPolish docs. |
-| Flood Gradient From Projection | Opens a window that floods a root to tip gradient from a projection control placed in the scene, shaped by a curve graph. Create Projection Control makes it around the selection, with ROOT on its top edge and TIP on its bottom edge, and Apply floods the map picked in the window's Map menu. Works on meshes and Nurbs Curves. See [Flood Gradient From Projection](AnimPolish-Weights#flood-gradient-from-projection) in the AnimPolish docs. |
 | Smooth | Smooths the map. The option box sets how many times. |
 | Mirror | Mirrors the map from one side of the mesh to the other, IE: +X to -X. Works on symmetrical meshes, even while posed. With components selected, only mirrors those vertices and the ones across from them, so either side can be selected. |
 | Export Weights | Saves the weights of the map to a file. |
@@ -87,7 +85,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | Section Header Text Color | Auto | The text color on the colored section bars. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
 | UI Scale % | 100 | Scales the text, buttons, and fields together, from 75 to 200. UI Scale times Font Scale can't go over 250%. |
 | Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
-| Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below 60% of Font Scale, or 80% with Compact Layout on, so the text still fits. |
+| Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below the height the text needs at the current Font Scale, which is higher with Compact Layout on, so the text still fits. |
 | Compact Layout | Off | Reduces the padding inside sections and around the separators between them, so more fits on screen. |
 | Only Use Short Buttons | Off | Makes the tall buttons the same height as the short ones, and scales their icons down to fit. Always on while Compact Layout is enabled. |
 

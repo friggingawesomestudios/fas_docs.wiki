@@ -15,6 +15,10 @@ Paint Deformer Weights lists the paintable deformers on the selected meshes, Sti
 - Deformers that Maya can't paint are grayed out. If AnimPolish can move them so Maya can paint them, the list has a **Fix Stack So Maya Can Paint Them** item.
 - Right-click the button for the same list as a menu.
 
+### Recent Maps
+
+With one mesh selected, the top of the list shows the map last painted on it from these menus, with up to five more under **More Recent Maps**. They're saved per mesh on an `anipol_recentPaintMaps` node in the scene, so they're there the next time the scene opens. **Clear Recent Maps From Scene**, at the bottom of Paint Options, clears them for the whole scene. It can't be undone. Native Map List doesn't show Recent maps.
+
 ### Paint Options
 
 These options are at the bottom of the list, and in the Weights menu. They determine which deformers Paint Deformer Weights lists, and in what order. AnimPolish deformers and Sticky Mods are always listed, and the list shows how many deformers the options hid. Changing an option closes the list. The options are stored with the UI state.
@@ -74,7 +78,7 @@ Maya can't paint weights on curves, so use the Flood items to edit a curve's map
 
 ### Gradient Window Map Menu
 
-Both gradient windows pick their map from a **Map** menu instead of the channel box or the paint tool. **Refresh** lists the maps on the selected meshes, curves, or Sticky Mods, the same way Paint Deformer Weights lists them. Opening a window lists what's selected, or keeps the last list if nothing is. Submenus become items like `Hurricane Flutter: Flap`, and mesh names and Categorize groups show as headers like `- pSphere1 -`.
+Both gradient windows take their map from a **Map** menu instead of the channel box or the paint tool. **Refresh** lists the maps on the selected meshes, curves, or Sticky Mods, the same way Paint Deformer Weights lists them. Opening a window lists what's selected, or keeps the last list if nothing is. Submenus become items like `Hurricane Flutter: Flap`, and mesh names and Categorize groups show as headers like `- pSphere1 -`.
 
 The window's **Map List Options** menu has the same [Paint Options](#paint-options), so Native Map List and the rest change the Map menu too. With Native Map List on, each blendShape target is its own item, and maps that aren't deformer weights, like vertex colors, are left out.
 
@@ -95,7 +99,7 @@ On a Nurbs Curve, the whole curve is one strand, and the end closest to the Prox
 | Position / Value / Interpolation | The selected point's place along the card, its weight, and how the curve gets to the next point: None, Linear, Smooth, or Spline. |
 | Flip Curve | Mirrors the curve, so the root side becomes the tip side. |
 | Reset Curve | Puts the selected preset's curve back. |
-| Flood | Floods the gradient on the map picked in the Map menu. With vertices or CVs selected, only those change. |
+| Flood | Floods the gradient on the map selected in the Map menu. With vertices or CVs selected, only those change. |
 
 The window's settings are stored in Maya's prefs.
 
@@ -107,7 +111,7 @@ Floods a gradient that goes by where each vertex or CV sits in the scene, measur
 
 1. Select the meshes, curves, or vertices.
 2. Press **Create Projection Control**. A flat Nurbs square is made around the selection, facing front, with ROOT on its top edge and TIP on its bottom edge. The Map menu lists the selection's maps.
-3. Pick the map in the Map menu.
+3. Choose the map in the Map menu.
 4. Move, rotate, and scale the control to aim the gradient.
 5. Press **Apply**.
 
@@ -119,7 +123,7 @@ Each vertex or CV gets how far it is from ROOT toward TIP, 0 at ROOT and 1 at TI
 | Create Projection Control | Makes the control around the selected meshes, curves, or vertices, as tall as the selection, on the front of its bounding box. It saves the selected vertices. There's one control at a time, named `gradientProjection_Guide`, so a new one replaces the old one. |
 | Delete Projection Control | Deletes the control. |
 | Preset, Graph, Position, Value, Interpolation, Flip Curve, Reset Curve | The same as in [Flood Gradient From Proximity](#flood-gradient-from-proximity), with ROOT on the left of the graph and TIP on the right. Each window keeps its own curve. |
-| Apply | Floods the gradient on the map picked in the Map menu. With vertices selected, only those change. Otherwise only the vertices saved with the control change, or the whole map if none were saved. |
+| Apply | Floods the gradient on the map selected in the Map menu. With vertices selected, only those change. Otherwise only the vertices saved with the control change, or the whole map if none were saved. |
 
 Since the vertices are saved on the control, Apply still works after the control is selected and moved. The control stays after Apply, so it can be adjusted and applied again.
 
@@ -131,4 +135,4 @@ On a mesh read from a cache, it goes by the mesh's world space pose on the curre
 
 ## Extra Tips
 
-- Selecting vertices before creating a deformer floods its map to those vertices, smoothed according to the tool's Smooth Map. The Weights menu is for editing the map afterwards.
+- For most tools, selecting vertices before creating a deformer floods its map to those vertices, smoothed according to the tool's Smooth Map. Glue, Repel, Subdue, and Smear use their Flood Verts fields instead. The Weights menu is for editing the map afterwards.

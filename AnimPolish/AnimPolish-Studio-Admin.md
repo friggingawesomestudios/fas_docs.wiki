@@ -29,6 +29,8 @@ Replace the files in the `animPolish2` folder with the new ones, and keep your `
 | Where the User Data Folder is, and update check dates | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_`. |
 | Geometry caches | The [Scene Data Path](#scene-data-path). |
 | Saved paint maps | Only where the user saves them. |
+| Flutter presets | The [Flutter Presets Folder](#flutter-presets-folder). |
+| Recent paint maps | In the scene, on an `anipol_recentPaintMaps` node. |
 | Locked settings | `settings_overrides.json` in the `animPolish2` folder. |
 | Deformers and setups | In the scene, as stock Maya nodes with a few extra attributes. |
 
@@ -101,11 +103,11 @@ Each user's settings, remembered UI state, copied attributes, and copied paint w
 - If it can't be created, the default folder is used instead, with a warning.
 - Empty quotes (`""`) lock everyone to the default folder.
 
-Users can see where theirs is in **General > Settings > User Data**, and open it with **Open**.
+Users can see where theirs is in **General > Settings > User Data**, and open it with the **Explore** icon next to the field.
 
 ## Scene Data Path
 
-Smear, Subdue, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
+Repel, Subdue, Smear, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
 
 The default (Auto) is `{anipol_sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
 
@@ -118,6 +120,10 @@ The default (Auto) is `{anipol_sceneFolder}/animPolish`, an `animPolish` folder 
 IE: `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{anipol_user}"`.
 
 `main_settings > general > cache_handle_frames` adds frames before and after the range to every cache, for shot handles.
+
+## Flutter Presets Folder
+
+Flutter presets are saved and read here. The default is `{anipol_userDataFolder}/flutterPresets`, a `flutterPresets` folder in each user's User Data Folder, so it moves with it. To share presets, point everyone at the same network folder with `main_settings > user_data > flutter_presets_folder`. It can use `{anipol_userDataFolder}`, `{anipol_user}`, environment variables, and `~`.
 
 ## Settings Overrides Names
 
@@ -170,7 +176,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `common_buttons > rounded_edges_common_buttons` | Rounded Edges - Common Buttons % | 0 to 100 |
 | `common_buttons > common_button_paint_deformer_weights` | Paint Deformer Weights | `true`, `false` |
 | `common_buttons > common_button_sculpt_geometry_tool` | Sculpt Geometry Tool | `true`, `false` |
-| `common_buttons > common_button_delete_deformers` | Delete Deformers | `true`, `false` |
+| `common_buttons > common_button_delete_deformers` | Delete AnimPolish Systems | `true`, `false` |
 | `common_buttons > common_button_show_hide_data` | Show/Hide Data | `true`, `false` |
 | `common_buttons > common_button_duplicate_deformers` | Duplicate Deformers | `true`, `false` |
 | `common_buttons > common_button_mute_deformers` | Mute Deformers | `true`, `false` |
@@ -186,6 +192,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `docking > dock_side` | Dock Side | `"Right"`, `"Left"` |
 | `user_data > user_data_folder` | User Data Folder | Text in quotes |
 | `user_data > scene_data_path` | Scene Data Path | Text in quotes |
+| `user_data > flutter_presets_folder` | Flutter Presets Folder | Text in quotes |
 
 ### menus
 
@@ -214,7 +221,7 @@ The Sculpt section.
 | `key_curves` | Key Curves | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
 | `vis_toggle` | Vis Toggle | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
-| `mode` | Mode | `"Standard"`, `"Pose-To-Pose"` |
+| `sculpt_mode` | Standard / Pose-To-Pose | `"Standard"`, `"Pose-To-Pose"` |
 | `blend_in` | Blend In | A whole number from 0 up |
 | `hold` | Hold | A whole number from 0 up |
 | `blend_out` | Blend Out | A whole number from 0 up |
@@ -227,6 +234,12 @@ The Sculpt section.
 | `blend_sculpt > blend_in_smeared` | Blend In Smeared | `"Last Frame"`, `"Last Sculpt"`, `"Custom"` |
 | `blend_sculpt > frame` | Frame | Any whole number |
 | `blend_sculpt > directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
+| `silhouette_lattice > space` | Space | `"Camera"`, `"World"`, `"Object"` |
+| `silhouette_lattice > camera` | Camera | `"Active Viewport"`, or a camera name |
+| `silhouette_lattice > density` | Density | 2 to 15 |
+| `silhouette_lattice > padding` | Padding % | 0 to 50 |
+| `silhouette_lattice > falloff` | Falloff | A number from 0 up |
+| `silhouette_lattice > create_controls` | Create Controls | `true`, `false` |
 
 ### sticky_mod
 
@@ -245,12 +258,12 @@ The Sticky Mod section.
 | `force_display` | Force Display | `true`, `false` |
 | `create_layer` | Create Layer | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
-| `sticky_mod_utilities > across_undeformed_axis` | Across Undeformed Axis | `"X"`, `"Y"`, `"Z"` |
-| `sticky_mod_list > highlight_active_on_current_frame` | Highlight Active On Current Frame | `true`, `false` |
-| `sticky_mod_list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 | `naming > suffix` | Suffix | Text in quotes |
 | `naming > underscore_stripping` | Underscore Stripping | A whole number from 0 up |
 | `naming > custom_stripping` | Custom Stripping | Text in quotes |
+| `sticky_mod_utilities > across_undeformed_axis` | Across Undeformed Axis | `"X"`, `"Y"`, `"Z"` |
+| `sticky_mod_list > highlight_active_on_current_frame` | Highlight Active On Current Frame | `true`, `false` |
+| `sticky_mod_list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 
 ### glue
 
@@ -262,7 +275,28 @@ The Glue section.
 | `hide_data` | Hide Data | `true`, `false` |
 | `include_shrink_wrap_attribute` | Include Shrink Wrap Attribute | `true`, `false` |
 | `glue_falloff` | Glue Falloff | A whole number from 0 up |
-| `re_evaluate_from_current_frame` | Re-Evaluate From Current Frame | `true`, `false` |
+| `re_glue_from_current_frame` | Re-Glue From Current Frame | `true`, `false` |
+
+### repel
+
+The Repel section.
+
+| Name | Option | Values |
+| --- | --- | --- |
+| `mode` | Mode | `"Repel Others"`, `"Repel Self (Auto)"`, `"Repel Self (Manual)"` |
+| `custom_neutral_frame` | Custom Neutral Frame (checkbox) | `true`, `false` |
+| `repel_neutral` | Custom Neutral Frame (field) | Any whole number |
+| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
+| `hide_data` | Hide Data | `true`, `false` |
+| `gap` | Gap | A number from 0 up |
+| `softness` | Softness | A whole number from 0 up |
+| `ease` | Ease | A number from 0 up |
+| `subdue_jitter` | Subdue Jitter | `true`, `false` |
+| `subdue_motion` | Subdue Motion (checkbox) | `true`, `false` |
+| `repel_motion` | Subdue Motion (field) | A whole number from 1 up |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
+| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 
 ### iron
 
@@ -293,10 +327,12 @@ The Subdue section.
 | `mode` | Mode | `"Subdue Motion"`, `"Denoise"`, `"Subdue Motion + Denoise"` |
 | `subdue_motion` | Subdue Motion | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
+| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `select_high_frequency_vertices` | Select High Frequency Vertices | A number from 0 up |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 
 ### smear
 
@@ -304,16 +340,18 @@ The Smear section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `move_to_top_of_stack_on_re_evaluate` | Move To Top Of Stack On Re-Evaluate | `true`, `false` |
-| `common_smear_settings > delay` | Delay | A number from 0.1 up |
-| `common_smear_settings > smooth_map` | Smooth Map | A whole number from 0 up |
-| `common_smear_settings > hide_data` | Hide Data | `true`, `false` |
-| `advanced_smear_settings > ease_in_out` | Ease In/Out | A number from 1 up |
-| `advanced_smear_settings > max_stretch` | Max Stretch | A number from 0 up |
-| `advanced_smear_settings > directionally_aware_smearing` | Directionally Aware Smearing | `true`, `false` |
-| `advanced_smear_settings > directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
+| `smear_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
+| `delay` | Delay | A number from 0.1 up |
+| `smooth_map` | Smooth Map | A whole number from 0 up |
+| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
+| `hide_data` | Hide Data | `true`, `false` |
+| `ease_in_out` | Ease In/Out | A number from 1 up |
+| `max_stretch` | Max Stretch | A number from 0 up |
+| `directionally_aware_smearing` | Directionally Aware Smearing | `true`, `false` |
+| `directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 
 ### flutter
 
@@ -329,7 +367,11 @@ The Flutter section.
 | `flare` | Flare | `true`, `false` |
 | `twist` | Twist | `true`, `false` |
 | `text_color` | Text Color | `"White"`, `"Black"` |
+| `gui_position` | GUI Position | `"Center"`, `"Left"`, `"Right"`, `"Top"`, `"Bottom"`, `"Front"`, `"Back"` |
 | `hide_data` | Hide Data | `true`, `false` |
+| `thick_nurbs_curves` | Thick Nurbs Curves | `true`, `false` |
+| `flutter_presets > flutter_preset_mode` | AnimPolish Presets / Custom Presets | `"AnimPolish Presets"`, `"Custom Presets"` |
+| `flutter_presets > preset` | Preset | A name from its menu |
 | `flutter_utilities > constraint_type` | Constraint Type | `"Parent"`, `"Point"`, `"Orient"` |
 | `flutter_utilities > maintain_offset` | Maintain Offset | `true`, `false` |
 
@@ -357,6 +399,7 @@ The Deformer Overview section.
 | `list_settings > select_in_list_selects_in_channel_box` | Select In List Selects In Channel Box | `true`, `false` |
 | `list_settings > select_deformer_transforms_when_available` | Select Deformer Transforms When Available | `true`, `false` |
 | `list_settings > sort_channel_box_on_re_order` | Sort Channel Box On Re-Order | `true`, `false` |
+| `list_settings > re_order_grouped_deformers_together` | Re-Order Grouped Deformers Together | `true`, `false` |
 | `list_settings > sort_meshes` | Sort Meshes | `"Alphabetical"`, `"Hierarchy"` |
 | `list_settings > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 
@@ -366,7 +409,7 @@ The Shader Colors section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `color_mode` | Color Mode | `"Lambert"`, `"Blinn"` |
+| `color_mode` | Lambert / Blinn | `"Lambert"`, `"Blinn"` |
 
 ### transform_jiggle
 
@@ -374,6 +417,9 @@ The Transform Jiggle section.
 
 | Name | Option | Values |
 | --- | --- | --- |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
+| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 | `common_jiggle_settings > delay` | Delay | A number from 0 up |
 | `common_jiggle_settings > hide_data` | Hide Data | `true`, `false` |
 | `common_jiggle_settings > default_translate_limit` | Default Translate Limit | A number from 0 up |
@@ -381,8 +427,22 @@ The Transform Jiggle section.
 | `advanced_jiggle_settings > overlap` | Overlap | A number from 0 up |
 | `advanced_jiggle_settings > settle` | Settle | A number from 0 up |
 | `advanced_jiggle_settings > bounces` | Bounces | A number from 0 up |
+
+### arc_tracker
+
+The Arc Tracker section.
+
+| Name | Option | Values |
+| --- | --- | --- |
+| `interval` | Interval | A number from 0.01 up |
+| `average_into_one_arc` | Average Into One Arc | `true`, `false` |
+| `create_layer` | Create Layer | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
-| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
+| `arc_display > color` | Color | `"Yellow"`, `"Cyan"`, `"Magenta"`, `"Orange"`, `"Lime"`, `"Red"`, `"White"` |
+| `arc_display > line_width` | Line Width | A whole number from 1 up |
+| `arc_display > frame_dots` | Frame Dots | `true`, `false` |
+| `arc_display > click_through_arcs` | Click Through Arcs | `true`, `false` |
 
 ### bake_n_blend
 
@@ -390,7 +450,7 @@ The Bake-n-Blend section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `remove_meshes_from_list_after_bake` | Remove Meshes From List After Bake | `true`, `false` |
+| `remove_non_animpolish_deformers` | Remove Non-AnimPolish Deformers | `true`, `false` |
 | `mute_deformers_instead_of_deleting` | Mute Deformers Instead Of Deleting | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 

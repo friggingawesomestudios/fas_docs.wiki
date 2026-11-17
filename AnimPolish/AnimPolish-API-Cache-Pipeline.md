@@ -36,7 +36,7 @@ import animPolish2.cacheCams as cacheCams      # Export and Import Cameras
 | `cacheFiles.rename_asset(directory, asset, asset2)` | Rename in the Edit Assets window. Renames the asset's folder and the versions named after it, and the current scene's caches of them. The old name is preserved in `asset.json` under `old_names`, so geo tagged with it still counts. Returns `True` if it worked. |
 | `caching.scene_caches()` | The `_ApCache` nodes in the scene, in any namespace. |
 | `caching.grp_abc(grp)` | The AlembicNode a cache group plays. |
-| `cacheFiles.read_info(path)` | The info saved with a version: date, scene, range, frame rate, normals, meshes, and Maya version. |
+| `cacheFiles.read_info(folder)` | The info saved with a version: date, scene, range, frame rate, normals, meshes, and Maya version. |
 
 ```python
 import animPolish2.cacheFiles as cacheFiles

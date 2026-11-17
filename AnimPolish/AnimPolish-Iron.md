@@ -3,7 +3,7 @@ Smooths out lumps and pinches on meshes and Nurbs Curves. Each Iron adds keyable
 
 ## Basic Use
 
-1. Select a mesh. To only affect part of it, select vertices, edges, or faces instead.
+1. Select a mesh or Nurbs Curve. To only affect part of it, select vertices, edges, faces, or CVs instead.
 2. Set Iterations, then press **Create Iron**.
 3. Adjust or key the Iron's attributes in the channel box.
 
@@ -14,7 +14,7 @@ With components selected, all other vertices are flooded to 0 on the Iron's map,
 | Attribute | Description |
 | --- | --- |
 | Iron 1 | Blends the Iron in and out, from 0 to 1. Key it to fade the smoothing on and off. |
-| Iron 1 Iterations | How many times the Iron smooths the mesh. It starts at the value of the Iterations field. Higher values smooth out larger lumps, but slow down playback. |
+| Iron 1 Iterations | How many times the Iron smooths the mesh, up to 100. It starts at the value of the Iterations field. Higher values smooth out larger lumps, but slow down playback. |
 
 The long names are `iron_1_envelope` and `iron_1_iterations`. A Name replaces the number, IE: `Iron Tail` and `Iron Tail Iterations`.
 
@@ -23,12 +23,15 @@ The long names are `iron_1_envelope` and `iron_1_iterations`. A Name replaces th
 | Control | Description |
 | --- | --- |
 | Create Iron | Creates an Iron on the selected meshes or curves, or on the selected components. |
-| Iterations | The starting Iterations value for new Irons. The default is 10. |
+| Iterations | The starting Iterations value for new Irons, up to 100. The default is 10. |
 | Smooth Map | If components are selected, the edge of the map is smoothed this many times. |
 | Hide Data | Hides the Iron's deformer node from the channel box's inputs. |
-| Name | Names new Irons with this instead of a number. IE: `tail` makes `iron_tail_envelope`. Letters and numbers only. |
-| Rename | Renames the Irons selected in the channel box, and all associated nodes, to the text in Name. |
-| Clear | Clears the Name field, so new Irons are numbered. |
+
+## Naming
+
+| Control | Description |
+| --- | --- |
+| Name | Names new Irons with this instead of a number. IE: `tail` makes `iron_tail_envelope`. Letters and numbers only. **Rename** applies it to the Irons selected in the channel box, and all associated nodes, and **Clear** empties the field. |
 
 ## How It Works
 
@@ -43,5 +46,5 @@ Irons are live, and only use standard Maya nodes, so the rig still evaluates in 
 - Press **Paint Deformer Weights** and select the Iron from the list to paint where it applies.
 - Playback speed is tied to the Iterations attribute. On a heavy mesh, lower it until the mesh plays back fast enough.
 - The deltaMush's other attributes, such as Smoothing Step and Pin Border Vertices, can be changed on the deformer node in the Attribute Editor.
-- Delete an Iron with the **Delete Deformer/s** common button, with either of its attributes selected in the channel box. Both attributes and their keys are deleted.
+- Delete an Iron with the **Delete AnimPolish Systems** common button, with either of its attributes selected in the channel box. Both attributes and their keys are deleted.
 - Rename runs on the Irons with either attribute selected in the channel box.

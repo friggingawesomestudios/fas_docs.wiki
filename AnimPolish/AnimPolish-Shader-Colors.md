@@ -15,4 +15,4 @@ Select objects and click a color. The **/** button reassigns Maya's default mate
 
 - The materials are named like `anipol_red_blinn_Mat` and are reused, so assigning the same color twice doesn't add more materials to the scene.
 - The colors are converted to the scene's rendering space, so they look the same with any color management setup.
-- The same palette is used for Sculpt's Sculpt Color, and for Cache Pipeline's Auto-Assign Random Colors Shader Mode, which also follows the Lambert or Blinn option here.
+- The same palette is used for Sculpt's Sculpt Color, and for Cache Pipeline's 'Random Colors (Lambert)' and 'Random Colors (Blinn)' Shader Modes.

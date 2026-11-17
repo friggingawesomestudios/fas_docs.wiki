@@ -44,3 +44,31 @@ import animPolish2.transformJiggle as transformJiggle
 cmds.select('tail_ctrl')
 transformJiggle.run(delay=2, advanced=True, overlap=1, settle=12, bounces=2, blend=2)
 ```
+
+
+## Arc Tracker
+
+```python
+import animPolish2.arcTracker as arcTracker
+```
+
+Each arc is a linear Nurbs Curve ending in `_Arc`, with a CV at each sample and knots on the frame numbers, so parameter 12 is where it was on frame 12. Arcs go in `anipol_arcTracker_Grp`, and in the `arcTrackers_Lay` display layer with Create Layer on.
+
+| Function | Description |
+| --- | --- |
+| `run_sel(interval=1.0, st=None, end=None, average=False, color=None, width=2, dots=True, through=False, layer=True)` | Create Arc Tracker. Makes an arc for each selected vertex, edge, face, curve CV, or transform, sampled every `interval` frames from `st` to `end` (the playback range by default). `average` is Average Into One Arc, `color` is an RGB tuple (the first of `arcTracker.COLORS` if left out), `width` is Line Width, `dots` is Frame Dots, `through` is Click Through Arcs, and `layer` is Create Layer. Returns the arcs. |
+| `update_sel(interval=1.0, st=None, end=None)` | Re-Evaluate on the selected arcs, or on every arc if none are selected, from the current animation. Names, colors, and display settings are preserved. Each arc keeps its own range unless `st` and `end` are given. |
+| `delete_sel()` | Deletes the selected arcs. |
+| `select_all()` | Select All Arcs. |
+| `select_sources()` | Select Associated Component, for the selected arcs. |
+| `toggle_vis()` | Show/Hide Arcs. Shows or hides every arc at once. |
+| `set_dots(on)`, `set_width(width)`, `set_through(on)` | Frame Dots, Line Width, and Click Through Arcs, on every arc. |
+| `all_arcs()` | Every arc in the scene. |
+
+```python
+import maya.cmds as cmds
+import animPolish2.arcTracker as arcTracker
+
+cmds.select('nose_ctrl')
+arcTracker.run_sel(interval=0.5, color=(0.2, 0.9, 1.0))
+```

@@ -21,22 +21,29 @@ Select faces on one mesh and press **Extract Animated Faces**. A new mesh of onl
 
 ## Options
 
-These apply to both Glue To Mesh and Glue To World, except Target Faces, Include Shrink Wrap Attribute, Glue Falloff, and Re-Evaluate Target Faces.
+These apply to both Glue To Mesh and Glue To World, except Target Faces, Include Shrink Wrap Attribute, Glue Falloff, and Re-Glue.
 
 | Option | Description |
 | --- | --- |
-| Target Faces | Glue To Mesh only. **Load** puts the faces fully inside the selected vertices, edges, or faces on one mesh in the field, or a whole mesh if a mesh is selected. If it's filled, every selected mesh is glued onto just those faces. **Clear** empties it, so Glue To Mesh glues onto the whole last selected mesh again. |
-| Source Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. **Clear** empties it. |
+| Target Faces | Glue To Mesh only. **Load** puts the faces fully inside the selected vertices, edges, or faces on one mesh in the field, or a whole mesh if a mesh is selected. If it's filled, every selected mesh is glued onto just those faces. If it's empty, Glue To Mesh glues onto the whole last selected mesh. |
+| Source Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. |
 | Smooth Map | How many times the map is smoothed when flooding vertices. |
 | Hide Data | Hides the duplicates from the outliner, and the blendShape from the channel box. |
-| Include Shrink Wrap Attribute | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. It starts at 0. |
-| Glue Falloff | The falloff of new proximity wraps, in scene units. The default of 1000 reaches the whole mesh. **Update** sets it on the Glues selected in the channel box. Only Glue To Mesh Glues have a falloff. |
-| Re-Evaluate Target Faces | Rebuilds the Glues selected in the channel box onto the Target Faces, on each Glue's own frame. If the field is empty, they keep the faces they have, rebuilt from the current animation. Keys, painted maps, and the Shrink attribute are preserved. The faces have to be on the mesh the Glue already glues to. |
-| Re-Evaluate From Current Frame | Re-Evaluate Target Faces rebuilds on the current frame instead of each Glue's own frame, and the frame in the attribute name changes to match, IE: `fr1001_1_glue` becomes `fr1010_1_glue`. Off by default. |
+| Include Shrink Wrap Attribute | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. Off by default, and the attribute starts at 0. |
+| Glue Falloff | The falloff of new proximity wraps, in scene units. The default of 1000 reaches the whole mesh. The button after the field sets it on the Glues selected in the channel box. |
+| Re-Glue | Rebuilds the Glue To Mesh Glues selected in the channel box onto the Target Faces, which have to be on the mesh each Glue already glues to. If the field is empty, they keep the faces they have, rebuilt from the current animation. Keys, painted maps, and the Shrink attribute are preserved. |
+| Re-Glue From Current Frame | Re-Glue rebuilds on the current frame, and the frame in the attribute name changes to match, IE: `fr1001_1_glue` becomes `fr1010_1_glue`. If disabled, each Glue is rebuilt on its own frame. On by default. |
+
+Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Load From Selected Deformer fills the field with what the Glue selected in the channel box was made with. For Target Faces, a Glue made without them loads the whole mesh it glues to.
+
+## Naming
+
+| Control | Description |
+| --- | --- |
 | Name | Names new Glues with this instead of a number. IE: `tail` on frame 1001 makes `fr1001_tail_glue`. Letters and numbers only. **Rename** applies it to the Glues selected in the channel box, with the frame number preserved, and **Clear** empties the field. |
 
 ## Extra Tips
 
 - Press **Paint Deformer Weights** and select the Glue from the list to paint it, or select its attribute in the channel box and use the [Weights](AnimPolish-Weights) menu.
-- Delete a Glue with the **Delete Deformer/s** common button, with its attribute selected in the channel box. Its duplicates are deleted with it.
+- Delete a Glue with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. Its duplicates are deleted with it.
 - Glues are live, so they update with changes to the animation.

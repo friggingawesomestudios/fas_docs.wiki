@@ -46,8 +46,12 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
 
 | Function | Description |
 | --- | --- |
-| `delete_sel(lv=1, allP2P=False, curve='Linear')` | Deletes the sculpts selected in the channel box on the one selected mesh. With `allP2P`, deletes the whole P2P level `lv` instead. |
+| `delete_sel(curve='Linear')` | Deletes the sculpts selected in the channel box on the one selected mesh. A selected P2P envelope deletes its whole level. Levels that still have sculpts are re-keyed with `curve`. |
 | `delete(geo, a)` | Deletes one sculpt attribute with its target and keys. |
+| `update_curves_sel(curve='Linear')` | The Key Curves Update button. Gives the sculpts selected in the channel box new key tangents, or every keyed sculpt on the selected meshes if none are selected there. |
+| `update_keys_sel(blend_in=0, hold=0, blend_out=0, curve='Linear')` | Update Blend/Hold. Re-keys the standard sculpts selected in the channel box around the frame each one is fully on. P2P sculpts are skipped, since they're keyed by their level. |
+| `rename_sel(prefix)` | Gives the standard sculpts selected in the channel box a new prefix, IE: `'Sculpt \| Fr12_1'` to `'Smile \| Fr12_1'`. Only the Nice name changes. |
+| `sync_sel()` | Update Sculpt Names From Current Frames, on the selected meshes, or on every mesh with sculpts if nothing is selected. |
 | `setSpace_sel(local)` | Set To Local (`True`) or Set To World (`False`) on the sculpts selected in the channel box. |
 | `set_space(geo, a, local)` | The same for one sculpt. Run it on the sculpt's frame. Returns `True` if anything changed. |
 | `mirror_sel(direction='+X to -X', ihi=True)` | Mirrors the sculpts selected in the channel box. Directions are in `sculptPose.MIRRORS`. |
@@ -61,10 +65,23 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
 
 | Function | Description |
 | --- | --- |
-| `engage_sel(mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None)` | Engage Blend on the selected sculpt meshes. `mode` is one of `sculptPose.BLEND_MODES`, `direction` is for Mirror Current Sculpt, `sculpt` is the attribute for Other Sculpt, and `smeared` (one of `sculptPose.SMEARED`) with `frame` (for `'Custom'`) are for Smeared. Returns how many engaged. |
+| `engage_sel(mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, existing=None)` | Engage Blend on the selected sculpt meshes. `mode` is one of `sculptPose.BLEND_MODES`, `direction` is for Mirror Current Sculpt, `sculpt` is the attribute for Other Sculpt, and `smeared` (one of `sculptPose.SMEARED`), `frame` (for `'Custom'`), and `smoothness` (Directional Shaping Smoothness) are for Smeared. Blends already on them are committed or aborted first, by `existing` (`'Commit'` or `'Abort'`), or it asks. Returns how many engaged. |
 | `commit_sel()` | Commit Blend. |
 | `abort_sel()` | Abort Blend. |
 | `blend_nodes()` | The temporary blendShapes of every engaged blend. |
+
+## Silhouette Lattice
+
+```python
+import animPolish2.sculptLattice as sculptLattice
+```
+
+| Function | Description |
+| --- | --- |
+| `engage_sel(density=6, pad=6, falloff=0.5, space='Camera', camera='Active Viewport', ctrls=True, existing=None, deformed=None)` | Engage Lattice on the selected meshes or curves, or on every sculpt in progress if nothing is selected. With verts selected, it only covers those and fades out around them. `space` is `'Camera'`, `'World'`, or `'Object'`, `pad` is Padding %, and `ctrls` is Create Controls. `existing` (`'Add'`, `'Commit'`, or `'Abort'`) handles lattices already on them, and `deformed=True` goes ahead on meshes with other deformers, or it asks. Returns the lattice group. |
+| `update_sel(density=6, falloff=0.5)` | Update Lattice. Gives the selected lattices, or the ones on the selected meshes, or all of them if nothing is selected, a new Density and Falloff while preserving their shape. |
+| `commit_sel()` | Commit Lattice. Bakes the lattices into the meshes. Meshes with other deformers are skipped. Sculpt meshes can always be committed. |
+| `abort_sel()` | Abort Lattice. Removes the lattices without keeping what they did. |
 
 ## Finding Sculpts
 

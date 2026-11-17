@@ -1,11 +1,13 @@
 
 ## A Tool Won't Run
 
-Most tools need the mesh selected and the tool's attribute selected in the channel box, IE: Edit Sculpt, Re-Evaluate, Rename, and the Delete Deformer/s common button. The warning at the bottom of Maya says what to select. Sticky Mods need the Sticky Mod itself selected instead.
+Buttons that change an existing deformer need the mesh selected and the tool's attribute selected in the channel box, IE: Edit Sculpt, Re-Evaluate, Rename, and the Delete AnimPolish Systems common button. The warning at the bottom of Maya says what to select. Sticky Mods, Flutter controls, and Arc Trackers are selected in the scene instead.
+
+Repel, Subdue, and Smear run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
 
 ## The Fix Doesn't Follow the Animation
 
-Subdue and Smear are cached. Press **Re-Evaluate** after the animation changes. A Simple Smear has no Re-Evaluate, so delete it and create it again. Sculpts, Sticky Mods, Glues, Grow/Shrinks, and Irons are live.
+Repel, Subdue, Smear, and Transform Jiggle are cached. Press **Re-Evaluate** after the animation changes. Arc Trackers also need Re-Evaluate. Sculpts, Sticky Mods, Glues, Grow/Shrinks, Irons, and Flutters are live.
 
 ## Sticky Mods Sit Off the Surface
 
@@ -30,20 +32,20 @@ Red errors about faces on referenced meshes during Subdue can be ignored.
 ## Playback Got Slow
 
 - Iron playback speed depends on its Iterations attribute. Lower it until the mesh plays back fast enough.
-- Glues, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Pipeline](AnimPolish-Cache-Pipeline).
+- Glues, Repels, Subdues, and Smears each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Pipeline](AnimPolish-Cache-Pipeline).
 - Leave Import Normals off while working in a cached scene. It restores hard edges, which plays back slightly slower.
 
 ## The Viewport Stopped Updating
 
 A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the viewport paused. Use **Utilities > Rivet + Bake > Fix Viewport**.
 
-## Bake-n-Blend Won't Run
+## Bake-n-Blend, Repel, Subdue, or Smear Won't Run
 
 Save the scene first. The caches go in the scene's folder in the Scene Data Path, set in Settings.
 
 ## Cache Pipeline Won't Export or Import
 
-- The Path can't have spaces in it.
+- The Path can't have spaces, accents, or `;` in it.
 - Export needs an asset selected in the Asset menu, with its Geo/Group set with Load in the Edit Assets window.
 - If the rig is in the scene twice, select the right copy and press Load again.
 - Swap only works between versions of the same asset.

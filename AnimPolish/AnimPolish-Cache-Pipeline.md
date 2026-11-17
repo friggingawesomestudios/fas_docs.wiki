@@ -57,6 +57,11 @@ The sections below are closed by default.
 | Swap | Switches the cache selected in Caches In Scene to the version selected in Exported Caches. Sculpts, blendShapes, and shaders on it are preserved. Both versions need to be from the same asset, with the same vertex count and order on each mesh. |
 | Delete (under Caches In Scene) | Deletes the `_ApCache` nodes selected in Caches In Scene or the outliner, along with the blendShapes Attach made from them and the AnimPolish deformers on their meshes. Shaders from Shader Mode are preserved. It can be undone until the next Import or Swap. For a cache in a referenced scene, only the blendShapes from Attach are deleted. |
 
+Right-click a row in either list for more options:
+
+- **Exported Caches:** **Explore Folder** opens the version's folder with your default OS file browser, and **Select In Caches In Scene List** selects the caches in the scene that use it.
+- **Caches In Scene:** **Select Cache Meshes**, **Select Original Meshes** (the meshes the cache attaches to), **Select Blend Shape Nodes** (the ones Attach made), and **Select In Exported Caches List** (the version it uses).
+
 ### Overwriting a Version
 
 Exporting into an existing version only works if the new cache matches what was exported before:
@@ -92,7 +97,7 @@ Attach finds the original geo by the path it had on export, even under a differe
 
 - Meshes are matched by the original geo they were exported from, so versions exported from different groups or namespaces still swap.
 - Meshes that are only in the new version are added. Meshes missing from it keep playing the old cache.
-- Deformers baked from the old version, such as Smear, Subdue, Transform Jiggle, or Glue To World, don't follow the new one. Swap lists them so you can re-bake them.
+- Deformers baked from the old version, such as Repel, Smear, Subdue, Transform Jiggle, or Glue To World, don't follow the new one. Swap lists them so you can re-bake them.
 - A cache from a referenced polish scene has to be swapped in that scene, not in the scene referencing it.
 - A hidden copy of the new version is kept in the `anipol_swapTmp` namespace until the cache is swapped again or deleted, so the swap can be undone.
 
@@ -118,6 +123,8 @@ Cameras belong to the shot, so they don't need an asset. They're saved as `camer
 | Sort Lists | The order of both lists. **Date Created** sorts by version number in Exported Caches, and by import time in Caches In Scene. **Date Modified** sorts by the last export in Exported Caches, and by the last import or swap in Caches In Scene. **Alphabetical** sorts by the names shown. Dates are sorted oldest first. |
 | List Height | The height of both lists. |
 | Use Nice Names | Shows both lists without suffixes and underscores, with each word capitalized. IE: `hero_hands_002_ApCache` shows as `Hero Hands 002`. |
+| Highlight Attached Caches | On by default. Shows attached caches in orange in both lists. An exported version counts as attached when a cache in the scene that uses it is attached. |
+| Gray Out Muted Caches | On by default. Grays out muted caches in both lists. |
 
 The Path, the current asset, Cameras, and Name are stored in the scene on an `anipol_cacheData` node in the `anipol_Grp` group, so they're restored when the scene is opened.
 

@@ -6,7 +6,7 @@ Delays the animation of a transform, such as a Sticky Mod or a control, so it la
 1. Select one or more transforms, such as Sticky Mods or controls.
 2. Set the Delay in Common Jiggle Settings, and the Frame Range, then press **Create Simple Transform Jiggle** or **Create Advanced Transform Jiggle**.
 3. Adjust or key the Transform Jiggle's attributes in the channel box.
-4. Press **Re-Evaluate** whenever the animation of the transform or its parents changes, or the frame range changes.
+4. Press **Re-Evaluate** whenever the animation of the transform or its parents changes.
 
 Multiple transforms can be jiggled at once. If one of them moves another, such as the controls down a tail, the drivers are baked first, so the overlap adds up down the chain.
 
@@ -22,7 +22,7 @@ Multiple transforms can be jiggled at once. If one of them moves another, such a
 | Create Simple Transform Jiggle | Delays the animation of the selected transforms by the Delay value. |
 | Create Advanced Transform Jiggle | Creates a Transform Jiggle with the Overlap, Settle, and Bounces from Advanced Jiggle Settings. |
 | Convert Simple <--> Advanced | Converts the Transform Jiggles selected in the channel box between Simple and Advanced. New Advanced ones get the values from Advanced Jiggle Settings. The existing bake is reused. |
-| Re-Evaluate | Re-bakes the Transform Jiggles selected in the channel box from the current animation, over the Frame Range. Their settings and keys are preserved. Transform Jiggles that depend on them are re-evaluated too. |
+| Re-Evaluate | Re-bakes the Transform Jiggles selected in the channel box from the current animation. Each keeps its own frame range, unless Update Frame Range On Re-Evaluate is on. Their settings and keys are preserved, and Transform Jiggles that depend on them are re-evaluated too. |
 
 ## Attributes
 
@@ -71,8 +71,9 @@ Settle only reacts to changes in speed, so steady motion doesn't drag behind.
 | Control | Description |
 | --- | --- |
 | Frame Range | The frames that are baked. See [Common Controls](AnimPolish-Basic-Use#common-controls). Outside the range, the transform holds the first or last baked pose. |
-| Blend Start/End | Eases the Transform Jiggle in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. The default is 2. |
+| Blend Start/End | Eases the Transform Jiggle in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. |
 | Update Blend Keys | Applies Blend Start/End to the Transform Jiggles selected in the channel box. |
+| Update Frame Range On Re-Evaluate | If enabled, Re-Evaluate uses the Frame Range above. Otherwise, each Transform Jiggle keeps the frame range it already has. Off by default. |
 
 ## Naming
 
@@ -97,6 +98,6 @@ Since the motion is baked, a Transform Jiggle doesn't update when the animation 
 
 ## Extra Tips
 
-- Delete a Transform Jiggle with the **Delete Deformer/s** common button, with its attribute selected in the channel box. On a Sticky Mod, this only deletes the Transform Jiggle.
+- Delete a Transform Jiggle with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. On a Sticky Mod, this only deletes the Transform Jiggle.
 - Multiple Transform Jiggles can be stacked on one transform.
 - Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, so bake a Transform Jiggle to the channels before a [Cache Pipeline](AnimPolish-Cache-Pipeline) export.

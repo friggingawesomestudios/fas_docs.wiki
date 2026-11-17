@@ -8,15 +8,16 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | Key | Value |
 | --- | --- |
 | `geo` | The mesh, as a long name. |
-| `attr` | The AnimPolish attribute on the mesh, or `None` for Sticky Mods and Non-AP deformers. |
-| `kind` | What it's shown as: `'Sculpt'`, `'P2P Sculpt'`, `'P2P Level'`, `'Iron'`, `'Grow/Shrink'`, `'Subdue'`, `'Smear'`, `'Advanced Smear'`, `'Glue'`, `'Sticky Mod'`, or `'Non-AP'`. |
+| `attr` | The AnimPolish attribute on the mesh, or `None` for Sticky Mods, Flutters, and Non-AP deformers. |
+| `kind` | What it's shown as: `'Sculpt'`, `'P2P Sculpt'`, `'P2P Level'`, `'Iron'`, `'Grow/Shrink'`, `'Subdue'`, `'Smear'`, `'Advanced Smear'`, `'Glue'`, `'Repel'`, `'Sticky Mod'`, `'Flutter'`, or `'Non-AP'`. |
 | `name` | The attribute, handle, or deformer name. |
 | `nodes` | The deformer nodes it drives, which are what gets muted. |
 | `dups` | The helper meshes it made. |
-| `handle` | The Sticky Mod handle, or `None`. |
+| `handle` | The Sticky Mod handle, or a Flutter's bounds cube, or `None`. |
 | `keys` | The `(first, last)` key on it, or `None`. |
 | `baked` | `True` if Bake-n-Blend muted it. |
 | `node_type`, `referenced`, `front_blend` | Non-AP deformers only. |
+| `flutter`, `members` | Flutter items only: the system's name, and one `'Flutter Map'` item for each of its deformers on the mesh. |
 
 ## Listing
 

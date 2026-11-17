@@ -13,14 +13,14 @@ The `_sel` functions take `verts` as a string holding a list of vertex names, th
 | `glueToMesh_proximity(drvn, drvr, verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False, faces=None)` | Glues one mesh to another with a proximity wrap. `faces` limits it to those face numbers on the driver. |
 | `target_faces(wrap)` | The face numbers a Glue To Mesh proximity wrap glues onto, saved in its `glueTargetFaces` attribute, or None for the whole mesh. |
 | `selected_target()` | The Target Faces field text for the selection: the faces fully inside the selected vertices, edges, or faces on one mesh, or a mesh name. |
-| `reevaluate_sel(target='', current=False)` | Re-Evaluate Target Faces on the Glues selected in the channel box. `target` is Target Faces text, or empty to keep each Glue's faces. `current` is Re-Evaluate From Current Frame. Glue To World Glues are skipped. |
+| `reevaluate_sel(target='', current=False)` | Re-Glue on the Glues selected in the channel box. `target` is Target Faces text on the same driver mesh, or empty to keep each Glue's faces. `current` is Re-Glue From Current Frame, which also renames its attribute for the current frame. Glue To World Glues are skipped. |
 | `glueToWorld_sel(verts=[], smooth=3, hideData=True, name='')` | Glue To World on the selected meshes. |
 | `glueToWorld(drvn, verts=[], smooth=3, hideData=True, name='')` | The same for one mesh. |
 | `extractFaces()` | Extract Animated Faces, from the selected faces. |
 | `delete_sel()` | Deletes the Glues selected in the channel box. |
 | `falloff_sel(falloff)` | Glue Falloff's Update. Sets the falloff on the Glues selected in the channel box. Glue To World Glues are skipped. |
 | `rename_sel(name)` | Renames the Glues selected in the channel box, with the frame number preserved. Their Shrink attributes are renamed with them. |
-| `proximityWrap(drvn, drvr, falloff=1000)` | Makes a plain proximity wrap from one mesh to another, without the duplicates or the attribute, and returns the deformer. It binds to the driver's Orig shape, so the driver needs one. |
+| `proximityWrap(drvn, drvr, falloff=1000, bind=None)` | Makes a plain proximity wrap from one mesh to another, without the duplicates or the attribute, and returns the deformer. It binds to the driver's Orig shape, so the driver needs one, unless `bind` gives another shape to use as the rest pose. |
 
 ```python
 import maya.cmds as cmds

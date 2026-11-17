@@ -39,6 +39,17 @@ With components selected on `obj`, `paste`, `invert`, `flood`, `smooth`, `gradie
 | `load(obj, m, path, mode='Replace')` | Loads a file onto the map. |
 | `invert_selection(obj)` | Inverts the vertex, edge, or face selection. |
 
+## Gradient Windows
+
+`curve` is a ramp as a string of value, position, and interpolation triplets, the way Maya's gradient controls write it, IE: the presets in `paintTools.HAIR_PRESETS`.
+
+| Function | Description |
+| --- | --- |
+| `hair_gradient(obj, m, scalp, curve)` | Flood Gradient From Proximity. Each vertex gets a value from how far it is from the `scalp` mesh (the Proximity Mesh), run through `curve`. |
+| `make_guide(box)` | Create Projection Control. Makes the `gradientProjection_Guide` square around `box`, a `(min, max)` world bounding box, IE: from `selection_box()`. |
+| `projection_gradient(obj, m, curve, ids=None)` | Flood Gradient From Projection. Each vertex gets a value from its spot between the control's ROOT edge (0) and TIP edge (1), run through `curve`. `ids` limits it to those vertex numbers. |
+| `delete_guide()` | Delete Projection Control. |
+
 ```python
 import animPolish2.paintTools as paintTools
 

@@ -1,0 +1,54 @@
+```python
+import animPolish2.repel as repel
+```
+
+Repel attributes are named `repel_<n>`, or `repel_<name>` with a Name, and show as `Repel 1 (Others)` in the channel box, with the Mode in brackets. Each Repel's Mode, settings, and verts are saved on its blendShape. The functions that read the channel box take the attribute selected there. See [Repel](AnimPolish-Repel) for what each Mode and setting does.
+
+`gap`, `softness`, and `ease` default to `repel.GAP`, `repel.SOFTNESS`, and `repel.EASE`, the same as the UI. `jitter` is Subdue Jitter, `motion` is Subdue Motion in frames (0 is off), and `blend` is Blend Start/End. `st` and `end` default to the playback range. Field text is written the same as in the UI, IE: `'body_GEO.vtx[0:40] body_GEO.vtx[52]'`. The scene has to be saved, since the push is cached in the Scene Data Path. Repel works on meshes only, not Nurbs Curves.
+
+## Creating
+
+| Function | Description |
+| --- | --- |
+| `run_multi(gap=1.0, softness=5, ease=0.0, hideData=True, name='', st=None, end=None, source='', target='', jitter=True, motion=0, blend=0, flood='')` | Repel Others. Pushes the selected meshes out of the last selected mesh. `source` is Evaluated Verts, `flood` is Flood Verts, and `target` is Collision Faces text, IE: `'body_GEO.f[0:400]'`. With `target`, the mesh with the faces doesn't need to be selected. |
+| `run_auto(gap=1.0, softness=5, ease=0.0, hideData=True, name='', st=None, end=None, jitter=True, motion=0, blend=0, deform='', flood='', neutral_on=False, neutral_frame=0)` | Repel Self (Auto), on each selected mesh. `deform` is Evaluated Verts, `flood` is Flood Verts, and `neutral_on` with `neutral_frame` is Custom Neutral Frame. |
+| `run_single(side_a, side_b, gap=1.0, softness=5, ease=0.0, hideData=True, name='', st=None, end=None, jitter=True, motion=0, blend=0, flood='')` | Repel Self (Manual). `side_a` and `side_b` are Evaluated Verts A and B text, on the same mesh. Nothing needs to be selected. |
+
+Each one is a single undo, and returns the meshes that got a Repel.
+
+## Updating
+
+| Function | Description |
+| --- | --- |
+| `reevaluate_sel(gap=None, softness=None, ease=None, st=None, end=None, jitter=None, motion=None, stage='bake', neutral_on=None, neutral_frame=None, points=None)` | Re-Evaluate on the Repels selected in the channel box, from the current animation. Settings left as `None` keep what each Repel has, and so does its frame range without `st` and `end`. `points` is Update Evaluated Verts On Re-Evaluate. Returns the `(mesh, attr)` pairs it updated. |
+| `reevaluate(geo, a, gap=None, softness=None, ease=None, st=None, end=None, jitter=None, motion=None, stage='bake', neutral_on=None, neutral_frame=None, points=None)` | The same for one Repel. `points` here is what `repel.field_points(points, geos)` returns. |
+| `blend_sel(frames)` | Update Keys, with Blend Start/End set to `frames`. |
+| `rename_sel(name)` | Renames the selected Repels, along with their nodes. |
+| `delete_sel()` | Deletes the selected Repels. The cache files stay on disk. |
+
+**stage.** `'bake'` steps through the rig again. `'repel'` is the Update button at the end of the Gap row, and `'subdue'` is the one at the end of the Subdue row: they start from the files the last bake saved and keep the frame range. If a saved file is missing, it does a full bake instead.
+
+**points.** A dict of the Mode and its field text, IE: `{'mode': 'multi', 'deform': '', 'flood': ''}`, or `'sideA'` and `'sideB'` in place of `'deform'` for `'single'`. Only Repels made with that Mode get the new verts. Collision Faces can't be changed this way.
+
+## Finding Repels
+
+| Function | Returns |
+| --- | --- |
+| `stored(bs)` | A Repel's saved settings, from its blendShape, as a dict of `mode`, `gap`, `softness`, `ease`, `jitter`, `motion`, `start`, `end`, `driver` (the Repel Others mesh), the saved vertex numbers, and the paths of its saved `files`. |
+| `mode_of(geo, a)` | The Repel's Mode: `'multi'`, `'auto'`, or `'single'`. `repel.MODE_LABELS` has their UI names, in the same order as `repel.MODES`. |
+
+`shared.blended(geo, a)` gives a Repel's blendShape, duplicate, and history. See [API: Iron](AnimPolish-API-Iron#shared-helpers).
+
+```python
+import maya.cmds as cmds
+import animPolish2.repel as repel
+
+# Push the shirt off the body
+cmds.select(['shirt_GEO', 'body_GEO'])
+repel.run_multi(gap=0.5, softness=3, name='shirt')
+
+# Later, after the animation changes
+cmds.select('shirt_GEO')
+cmds.channelBox('mainChannelBox', e=True, select=['shirt_GEO.repel_shirt'])
+repel.reevaluate_sel()
+```

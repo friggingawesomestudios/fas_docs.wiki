@@ -5,6 +5,7 @@ The tools in the Deformers tab change the mesh. Each one adds a deformer on top 
 - [Sculpt](AnimPolish-Sculpt): Sculpt fixes by hand on any frame, as standard sculpts keyed in and out, or as Pose-To-Pose sculpts that blend from one pose to the next.
 - [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for bulges, divots, and contact squash.
 - [Glue](AnimPolish-Glue): Glues a mesh to another mesh, or pins it in world space.
+- [Repel](AnimPolish-Repel): Keeps meshes, or parts of one mesh, from passing through each other, such as a shirt on a body.
 - [Iron](AnimPolish-Iron): Smooths out lumps and pinches.
 - [Grow/Shrink](AnimPolish-Grow-Shrink): Inflates or deflates vertices along their normals.
 - [Subdue](AnimPolish-Subdue): Smooths jitter and pops out of vertex motion over time.

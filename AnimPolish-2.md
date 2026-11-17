@@ -2,7 +2,7 @@
 
 A collection of mesh deformation tools for polishing finished animation in Maya. Each tool adds a deformer on top of the rig's own deformation, driven by a keyable attribute in the channel box, so the rig keeps working underneath and every fix can be dialed in, keyed, painted, muted, or deleted on its own.
 
-AnimPolish works on any polygon mesh, animated or not, including rigs, referenced rigs, and Alembic caches. Sticky Mod also works on Nurbs Curves.
+AnimPolish works on any polygon mesh, animated or not, including rigs, referenced rigs, and Alembic caches. Most tools also work on Nurbs Curves, such as for nHair.
 
 ## Tools
 
@@ -11,6 +11,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Sculpt](AnimPolish-Sculpt): Sculpt fixes by hand on any frame, as standard sculpts keyed in and out, or as Pose-To-Pose sculpts that blend from one pose to the next.
 - [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for bulges, divots, and contact squash.
 - [Glue](AnimPolish-Glue): Glues a mesh to another mesh, or pins it in world space.
+- [Repel](AnimPolish-Repel): Keeps meshes, or parts of one mesh, from passing through each other, such as a shirt sinking into the body.
 - [Iron](AnimPolish-Iron): Smooths out lumps and pinches.
 - [Grow/Shrink](AnimPolish-Grow-Shrink): Inflates or deflates vertices along their normals.
 - [Subdue](AnimPolish-Subdue): Smooths jitter and pops out of vertex motion over time.
@@ -22,6 +23,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Deformer Overview](AnimPolish-Deformer-Overview): Every deformer on every mesh, grouped by mesh in deformer stack order, with mute, reorder, and delete.
 - [Shader Colors](AnimPolish-Shader-Colors): Bright materials for spotting interpenetrations.
 - [Transform Jiggle](AnimPolish-Transform-Jiggle): Delays the animation of a transform, such as a Sticky Mod or a control, with optional overlap and settle.
+- [Arc Tracker](AnimPolish-Arc-Tracker): Draws a curve along the path of a vertex, face, or transform, for checking arcs and spacing.
 - [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bakes heavy meshes to caches so the scene plays back fast.
 - [Cache Pipeline](AnimPolish-Cache-Pipeline): Exports Alembic caches into their own lightweight polish scenes, and blends the result back onto the rigs.
 
@@ -33,8 +35,8 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 ## Overview
 
 - Only uses stock Maya nodes. No plugins are required, so scenes can be opened on any Maya install.
-- Every tool puts a keyable attribute on the mesh, from 0 to 1. Select it in the channel box to paint, mute, delete, rename, or re-evaluate that tool.
-- Most tools have a paintable weight map, and can be limited to selected vertices on creation.
+- Every deformer puts a keyable attribute on the mesh, usually from 0 to 1. Select it in the channel box to paint, mute, delete, duplicate, rename, or re-evaluate that tool.
+- Most tools have a paintable weight map, and can be limited to part of the mesh on creation.
 - Multiple meshes can be polished at once, and every action is a single undo.
 - Hover over any control for its instructions, and open the Help section at the bottom of each tool for the basics.
 

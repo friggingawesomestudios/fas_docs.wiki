@@ -5,7 +5,7 @@ Sculpt fixes by hand on any frame. You sculpt a duplicate of the mesh with Maya'
 
 1. Select a mesh and press **Sculpt**. The mesh is swapped for a sculptable duplicate, named like `body_GEO_1_Scu`, in the Sculpt Color. With Vis Toggle on, the original is hidden while you work.
 2. Sculpt the duplicate with Maya's sculpting tools. The Sculpt Geometry Tool common button at the top of the window has them in its right-click menu.
-3. Pick a **Mode**, Standard or Pose-To-Pose, then press **Apply Standard** or **Apply Pose-To-Pose**. The duplicate is deleted, the original comes back, and the sculpt is in the channel box.
+3. Set **Mode** to Standard or Pose-To-Pose, then press **Apply Standard** or **Apply Pose-To-Pose**. The duplicate is deleted, the original comes back, and the sculpt is in the channel box.
 
 The Mode buttons only change which apply buttons and options show under them.
 
@@ -34,8 +34,7 @@ A Pose-To-Pose (P2P) sculpt is a whole pose, named like `P2P Sculpt | Lv1 | Fr10
 - **P2P Lv** determines which level a new pose is added to. The automatic keying only takes poses on the same level into account, so use separate levels to keep sets of poses from affecting each other. Each level gets a `P2P Envelope | Lv1` attribute to dial the whole level back.
 - **Create P2P Zero** adds a pose with no deformation on the current frame, skipping the sculpt step. Use it to return to the rig's own shape between poses.
 - **Create P2P Hold** adds a pose that holds the previous pose on this level until the current frame.
-- **Update**, next to P2P Lv, re-keys every pose on the current P2P Lv of the selected meshes with the Key Curves type.
-- To delete a whole level, select its `P2P Envelope | Lv1` attribute in the channel box and press the **Delete Deformer/s** common button. Every pose on the level goes with it.
+- To delete a whole level, select its `P2P Envelope | Lv1` attribute in the channel box and press the **Delete AnimPolish Systems** common button. Every pose on the level goes with it.
 
 The From Zero menu and Sculpt From Zero (below) decide what you see when you start a P2P sculpt.
 
@@ -66,8 +65,9 @@ New sculpts use the Space menu. **Set To Local** and **Set To World** convert th
 | From Zero | Which sculpts Sculpt From Zero zeroes out. |
 | Vis Toggle | Hides the original mesh while its sculpt mesh is out, and shows it again on apply. |
 | Hide Data | Hides the sculpt blendShapes from the channel box's inputs. |
-| Space | World or Local, for new sculpts. |
+| Space | World or Local, for new sculpts. Starts on Local in Maya 2025+. |
 | Key Curves | The tangents of the keys sculpts get: Linear, Spline, Ease In/Out, or Stepped. Starts on the Auto-Envelope Key Tangent from Settings. |
+| Update (after Key Curves) | Changes the keys of the sculpts selected in the channel box to the Key Curves type, standard and P2P alike. With none selected there, every keyed sculpt on the selected meshes changes. |
 
 ## Sculpt Utilities
 
@@ -105,7 +105,30 @@ While a sculpt mesh is out, Blend Sculpt blends it towards another shape with an
 | Smeared | A smear from the current frame toward the frame set in Blend In Smeared, with the same directionally aware smearing as [Smear](AnimPolish-Smear): Only the trailing side of the mesh smears. |
 | Undeformed | The mesh with no deformers on it at all. |
 
-**Blend In Smeared** determines which frame Smeared smears from. **Last Frame** is one frame back, **Last Sculpt** is the frame of the closest sculpt before the current one, and **Custom** uses the **Frame** field. The mesh's world space motion counts, so a character moving through the shot smears too.
+**Blend In Smeared** determines which frame Smeared smears from. **Last Frame** is one frame back, **Last Sculpt** is the frame of the closest sculpt before the current one, and **Custom** uses the **Frame** field, which **From Time Slider** sets to the current frame. The mesh's world space motion counts, so a character moving through the shot smears too.
+
+**Directional Shaping Smoothness** sets how gently Smeared fades from the trailing side to the leading side. 1 fades across the whole mesh, lower values cut sharper at the sides, and 0 is a hard cut.
+
+## Silhouette Lattice
+
+Shapes sculpts in progress, or any meshes or curves, with a lattice. In Camera space the lattice faces the camera, so you can push the silhouette around as the camera sees it.
+
+1. Select sculpt meshes, other meshes or curves, or vertices on them, and press **Engage Lattice**. With nothing selected, it goes on every sculpt in progress.
+2. Move the lattice's controls, or its points if Create Controls is off.
+3. Press **Commit Lattice** to bake it in, or **Abort Lattice** to remove it. Applying a sculpt keeps what its lattice did, and removes the lattice with the sculpt mesh.
+
+| Control | Description |
+| --- | --- |
+| Engage Lattice | Adds a lattice group named like `body_GEO_1_Scu_Lat1_Grp`. With vertices selected, it only covers those and fades out around them. Meshes with other deformers ask first, since their lattice can only be aborted later, not committed. |
+| Commit Lattice | Bakes the lattices into the selected meshes or curves and removes them, or every Silhouette Lattice if nothing is selected. Meshes with other deformers, such as a rig, are skipped. Sculpts in progress can always be committed. |
+| Update Lattice | Gives the selected lattices the current Density and Falloff while preserving their shape, or every Silhouette Lattice if nothing is selected. |
+| Abort Lattice | Removes the selected lattices without keeping what they did, or every Silhouette Lattice if nothing is selected. |
+| Space | How the lattice orients when it's engaged. **Camera** faces the camera, **World** orients to the world, and **Object** orients to the first selected object. |
+| Camera | The camera the lattice faces in Camera space. 'Active Viewport' uses the camera in the viewport you last clicked in. |
+| Density | How many divisions the lattice gets along its longest side, up to 15. The other sides get enough to keep the cells about square. The default is 6. |
+| Padding % | How much room the lattice leaves around the meshes or curves, as a percent of their size. The default is 6. |
+| Falloff | How far past its edges a lattice made from selected vertices fades out, as a fraction of the lattice's size. At 0, it stops at the edges. The default is 0.5. |
+| Create Controls | Adds sphere controls that move the lattice points. In Camera space, each control moves a front point and the one behind it together. In World and Object, every point gets its own control. |
 
 ## Naming
 
@@ -121,8 +144,8 @@ Moving them back merges any extra blendShapes into one. Painted weights are pres
 
 ## Extra Tips
 
-- Edit Sculpt, Delete, Mirror, Set To Local, Set To World, and Export run on the sculpts selected in the channel box. Select the mesh, then click the sculpt's attribute.
+- Edit Sculpt, Update Blend/Hold, Delete AnimPolish Systems, Mirror, Set To Local, Set To World, and Export run on the sculpts selected in the channel box. Select the mesh, then click the sculpt's attribute.
 - To paint part of a sculpt out, press **Paint Deformer Weights** and select the sculpt from the list. It paints the sculpt's own target weights.
 - Moving a sculpt's keys to a different frame leaves its name on the old frame, until you press **Update Sculpt Names From Current Frames**, or turn on **Update Sculpt Names On Key Shift** to rename it right away.
-- Delete sculpts with the **Delete Deformer/s** common button at the top of the window, without other attributes selected in the channel box.
+- Delete sculpts with the **Delete AnimPolish Systems** common button at the top of the window, without other attributes selected in the channel box.
 - Sculpt buttons that can't do anything with the current selection are grayed out, such as Sculpt while a sculpt mesh is selected. This needs Script Jobs on in Settings. With them off, or after reopening AnimPolish or using Reset UI State, every button is on until the selection changes.

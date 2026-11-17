@@ -45,12 +45,12 @@ import animPolish2.shared as shared
 | Function | Returns |
 | --- | --- |
 | `shared.cb_sel(pattern, label)` | `(mesh, attr)` pairs for the attributes selected in the channel box that match `pattern`. Every tool uses this to read the channel box. |
-| `shared.main_attr(geo, a)` | The attribute that represents the whole Iron: The Envelope one, even if `a` is the Iterations one. Any other attribute is returned as it is. |
-| `shared.blended(geo, a)` | The blendShapes, duplicates, and history of a Subdue, Smear, or Glue. |
+| `shared.main_attr(geo, a)` | The attribute that represents the whole Iron or Glue: an Iron's Envelope attribute, even if `a` is its Iterations one, and a Glue's own attribute, even if `a` is its Shrink one. Any other attribute is returned as it is. |
+| `shared.blended(geo, a)` | The blendShapes, duplicates, and history of a Subdue, Smear, Repel, or Glue. |
 | `shared.flood(verts, bs, smooth=3)` | Sets a deformer's weights to 1 on the vertices and 0 everywhere else, then smooths them. What every tool does with selected vertices. |
-| `shared.key_blend(bs, st, end, frames)` | Keys a blendShape's weight to ease in over `frames` at the start and out at the end. |
+| `shared.key_blend(bs, st, end, frames, plug=None)` | Keys a blendShape's weight to ease in over `frames` at the start and out at the end. `plug` keys another attribute instead of the first weight. |
 | `shared.cache_dir(tool, make=True)` | The cache folder for a tool, IE: `'smear'`, in the scene's folder in the Scene Data Path from Settings. `None` if the scene isn't saved. |
-| `shared.sweep_caches()` | Deletes Smear, Subdue, and Bake-n-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
+| `shared.sweep_caches()` | Deletes Smear, Subdue, Repel, and Bake-n-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
 | `shared.custom_name(text)` | Strips a Name down to letters and numbers. |
 | `shared.next_num(geo, prefix)` | The next free number for a new attribute. |
 
