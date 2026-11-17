@@ -47,7 +47,7 @@ Each Mode only shows the fields and settings it uses, and keeps its own field te
 | Subdue Jitter | Smooths out spiky or folded vertices and one or two frame pops in the push, such as where a dense mesh wraps over a nose and lips. On by default. |
 | Subdue Motion | Blurs the push over this many frames, so it moves smoothly between frames instead of popping. Off by default, at 4 frames. |
 
-**Re-Evaluate Post-Processing** updates the Repels selected in the channel box with the current settings, without baking the animation again. It only redoes the steps the changed settings need, so it's quickest when only Ease, Subdue Jitter, or Subdue Motion changed. Use Re-Evaluate after the animation or the frame range changes.
+**Re-Evaluate Post-Processing** updates the Repels selected in the channel box with the current settings, without baking the animation again. It only redoes the steps the changed settings need, so it's quickest when only Ease, Subdue Jitter, or Subdue Motion changed. Use the main Re-Evaluate button after the animation or the frame range changes.
 
 ## Frame Range
 
