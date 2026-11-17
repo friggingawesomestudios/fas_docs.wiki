@@ -7,7 +7,7 @@ Sculpt fixes by hand on any frame. You sculpt a duplicate of the mesh with Maya'
 2. Sculpt the duplicate with Maya's sculpting tools. The Sculpt Geometry Tool common button at the top of the window has them in its right-click menu.
 3. Pick a **Mode**, Standard or Pose-To-Pose, then press **Apply Standard** or **Apply Pose-To-Pose**. The duplicate is deleted, the original comes back, and the sculpt is in the channel box.
 
-The Mode menu only changes which apply buttons and options show under it. Key Curves sits next to it, since both modes use it.
+The Mode buttons only change which apply buttons and options show under them.
 
 Multiple meshes can be sculpted at once. Each one gets its own duplicate.
 

@@ -210,11 +210,11 @@ The Sculpt section.
 | --- | --- | --- |
 | `sculpt_color` | Sculpt Color | A name from its menu, like `"None"`, `"Red"`, `"Orange"` |
 | `from_zero` | From Zero | `"All Sculpts"`, `"Standard"`, `"P2P"`, `"Current P2P Lv"` |
+| `space` | Space | `"World"`, `"Local"` |
+| `key_curves` | Key Curves | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
 | `vis_toggle` | Vis Toggle | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
-| `space` | Space | `"World"`, `"Local"` |
 | `mode` | Mode | `"Standard"`, `"Pose-To-Pose"` |
-| `key_curves` | Key Curves | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
 | `blend_in` | Blend In | A whole number from 0 up |
 | `hold` | Hold | A whole number from 0 up |
 | `blend_out` | Blend Out | A whole number from 0 up |
