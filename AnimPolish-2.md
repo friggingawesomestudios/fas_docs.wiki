@@ -39,6 +39,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - Most tools have a paintable weight map, and can be limited to part of the mesh on creation.
 - Multiple meshes can be polished at once, and every action is a single undo.
 - Hover over any control for its instructions, and open the Help section at the bottom of each tool for the basics.
+- Empty fields that the current Mode needs show **Required** in red. Fields that are optional but speed things up show **Recommended** in yellow.
 
 ## Pages
 

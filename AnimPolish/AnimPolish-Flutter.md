@@ -105,7 +105,7 @@ Presets leave Dropoff and the bounds at their defaults, since those depend on th
 
 | Control | Description |
 | --- | --- |
-| Constrain To | The objects Create Constraint constrains the selected system to. More than one makes the system follow a blend of them. **Load** puts the selected objects in the field, and **Clear** empties it. |
+| Constrain To | Required for Create Constraint. The objects Create Constraint constrains the selected system to. More than one makes the system follow a blend of them. **Load** puts the selected objects in the field, and **Clear** empties it. |
 | Constraint Type | The type of constraint Create Constraint makes: 'Parent', 'Point', or 'Orient'. |
 | Maintain Offset | Keeps the system where it is when it gets constrained. If disabled, it snaps to the Constrain To objects. |
 | Create Constraint | Constrains the selected Flutter system to the Constrain To objects, such as a flag to its pole. Replaces any constraint it already has. |

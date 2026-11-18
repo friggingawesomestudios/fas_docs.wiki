@@ -4,7 +4,7 @@ Keeps meshes, or parts of one mesh, from passing through each other, such as a s
 ## Basic Use
 
 1. Choose a Mode.
-2. Select the meshes, or load the fields, that the Mode needs. See Modes below.
+2. Fill the fields marked **Required**, and select the meshes the Mode needs. See Modes below.
 3. Set the Frame Range, then press **Create Repel**. Repel steps through the frame range, works out the push on each frame, and caches it.
 4. After the animation changes, select the Repel's attribute in the channel box and press **Re-Evaluate**.
 
@@ -16,7 +16,7 @@ Repel works on meshes only, not Nurbs Curves.
 
 | Mode | Description |
 | --- | --- |
-| Repel Others | Select the meshes to push, then the mesh to push them out of last, IE: the shirt and pants, then the body. With Collision Faces loaded, that last mesh can be left out. |
+| Repel Others | Load the Collider Faces, then select the meshes to push, IE: the body in Collider Faces, with the shirt and pants selected. The collider only comes from Collider Faces, so its mesh doesn't need to be selected, and is left out if it is. |
 | Repel Self (Auto) | Select the meshes. It finds the parts of each mesh that come together in the animation but sit apart in the neutral pose, and keeps them apart. Load Evaluated Verts to only check part of it, which is much faster on a big mesh. |
 | Repel Self (Manual) | Load the vertices on one side into Evaluated Verts A, and the other side into Evaluated Verts B, IE: the arm, then the side of the torso under it. Both sides have to be on the same mesh, and nothing needs to be selected. |
 
@@ -26,12 +26,14 @@ Each Mode only shows the fields and settings it uses, and keeps its own field te
 
 | Field | Description |
 | --- | --- |
-| Evaluated Verts | Optional, for Repel Others and Repel Self (Auto). If filled, only these vertices get pushed. In Auto, they're also the only ones checked. |
-| Evaluated Verts A / B | Repel Self (Manual). The vertices on each side, which are the only ones that get pushed. A vertex can't be on both sides. |
+| Evaluated Verts | Recommended, for Repel Others and Repel Self (Auto). If filled, only these vertices get pushed. In Auto, they're also the only ones checked, which is much faster on a big mesh. |
+| Evaluated Verts A / B | Required, for Repel Self (Manual). The vertices on each side, which are the only ones that get pushed. A vertex can't be on both sides. |
 | Flood Verts | Optional. If filled, the weights are flooded to 1 on these vertices and fade out over Softness. If empty, the Evaluated Verts get flooded in Repel Others and Repel Self (Auto). |
-| Collision Faces | Optional, for Repel Others. If filled, the meshes get pushed out of just these faces, and the mesh they're on doesn't need to be selected. |
+| Collider Faces | Required, for Repel Others. The selected meshes get pushed out of these faces. Load a whole mesh to push out of all of it. |
 
-**Load** fills a field from the selection. Collision Faces load the faces fully inside the selected vertices, edges, or faces, and the other fields load vertices, with edges and faces turned into their vertices. Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Load From Selected Deformer fills the field with what the Repel selected in the channel box was made with.
+Empty fields that the current Mode needs show **Required** in red, and ones worth filling show **Recommended** in yellow.
+
+**Load** fills a field from the selection. Collider Faces load the faces fully inside the selected vertices, edges, or faces, or the whole selected mesh, and the other fields load vertices, with edges and faces turned into their vertices. Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Load From Selected Deformer fills the field with what the Repel selected in the channel box was made with.
 
 ## Settings
 

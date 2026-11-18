@@ -16,7 +16,7 @@ These are at the top of Cache Pipeline.
 
 | Control | Description |
 | --- | --- |
-| Path | The folder where polish caches are saved. Each asset gets its own folder inside it. It needs to be a full path, without spaces, accents, or `;`. Environment variables such as `$JOB` or `%SHOW%` work, and are preserved as typed, so the scene still works on other machines. |
+| Path | Required. The folder where polish caches are saved. Each asset gets its own folder inside it. It needs to be a full path, without spaces, accents, or `;`. Environment variables such as `$JOB` or `%SHOW%` work, and are preserved as typed, so the scene still works on other machines. |
 | Default (icon next to Path) | Sets the Path to an `apCaches` folder at the top of the Scene Data path from [Settings](AnimPolish-Settings-and-Menus), so the anim and polish scenes share it. By default, that's the `animPolish` folder next to the scene. |
 | Browse (icon next to Path) | Sets the Path to a folder you choose. A folder that already holds caches or exported cameras is used as is. Otherwise, the Path is set to an `apCaches` folder inside it, under an `animPolish` folder if the folder isn't already in one. |
 | Asset | The current asset. Export, Exported Caches, and Caches In Scene all use it. If the scene's asset isn't in the Path folder, it shows as **(Missing)**. |
@@ -105,7 +105,7 @@ Attach finds the original geo by the path it had on export, even under a differe
 
 | Control | Description |
 | --- | --- |
-| Cameras | The cameras, or their parent groups, to cache. **Load** fills the field from the selection, or you can type their names. |
+| Cameras | Required for Export Cameras. The cameras, or their parent groups, to cache. **Load** fills the field from the selection, or you can type their names. |
 | Export Cameras | Exports the loaded cameras to the Path folder, after a confirmation if they're already there. Cameras that are parented, constrained, or driven by the rig are exported as world space copies, keyed on every frame of the Animation Range, with no namespace or parent groups. |
 | Import Cameras | Imports the cached cameras. If cameras from an earlier Import Cameras are in the scene, you can replace them or add a second set. Replacing deletes those cameras, their keys, and their image planes. |
 

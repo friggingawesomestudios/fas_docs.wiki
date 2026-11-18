@@ -10,7 +10,7 @@ Repel attributes are named `repel_<n>`, or `repel_<name>` with a Name, and show 
 
 | Function | Description |
 | --- | --- |
-| `run_multi(gap=1.0, softness=5, ease=0.0, hideData=True, name='', st=None, end=None, source='', target='', jitter=True, motion=0, blend=0, flood='')` | Repel Others. Pushes the selected meshes out of the last selected mesh. `source` is Evaluated Verts, `flood` is Flood Verts, and `target` is Collision Faces text, IE: `'body_GEO.f[0:400]'`. With `target`, the mesh with the faces doesn't need to be selected. |
+| `run_multi(gap=1.0, softness=5, ease=0.0, hideData=True, name='', st=None, end=None, source='', target='', jitter=True, motion=0, blend=0, flood='')` | Repel Others. Pushes the selected meshes out of `target`, the Collider Faces text, IE: `'body_GEO.f[0:400]'`, or a mesh name like `'body_GEO'` for the whole mesh. `target` is required, and its mesh is left out of the selection. `source` is Evaluated Verts and `flood` is Flood Verts. |
 | `run_auto(gap=1.0, softness=5, ease=0.0, hideData=True, name='', st=None, end=None, jitter=True, motion=0, blend=0, deform='', flood='', neutral_on=False, neutral_frame=0)` | Repel Self (Auto), on each selected mesh. `deform` is Evaluated Verts, `flood` is Flood Verts, and `neutral_on` with `neutral_frame` is Custom Neutral Frame. |
 | `run_single(side_a, side_b, gap=1.0, softness=5, ease=0.0, hideData=True, name='', st=None, end=None, jitter=True, motion=0, blend=0, flood='')` | Repel Self (Manual). `side_a` and `side_b` are Evaluated Verts A and B text, on the same mesh. Nothing needs to be selected. |
 
@@ -28,7 +28,7 @@ Each one is a single undo, and returns the meshes that got a Repel.
 
 **stage.** `'bake'` steps through the rig again. `'repel'` is Re-Evaluate Post-Processing: it starts from the files the last bake saved, keeps the frame range, and skips to `'subdue'` on its own when Gap, Softness, and the neutral pose didn't change. `'subdue'` only redoes Subdue Jitter and Subdue Motion. If a saved file is missing, it does a full bake instead.
 
-**points.** A dict of the Mode and its field text, IE: `{'mode': 'multi', 'deform': '', 'flood': ''}`, or `'sideA'` and `'sideB'` in place of `'deform'` for `'single'`. Only Repels made with that Mode get the new verts. Collision Faces can't be changed this way.
+**points.** A dict of the Mode and its field text, IE: `{'mode': 'multi', 'deform': '', 'flood': ''}`, or `'sideA'` and `'sideB'` in place of `'deform'` for `'single'`. Only Repels made with that Mode get the new verts. For `'multi'`, `'faces'` is Collider Faces text; an empty one keeps the saved faces.
 
 ## Finding Repels
 
