@@ -82,7 +82,7 @@ The file is nested like the UI: `main_settings` has a section for each part of t
 
 On machines with no internet access, or behind a proxy, set `check_for_updates` to `false` to skip the daily check.
 
-Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish creates a new one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. The installer preserves the file when it reinstalls or updates.
+Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish creates a new one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. Options that were renamed or removed in a new version drop out of the file when they're still `null`. If one was set, it stays, with a warning that it isn't a setting. The installer preserves the file when it reinstalls or updates.
 
 ### From the Settings Window
 
