@@ -14,7 +14,7 @@ Subdue reads the mesh as it is on each frame, with every deformer on it, so crea
 
 | Setting | Description |
 | --- | --- |
-| Re-Evaluate | Rebuilds the Subdues selected in the channel box from the current animation, with the current Mode and Subdue Motion settings. Each keeps its own frame range and Evaluated Verts, unless Update Frame Range On Re-Evaluate or Update Evaluated Verts On Re-Evaluate is on. Painted weights, blend keys, and the name are preserved. |
+| Re-Evaluate | Rebuilds the Subdues selected in the channel box from the current animation, with the current Mode and Subdue Motion settings. Each keeps its own frame range, and its Evaluated Verts unless Update Evaluated Verts On Re-Evaluate is on. Painted weights, blend keys, and the name are preserved. |
 | Evaluated Verts | Optional. If filled, only these vertices are subdued, which is much faster on a big mesh, and all other vertices are flooded to 0 on the map. |
 | Flood Verts | Optional. If filled, the map is flooded to 1 on these vertices and smoothed by Smooth Map. If empty, the Evaluated Verts are flooded. |
 | Mode | **Subdue Motion** blurs the motion. **Denoise** only removes one or two frame pops. **Subdue Motion + Denoise** removes the pops first, then blurs. |
@@ -39,7 +39,9 @@ If you press Create Subdue right after Select High Frequency Vertices, Smooth Ma
 | --- | --- |
 | Frame Range | The frames that get subdued, also used by Select High Frequency Vertices. Outside the range, the first and last frames are held, so use Blend Start/End to ease them out. |
 | Blend Start/End | Eases the Subdue in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Keys** applies it to the Subdues selected in the channel box. |
-| Update Frame Range On Re-Evaluate | If enabled, Re-Evaluate uses the Frame Range above. Otherwise, each Subdue keeps the frame range it already has. Off by default. |
+| Update Cache From Frame Range | Changes the Subdues selected in the channel box to the Frame Range above. A Subdue only saves its smoothed cache, so the whole range is worked out again. |
+
+The eyedropper next to Frame Range loads the frame range of the Subdue selected in the channel box. Re-Evaluate always uses each Subdue's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
 
 ## Naming
 

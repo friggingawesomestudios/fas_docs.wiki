@@ -19,7 +19,7 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 | --- | --- |
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes, so you can select one to paint. Right-click for the same list as a menu. See [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights). More weight tools are in the [Weights](AnimPolish-Weights) menu. |
 | Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes. |
-| Delete AnimPolish Systems | Deletes the deformers selected in the channel box, such as Sculpts, Glues, Repels, and Bake-n-Blends, along with their keys and associated nodes. Also deletes any selected Sticky Mods, Flutters, and Arc Trackers. Delete sculpts on their own, without other attributes selected, and a P2P Envelope deletes its whole P2P Lv. A selected Flutter control deletes its section, and the panel, bounds cube, or envelope attribute deletes the whole system. |
+| Delete AnimPolish Systems | Deletes the deformers selected in the channel box, such as Sculpts, Glues, Repels, Jiggles, and Bake-n-Blends, along with their keys and associated nodes. Also deletes any selected Sticky Mods, Flutters, and Arc Trackers. Delete sculpts on their own, without other attributes selected, and a P2P Envelope deletes its whole P2P Lv. A selected Flutter control deletes its section, and the panel, bounds cube, or envelope attribute deletes the whole system. |
 | Toggle Show/Hide Data | Shows or hides the data nodes of the AnimPolish deformers on the selected meshes, and of the selected Sticky Mods and Flutter systems, in the channel box and outliner. If deformers are selected in the channel box or scene, those become the targets instead. With nothing selected, it runs on every AnimPolish deformer, Sticky Mod, and Flutter system in the scene. Right-click for **Show Data** and **Hide Data**, which don't toggle. |
 | Duplicate Deformer/s | Copies the deformers selected in the channel box, or the selected Sticky Mods, Flutter systems, clusters, soft mods, and nonlinears. Each copy gets the same settings, keys, and painted maps. See [Duplicate Deformer/s](#duplicate-deformers). |
 | Toggle Mute Deformer/s | Mutes or unmutes every AnimPolish deformer, Sticky Mod, and Flutter system on the selected meshes, or on all meshes if nothing is selected. Rig deformers, and anything muted by Bake-n-Blend, are not affected. Right-click for **Mute** and **Unmute**, which don't toggle. |
@@ -32,16 +32,16 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 
 ### Duplicate Deformer/s
 
-Duplicates Sculpts, Irons, Grow/Shrinks, Glues, Repels, Subdues, Smears, Transform Jiggles, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. Deformers selected in the channel box come first. With none selected there, it duplicates the selected Sticky Mods, Flutter controls, and Maya deformers. The copies are selected when it's done.
+Duplicates Sculpts, Irons, Inflates, Glues, Repels, Subdues, Smears, Jiggles, Transform Jiggles, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. Deformers selected in the channel box come first. With none selected there, it duplicates the selected Sticky Mods, Flutter controls, and Maya deformers. The copies are selected when it's done.
 
 - A Sculpt copy is made on the same frame, or the same P2P level.
 - A Glue To Mesh copy is glued to the same mesh, on the frame the original was made on.
-- Smear, Subdue, and Repel copies play the original's cache, so nothing is baked again.
+- Smear, Subdue, Repel, and Jiggle copies reuse the original's bake, so nothing is baked again.
 - Transform Jiggle copies are baked again, on top of the original.
 - Sticky Mod copies sit on the same vertex, use the naming options from the Sticky Mod section, and bring their Transform Jiggles with them.
 - A Flutter copy is the whole system, even with only one section's control selected. It's named with the next number, IE: `flutter2`, and gets the same meshes, placement, values, keys, maps, and constraint.
 
-A Smear, Subdue, or Repel copy goes on top of the deformer stack, and its cache holds the whole mesh as it was when baked. If other deformers sit on top of the original, a note asks to **Continue** or **Cancel**, since the copy would override them.
+A Smear, Subdue, Repel, or Advanced Jiggle copy goes on top of the deformer stack, and its cache holds the whole mesh as it was when baked. If other deformers sit on top of the original, a note asks to **Continue** or **Cancel**, since the copy would override them.
 
 ### Modify Attributes
 
@@ -88,14 +88,19 @@ Most tools share these.
 | --- | --- |
 | Smooth Map | When a tool runs on selected vertices, or on the vertices in its fields, all other vertices are flooded to 0, and the map is smoothed this many times. 0 leaves a hard edge. |
 | Hide Data | Hides the tool's extra nodes from the outliner, channel box, and attribute editor. They can be shown again with the **Toggle Show/Hide Data** common button. |
-| Evaluated Verts | Repel, Subdue, and Smear only. Optional. If filled, only these vertices get worked on, which is much faster on a big mesh, and the rest of the map is flooded to 0. These tools run on selected meshes, so load vertices here instead of selecting them. |
-| Flood Verts | Optional. If filled, the new deformer's map is flooded to 1 on these vertices and smoothed by Smooth Map. On Repel, Subdue, and Smear, an empty field floods the Evaluated Verts instead. Glue's is called Source Flood Verts. |
+| Evaluated Verts | Repel, Subdue, Smear, and Jiggle only. Optional. If filled, only these vertices get worked on, which is much faster on a big mesh, and the rest of the map is flooded to 0. These tools run on selected meshes, so load vertices here instead of selecting them. |
+| Flood Verts | Optional. If filled, the new deformer's map is flooded to 1 on these vertices and smoothed by Smooth Map. On Repel, Subdue, Smear, and Jiggle, an empty field floods the Evaluated Verts instead. Glue's is called Source Flood Verts. |
 | Field buttons | **Load** puts the selected vertices in the field, and selected edges and faces load their vertices. The arrow button next to it has **Select In Scene**, **Load From Selected Deformer** (the vertices saved on the deformer selected in the channel box), and **Clear**. |
 | Update Evaluated Verts On Re-Evaluate | Off by default, so Re-Evaluate reuses the vertices saved on each deformer. On, it uses the current fields, and if they changed, the map is flooded again, which replaces painted weights. |
 | Naming | A sub-section with the Name field. Names the new deformer with this text instead of a number. IE: `tail` makes `subdue_tail`. **Rename** applies it to the deformers selected in the channel box, and **Clear** empties the field. |
 | Frame Range | A sub-section. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** puts the current frame in a field. Cached tools also have **Blend Start/End**, which keys the envelope in and out over that many frames. |
-| Update Frame Range On Re-Evaluate | At the bottom of the Frame Range sub-section. Off by default, so each deformer keeps the frame range it already has. On, Re-Evaluate uses the Frame Range above. |
-| Re-Evaluate | Rebuilds a cached deformer (Repel, Subdue, Smear, or Transform Jiggle), or an Arc Tracker, from the current animation. Its weights, keys, and name are preserved. |
+| Load Frame Range From Selected Deformer | The eyedropper next to Frame Range. Sets the Frame Range to the one the deformer selected in the channel box was made or last updated with. With Script Jobs on, it also happens when the selection changes. |
+| Update Cache From Frame Range | At the bottom of the Frame Range sub-section of cached tools. Changes the deformers selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. Subdue works out the whole range again. |
+| Re-Evaluate | Rebuilds a cached deformer (Repel, Subdue, Smear, Jiggle, or Transform Jiggle), or an Arc Tracker, from the current animation. Its weights, keys, name, and frame range are preserved. |
+
+### Frame Ranges On Re-Evaluate
+
+Each cached deformer saves the frame range it was made or last updated with, and Re-Evaluate always uses it. To re-evaluate over a different range, shift-select it on the timeline first. A dialog then asks whether to use the **Selected Range** or the **Saved Range**. To change a deformer's range for good, use **Update Cache From Frame Range**.
 
 ## Button Colors
 
@@ -117,6 +122,7 @@ With One-At-A-Time UI Focus on, opening a tool's section closes the other sectio
 Right-click a tool's title bar for:
 
 - **Reset <Tool> To Defaults**: Puts that tool's options back to their defaults. Nothing in the scene changes.
+- **Load Settings From Selected Deformer**: Fills that tool's options from the one selected in the channel box, or on a selected object with only one of that tool.
 - **Expand Sub-Tools** and **Collapse Sub-Tools**: Opens or closes every sub-section in it.
 - **Focus <Tool>**: Opens it and closes the others on its tab.
 - **One-At-A-Time UI Focus**: The same checkbox as in Settings.

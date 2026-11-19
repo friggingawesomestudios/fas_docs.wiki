@@ -107,7 +107,7 @@ Users can see where theirs is in **General > Settings > User Data**, and open it
 
 ## Scene Data Path
 
-Repel, Subdue, Smear, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
+Repel, Subdue, Smear, Jiggle, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
 
 The default (Auto) is `{anipol_sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
 
@@ -287,6 +287,8 @@ The Repel section.
 | `custom_neutral_frame` | Custom Neutral Frame (checkbox) | `true`, `false` |
 | `repel_neutral` | Custom Neutral Frame (field) | Any whole number |
 | `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
+| `update_flood_verts_on_re_evaluate` | Update Flood Verts On Re-Evaluate | `true`, `false` |
+| `update_collider_faces_on_re_evaluate` | Update Collider Faces On Re-Evaluate | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `gap` | Gap | A number from 0 up |
 | `softness` | Softness | A whole number from 0 up |
@@ -294,9 +296,11 @@ The Repel section.
 | `subdue_jitter` | Subdue Jitter | `true`, `false` |
 | `subdue_motion` | Subdue Motion (checkbox) | `true`, `false` |
 | `repel_motion` | Subdue Motion (field) | A whole number from 1 up |
+| `iron_deformation` | Iron Deformation (checkbox) | `true`, `false` |
+| `repel_iron` | Iron Deformation (field) | A whole number from 1 to 100 |
+| `persistent_repel` | Persistent Repel | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 
 ### iron
 
@@ -308,9 +312,9 @@ The Iron section.
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
 
-### grow_shrink
+### inflate
 
-The Grow/Shrink section.
+The Inflate section.
 
 | Name | Option | Values |
 | --- | --- | --- |
@@ -332,7 +336,6 @@ The Subdue section.
 | `select_high_frequency_vertices` | Select High Frequency Vertices | A number from 0 up |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 
 ### smear
 
@@ -351,7 +354,22 @@ The Smear section.
 | `directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
+
+### jiggle
+
+The Jiggle section.
+
+| Name | Option | Values |
+| --- | --- | --- |
+| `jiggle_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
+| `smooth_map` | Smooth Map | A whole number from 0 up |
+| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
+| `hide_data` | Hide Data | `true`, `false` |
+| `settle` | Settle | A number from 0 up |
+| `bounces` | Bounces | A number from 0 up |
+| `max_stretch` | Max Stretch | A number from 0 up |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
+| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 
 ### flutter
 
@@ -419,7 +437,6 @@ The Transform Jiggle section.
 | --- | --- | --- |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 | `common_jiggle_settings > delay` | Delay | A number from 0 up |
 | `common_jiggle_settings > hide_data` | Hide Data | `true`, `false` |
 | `common_jiggle_settings > default_translate_limit` | Default Translate Limit | A number from 0 up |
@@ -438,7 +455,6 @@ The Arc Tracker section.
 | `average_into_one_arc` | Average Into One Arc | `true`, `false` |
 | `create_layer` | Create Layer | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
-| `frame_range > update_frame_range_on_re_evaluate` | Update Frame Range On Re-Evaluate | `true`, `false` |
 | `arc_display > color` | Color | `"Yellow"`, `"Cyan"`, `"Magenta"`, `"Orange"`, `"Lime"`, `"Red"`, `"White"` |
 | `arc_display > line_width` | Line Width | A whole number from 1 up |
 | `arc_display > frame_dots` | Frame Dots | `true`, `false` |

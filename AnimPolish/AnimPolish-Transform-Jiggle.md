@@ -22,19 +22,19 @@ Multiple transforms can be jiggled at once. If one of them moves another, such a
 | Create Simple Transform Jiggle | Delays the animation of the selected transforms by the Delay value. |
 | Create Advanced Transform Jiggle | Creates a Transform Jiggle with the Overlap, Settle, and Bounces from Advanced Jiggle Settings. |
 | Convert Simple <--> Advanced | Converts the Transform Jiggles selected in the channel box between Simple and Advanced. New Advanced ones get the values from Advanced Jiggle Settings. The existing bake is reused. |
-| Re-Evaluate | Re-bakes the Transform Jiggles selected in the channel box from the current animation. Each keeps its own frame range, unless Update Frame Range On Re-Evaluate is on. Their settings and keys are preserved, and Transform Jiggles that depend on them are re-evaluated too. |
+| Re-Evaluate | Re-bakes the Transform Jiggles selected in the channel box from the current animation. Each keeps its own frame range. Their settings and keys are preserved, and Transform Jiggles that depend on them are re-evaluated too. |
 
 ## Attributes
 
 | Attribute | Description |
 | --- | --- |
-| Jiggle 1 | Blends the Transform Jiggle on and off, from 0 to 1. |
-| Jiggle 1 Delay | How many frames the animation is delayed. |
-| Jiggle 1 Translate | How much of the delayed translation is used, from 0 to 1. |
-| Jiggle 1 Rotate | How much of the delayed rotation is used, from 0 to 1. |
-| Jiggle 1 Min X to Jiggle 1 Max Z | The translate limits, if added. See [Translate Limits](#translate-limits). |
+| Transform Jiggle 1 (Smpl) | Blends the Transform Jiggle on and off, from 0 to 1. An Advanced one shows `(Adv)` instead. |
+| Transform Jiggle 1 Delay | How many frames the animation is delayed. |
+| Transform Jiggle 1 Translate | How much of the delayed translation is used, from 0 to 1. |
+| Transform Jiggle 1 Rotate | How much of the delayed rotation is used, from 0 to 1. |
+| Transform Jiggle 1 Min X to Transform Jiggle 1 Max Z | The translate limits, if added. See [Translate Limits](#translate-limits). |
 
-The long names are `jiggle_1`, `jiggle_1_delay`, `jiggle_1_translate`, `jiggle_1_rotate`, and `jiggle_1_minX` to `jiggle_1_maxZ`. An Advanced Transform Jiggle is named `adv_jiggle_1`, and shows as `Adv. Jiggle 1`. A Name replaces the number, IE: `jiggle_tail`.
+The long names are `transformJiggle_1`, `transformJiggle_1_delay`, `transformJiggle_1_translate`, `transformJiggle_1_rotate`, and `transformJiggle_1_minX` to `transformJiggle_1_maxZ`, for both Simple and Advanced. Converting only changes the `(Smpl)` or `(Adv)` in the nice name. A Name replaces the number, IE: `transformJiggle_tail`.
 
 ## Common Jiggle Settings
 
@@ -73,13 +73,15 @@ Settle only reacts to changes in speed, so steady motion doesn't drag behind.
 | Frame Range | The frames that are baked. See [Common Controls](AnimPolish-Basic-Use#common-controls). Outside the range, the transform holds the first or last baked pose. |
 | Blend Start/End | Eases the Transform Jiggle in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. |
 | Update Blend Keys | Applies Blend Start/End to the Transform Jiggles selected in the channel box. |
-| Update Frame Range On Re-Evaluate | If enabled, Re-Evaluate uses the Frame Range above. Otherwise, each Transform Jiggle keeps the frame range it already has. Off by default. |
+| Update Cache From Frame Range | Changes the Transform Jiggles selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
+
+The eyedropper next to Frame Range loads the frame range of the Transform Jiggle selected in the channel box. Re-Evaluate always uses each one's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
 
 ## Naming
 
 | Control | Description |
 | --- | --- |
-| Name | Names new Transform Jiggles with this instead of a number. IE: `tail` makes `jiggle_tail`. Letters and numbers only. |
+| Name | Names new Transform Jiggles with this instead of a number. IE: `tail` makes `transformJiggle_tail`. Letters and numbers only. |
 | Rename | Renames the Transform Jiggles selected in the channel box, and all associated nodes, to the text in Name. |
 | Clear | Clears the Name field, so new Transform Jiggles are numbered. |
 
@@ -92,7 +94,7 @@ Settle only reacts to changes in speed, so steady motion doesn't drag behind.
 
 ## How It Works
 
-The transform's world space motion is baked onto a hidden duplicate, named like `tail_ctrl_1_Jgl`, in `anipol_jiggle_Grp`. The duplicate plays that motion back late by the Delay value, and the transform follows it through a blendMatrix on its Offset Parent Matrix. The transform's own channels and keys are not changed. The main attribute drives the blendMatrix's envelope.
+The transform's world space motion is baked onto a hidden duplicate, named like `tail_ctrl_1_TJgl`, in `anipol_transformJiggle_Grp`. The duplicate plays that motion back late by the Delay value, and the transform follows it through a blendMatrix on its Offset Parent Matrix. The transform's own channels and keys are not changed. The main attribute drives the blendMatrix's envelope.
 
 Since the motion is baked, a Transform Jiggle doesn't update when the animation changes. That's what Re-Evaluate is for.
 

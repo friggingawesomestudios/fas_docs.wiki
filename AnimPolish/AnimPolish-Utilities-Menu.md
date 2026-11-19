@@ -40,7 +40,7 @@ The viewport needs to be active. If it isn't, click the gray area above it.
 | --- | --- |
 | Parent Cluster Inverse Matrix | Connects the parent inverse matrix of each selected cluster handle to its cluster, so it only deforms when the handle itself moves, not when its parents move. Runs on selected cluster handles. |
 | Select Intersecting Vertices | Selects the vertices of the other selected meshes or groups that are inside the first selected mesh, such as clothing intersecting a body. It checks the current deformed pose, and works with holes, overlapping shells, and flipped normals. Vertices lying exactly on the surface aren't selected. |
-| Relink Moved Caches | Relinks missing Repel, Subdue, Smear, and Bake-n-Blend caches to the same files in the current scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. If a file is gone, Repel, Subdue, and Smear can be re-evaluated, but a Bake-n-Blend has to be baked again. |
+| Relink Moved Caches | Relinks missing Repel, Subdue, Smear, Jiggle, and Bake-n-Blend caches to the same files in the current scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. If a file is gone, Repel, Subdue, Smear, and Jiggle can be re-evaluated, but a Bake-n-Blend has to be baked again. |
 
 Smear and Subdue also relink automatically when they're re-evaluated or retimed. When a scene with moved caches opens, a warning says how many there are.
 

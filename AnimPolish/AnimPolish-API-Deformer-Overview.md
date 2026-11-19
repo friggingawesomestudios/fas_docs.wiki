@@ -9,7 +9,7 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | --- | --- |
 | `geo` | The mesh, as a long name. |
 | `attr` | The AnimPolish attribute on the mesh, or `None` for Sticky Mods, Flutters, and Non-AP deformers. |
-| `kind` | What it's shown as: `'Sculpt'`, `'P2P Sculpt'`, `'P2P Level'`, `'Iron'`, `'Grow/Shrink'`, `'Subdue'`, `'Smear'`, `'Advanced Smear'`, `'Glue'`, `'Repel'`, `'Sticky Mod'`, `'Flutter'`, or `'Non-AP'`. |
+| `kind` | What it's shown as: `'Sculpt'`, `'P2P Sculpt'`, `'P2P Level'`, `'Iron'`, `'Inflate'`, `'Subdue'`, `'Smear'`, `'Advanced Smear'`, `'Jiggle'`, `'Advanced Jiggle'`, `'Glue'`, `'Repel'`, `'Sticky Mod'`, `'Flutter'`, or `'Non-AP'`. |
 | `name` | The attribute, handle, or deformer name. |
 | `nodes` | The deformer nodes it drives, which are what gets muted. |
 | `dups` | The helper meshes it made. |

@@ -1,10 +1,10 @@
 
 ```python
 import animPolish2.iron as iron
-import animPolish2.growShrink as growShrink
+import animPolish2.inflate as inflate
 ```
 
-Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations`, and Grow/Shrink attributes `growShrink_<n>`. Functions that take an Iron attribute accept either one. A Name takes the place of `<n>`. Grow/Shrink uses Iron's rename, delete, and lookup functions, and the `pattern` and `label` arguments determine which kind a function works on. The defaults cover both.
+Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations`, and Inflate attributes `inflate_<n>`. Functions that take an Iron attribute accept either one. A Name takes the place of `<n>`. Inflate uses Iron's rename, delete, and lookup functions, and the `pattern` and `label` arguments determine which kind a function works on. The defaults cover both.
 
 ## Creating
 
@@ -12,27 +12,29 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations`, and Gro
 | --- | --- |
 | `iron.run_sel(hideData=True, smooth=3, its=10, name='')` | Create Iron, on the selected meshes or curves. If vertices, edges, faces, or CVs are selected, all other vertices are flooded to 0. |
 | `iron.run(geo, verts=None, hideData=True, smooth=3, its=10, name='')` | An Iron on one mesh or curve. `verts` is a list of vertex or CV names to keep. The rest are flooded to 0. Returns `True` if it was made. Not an undo chunk on its own. |
-| `growShrink.run_sel(value=0.1, hideData=True, smooth=3, name='')` | Grow/Shrink on the selected meshes. If vertices, edges, or faces are selected, all other vertices are flooded to 0. |
-| `growShrink.run(geo, value=0.1, verts=None, hideData=True, smooth=3, name='')` | A Grow/Shrink on one mesh. `verts` is a list of vertex names to keep. The rest are flooded to 0. Returns `True` if it was made. Not an undo chunk on its own. |
-| `growShrink.orig_driven(shape)` | `True` if something animated feeds the bottom of the mesh's stack, such as an Alembic cache. Those get a `textureDeformer` instead of a `morph`. |
+| `inflate.run_sel(value=0.1, hideData=True, smooth=3, name='')` | Create Inflate, on the selected meshes. If vertices, edges, or faces are selected, all other vertices are flooded to 0. |
+| `inflate.run(geo, value=0.1, verts=None, hideData=True, smooth=3, name='')` | An Inflate on one mesh. `verts` is a list of vertex names to keep. The rest are flooded to 0. Returns `True` if it was made. Not an undo chunk on its own. |
+| `inflate.orig_driven(shape)` | `True` if something animated feeds the bottom of the mesh's stack, such as an Alembic cache. Those get a `textureDeformer` instead of a `morph`. |
 
-`its` is the starting value of the Iron's Iterations attribute, and `smooth` is Smooth Map.
+`its` is the starting value of the Iron's Iterations attribute, `value` is the starting value of the Inflate attribute, and `smooth` is Smooth Map.
 
 ## Editing
 
 | Function | Description |
 | --- | --- |
-| `iron.rename_iron_sel(name, pattern=..., label=...)` | Renames the Irons and Grow/Shrinks selected in the channel box, along with their nodes. Returns the `(mesh, attr)` pairs that were renamed. |
-| `iron.delete_sel(pattern=..., label=...)` | Deletes the Irons and Grow/Shrinks selected in the channel box. |
-| `iron.delete_attr(geo, a)` | Deletes one Iron or Grow/Shrink by its attribute, with its nodes, attributes, and their keys. An Iron or Grow/Shrink stacked on top of it is reconnected. Not an undo chunk on its own. |
+| `iron.rename_iron_sel(name, pattern=..., label=..., color=...)` | Renames the Irons and Inflates selected in the channel box, along with their nodes. Returns the `(mesh, attr)` pairs that were renamed. |
+| `iron.delete_sel(pattern=..., label=..., color=...)` | Deletes the Irons and Inflates selected in the channel box. |
+| `iron.delete_attr(geo, a)` | Deletes one Iron or Inflate by its attribute, with its nodes, attributes, and their keys. An Iron or Inflate stacked on top of it is reconnected. Not an undo chunk on its own. |
+
+`color` is the RGB color of the viewport message.
 
 ## Finding
 
 | Function | Returns |
 | --- | --- |
 | `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. Any other attribute is returned on its own. |
-| `iron.related(geo, a)` | Everything an Iron or Grow/Shrink drives, as `(nodes, polys, deformers, dups)`: All the driven nodes, the `polyMoveVertex` of a morph Grow/Shrink, the deformers (an Iron's deltaMush or curve blendShape, or a Grow/Shrink's morph or textureDeformer), and any duplicates (a Grow/Shrink's morph target). |
-| `iron.nice_name(a)` | The channel box name of an Iron or Grow/Shrink attribute, IE: `'Iron 1'` or `'Iron 1 Iterations'`. |
+| `iron.related(geo, a)` | Everything an Iron or Inflate drives, as `(nodes, polys, deformers, dups)`: All the driven nodes, the `polyMoveVertex` of a morph Inflate, the deformers (an Iron's deltaMush or curve blendShape, or an Inflate's morph or textureDeformer), and any duplicates (an Inflate's morph target). |
+| `iron.nice_name(a)` | The channel box name of an Iron or Inflate attribute, IE: `'Iron 1'`, `'Iron 1 Iterations'`, or `'Inflate 1'`. |
 
 ## Shared Helpers
 

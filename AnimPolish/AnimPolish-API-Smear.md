@@ -9,7 +9,7 @@ Every Smear is `smear_<n>` with a `smear_<n>_delay`, Simple or Advanced. A Name 
 
 | Function | Description |
 | --- | --- |
-| `run(delay=1, smooth=3, hideData=True, advanced=False, ease=1, name='', directional=False, stretch=0, blend=0, st=None, end=None, smoothness=1.0, deform='', flood='')` | Smears the selected meshes or curves from `st` to `end` (the playback range by default), as one undo. `advanced` makes an Advanced Smear, and `ease`, `directional`, `stretch`, and `smoothness` only apply to those. `blend` is Blend Start/End. `deform` and `flood` are Evaluated Verts and Flood Verts text, IE: `'tail_GEO.vtx[0:40]'`: the weights are flooded to the Flood Verts, or to the Evaluated Verts if it's empty, and are 0 past the Evaluated Verts. Returns the cache duplicates. |
+| `run(delay=1, smooth=3, hideData=True, advanced=False, ease=1, name='', directional=False, stretch=0, blend=0, st=None, end=None, smoothness=1.0, deform='', flood='', range_mode=None)` | Smears the selected meshes or curves from `st` to `end` (the playback range by default), as one undo. `advanced` makes an Advanced Smear, and `ease`, `directional`, `stretch`, and `smoothness` only apply to those. `blend` is Blend Start/End. `deform` and `flood` are Evaluated Verts and Flood Verts text, IE: `'tail_GEO.vtx[0:40]'`: the weights are flooded to the Flood Verts, or to the Evaluated Verts if it's empty, and are 0 past the Evaluated Verts. Returns the cache duplicates. |
 | `convert_sel(ease=1, directional=False, stretch=0, blend=0, smoothness=1.0)` | Convert Simple <--> Advanced on the Smears selected in the channel box. The attribute names are preserved. |
 | `to_advanced(geo, a, ease, directional=False, stretch=0, blend=0, smoothness=1.0)` | Turns one Simple Smear into an Advanced one. |
 | `to_simple(geo, a)` | Turns one Advanced Smear into a Simple one. |
@@ -18,8 +18,8 @@ Every Smear is `smear_<n>` with a `smear_<n>_delay`, Simple or Advanced. A Name 
 
 | Function | Description |
 | --- | --- |
-| `update_sel(toEnd=False, st=None, end=None, changes=None, points=None)` | Re-Evaluate on the selected Smears, Simple or Advanced. `toEnd` moves them to the end of the deformer stack first. `st` and `end` are the new range, or the cached range if left out. `changes` is a dict of `retime` settings for the Advanced ones. `points` is Update Evaluated Verts On Re-Evaluate, as a dict like `{'deform': '', 'flood': '', 'smooth': 3}`. |
-| `update(geo, a, st=None, end=None, toEnd=False, changes=None, points=None)` | The same for one Smear. `points` here is what `shared.reeval_points(points, geos)` returns. |
+| `update_sel(toEnd=False, st=None, end=None, changes=None, points=None, range_mode=None, keep=False)` | Re-Evaluate on the selected Smears, Simple or Advanced. `toEnd` moves them to the end of the deformer stack first. `st` and `end` are the new range, or the saved range if left out, and `range_mode` is the mode saved with it. `keep` reuses the frames already cached and only caches the new ones, the same as **Update Cache From Frame Range**. `changes` is a dict of `retime` settings for the Advanced ones. `points` is Update Evaluated Verts On Re-Evaluate, as a dict like `{'deform': '', 'flood': '', 'smooth': 3}`. |
+| `update(geo, a, st=None, end=None, toEnd=False, changes=None, points=None, keep=False)` | The same for one Smear. `points` here is what `shared.reeval_points(points, geos)` returns. |
 | `retime_sel(**changes)` | Changes settings on the selected Advanced Smears, reusing their caches. Takes `ease`, `directional`, `stretch`, `blend`, and `smoothness`. Pass only what should change. The Re-Eval Ease, Re-Eval Stretch, and Re-Evaluate Directionality buttons call this. |
 | `retime(geo, a, ease=None, directional=None, stretch=None, blend=None, smoothness=None)` | The same for one Smear. |
 | `blend_sel(frames)` | Update Blend Keys, with Blend Start/End set to `frames`. Runs on Simple and Advanced Smears. |

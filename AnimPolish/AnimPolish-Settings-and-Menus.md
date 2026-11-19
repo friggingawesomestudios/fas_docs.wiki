@@ -128,7 +128,7 @@ Every path can use `{anipol_user}`, environment variables such as `%SHOT%` or `$
 | Setting | Default | Description |
 | --- | --- | --- |
 | User Data Folder | `animPolish/userData` in your Maya application folder | Where your settings, remembered UI state, copied attributes, and copied weights are saved. Type a new folder or browse to one, and your files are copied there when you press Apply or Okay. Clear the field to go back to the default. |
-| Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Smear, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. The default is an `animPolish` folder next to the scene file, and the Maya project isn't used. |
+| Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Smear, Jiggle, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. The default is an `animPolish` folder next to the scene file, and the Maya project isn't used. |
 | Flutter Presets Folder | `{anipol_userDataFolder}/flutterPresets` | Where Flutter presets are saved and read. Point everyone at the same network folder to share presets. The default moves with the User Data Folder. |
 
 Each one can be locked in `settings_overrides.json`. See [Studio Admin](AnimPolish-Studio-Admin).

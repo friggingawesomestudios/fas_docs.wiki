@@ -21,7 +21,7 @@ A Smear is a cache, so it doesn't update with the animation.
 
 | Control | Description |
 | --- | --- |
-| Re-Evaluate | Re-caches the Smears selected in the channel box, such as after the animation, painted weights, or frame range change. Each keeps its own frame range and Evaluated Verts, unless Update Frame Range On Re-Evaluate or Update Evaluated Verts On Re-Evaluate is on. Keys are preserved, and Advanced Smears also get the current Advanced Settings. |
+| Re-Evaluate | Re-caches the Smears selected in the channel box, such as after the animation, painted weights, or frame range change. Each keeps its own frame range, and its Evaluated Verts unless Update Evaluated Verts On Re-Evaluate is on. Keys are preserved, and Advanced Smears also get the current Advanced Settings. |
 
 ## Settings
 
@@ -56,7 +56,9 @@ These only show when **Advanced** is chosen, and only apply to Advanced Smears. 
 | --- | --- |
 | Frame Range | The frames that get cached. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. |
 | Blend Start/End | Eases the Smear in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Blend Keys** applies it to the Smears selected in the channel box. |
-| Update Frame Range On Re-Evaluate | If enabled, Re-Evaluate uses the Frame Range above. Otherwise, each Smear keeps the frame range it already has. Off by default. |
+| Update Cache From Frame Range | Changes the Smears selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
+
+The eyedropper next to Frame Range loads the frame range of the Smear selected in the channel box. Re-Evaluate always uses each Smear's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
 
 ## Naming
 

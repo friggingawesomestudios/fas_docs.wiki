@@ -27,7 +27,9 @@ The selection stays after Create Arc Tracker, so pressing it again, such as with
 | Control | Description |
 | --- | --- |
 | Frame Range | The frames the arc is drawn over. |
-| Update Frame Range On Re-Evaluate | If enabled, Re-Evaluate uses the Frame Range above. If disabled, each Arc Tracker keeps the frame range it already has. Off by default. |
+| Update Cache From Frame Range | Changes the selected Arc Trackers to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
+
+The eyedropper next to Frame Range loads the frame range of the selected Arc Tracker. Re-Evaluate always uses each Arc Tracker's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
 
 ## Arc Display
 

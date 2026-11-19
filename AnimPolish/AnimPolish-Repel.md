@@ -39,25 +39,32 @@ Empty fields that the current Mode needs show **Required** in red, and ones wort
 
 | Setting | Description |
 | --- | --- |
-| Re-Evaluate | Re-bakes the Repels selected in the channel box from the current animation, with the current Custom Neutral Frame, Gap, Softness, Ease, Subdue Jitter, and Subdue Motion. Each one keeps its Mode, fields, painted weights, and keys. |
+| Re-Evaluate | Re-bakes the Repels selected in the channel box from the current animation, with the current settings and Custom Neutral Frame. Each one keeps its Mode, fields, painted weights, keys, and frame range. |
+| Load Mode From Selected Deformer | The button next to Mode. Fills the Mode, its fields, and Custom Neutral Frame from the Repel selected in the channel box. |
 | Custom Neutral Frame | Repel Self (Auto) only. If enabled, the pose on this frame decides which parts get kept apart, so choose a frame where they're apart, such as a T-pose. If disabled, rigs use the bind pose, and caches, such as Alembic meshes, use the frame the Repel was created on. **Set** puts the current frame in the field. |
-| Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the fields instead of the ones saved on each Repel, for Repels made with the current Mode. If the vertices changed, the weights get flooded again with the current Softness, which replaces painted weights. Off by default. |
+| Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the Evaluated Verts fields instead of the ones saved on each Repel, for Repels made with the current Mode. If the vertices changed, the weights get flooded again with the current Softness, which replaces painted weights. Off by default. |
+| Update Flood Verts On Re-Evaluate | The same for the Flood Verts field. Off by default. |
+| Update Collider Faces On Re-Evaluate | Repel Others only. If enabled, Re-Evaluate pushes out of the faces in the Collider Faces field instead of the ones saved on each Repel, even on another mesh. Painted weights are preserved. Off by default. |
 | Hide Data | Hides the cache duplicate from the Outliner, and the blendShape from the channel box. |
 | Gap | How far apart to keep them, in scene units. The default is 1. |
 | Softness | How many rings of nearby vertices the push spreads across, so it doesn't leave a dent. The default is 5. |
 | Ease | How many frames the push eases in before contact and back out after, so it doesn't pop. The default is 0. |
 | Subdue Jitter | Smooths out spiky or folded vertices and one or two frame pops in the push, such as where a dense mesh wraps over a nose and lips. On by default. |
-| Subdue Motion | Blurs the push over this many frames, so it moves smoothly between frames instead of popping. Off by default, at 4 frames. |
+| Subdue Motion | Blurs the push over this many frames, so it moves smoothly between frames instead of popping. On by default, at 4 frames. |
+| Iron Deformation | Smooths out bumps in the push with a baked Delta Mush, using this many iterations. It only smooths what the Repel moved, and keeps the push where smoothing would bring points back inside. The Repel's Iron attribute, IE: `repel_1_iron`, blends it from 0 to 1. On by default, at 3 iterations. |
+| Persistent Repel | Pushed vertices never return to where they started, like footprints in snow or a dent in a cushion. Each vertex holds the furthest it's been pushed, and the dents move with the mesh. The dents end where the Repel's frame range ends. Off by default. |
 
-**Re-Evaluate Post-Processing** updates the Repels selected in the channel box with the current settings, without baking the animation again. It only redoes the steps the changed settings need, so it's quickest when only Ease, Subdue Jitter, or Subdue Motion changed. Use the main Re-Evaluate button after the animation or the frame range changes.
+**Re-Evaluate Post-Processing** updates the Repels selected in the channel box with the current settings, without baking the animation again. It only redoes the steps the changed settings need, so it's quickest when only Ease, Subdue Jitter, Subdue Motion, or Iron Deformation changed, and turning Iron Deformation off is instant. Use the main Re-Evaluate button after the animation changes. The button next to it, **Load Post-Processing From Selected Deformer**, fills Gap, Softness, Ease, Subdue Jitter, Subdue Motion, Iron Deformation, and Persistent Repel from the Repel selected in the channel box.
 
 ## Frame Range
 
 | Control | Description |
 | --- | --- |
-| Frame Range | The frames that get repelled. Outside the range, the mesh plays without the Repel. |
+| Frame Range | The frames that get repelled. Outside the range, the mesh plays without the Repel. The eyedropper loads the frame range of the Repel selected in the channel box. |
 | Blend Start/End | Eases the Repel in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Keys** applies it to the Repels selected in the channel box. |
-| Update Frame Range On Re-Evaluate | If enabled, Re-Evaluate uses the Frame Range above. If disabled, each Repel keeps the frame range it already has. Off by default. |
+| Update Cache From Frame Range | Changes the Repels selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
+
+Re-Evaluate always uses each Repel's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
 
 ## Naming
 
@@ -69,7 +76,9 @@ Empty fields that the current Mode needs show **Required** in red, and ones wort
 
 Each Repel creates a hidden duplicate of the mesh, named like `body_GEO_1_Rpl`, in `anipol_repel_Grp`, and writes the push to Alembic (.abc) caches in the scene's folder in the Scene Data Path (see Settings), under `<scene>/repel`. The duplicate is blended onto the mesh with a blendShape named like `body_GEO_1_Rpl_Bs`, and the attribute drives its weight. The bake also saves the mesh's poses, the collision mesh's poses, and the push before Subdue, so Re-Evaluate Post-Processing can skip stepping through the rig. Since the caches are Alembic, Cached Playback still works with Repels in the scene.
 
-The progress bar shows each step: Baking steps through the rig, Repelling works out the push, and Subduing runs Subdue Jitter and Subdue Motion, when either is on. Press Esc to cancel.
+With Iron Deformation on, the smoothed push is saved as its own cache, named like `body_GEO_1_Rpl_iron.abc`, and played by a blendShape on the duplicate, named like `body_GEO_1_Rpl_iron_Bs`, which the Iron attribute drives.
+
+The progress bar shows each step: Baking steps through the rig, Repelling works out the push, Subduing runs Subdue Jitter, Subdue Motion, Softness, Ease, and Persistent Repel, and Ironing runs Iron Deformation, when it's on. Press Esc to cancel.
 
 ## Extra Tips
 
