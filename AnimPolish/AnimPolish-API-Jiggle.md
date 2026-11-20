@@ -1,3 +1,4 @@
+<!-- --- title: AnimPolish - Jiggle API -->
 
 ```python
 import animPolish2.jiggle as jiggle
