@@ -94,7 +94,7 @@ The eyedropper next to Frame Range loads the frame range of the Transform Jiggle
 
 ## How It Works
 
-The transform's world space motion is baked onto a hidden duplicate, named like `tail_ctrl_1_TJgl`, in `anipol_transformJiggle_Grp`. The duplicate plays that motion back late by the Delay value, and the transform follows it through a blendMatrix on its Offset Parent Matrix. The transform's own channels and keys are not changed. The main attribute drives the blendMatrix's envelope.
+The transform's world space motion is baked onto a hidden duplicate, named like `tail_ctrl_1_Tjgl`, in `anipol_transformJiggle_Grp`. The duplicate plays that motion back late by the Delay value, and the transform follows it through a blendMatrix on its Offset Parent Matrix. The transform's own channels and keys are not changed. The main attribute drives the blendMatrix's envelope.
 
 Since the motion is baked, a Transform Jiggle doesn't update when the animation changes. That's what Re-Evaluate is for.
 

@@ -3,7 +3,7 @@
 import animPolish2.transformJiggle as transformJiggle
 ```
 
-Transform Jiggle attributes are named `transformJiggle_<n>`, for both Simple and Advanced. Each has `_delay`, `_translate`, and `_rotate` attributes, plus `_minX` to `_maxZ` if translate limits were added. A Name takes the place of `<n>`. The type is saved on the duplicate, in its `transformJiggleAdvanced` attribute, and the channel box shows it as `(Smpl)` or `(Adv)` in the nice name. The duplicate is named like `tail_ctrl_1_TJgl`, in `anipol_transformJiggle_Grp`.
+Transform Jiggle attributes are named `transformJiggle_<n>`, for both Simple and Advanced. Each has `_delay`, `_translate`, and `_rotate` attributes, plus `_minX` to `_maxZ` if translate limits were added. A Name takes the place of `<n>`. The type is saved on the duplicate, in its `transformJiggleAdvanced` attribute, and the channel box shows it as `(Smpl)` or `(Adv)` in the nice name. The duplicate is named like `tail_ctrl_1_Tjgl`, in `anipol_transformJiggle_Grp`.
 
 The functions that read the channel box take the attribute selected there. In the functions below, `x` is the transform and `a` is its Transform Jiggle attribute.
 

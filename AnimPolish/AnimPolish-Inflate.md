@@ -34,9 +34,9 @@ The long name is `inflate_1`. A Name replaces the number, IE: `Inflate Belly`, w
 
 ## How It Works
 
-On most meshes, an Inflate is a `morph` deformer in Surface mode at the top of the deformer stack, named like `body_GEO_inflate_1_Morph`. Its target is a hidden copy of the mesh's Orig shape, named like `body_GEO_inflate_1_Tgt`, in `anipol_inflate_Grp`. A `polyMoveVertex` pushes the target along its normals, and the Inflate attribute drives it. The morph carries that push along with the deformed mesh, so deformers under it can still be changed, added, or reordered.
+On most meshes, an Inflate is a `morph` deformer in Surface mode at the top of the deformer stack, named like `body_GEO_1_Infl`. Its target is a hidden copy of the mesh's Orig shape, named like `body_GEO_1_Infl_Tgt`, in `anipol_inflate_Grp`. A `polyMoveVertex` pushes the target along its normals, and the Inflate attribute drives it. The morph carries that push along with the deformed mesh, so deformers under it can still be changed, added, or reordered.
 
-On a mesh with something animated at the bottom of its deformer stack, such as an Alembic cache, the Orig shape changes every frame. Those meshes get a `textureDeformer` instead, named like `body_GEO_inflate_1_TextureDeformer`, with its Direction set to Normal. The Inflate attribute drives its Offset.
+On a mesh with something animated at the bottom of its deformer stack, such as an Alembic cache, the Orig shape changes every frame. Those meshes get a `textureDeformer` instead, named like `body_GEO_1_Infl`, with its Direction set to Normal. The Inflate attribute drives its Offset.
 
 Inflates only work on meshes, not Nurbs Curves.
 
