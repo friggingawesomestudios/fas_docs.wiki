@@ -24,7 +24,7 @@ The long name is `inflate_1`. A Name replaces the number, IE: `Inflate Belly`, w
 | Create Inflate | Creates an Inflate on the selected meshes, or on the selected components. |
 | Value | The starting value of new Inflates. The default is 0.1. It can be changed afterward on the mesh's Inflate attribute. |
 | Smooth Map | If components are selected, the edge of the map is smoothed this many times. |
-| Hide Data | Hides the Inflate's deformer and nodes from the channel box's inputs, and its target mesh from the outliner. |
+| Hide Data | Hides the Inflate's deformer and nodes from the channel box's inputs. |
 
 ## Naming
 

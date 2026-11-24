@@ -45,7 +45,7 @@ Empty fields that the current Mode needs show **Required** in red, and ones wort
 | Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the Evaluated Verts fields instead of the ones saved on each Repel, for Repels made with the current Mode. If the vertices changed, the weights get flooded again with the current Softness, which replaces painted weights. Off by default. |
 | Update Flood Verts On Re-Evaluate | The same for the Flood Verts field. Off by default. |
 | Update Collider Faces On Re-Evaluate | Repel Others only. If enabled, Re-Evaluate pushes out of the faces in the Collider Faces field instead of the ones saved on each Repel, even on another mesh. Painted weights are preserved. Off by default. |
-| Hide Data | Hides the cache duplicate from the Outliner, and the blendShape from the channel box. |
+| Hide Data | Hides the blendShape from the channel box. |
 | Gap | How far apart to keep them, in scene units. The default is 1. |
 | Softness | How many rings of nearby vertices the push spreads across, so it doesn't leave a dent. The default is 5. |
 | Ease | How many frames the push eases in before contact and back out after, so it doesn't pop. The default is 0. |

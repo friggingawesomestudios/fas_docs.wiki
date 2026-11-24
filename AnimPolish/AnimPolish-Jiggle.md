@@ -37,7 +37,7 @@ For both types of Jiggle.
 | Flood Verts | Optional. If filled, the map is flooded to 1 on these vertices and smoothed by Smooth Map. If empty, the Evaluated Verts are flooded. |
 | Smooth Map | How many times the map is smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
 | Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the Evaluated Verts and Flood Verts fields instead of the ones saved on each Jiggle. If they changed, the map is flooded again with the current Smooth Map, which replaces painted weights. Off by default. |
-| Hide Data | Hides the Jiggle's blendShape from the channel box, and an Advanced Jiggle's cache duplicate from the outliner. |
+| Hide Data | Hides the Jiggle's blendShape from the channel box. |
 
 On the Evaluated Verts and Flood Verts rows, **Load** puts the selected vertices in the field, and selected edges and faces load their vertices. The menu button next to it has **Select In Scene**, **Load From Selected Deformer**, which loads the vertices saved on the Jiggle selected in the channel box, and **Clear**.
 

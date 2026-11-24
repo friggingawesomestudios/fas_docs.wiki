@@ -21,7 +21,7 @@ Subdue reads the mesh as it is on each frame, with every deformer on it, so crea
 | Subdue Motion | How many frames the motion is blurred over. Higher values are smoother, but lose more detail. |
 | Smooth Map | How many times the map is smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
 | Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the Evaluated Verts and Flood Verts fields instead of the ones saved on each Subdue. If they changed, the map is flooded again with the current Smooth Map, which replaces painted weights. Off by default. |
-| Hide Data | Hides the cache duplicate from the outliner, and the blendShape from the channel box. |
+| Hide Data | Hides the blendShape from the channel box. |
 
 On the Evaluated Verts and Flood Verts rows, **Load** puts the selected vertices in the field, and selected edges and faces load their vertices. The menu button next to it has **Select In Scene**, **Load From Selected Deformer**, which loads the vertices saved on the Subdue selected in the channel box, and **Clear**.
 

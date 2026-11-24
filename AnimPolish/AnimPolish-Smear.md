@@ -34,7 +34,7 @@ For both types of Smear.
 | Delay | How many frames back the mesh smears towards. Sets the Delay attribute of new Smears. |
 | Smooth Map | How many times the map is smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
 | Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the Evaluated Verts and Flood Verts fields instead of the ones saved on each Smear. If they changed, the map is flooded again with the current Smooth Map, which replaces painted weights. Off by default. |
-| Hide Data | Hides the cache duplicate from the outliner, and the blendShape and delay nodes from the channel box. |
+| Hide Data | Hides the blendShape and delay nodes from the channel box. |
 
 On the Evaluated Verts and Flood Verts rows, **Load** puts the selected vertices in the field, and selected edges and faces load their vertices. The menu button next to it has **Select In Scene**, **Load From Selected Deformer**, which loads the vertices saved on the Smear selected in the channel box, and **Clear**.
 

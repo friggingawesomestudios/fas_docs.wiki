@@ -28,7 +28,7 @@ These apply to both Glue To Mesh and Glue To World, except Target Faces, Include
 | Target Faces | Glue To Mesh only. **Load** puts the faces fully inside the selected vertices, edges, or faces on one mesh in the field, or a whole mesh if a mesh is selected. If it's filled, every selected mesh is glued onto just those faces. If it's empty, Glue To Mesh glues onto the whole last selected mesh. |
 | Source Flood Verts | **Load** puts the selected vertices in the field. If it's filled, only those vertices get weight on the new Glue's map, smoothed according to Smooth Map. |
 | Smooth Map | How many times the map is smoothed when flooding vertices. |
-| Hide Data | Hides the duplicates from the outliner, and the blendShape from the channel box. |
+| Hide Data | Hides the blendShape from the channel box. |
 | Include Shrink Wrap Attribute | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. Off by default, and the attribute starts at 0. |
 | Glue Falloff | The falloff of new proximity wraps, in scene units. The default of 1000 reaches the whole mesh. The button after the field sets it on the Glues selected in the channel box. |
 | Re-Glue | Rebuilds the Glue To Mesh Glues selected in the channel box onto the Target Faces, which have to be on the mesh each Glue already glues to. If the field is empty, they keep the faces they have, rebuilt from the current animation. Keys, painted maps, and the Shrink attribute are preserved. |

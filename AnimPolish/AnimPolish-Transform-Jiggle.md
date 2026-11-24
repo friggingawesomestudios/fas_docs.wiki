@@ -43,7 +43,7 @@ These apply to both Simple and Advanced Transform Jiggles.
 | Control | Description |
 | --- | --- |
 | Delay | How many frames new Transform Jiggles delay the animation. The default is 1. It can be changed later with the Delay attribute. |
-| Hide Data | Hides the Transform Jiggle's data nodes from the outliner and the channel box's inputs. |
+| Hide Data | Hides the Transform Jiggle's data nodes from the channel box's inputs. |
 | Add Translate Limits | Adds Min and Max translate limit attributes to the Transform Jiggles selected in the channel box. |
 | Remove Translate Limits | Removes the translate limit attributes, and their keys, from the Transform Jiggles selected in the channel box. |
 | Default Translate Limit | The starting value of new translate limits, as plus or minus this amount. The default is 100. |

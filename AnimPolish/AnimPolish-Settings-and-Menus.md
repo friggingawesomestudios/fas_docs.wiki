@@ -60,7 +60,7 @@ Settings that have no effect with your other choices are greyed out. Hover over 
 | Pause Viewport On Bakes | On | Stops the viewport from redrawing while a tool steps through frames, such as Smear, Subdue, Bake-n-Blend, Quick-Bake, and Alembic exports. Much faster on heavy scenes. |
 | Cache Pipeline: Always Export Normals | Off | Cache Pipeline's Export always writes `geometry_normals.abc` with normals baked in, and the Export Normals checkbox is greyed out. For studios whose renders or other software read the caches directly. Import Normals is not affected. |
 | Cache Pipeline: Always Export Subframes | Off | Cache Pipeline's Export always samples a quarter frame before and after every frame, for motion blur in renders, and the Export Subframes checkbox is greyed out. The caches are about 3 times bigger and take about 3 times as long to export. |
-| Never Hide Data | Off | Every AnimPolish tool leaves its data nodes visible in the channel box and outliner. The Hide Data checkboxes are greyed out, and the Toggle Show/Hide Data common button can only show data. |
+| Never Hide Data | Off | Every AnimPolish tool leaves its data nodes visible in the channel box. The Hide Data checkboxes are greyed out, and the Toggle Show/Hide Data common button can only show data. |
 | Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Repel, Subdue, Smear, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut. |
 | Auto-Envelope Key Tangent | Linear | The tangents of the envelope keys AnimPolish sets automatically, such as the blend in and out keys on Smear and Subdue. Also the default for Sculpt's Key Curves menu. |
 
