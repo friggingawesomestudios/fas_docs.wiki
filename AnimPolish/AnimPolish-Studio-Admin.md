@@ -238,9 +238,9 @@ The Sculpt section.
 | `blend_sculpt > directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
 | `silhouette_lattice > space` | Space | `"Camera"`, `"World"`, `"Object"` |
 | `silhouette_lattice > camera` | Camera | `"Active Viewport"`, or a camera name |
-| `silhouette_lattice > scu_lattice_density` | Density | 2 to 15 |
+| `silhouette_lattice > density` | Density | 2 to 15 |
 | `silhouette_lattice > padding` | Padding % | 0 to 50 |
-| `silhouette_lattice > scu_lattice_falloff` | Falloff | A number from 0 up |
+| `silhouette_lattice > falloff` | Falloff | A number from 0 up |
 | `silhouette_lattice > create_controls` | Create Controls | `true`, `false` |
 
 ### sticky_mod
