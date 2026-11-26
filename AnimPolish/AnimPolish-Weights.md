@@ -135,4 +135,4 @@ On a mesh read from a cache, it goes by the mesh's world space pose on the curre
 
 ## Extra Tips
 
-- For most tools, selecting vertices before creating a deformer floods its map to those vertices, smoothed according to the tool's Smooth Map. Glue, Repel, Subdue, and Smear use their Flood Verts fields instead. The Weights menu is for editing the map afterwards.
+- For most tools, selecting vertices before creating a deformer floods its map to those vertices, smoothed according to the tool's Smooth Map. Glue, Repel, Subdue, Smear, and Jiggle use their Flood Verts fields instead. The Weights menu is for editing the map afterwards.

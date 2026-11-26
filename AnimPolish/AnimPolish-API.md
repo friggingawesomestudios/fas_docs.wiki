@@ -68,11 +68,11 @@ The channel box shows Nice names. Scripts use the long names.
 
 | Tool | Long name | Nice name |
 | --- | --- | --- |
-| Standard sculpt | `fr1001_1_Scu` (`frm12_1_Scu` for frame -12) | `Sculpt \| Fr1001_1` |
-| P2P sculpt | `lv1_fr1001_1_P2p` | `P2P Sculpt \| Lv1 \| Fr1001_1` |
+| Standard sculpt | `fr1001_1_Scu` (`frm12_1_Scu` for frame -12) | `Sculpt \| Fr1001_1 \| World` |
+| P2P sculpt | `lv1_fr1001_1_P2p` | `P2P Sculpt \| Lv1 \| Fr1001_1 \| World` |
 | P2P envelope | `p2pLv1Envelope` | `P2P Envelope \| Lv1` |
 | Glue | `fr1001_1_glue`, `fr1001_1_glue_shrink` | `Glue \| Fr1001_1`, `Glue \| Fr1001_1 Shrink` |
-| Repel | `repel_1` | `Repel 1 (Others)`, with the Mode in brackets |
+| Repel | `repel_1`, and `repel_1_iron` with Iron Deformation | `Repel 1 (Others)`, with the Mode in brackets, and `Repel 1 (Others): Iron` |
 | Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1`, `Iron 1 Iterations` |
 | Inflate | `inflate_1` | `Inflate 1` |
 | Subdue | `subdue1`, or `subdue_tail` | `Subdue1`, or `Subdue Tail` |
@@ -85,7 +85,7 @@ The channel box shows Nice names. Scripts use the long names.
 | Flutter envelope | `flutter1`, or `tree_Flut` | `Flutter1`, or `Tree Flut` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
-A Name takes the place of the number, IE: `iron_tail_envelope`.
+A Name takes the place of the number, IE: `iron_tail_envelope`. Sculpt Nice names end in ` | Local` or ` | World` while Show Space In Attr is on, and have no space at the end with it off.
 
 ## UI Functions
 
@@ -98,25 +98,26 @@ ui.ui()                 # Opens or rebuilds the window
 
 | Section | Functions |
 | --- | --- |
-| Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `toggle_data()`, `duplicate_deformer()`, `mute_polish()`, `jump_to_section()`, `select_polished()`, `select_deformer()`, `select_localDeformed()`, `select_stickyOnMeshes()` |
-| Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete()`, `scu_updateCurves()`, `scu_updateKeys()`, `scu_rename()`, `scu_nameSync()`, `scu_mirror()`, `scu_setSpace(local)`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()`, `scu_latticeEngage()`, `scu_latticeUpdate()`, `scu_latticeCommit()`, `scu_latticeAbort()` |
-| Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror()`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
+| Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `toggle_data()`, `duplicate_deformer()`, `mute_polish()`, `jump_to_section()`, `select_polished()`, `select_deformer()`, `select_hiddenTransforms()`, `select_localDeformed()`, `select_stickyOnMeshes()` |
+| Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete()`, `scu_updateCurves()`, `scu_updateKeys()`, `scu_rename()`, `scu_nameSync()`, `scu_mirror('+X to -X')`, `scu_setSpace(local)`, `scu_spaceNames()`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_import(here=True)`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()`, `scu_latticeEngage()`, `scu_latticeUpdate()`, `scu_latticeCommit()`, `scu_latticeAbort()` |
+| Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror('x')`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
 | Glue | `glue_glueToMesh()`, `glue_glueToWorld()`, `glue_loadTarget()`, `glue_clearTarget()`, `glue_loadVerts()`, `glue_clearVerts()`, `glue_reevaluate()`, `glue_falloffUpdate()`, `glue_rename()` |
-| Repel | `repel_run()`, `repel_reevaluate()`, `repel_update('repel')`, `repel_update('subdue')`, `repel_load('A')`, `repel_clear('A')`, `repel_blend()`, `repel_rename()` |
+| Repel | `repel_run()`, `repel_reevaluate()`, `repel_update()`, `repel_load('A')`, `repel_clear('A')`, `repel_blend()`, `repel_rename()` |
 | Iron | `iron_run()`, `misc_rename()` |
 | Inflate | `inflate_run()`, `inflate_rename()` |
 | Subdue | `subdue_run()`, `subdue_hiFreq()`, `subdue_reevaluate()`, `subdue_blend()`, `subdue_rename()` |
-| Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_retime()`, `smear_stretch()`, `smear_directional()` |
-| Jiggle | `jiggle_create()`, `jiggle_convert()`, `jiggle_update()`, `jiggle_settings('settle')`, `jiggle_blend()`, `jiggle_rename()` |
-| Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_resetSettings()`, `flutter_loadTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_deletePreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
+| Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_post()` |
+| Jiggle | `jiggle_create()`, `jiggle_convert()`, `jiggle_update()`, `jiggle_post()`, `jiggle_blend()`, `jiggle_rename()` |
+| Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_loadTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_deletePreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
-| Transform Jiggle | `transformJiggle_run(advanced=False)`, `transformJiggle_convert()`, `transformJiggle_update()`, `transformJiggle_settings('overlap')`, `transformJiggle_blend()`, `transformJiggle_limits(add)`, `transformJiggle_rename()` |
+| Transform Jiggle | `transformJiggle_run(advanced=False)`, `transformJiggle_convert()`, `transformJiggle_update()`, `transformJiggle_post()`, `transformJiggle_blend()`, `transformJiggle_limits(add)`, `transformJiggle_rename()` |
 | Arc Tracker | `arc_run()`, `arc_update()` |
 | Bake-n-Blend | `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
 | Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()` |
-| Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_gradient()`, `paint_gradient(reverse=True)`, `paint_gradWindow('hair')`, `paint_gradWindow('proj')`, `paint_smooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()` |
-| General menu | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()` |
+| Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_gradient()`, `paint_gradient(reverse=True)`, `paint_gradWindow('hair')`, `paint_gradWindow('proj')`, `paint_smooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()`, `paint_clearRecent()` |
+| Toolbar icons | `reset_section('anipol_iron_fl')` (Reset) and `load_section('anipol_iron_fl')` (Load Settings), given the toolbar's control name |
+| General and Utilities menus | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()`, `relinkCaches()` |
 
 A hotkey that applies the sculpt mesh with the current UI options:
 
@@ -131,7 +132,7 @@ ui.scu_apply()
 import animPolish2.bakeNBlend as bakeNBlend
 import animPolish2.sceneOverview as sceneOverview
 
-bakeNBlend.polished_meshes()       # Every mesh with AnimPolish tools or Sticky Mods on it
+bakeNBlend.polished_meshes()       # Every mesh or curve with AnimPolish tools, Sticky Mods, or Flutters on it
 bakeNBlend.polished(geo)           # True if the mesh has an AnimPolish attribute
 sceneOverview.mesh_items(geo)      # Everything on one mesh, in deformer order
 ```

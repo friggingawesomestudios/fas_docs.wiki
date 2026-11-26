@@ -12,7 +12,7 @@ A Simple Jiggle's blendShape has three targets, aliased `jiggleX`, `jiggleY`, an
 | Attribute | Holds |
 | --- | --- |
 | `jiggleAdvanced` | On for an Advanced Jiggle. |
-| `jiggleSettle`, `jiggleBounces`, `jiggleMaxStretch`, `jiggleBlend` | The settings. Max Stretch is in scene units. |
+| `jiggleStrength`, `jiggleSettle`, `jiggleBounces`, `jiggleMaxStretch`, `jiggleSubdue`, `jiggleBlend` | The settings. Max Stretch is in scene units, and `jiggleSubdue` is Subdue Motion in frames. |
 | `jiggleStart`, `jiggleEnd` | The baked range, including Cache Handle Frames. |
 | `rangeMode`, `rangeStart`, `rangeEnd` | The Frame Range it was made or last updated with, which the eyedropper loads. |
 | `jiggleDeformVerts`, `jiggleFloodVerts` | The Evaluated Verts and Flood Verts. |
@@ -22,7 +22,7 @@ A Simple Jiggle's blendShape has three targets, aliased `jiggleX`, `jiggleY`, an
 
 | Function | Description |
 | --- | --- |
-| `run(advanced=False, settle=12, bounces=2, stretch=0, blend=0, smooth=3, hideData=True, name='', st=None, end=None, deform='', flood='', range_mode=None)` | Jiggles the selected meshes or curves from `st` to `end` (the playback range by default), as one undo. A Simple Jiggle needs one vertex or CV selected on each. `blend` is Blend Start/End, and `deform` and `flood` are Evaluated Verts and Flood Verts text, IE: `'belly_GEO.vtx[0:40]'`. `range_mode` is the Frame Range mode to save, `'Playback Range'`, `'Animation Range'`, or `'Custom'`. Returns the jiggled meshes. |
+| `run(advanced=False, settle=12, bounces=2, strength=1, stretch=0, subdue=0, blend=0, smooth=3, hideData=True, name='', st=None, end=None, deform='', flood='', range_mode=None)` | Jiggles the selected meshes or curves from `st` to `end` (the playback range by default), as one undo. A Simple Jiggle needs one vertex or CV selected on each. `strength` sets how far it swings, 1 being the default size, while `settle` and `bounces` only change the timing. `subdue` is Subdue Motion, the frames the motion is blurred over before the spring follows it, and `blend` is Blend Start/End, and `deform` and `flood` are Evaluated Verts and Flood Verts text, IE: `'belly_GEO.vtx[0:40]'`. `range_mode` is the Frame Range mode to save, `'Playback Range'`, `'Animation Range'`, or `'Custom'`. Returns the jiggled meshes. |
 | `convert_sel()` | Convert Simple <--> Advanced on the Jiggles selected in the channel box. A new Simple Jiggle follows the vertex selected on its mesh, or the one it used before. |
 | `to_advanced(geo, a)` | Turns one Simple Jiggle into an Advanced one. |
 | `to_simple(geo, a, driver)` | Turns one Advanced Jiggle into a Simple one that follows vertex index `driver`. |
@@ -33,7 +33,7 @@ A Simple Jiggle's blendShape has three targets, aliased `jiggleX`, `jiggleY`, an
 | --- | --- |
 | `update_sel(st=None, end=None, points=None, range_mode=None, keep=False)` | Re-Evaluate on the selected Jiggles. `st` and `end` are the new range, or each one's saved range if left out. `points` is Update Evaluated Verts On Re-Evaluate, as a dict like `{'deform': '', 'flood': '', 'smooth': 3}`. `keep` reuses the frames already baked and only works out new ones, which is Update Cache From Frame Range. |
 | `update(geo, a, st=None, end=None, points=None, keep=False)` | The same for one Jiggle. `points` here is what `shared.reeval_points(points, geos)` returns. |
-| `settings_sel(**changes)` | Changes settings on the selected Jiggles, reusing their baked motion. Takes `settle`, `bounces`, `stretch`, and `blend`. Pass only what should change. The Re-Eval Settle, Re-Eval Bounces, and Re-Eval Stretch buttons call this. |
+| `settings_sel(**changes)` | Changes settings on the selected Jiggles, reusing their baked motion. Takes `strength`, `settle`, `bounces`, `stretch`, `subdue`, and `blend`. Pass only what should change. The Re-Evaluate Post-Processing button calls this with all but `blend`. |
 | `blend_sel(frames)` | Update Blend Keys, with Blend Start/End set to `frames`. |
 | `apply(geo, a)` | Works the spring out again from one Jiggle's baked motion and saved settings, without baking again. |
 | `rename_sel(name)` | Renames the selected Jiggles and their nodes. |
@@ -48,10 +48,11 @@ A Simple Jiggle's blendShape has three targets, aliased `jiggleX`, `jiggleY`, an
 | `node(geo, a)` | The Jiggle's blendShape. |
 | `is_advanced(geo, a)` | `True` if the Jiggle is an Advanced Jiggle. |
 | `dups_of(geo, a)` | An Advanced Jiggle's cache duplicate, as a list. |
-| `stored(bs)` | The saved settings, as a dict of `settle`, `bounces`, `stretch`, and `blend`. |
+| `stored(bs)` | The saved settings, as a dict of `settle`, `bounces`, `strength`, `stretch`, `subdue`, and `blend`. |
 | `get_range(bs)` | The `(start, end)` the Jiggle was baked over. |
 | `get_driver(bs)` | A Simple Jiggle's driver vertex index, or `None`. |
-| `spring_offsets(frames, settle, bounces, step=1.0)` | How far a spring lags behind or swings past the frames, on each frame. `frames` is a list of value lists, `step` frames apart. Transform Jiggle uses it too. |
+| `spring_offsets(frames, settle, bounces, step=1.0)` | How far a spring lags behind or swings past the frames, on each frame. `frames` is a list of value lists, `step` frames apart. |
+| `sized_offsets(frames, settle, bounces, strength, step=1.0, subdue=0)` | The same, scaled so `strength` alone sets the size of the biggest swing, and with the frames blurred over `subdue` frames first. The Jiggles and Transform Jiggle use this. |
 
 ```python
 import maya.cmds as cmds

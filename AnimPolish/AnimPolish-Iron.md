@@ -27,6 +27,8 @@ The long names are `iron_1_envelope` and `iron_1_iterations`. A Name replaces th
 | Smooth Map | If components are selected, the edge of the map is smoothed this many times. |
 | Hide Data | Hides the Iron's deformer node from the channel box's inputs. |
 
+The eyedropper on the Iron toolbar, Load Settings From Selected Deformer, sets Iterations and Smooth Map from the Iron selected in the channel box.
+
 ## Naming
 
 | Control | Description |

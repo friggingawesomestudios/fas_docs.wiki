@@ -3,7 +3,7 @@
 import animPolish2.paintTools as paintTools
 ```
 
-The weight functions take an object and a map. A map is a dict from `maps(obj)` with the deformer (`node`), the weights attribute (`attr`), the blendShape target index (`tgt`, or `None`), and a `label` for messages. `obj` is the mesh the map is on.
+The weight functions take an object and a map. A map is a dict from `maps(obj)` with the deformer (`node`), the weights attribute (`attr`), the blendShape target index (`tgt`, or `None`), the paint tool item (`paint`, IE: `'cluster.cluster1.weights'`), the channel box position of the attribute that drives it (`cb`, or `None` if AnimPolish didn't make it), and a `label` for messages. `obj` is the mesh the map is on.
 
 ## Finding Maps
 
@@ -49,6 +49,20 @@ With components selected on `obj`, `paste`, `invert`, `flood`, `smooth`, `gradie
 | `make_guide(box)` | Create Projection Control. Makes the `gradientProjection_Guide` square around `box`, a `(min, max)` world bounding box, IE: from `selection_box()`. |
 | `projection_gradient(obj, m, curve, ids=None)` | Flood Gradient From Projection. Each vertex gets a value from its spot between the control's ROOT edge (0) and TIP edge (1), run through `curve`. `ids` limits it to those vertex numbers. |
 | `delete_guide()` | Delete Projection Control. |
+
+## Recent Maps
+
+The Recent maps in the Weights menu are saved per mesh on the `anipol_recentPaintMaps` network node, newest first, up to 6 each.
+
+```python
+import animPolish2.paintRecent as paintRecent
+```
+
+| Function | Description |
+| --- | --- |
+| `remember(obj, m, label=None)` | Puts the map at the top of the mesh's Recent list. `label` is the name the menu shows, or the map's own `label`. |
+| `recent(objs)` | `(mesh, entry)` pairs for the meshes, newest first, skipping maps whose deformer is gone. Each entry has the map's `paint`, `tgt`, `node`, and `label`. |
+| `clear_scene()` | Clear Recent Maps From Scene. Not undoable. |
 
 ```python
 import animPolish2.paintTools as paintTools

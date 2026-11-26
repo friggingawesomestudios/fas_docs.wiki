@@ -26,7 +26,7 @@ Replace the files in the `animPolish2` folder with the new ones, and keep your `
 | What | Where |
 | --- | --- |
 | Settings, remembered UI state, copied attributes, and copied paint weights | Each user's [User Data Folder](#user-data-folder). |
-| Where the User Data Folder is, and update check dates | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_`. |
+| Where the User Data Folder is, update check dates, and a few menu and window options, such as the Weights menu's Paste Mode and Smooth count | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_` or `anipol_`. |
 | Geometry caches | The [Scene Data Path](#scene-data-path). |
 | Saved paint maps | Only where the user saves them. |
 | Flutter presets | The [Flutter Presets Folder](#flutter-presets-folder). |
@@ -82,7 +82,7 @@ The file is nested like the UI: `main_settings` has a section for each part of t
 
 On machines with no internet access, or behind a proxy, set `check_for_updates` to `false` to skip the daily check.
 
-Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish creates a new one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the section titles and labels in the UI, so they're added the first time the UI opens. Options that were renamed or removed in a new version drop out of the file when they're still `null`. If one was set, it stays, with a warning that it isn't a setting. The installer preserves the file when it reinstalls or updates.
+Settings missing from the file are added back as `null`. If it's deleted or emptied, AnimPolish creates a new one the next time it opens, and settings added in new versions are added to it as `null`. The tools' sections get their names from the toolbar titles and labels in the UI, so they're added the first time the UI opens. Options that were renamed or removed in a new version drop out of the file when they're still `null`. If one was set, it stays, with a warning that it isn't a setting. The installer preserves the file when it reinstalls or updates.
 
 ### From the Settings Window
 
@@ -138,9 +138,11 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `general > script_jobs` | Script Jobs | `true`, `false` |
 | `general > remember_ui_state` | Remember UI State | `true`, `false` |
 | `general > check_for_updates` | Check For Updates | `true`, `false` |
-| `general > show_help_sections` | Show Help Sections | `true`, `false` |
-| `general > one_at_a_time_ui_focus` | One-At-A-Time UI Focus | `true`, `false` |
+| `general > one_at_a_time_ui_focus` | One-At-A-Time UI Focus | `"Main Toolbars"`, `"Sub-Toolbars"`, `"Both"`, `"None"` |
+| `general > mode_picker_style` | Mode Picker Style | `"Modern Pill"`, `"Classic Radio"` |
+| `general > buttons_on_active_toolbars` | Buttons On Active Toolbars | `true`, `false` |
 | `general > use_subframes_for_in_scene_caches` | Use Subframes For In-Scene Caches | `true`, `false` |
+| `general > subframes_per_frame` | Per Frame (Use Subframes For In-Scene Caches) | 1 to 9 |
 | `general > pause_viewport_on_bakes` | Pause Viewport On Bakes | `true`, `false` |
 | `general > cache_pipeline_always_export_normals` | Cache Pipeline: Always Export Normals | `true`, `false` |
 | `general > use_sticky_mod_1_tech` | Use Sticky Mod 1 Tech | `true`, `false` |
@@ -157,13 +159,14 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > compact_layout` | Compact Layout | `true`, `false` |
 | `appearance > only_use_short_buttons` | Only Use Short Buttons | `true`, `false` |
 | `appearance > color_palette` | Color Palette | A name from its menu, like `"Colorful - Default"`, `"Colorful - Vibrant"`, `"Colorful - Faded"` |
-| `appearance > section_header_text_color` | Section Header Text Color | `"Auto"`, `"Black"` |
+| `appearance > toolbar_text_color` | Toolbar Text Color | `"Auto"`, `"Black"` |
 | `appearance > lock_horizontal_resizing` | Lock Horizontal Resizing | `true`, `false` |
 | `appearance > native_maya_styling` | Native Maya Styling | `true`, `false` |
 | `appearance > force_black_button_text` | Force Black Button Text (Native) | `true`, `false` |
 | `appearance > force_colored_warnings` | Force Colored Warnings | `true`, `false` |
-| `appearance > ui_scale` | UI Scale % | 75 to 200 |
-| `appearance > font_scale` | Font Scale % | 75 to 200 |
+| `appearance > ui_scale` | UI Scale % | 75 to 150 |
+| `appearance > font_scale` | Font Scale % | 75 to 150 |
+| `appearance > padding_scale` | Padding Scale % | 25 to 200 |
 | `appearance > button_height` | Button Height % | 60 to 200 |
 | `appearance > darken_sub_sections` | Darken Sub-Sections % | 0 to 60 |
 | `appearance > rounded_edges_buttons` | Rounded Edges - Buttons % | 0 to 100 |
@@ -177,11 +180,11 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `common_buttons > common_button_paint_deformer_weights` | Paint Deformer Weights | `true`, `false` |
 | `common_buttons > common_button_sculpt_geometry_tool` | Sculpt Geometry Tool | `true`, `false` |
 | `common_buttons > common_button_delete_deformers` | Delete AnimPolish Systems | `true`, `false` |
-| `common_buttons > common_button_show_hide_data` | Show/Hide Data | `true`, `false` |
-| `common_buttons > common_button_duplicate_deformers` | Duplicate Deformers | `true`, `false` |
 | `common_buttons > common_button_mute_deformers` | Mute Deformers | `true`, `false` |
-| `common_buttons > common_button_jump_to_section` | Jump To Section | `true`, `false` |
 | `common_buttons > common_button_select_polished_meshes` | Select Polished Meshes | `true`, `false` |
+| `common_buttons > common_button_jump_to_section` | Jump To Section | `true`, `false` |
+| `common_buttons > common_button_duplicate_deformers` | Duplicate Deformers | `true`, `false` |
+| `common_buttons > common_button_show_hide_data` | Show/Hide Data | `true`, `false` |
 | `common_buttons > common_button_modify_attributes` | Modify Attributes | `true`, `false` |
 | `common_buttons > common_button_settings` | Settings | `true`, `false` |
 | `help_messages > viewport_messages` | Viewport Messages | `true`, `false` |
@@ -219,16 +222,15 @@ The Sculpt section.
 | `from_zero` | From Zero | `"All Sculpts"`, `"Standard"`, `"P2P"`, `"Current P2P Lv"` |
 | `space` | Space | `"World"`, `"Local"` |
 | `key_curves` | Key Curves | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
+| `show_space_in_attr` | Show Space In Attr | `true`, `false` |
 | `vis_toggle` | Vis Toggle | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `sculpt_mode` | Standard / Pose-To-Pose | `"Standard"`, `"Pose-To-Pose"` |
 | `blend_in` | Blend In | A whole number from 0 up |
 | `hold` | Hold | A whole number from 0 up |
 | `blend_out` | Blend Out | A whole number from 0 up |
-| `p2p_lv` | P2P Lv | A whole number from 1 up |
-| `sculpt_utilities > mirror` | Mirror | `"+X to -X"`, `"-X to +X"`, `"+Y to -Y"`, `"-Y to +Y"`, `"+Z to -Z"`, `"-Z to +Z"` |
-| `sculpt_utilities > import_at_current_frame` | Import At Current Frame | `true`, `false` |
-| `sculpt_utilities > update_sculpt_names_on_key_shift` | Update Sculpt Names On Key Shift | `true`, `false` |
+| `p2p_level` | P2P Level | A whole number from 1 up |
+| `update_sculpt_names_on_key_shift` | Update Sculpt Names On Key Shift (Sculpt Utilities menu) | `true`, `false` |
 | `blend_sculpt > mode` | Mode | A name from its menu, like `"No Existing Sculpts"`, `"No Current Sculpt"`, `"Previous/Next Sculpt"` |
 | `blend_sculpt > blend_in_mirror` | Blend In Mirror | `"+X to -X"`, `"-X to +X"`, `"+Y to -Y"`, `"-Y to +Y"`, `"+Z to -Z"`, `"-Z to +Z"` |
 | `blend_sculpt > blend_in_smeared` | Blend In Smeared | `"Last Frame"`, `"Last Sculpt"`, `"Custom"` |
@@ -236,9 +238,9 @@ The Sculpt section.
 | `blend_sculpt > directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
 | `silhouette_lattice > space` | Space | `"Camera"`, `"World"`, `"Object"` |
 | `silhouette_lattice > camera` | Camera | `"Active Viewport"`, or a camera name |
-| `silhouette_lattice > density` | Density | 2 to 15 |
+| `silhouette_lattice > scu_lattice_density` | Density | 2 to 15 |
 | `silhouette_lattice > padding` | Padding % | 0 to 50 |
-| `silhouette_lattice > falloff` | Falloff | A number from 0 up |
+| `silhouette_lattice > scu_lattice_falloff` | Falloff | A number from 0 up |
 | `silhouette_lattice > create_controls` | Create Controls | `true`, `false` |
 
 ### sticky_mod
@@ -261,9 +263,8 @@ The Sticky Mod section.
 | `naming > suffix` | Suffix | Text in quotes |
 | `naming > underscore_stripping` | Underscore Stripping | A whole number from 0 up |
 | `naming > custom_stripping` | Custom Stripping | Text in quotes |
-| `sticky_mod_utilities > across_undeformed_axis` | Across Undeformed Axis | `"X"`, `"Y"`, `"Z"` |
-| `sticky_mod_list > highlight_active_on_current_frame` | Highlight Active On Current Frame | `true`, `false` |
-| `sticky_mod_list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
+| `list > highlight_active_on_current_frame` | Highlight Active On Current Frame | `true`, `false` |
+| `list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 
 ### glue
 
@@ -283,22 +284,21 @@ The Repel section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `mode` | Mode | `"Repel Others"`, `"Repel Self (Auto)"`, `"Repel Self (Manual)"` |
+| `hide_data` | Hide Data | `true`, `false` |
+| `repel_mode` | Mode | `"Others"`, `"Self (Auto)"`, `"Self (Manual)"` |
 | `custom_neutral_frame` | Custom Neutral Frame (checkbox) | `true`, `false` |
 | `repel_neutral` | Custom Neutral Frame (field) | Any whole number |
-| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
-| `update_flood_verts_on_re_evaluate` | Update Flood Verts On Re-Evaluate | `true`, `false` |
-| `update_collider_faces_on_re_evaluate` | Update Collider Faces On Re-Evaluate | `true`, `false` |
-| `hide_data` | Hide Data | `true`, `false` |
+| `update_components_on_re_evaluate` | Update Components On Re-Evaluate | `true`, `false` |
 | `gap` | Gap | A number from 0 up |
 | `softness` | Softness | A whole number from 0 up |
 | `ease` | Ease | A number from 0 up |
-| `subdue_jitter` | Subdue Jitter | `true`, `false` |
+| `iterations` | Iterations | A whole number from 1 to 16 |
+| `persistent_repel` | Persistent Repel | `true`, `false` |
+| `direction` | Direction (Persistent Repel) | `"In"`, `"Out"` |
 | `subdue_motion` | Subdue Motion (checkbox) | `true`, `false` |
 | `repel_motion` | Subdue Motion (field) | A whole number from 1 up |
 | `iron_deformation` | Iron Deformation (checkbox) | `true`, `false` |
 | `repel_iron` | Iron Deformation (field) | A whole number from 1 to 100 |
-| `persistent_repel` | Persistent Repel | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 
@@ -328,7 +328,7 @@ The Subdue section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `mode` | Mode | `"Subdue Motion"`, `"Denoise"`, `"Subdue Motion + Denoise"` |
+| `subdue_mode` | Mode | `"Subdue Motion"`, `"Denoise"`, `"Both"` |
 | `subdue_motion` | Subdue Motion | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
@@ -365,9 +365,11 @@ The Jiggle section.
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
+| `strength` | Strength | A number from 0 up |
 | `settle` | Settle | A number from 0 up |
 | `bounces` | Bounces | A number from 0 up |
 | `max_stretch` | Max Stretch | A number from 0 up |
+| `subdue_motion` | Subdue Motion | A whole number from 0 up |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 
@@ -388,10 +390,10 @@ The Flutter section.
 | `gui_position` | GUI Position | `"Center"`, `"Left"`, `"Right"`, `"Top"`, `"Bottom"`, `"Front"`, `"Back"` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `thick_nurbs_curves` | Thick Nurbs Curves | `true`, `false` |
-| `flutter_presets > flutter_preset_mode` | AnimPolish Presets / Custom Presets | `"AnimPolish Presets"`, `"Custom Presets"` |
-| `flutter_presets > preset` | Preset | A name from its menu |
-| `flutter_utilities > constraint_type` | Constraint Type | `"Parent"`, `"Point"`, `"Orient"` |
-| `flutter_utilities > maintain_offset` | Maintain Offset | `true`, `false` |
+| `presets > flutter_preset_mode` | AnimPolish Presets / Custom Presets | `"AnimPolish Presets"`, `"Custom Presets"` |
+| `presets > preset` | Preset | A name from its menu |
+| `constraint > constraint_type` | Constraint Type | `"Parent"`, `"Point"`, `"Orient"` |
+| `constraint > maintain_offset` | Maintain Offset | `true`, `false` |
 
 ### deformer_overview
 
@@ -435,15 +437,18 @@ The Transform Jiggle section.
 
 | Name | Option | Values |
 | --- | --- | --- |
+| `transform_jiggle_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
+| `delay` | Delay | A number from 0 up |
+| `hide_data` | Hide Data | `true`, `false` |
+| `strength` | Strength | A number from 0 up |
+| `settle` | Settle | A number from 0 up |
+| `bounces` | Bounces | A number from 0 up |
+| `drag` | Drag | A number from 0 up |
+| `subdue_motion` | Subdue Motion | A whole number from 0 up |
+| `default_translate_limit` | Default Translate Limit | A number from 0 up |
+| `add_translate_limits_on_create` | Add Translate Limits On Create | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `common_jiggle_settings > delay` | Delay | A number from 0 up |
-| `common_jiggle_settings > hide_data` | Hide Data | `true`, `false` |
-| `common_jiggle_settings > default_translate_limit` | Default Translate Limit | A number from 0 up |
-| `common_jiggle_settings > add_translate_limits_on_create` | Add Translate Limits On Create | `true`, `false` |
-| `advanced_jiggle_settings > overlap` | Overlap | A number from 0 up |
-| `advanced_jiggle_settings > settle` | Settle | A number from 0 up |
-| `advanced_jiggle_settings > bounces` | Bounces | A number from 0 up |
 
 ### arc_tracker
 
@@ -476,16 +481,16 @@ The Cache Pipeline section.
 
 | Name | Option | Values |
 | --- | --- | --- |
-| `cache_pipeline_settings > adjust_frame_range_on_import` | Adjust Frame Range On Import | `true`, `false` |
-| `cache_pipeline_settings > export_normals` | Export Normals | `true`, `false` |
-| `cache_pipeline_settings > export_subframes` | Export Subframes | `true`, `false` |
-| `cache_pipeline_settings > import_normals` | Import Normals | `true`, `false` |
-| `cache_pipeline_settings > shader_mode` | Shader Mode | `"None"`, `"Random Colors (Lambert)"`, `"Random Colors (Blinn)"`, `"Reassign Textures (Lambert)"`, `"Reassign Textures (Blinn)"`, `"Recreate Network (Experimental)"` |
-| `cache_pipeline_settings > sort_lists` | Sort Lists | `"Alphabetical"`, `"Date Created"`, `"Date Modified"` |
-| `cache_pipeline_settings > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
-| `cache_pipeline_settings > use_nice_names` | Use Nice Names | `true`, `false` |
-| `cache_pipeline_settings > highlight_attached_caches` | Highlight Attached Caches | `true`, `false` |
-| `cache_pipeline_settings > gray_out_muted_caches` | Gray Out Muted Caches | `true`, `false` |
+| `settings > adjust_frame_range_on_import` | Adjust Frame Range On Import | `true`, `false` |
+| `settings > export_normals` | Export Normals | `true`, `false` |
+| `settings > export_subframes` | Export Subframes | `true`, `false` |
+| `settings > import_normals` | Import Normals | `true`, `false` |
+| `settings > shader_mode` | Shader Mode | `"None"`, `"Random Colors (Lambert)"`, `"Random Colors (Blinn)"`, `"Reassign Textures (Lambert)"`, `"Reassign Textures (Blinn)"`, `"Recreate Network (Experimental)"` |
+| `settings > sort_lists` | Sort Lists | `"Alphabetical"`, `"Date Created"`, `"Date Modified"` |
+| `settings > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
+| `settings > use_nice_names` | Use Nice Names | `true`, `false` |
+| `settings > highlight_attached_caches` | Highlight Attached Caches | `true`, `false` |
+| `settings > gray_out_muted_caches` | Gray Out Muted Caches | `true`, `false` |
 
 ## Sticky Mod
 

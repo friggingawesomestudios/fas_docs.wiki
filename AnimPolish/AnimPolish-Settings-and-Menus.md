@@ -5,13 +5,14 @@
 | --- | --- |
 | Settings | Opens the Settings window. |
 | Reset UI State | Clears the remembered UI state and reopens AnimPolish with every section, field, and menu at its default. Settings from the Settings window are not affected. |
-| Browse AnimPolish Script Folder | Opens the folder AnimPolish is installed in. |
+| Explore AnimPolish Script Folder | Opens the folder AnimPolish is installed in. |
 | Explore User Data Folder | Opens your User Data Folder, where your settings, remembered UI state, and copied attributes are saved. |
 | Explore Scene Data Folder | Opens the current scene's folder in the Scene Data Path, where its caches are saved. The scene has to be saved, and the folder is created by the first bake. |
+| UI Scale | Shows the current UI Scale % and changes it right away: **Larger** and **Smaller** step it by 5%, or select a preset from 75% to 150%. **View In Settings** opens the Settings window on the Appearance toolbar. Same as changing UI Scale % in Settings and pressing Apply. |
 
 ## Common menu
 
-Only shown while Common Button Placement in Settings is 'Common Menu'. It has the same buttons as the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window, with their icons, in the same order. Buttons with a right-click menu become submenus: The click action first, then the right-click items under a divider. Modify Attributes has no click action, so its submenu is just its menu.
+Only shown while Common Button Placement in Settings is 'Common Menu'. It has the same buttons as the [common buttons](AnimPolish-Basic-Use#common-buttons) at the top of the window, with their icons, in the same order, except Paint Deformer Weights, which is always first in the Weights menu. Buttons with a right-click menu become submenus: The click action first, then the right-click items under a divider. Modify Attributes has no click action, so its submenu is just its menu.
 
 ## Weights menu
 
@@ -28,6 +29,7 @@ See [Utilities Menu](AnimPolish-Utilities-Menu).
 | Quick Tips | Opens the Quick Tips window, which also shows the first time AnimPolish runs. |
 | Walkthrough Video | Opens the walkthrough video, with instructions for each tool. |
 | Documentation | Opens this wiki. |
+| API | Opens the [API](AnimPolish-API) docs, for running the tools with Python commands. |
 | AnimPolish Store Page | Opens the AnimPolish store page. |
 | Sticky Mod Store Page | Opens the Sticky Mod store page, for the standalone version. |
 | Contact | Opens the fRigging Awesome support page, for bug reports and questions. |
@@ -43,6 +45,7 @@ Every setting is saved in `settings.json` in the User Data Folder.
 - **Apply** saves and keeps the window open, and **Okay** saves and closes it. AnimPolish reloads if needed.
 - **Restore Defaults** resets every setting, but nothing changes until you press Apply or Okay.
 - **Export** saves every setting to a .json file, to keep or share with other animators, and **Import** loads one. Anything missing from the file goes back to its default.
+- Each number has up and down arrows and a reset button next to it. Number and path fields also have a right-click menu with Reset To Default, Copy, Paste, and Clear.
 
 Settings that have no effect with your other choices are greyed out. Hover over one to see which setting is disabling it.
 
@@ -53,41 +56,43 @@ Settings that have no effect with your other choices are greyed out. Hover over 
 | Script Jobs | On | Lets AnimPolish watch the scene, so its lists update automatically, sculpt attributes are renamed when their keys are moved, and unused cache files are deleted on save. Turn it off if your studio doesn't allow script jobs, and use the Refresh buttons instead. |
 | Remember UI State | On | Saves the state of the UI (open sections, fields, and menus) when it closes, and restores it the next time it opens. |
 | Check For Updates | On | Checks for a newer version once a day when AnimPolish opens. |
-| Show Help Sections | On | Shows the Help section at the bottom of each tool. |
-| One-At-A-Time UI Focus | On | Opening a tool's section closes the other sections on that tab, and scrolls the open one to the top. |
-| Use Subframes For In-Scene Caches | Off | Smear and Subdue also cache a sample halfway between each frame, for smoother motion blur in renders. Caching takes about twice as long, and the cache files are about twice as large. |
-| Use Sticky Mod 1 Tech | Off | Builds new Sticky Mods with the Sticky Mod 1 node setup, for scenes that have to stay compatible with Sticky Mod 1. Existing Sticky Mods are not affected. **Utilities > Sticky Mod > Convert SM2 To SM1** and **Convert SM1 To SM2** convert them. |
+| Buttons On Active Toolbars | On | Shows the small icon buttons on each tool's toolbar while it's open or the mouse is over it: the toolbar menu, Focus, Force Open, and Expand/Collapse Sub-Tools on the left, and Reset, Load Settings, Utilities, and Help on the right. Sub-toolbars get Focus, Force Open, Reset, and Load Settings. You can also turn it on or off from any toolbar's right-click menu. |
 | Pause Viewport On Bakes | On | Stops the viewport from redrawing while a tool steps through frames, such as Smear, Subdue, Bake-n-Blend, Quick-Bake, and Alembic exports. Much faster on heavy scenes. |
+| Use Sticky Mod 1 Tech | Off | Builds new Sticky Mods with the Sticky Mod 1 node setup, for scenes that have to stay compatible with Sticky Mod 1. Existing Sticky Mods are not affected. **Convert SM2 To SM1** and **Convert SM1 To SM2** in the Sticky Mod Utilities menu (the wrench on its toolbar) convert them. |
 | Cache Pipeline: Always Export Normals | Off | Cache Pipeline's Export always writes `geometry_normals.abc` with normals baked in, and the Export Normals checkbox is greyed out. For studios whose renders or other software read the caches directly. Import Normals is not affected. |
-| Cache Pipeline: Always Export Subframes | Off | Cache Pipeline's Export always samples a quarter frame before and after every frame, for motion blur in renders, and the Export Subframes checkbox is greyed out. The caches are about 3 times bigger and take about 3 times as long to export. |
 | Never Hide Data | Off | Every AnimPolish tool leaves its data nodes visible in the channel box. The Hide Data checkboxes are greyed out, and the Toggle Show/Hide Data common button can only show data. |
-| Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Repel, Subdue, Smear, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut. |
-| Auto-Envelope Key Tangent | Linear | The tangents of the envelope keys AnimPolish sets automatically, such as the blend in and out keys on Smear and Subdue. Also the default for Sculpt's Key Curves menu. |
+| Cache Pipeline: Always Export Subframes | Off | Cache Pipeline's Export always samples a quarter frame before and after every frame, for motion blur in renders, and the Export Subframes checkbox is greyed out. The caches are about 3 times bigger and take about 3 times as long to export. |
+| Use Subframes For In-Scene Caches | Off | Smear, Subdue, Repel, and Jiggle also cache samples between each frame, for smoother motion blur in renders. **Per Frame** sets how many, from 1 to 9: 1 adds one halfway, and 3 adds one every quarter frame. Each one adds about as much caching time and file size as a whole frame. |
+| One-At-A-Time UI Focus | Both | Opening a toolbar closes the others at its level, and scrolls the open one to the top. 'Main Toolbars' works on the tools on each tab, 'Sub-Toolbars' on the sub-toolbars inside a tool, and 'Both' on both. 'None' turns it off. You can also change it from any toolbar's right-click menu. |
+| Mode Picker Style | Modern Pill | How the mode pickers look, such as Repel's and Smear's. 'Modern Pill' shows them as one rounded bar, and 'Classic Radio' shows plain radio buttons. Native Maya Styling always uses 'Classic Radio'. |
+| Auto-Envelope Key Tangent | Linear | The tangents of the envelope keys AnimPolish sets automatically, such as the Blend Start/End keys on Smear and Subdue. Also the default for Sculpt's Key Curves menu. |
+| Cache Handle Frames | 0 | Extra frames cached before and after the frame range by Repel, Subdue, Smear, Jiggle, Transform Jiggle, and Bake-n-Blend. Set it to your shot handles so the caches cover the frames outside the cut. |
 
 ### Appearance
 
 | Setting | Default | Description |
 | --- | --- | --- |
 | Show Logo | On | Shows the AnimPolish logo at the top of the UI. Turn it off to save space. |
-| Emojis | On | Shows emojis in section titles, tabs, and menus. Turn it off if they show up as boxes or look wrong. |
-| Black Text Outlines | Off | Outlines the text in section titles and tab names in black. |
-| Black Emoji Outlines | On | Outlines the emojis in section titles and tab names in black. |
+| Emojis | On | Shows emojis in toolbars, tabs, and menus. Turn it off if they show up as boxes or look wrong. |
+| Black Text Outlines | Off | Outlines the text in toolbars and tab names in black. |
+| Black Emoji Outlines | On | Outlines the emojis in toolbars and tab names in black. |
 | Shade Open Sections | On | Fills each open section with a slightly darker gray, so it's easy to see where it ends. |
 | Bold Font | Off | Makes all text bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
-| Native Maya Styling | Off | Uses Maya's native look instead of AnimPolish's own fonts, colors, and rounded buttons. Turn it on if the UI looks broken in your version of Maya. The settings it doesn't use are greyed out, and the logo is hidden. |
 | Force Black Button Text (Native) | On | Only applies while Native Maya Styling is on. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives them black or white text the way older versions of Maya did, so light buttons get black text. |
 | Force Colored Warnings | On in 2025+ | Makes warnings yellow and errors red in the command line at the bottom of Maya. In Maya 2025+, those colors otherwise only show while the command line has focus. |
-| Color Palette | Colorful - Default | The colors of the section headers and buttons. Rainbow Gradient palettes run in hue order down the Deformers tab, palettes named after a color use it for every section header, Gradient palettes change color from one section to the next, 'Colorful - Colorblind Safe' uses colors that stay distinct for the common kinds of colorblindness, and 'Grayscale - Native' matches Maya's own grays. **Choose With Preview** shows a picture of every palette, and clicking one applies it right away. |
-| Section Header Text Color | Auto | The text color on the colored section headers. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
-| UI Scale % | 100 | Scales the text, buttons, fields, and tabs together, from 75 to 200. UI Scale times Font Scale can't go over 250%. |
-| Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
+| Color Palette | Colorful - Default | The colors of the toolbars and buttons. Rainbow Gradient palettes run in hue order down the Deformers tab, palettes named after a color use it for every toolbar, Gradient palettes change color from one toolbar to the next, 'Colorful - Colorblind Safe' uses colors that stay distinct for the common kinds of colorblindness, and 'Grayscale - Native' matches Maya's own grays. **Choose With Preview** shows a picture of every palette, and clicking one applies it right away. |
+| Toolbar Text Color | Auto | The text color on the toolbars. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
+| UI Scale % | 100 | Scales the text, buttons, fields, and tabs together, from 75 to 150. The UI Scale submenu in the General menu changes it too. |
+| Font Scale % | 100 | Scales the text, from 75 to 150. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
+| Padding Scale % | 100 | Scales the gaps and margins around everything, from 25 to 200. It grows with UI Scale too, and this scales it on top of that. |
 | Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below the height the text needs at the current Font Scale, which is higher with Compact Layout on. |
-| Darken Sub-Sections % | 0 | Darkens the headers of sections nested inside other sections. Some palettes darken them already, and whichever is darker is used. |
+| Darken Sub-Sections % | 0 | Darkens the sub-toolbars inside each tool, so they're easier to tell apart from the toolbar they're in. Some palettes darken them already, and whichever is darker is used. |
 | Rounded Edges - Buttons % | 50 | How round the corners of buttons and menus are, from 0 to 100. 0 is square, and 100 is fully round. |
-| Rounded Edges - Misc % | 50 | How round the corners of tabs, section headers, and section shading are, from 0 to 100. 0 is square. |
+| Rounded Edges - Misc % | 50 | How round the corners of tabs, toolbars, and section shading are, from 0 to 100. 0 is square. |
 | Compact Layout | Off | Reduces the spacing inside sections and around the separators between them, so more fits on screen. |
 | Only Use Short Buttons | Off | Makes the tall buttons the same height as the short ones. Always on while Compact Layout is on. |
+| Native Maya Styling | Off | Uses Maya's native look instead of AnimPolish's own fonts, colors, and rounded buttons. Turn it on if the UI looks broken in your version of Maya. The settings it doesn't use are greyed out, and the logo is hidden. |
 
 ### Common Buttons
 
@@ -101,7 +106,7 @@ Where the [common buttons](AnimPolish-Basic-Use#common-buttons) go, and how they
 | Button Scale % | 100 | Scales only the buttons, from 50 to 200. The spacing and padding are not affected. |
 | Padding | 4 | The space between the buttons and the edge of their background, in pixels at 100%. Compact Layout halves it. |
 | Rounded Edges - Common Buttons % | 100 | How round the common buttons and their background are, from 0 to 100. 0 is square, and 100 is fully round. |
-| Buttons | All on | One checkbox per button. Unchecked buttons are hidden from the top of the UI and from the Common menu. |
+| Buttons | All on | One checkbox per button. Unchecked buttons are hidden from the top of the UI and from the Common menu. Paint Deformer Weights is greyed out with 'Common Menu', since it's never in that menu. |
 
 ### Help Messages
 
@@ -135,7 +140,7 @@ Each one can be locked in `settings_overrides.json`. See [Studio Admin](AnimPoli
 
 ### Settings Overrides (Advanced)
 
-Locks settings for everyone using this install, with `settings_overrides.json` in the `animPolish2` folder. It covers these settings, the Weights menu's options, and every section's options in the main window.
+Locks settings for everyone using this install, with `settings_overrides.json` in the `animPolish2` folder. It covers these settings, the Weights menu's options, and every tool's options in the main window.
 
 | Button | Description |
 | --- | --- |
@@ -150,6 +155,7 @@ In the window Adjust Settings Overrides JSON Visually opens:
 - **Update Main UI From Overrides UI** applies the values to the UI and rebuilds it, so you can try them out first.
 - The checkbox in the **Lock** header locks or unlocks everything.
 - **Filter** shows only the settings with every word you type in their names, in any order.
+- **Open Settings Overrides JSON** and **Reset Settings Overrides** are there too, and work the same as in the Settings window.
 
 Make the file read-only once it's set up, so the locks can't be changed from here. These buttons are greyed out while it's read-only. See [Studio Admin](AnimPolish-Studio-Admin).
 

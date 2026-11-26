@@ -39,13 +39,13 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - Every deformer puts a keyable attribute on the mesh, usually from 0 to 1. Select it in the channel box to paint, mute, delete, duplicate, rename, or re-evaluate that tool.
 - Most tools have a paintable weight map, and can be limited to part of the mesh on creation.
 - Multiple meshes can be polished at once, and every action is a single undo.
-- Hover over any control for its instructions, and open the Help section at the bottom of each tool for the basics.
+- Hover over any control for its instructions, and open each tool's Quick Help window from the ? icon on its toolbar for the basics.
 - Empty fields that the current Mode needs show **Required** in red. Fields that are optional but speed things up show **Recommended** in yellow.
 
 ## Pages
 
 - [Installation](AnimPolish-Installation)
-- [Basic Use](AnimPolish-Basic-Use): The window layout, the shortcut buttons, the controls every tool shares, and the logic of the button colors.
+- [Basic Use](AnimPolish-Basic-Use): The window layout, the shortcut buttons, the toolbars and their menus, the controls every tool shares, and the logic of the button colors.
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
 - [Studio Admin](AnimPolish-Studio-Admin): Shared installs, per-user settings folders, and locking settings for everyone with `settings_overrides.json`.

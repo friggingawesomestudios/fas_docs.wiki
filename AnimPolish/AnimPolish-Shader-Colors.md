@@ -3,13 +3,13 @@ Assigns bright materials to objects, so you can easily spot where they interpene
 
 ## Basic Use
 
-Select objects and click a color. The **/** button reassigns Maya's default material, `lambert1`.
+Select objects, choose **Lambert** or **Blinn**, and click a color. The **/** button reassigns Maya's default material, `lambert1`.
 
 | Option | Description |
 | --- | --- |
 | Lambert | A flat, matte material. |
-| Blinn | A shiny material, which makes the shape easier to read. |
-| Random Colors | Assigns each selected object a random color from the palette, excluding gray, black, and white, so neighboring objects are easy to tell apart. |
+| Blinn | A shiny material, which makes the shape easier to read. The default. |
+| Random Colors | Assigns each selected object a random color from the palette, excluding gray, black, and white, so neighboring objects are easy to tell apart. Uses Lambert or Blinn, whichever is chosen. |
 
 ## Extra Tips
 

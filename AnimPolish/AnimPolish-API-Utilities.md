@@ -82,7 +82,7 @@ Each one runs on the selection, and only uses the attributes selected in the cha
 | `zero()` | Zero on the selected objects. |
 | `invert()` | Invert on the selected objects. |
 | `roundAttrs()` | Round on the selected objects. |
-| `average()` | Average on the selected objects. |
+| `average()` | Average on the selected objects: each selected channel gets its average across them. With one object selected, its selected channels are averaged together. |
 | `mathWindow()` | Opens the Attribute Math Tools window. |
 
 ## Duplicate Deformer/s
@@ -107,7 +107,9 @@ import animPolish2.settings as settings
 | `get(key)` | A setting's current value, IE: `settings.get('uiScale')`. The keys are listed in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
 | `window(keep_place=False)` | Opens the AnimPolish Settings window. `keep_place` rebuilds an open window in the same spot. |
 | `dataFolder()` | The User Data Folder. |
-| `pauseViewport()` and `resumeViewport()` | Pauses and resumes the viewport the way the bakes do, if Pause Viewport On Bakes is on. |
+| `sceneFolder()` | The open scene's own folder in the Scene Data Path, or `None` if the scene isn't saved. |
+| `openDataFolder()` and `openSceneDataFolder()` | Explore User Data Folder and Explore Scene Data Folder. |
+| `pauseViewport()` and `resumeViewport()` | Pauses the viewport the way the bakes do, if Pause Viewport On Bakes is on, and turns it back on. `resumeViewport()` always turns it back on. |
 
 ## Updates
 

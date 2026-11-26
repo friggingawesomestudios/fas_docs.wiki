@@ -3,7 +3,7 @@ Lists the deformers on the meshes in the scene, grouped by mesh in deformer stac
 
 ## Basic Use
 
-1. Open the section, or press **Refresh List**.
+1. Open the section with some meshes selected, or set Meshes to **All Polished** to list every polished mesh.
 2. Click a row to select it in the scene. Shift-click or Ctrl-click to select multiple. Double-click a mesh to select all of its deformers.
 3. Use the arrows below the list to reorder the selected rows, or the common buttons at the top of the window to delete, mute, or paint them.
 
@@ -20,7 +20,7 @@ Clicking a deformer selects its mesh and its attribute in the channel box, so th
 | Control | Description |
 | --- | --- |
 | Meshes | Determines which meshes the list shows. **All** lists every mesh. **All Deformed** lists every mesh with deformers, except meshes whose only deformers are hidden by the List Settings, such as skin clusters. **All Polished** lists every mesh with AnimPolish deformers or Sticky Mods. **Selected** lists the selected meshes, and is the default. |
-| Deformers | Determines which type of deformer the list shows. **All AP** shows only AnimPolish deformers, and **Non-AP** shows all others, such as skin clusters, rig deformers, and plugin deformers. The other choices show a single type, such as Sculpt or Sticky Mod. |
+| Deformers | Determines which type of deformer the list shows. **All** shows every type, and is the default. **All AP** shows only AnimPolish deformers, and **Non-AP** shows all others, such as skin clusters, rig deformers, and plugin deformers. The other choices show a single type, such as Sculpt or Sticky Mod. |
 | Filter Meshes | Only shows meshes with this text in their name. |
 | Filter Deformers | Only shows deformers with this text in their name or type. |
 

@@ -3,7 +3,7 @@
 
 Buttons that change an existing deformer need the mesh selected and the tool's attribute selected in the channel box, IE: Edit Sculpt, Re-Evaluate, Rename, and the Delete AnimPolish Systems common button. The warning at the bottom of Maya says what to select. Sticky Mods, Flutter controls, and Arc Trackers are selected in the scene instead.
 
-Repel, Subdue, and Smear run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
+Repel, Subdue, Smear, and Jiggle run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
 
 ## The Fix Doesn't Follow the Animation
 
@@ -15,7 +15,7 @@ Deformers were added after the Sticky Mods. Select them in the Sticky Mod List a
 
 ## Sculpt Asks To Move the Sculpts
 
-Other deformers were added on top of the sculpts since you last sculpted. Say yes, so the new sculpts are added to the same blendShape as the old ones. **Move Sculpts To Top of Deformer Stack** in the Sculpt Utilities does it at any time.
+Other deformers were added on top of the sculpts since you last sculpted. Say yes, so the new sculpts are added to the same blendShape as the old ones. **Move Sculpts To Top of Deformer Stack**, in Sculpt's Utilities menu on the wrench icon of its toolbar, does it at any time.
 
 ## Local Space Is Greyed Out
 
@@ -23,7 +23,7 @@ Local sculpts need Maya 2025+. In older versions, the option is disabled, and im
 
 ## Mirror Does Nothing or Looks Wrong
 
-Sculpt's Mirror and Blend Sculpt's Mirror Current Sculpt use the rig's rest pose to match up the vertices, so they only work on symmetrical, rigged meshes, not caches. Sticky Mod's Mirror uses the undeformed mesh, across the axis set in Across Undeformed Axis. See [Sticky Mod Troubleshooting](Sticky-Mod-Troubleshooting).
+Sculpt's Mirror Selected Sculpts and Blend Sculpt's Mirror Current Sculpt use the rig's rest pose to match up the vertices, so they only work on symmetrical, rigged meshes, not caches. Sticky Mod's Mirror Across Undeformed Axis, in its Utilities menu, uses the undeformed mesh, across the axis chosen in its submenu. See [Sticky Mod Troubleshooting](Sticky-Mod-Troubleshooting).
 
 ## Subdue Shows Red Errors
 
@@ -39,7 +39,7 @@ Red errors about faces on referenced meshes during Subdue can be ignored.
 
 A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the viewport paused. Use **Utilities > Rivet + Bake > Fix Viewport**.
 
-## Bake-n-Blend, Repel, Subdue, or Smear Won't Run
+## Bake-n-Blend, Repel, Subdue, Smear, or Advanced Jiggle Won't Run
 
 Save the scene first. The caches go in the scene's folder in the Scene Data Path, set in Settings.
 
@@ -55,7 +55,7 @@ Save the scene first. The caches go in the scene's folder in the Scene Data Path
 
 ## Channel Box Attributes Are Out of Order
 
-Undo after a delete can leave them out of order. Press **Sort Channel Box** in the Sculpt Utilities, or **Sort Channel Box From Deformation Order** in the Deformer Overview.
+Undo after a delete can leave them out of order. Use **Sort Channel Box** in Sculpt's Utilities menu, or **Sort Channel Box From Deformation Order** in the Deformer Overview.
 
 ## Script Jobs Aren't Allowed
 
@@ -64,7 +64,7 @@ Turn off Script Jobs in Settings. The lists stop updating automatically, so use 
 ## UI Issues
 
 - If the window looks broken, turn on **Native Maya Styling** in Settings.
-- If the window is the wrong size, or a field is stuck, use **General > Reset UI State**.
+- If the window is the wrong size, or a field is stuck, use **General > Reset UI State**. To reset one field, right-click it and choose **Reset To Default**, or use the Reset icon on a toolbar to reset that tool.
 - If emojis show up as boxes, turn off **Emojis** in Settings.
 - If warnings don't show in color in Maya 2025+, turn on **Force Colored Warnings**.
 

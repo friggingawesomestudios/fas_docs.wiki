@@ -5,7 +5,7 @@ Makes a mesh swing past and settle to a stop when its motion changes, like a bel
 
 1. Choose **Simple** or **Advanced** at the top of the section.
 2. For Simple, select one vertex on each mesh, or one CV on each Nurbs Curve. For Advanced, select the meshes or Nurbs Curves.
-3. Set Settle, Bounces, and the Frame Range, then press **Create Simple Jiggle** or **Create Advanced Jiggle**. The button's label follows the choice.
+3. Set Strength, Settle, Bounces, and the Frame Range, then press **Create Simple Jiggle** or **Create Advanced Jiggle**. The button's label follows the choice.
 
 To only affect part of the mesh, load those vertices into **Evaluated Verts** first, or paint the Jiggle's map afterwards.
 
@@ -25,7 +25,7 @@ A Jiggle is baked, so it doesn't update with the animation.
 
 | Control | Description |
 | --- | --- |
-| Re-Evaluate | Re-bakes the Jiggles selected in the channel box from the current animation. Each keeps its own frame range, and its Evaluated Verts unless Update Evaluated Verts On Re-Evaluate is on. Settings and keys are preserved. |
+| Re-Evaluate | Re-bakes the Jiggles selected in the channel box from the current animation. Each keeps its own frame range, and its Evaluated Verts unless Update Evaluated Verts On Re-Evaluate is on. Settings and keys are preserved. If nothing is selected in the channel box, it runs on the selected mesh's only Jiggle. |
 
 ## Settings
 
@@ -41,15 +41,18 @@ For both types of Jiggle.
 
 On the Evaluated Verts and Flood Verts rows, **Load** puts the selected vertices in the field, and selected edges and faces load their vertices. The menu button next to it has **Select In Scene**, **Load From Selected Deformer**, which loads the vertices saved on the Jiggle selected in the channel box, and **Clear**.
 
-## Settle, Bounces, and Max Stretch
+## Strength, Settle, Bounces, and Max Stretch
 
-These apply to both types. The fields set new Jiggles, and the **Re-Eval** buttons apply them to the Jiggles selected in the channel box. The Re-Eval buttons are quick, since the baked motion is reused.
+These apply to both types. The fields set new Jiggles, and **Re-Evaluate Post-Processing** applies them to existing ones.
 
 | Control | Description |
 | --- | --- |
-| Settle | How many frames the jiggle takes to settle to a stop after the motion changes, 12 by default. 0 is off. **Re-Eval Settle** applies it to the selected Jiggles. |
-| Bounces | How many times it swings back and forth before it stops, 2 by default. 0 settles in without swinging past. **Re-Eval Bounces** applies it to the selected Jiggles. |
-| Max Stretch | The maximum distance any vertex can jiggle away from the animation, in scene units. 0 is off. **Re-Eval Stretch** applies it to the selected Jiggles. |
+| Strength | The amount of added deformation. 1 is the default size, 2 is twice as big, and 0 is off. |
+| Settle | How many frames the jiggle takes to settle to a stop after the motion changes, 12 by default. It only changes the timing, not the size. 0 is off. |
+| Bounces | How many times it overshoots in the Settle time, 2 by default. 0 settles in without swinging past. |
+| Max Stretch | A hard limit on how far any vertex can jiggle away from the animation, in scene units, whatever the Strength. 0 is off. |
+| Subdue Motion | How many frames the motion is blurred over before the spring follows it, like [Subdue](AnimPolish-Subdue), so jitter in the animation doesn't shake the jiggle. The animation itself doesn't change. 0 is off, and the default. |
+| Re-Evaluate Post-Processing | Applies the current Strength, Settle, Bounces, Max Stretch, and Subdue Motion to the Jiggles selected in the channel box, or to the selected mesh's only Jiggle. It's quick, since the baked motion is reused. Use the main Re-Evaluate button after the animation or frame range change. |
 
 Keep Settle divided by Bounces at 4 frames or more. Swings closer together than that can flicker.
 
@@ -75,13 +78,14 @@ Each Jiggle adds a blendShape on top of the mesh's deformer stack, named like `b
 
 A Simple Jiggle steps through the Frame Range once and saves the driver vertex's world position on each frame to the blendShape. The blendShape has three targets, `jiggleX`, `jiggleY`, and `jiggleZ`, that move the whole mesh 1 cm along its own X, Y, and Z, and the spring is keyed on their weights.
 
-An Advanced Jiggle creates a hidden duplicate of the mesh in `anipol_jiggle_Grp` and caches it over the Frame Range to an Alembic (.abc) file, in the scene's folder in the Scene Data Path (see Settings), under `<scene>/jiggle`. The spring is added to a processed copy of the cache, which is why the Re-Eval buttons are fast and Re-Evaluate isn't. A clamp node holds the first and last frames outside the range. Since the cache is Alembic, Cached Playback still works with Jiggles in the scene.
+An Advanced Jiggle creates a hidden duplicate of the mesh in `anipol_jiggle_Grp` and caches it over the Frame Range to an Alembic (.abc) file, in the scene's folder in the Scene Data Path (see Settings), under `<scene>/jiggle`. The spring is added to a processed copy of the cache, which is why Re-Evaluate Post-Processing is fast and Re-Evaluate isn't. A clamp node holds the first and last frames outside the range. Since the cache is Alembic, Cached Playback still works with Jiggles in the scene.
 
 While a Jiggle bakes, any Smears, Jiggles, and Repels above it in the deformer stack are muted, so they don't end up in its bake.
 
 ## Extra Tips
 
-- Convert, Rename, and Load From Selected Deformer run on the Jiggle attributes selected in the channel box. Re-Evaluate, Update Blend Keys, Update Cache From Frame Range, and the Re-Eval buttons do too, or run on a selected mesh's only Jiggle when nothing is selected in the channel box.
+- Convert, Rename, and Load From Selected Deformer run on the Jiggle attributes selected in the channel box. Re-Evaluate, Re-Evaluate Post-Processing, Update Blend Keys, and Update Cache From Frame Range do too, or run on a selected mesh's only Jiggle when nothing is selected in the channel box.
+- The eyedropper on the Jiggle toolbar loads the type, Strength, Settle, Bounces, Max Stretch, Subdue Motion, Evaluated Verts, Flood Verts, Smooth Map, Blend Start/End, and Frame Range from the Jiggle selected in the channel box.
 - An Advanced Jiggle only jiggles the vertices that had weight on the map when it was last evaluated. After painting weight onto vertices that had none, Re-Evaluate it.
 - For a drag and then an overshoot, put a Jiggle on top of a [Smear](AnimPolish-Smear). After re-evaluating the Smear, Re-Evaluate the Jiggle too.
 - Multiple Jiggles can be stacked on one mesh, such as a slow one on the belly and a quick one on the cheeks. Re-Evaluated together, they're re-baked from the bottom of the stack up.

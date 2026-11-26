@@ -49,6 +49,17 @@ Runs on the deformer map being painted, or the one selected with Paint Deformer 
 
 The **Help** section at the bottom of the window has short instructions for the tool.
 
+## Field right-click menu
+
+Right-click any text or number field, in the main window or the Settings window, for these:
+
+| Item | Description |
+| --- | --- |
+| Reset To Default | Puts the field back to its default. |
+| Copy | Copies the field's text. |
+| Paste | Puts the copied text in the field. Number fields only take a number. |
+| Clear | Empties the field. Number fields go to 0, or as close as they allow. |
+
 ## Settings window
 
 Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_`.
@@ -73,21 +84,21 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | Setting | Default | Description |
 | --- | --- | --- |
 | Show Logo | On | Shows the Sticky Mod logo at the top of the window. Turn off to save space. |
-| Emojis | On | Shows emojis in section titles and menus. Turn off if they show up as boxes. |
-| Black Text Outlines | Off | Outlines section title text in black. |
-| Black Emoji Outlines | On | Outlines section title emojis in black. |
+| Emojis | On | Shows emojis in toolbars and menus. Turn off if they show up as boxes. |
+| Black Text Outlines | Off | Outlines toolbar text in black. |
+| Black Emoji Outlines | On | Outlines toolbar emojis in black. |
 | Shade Open Sections | On | Fills each open section with a slightly darker gray. |
 | Bold Font | Off | Makes all text bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width. When docked, it locks the dock's width too. |
-| Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use are greyed out. |
 | Force Black Button Text (Native) | On | Only used while Native Maya Styling is on. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives them black or white text the way older versions of Maya did, so light buttons get black text. |
-| Color Palette | Colorful - Default | Colors for the section headers and buttons. **Choose With Preview** opens a preview of every palette. Clicking one applies it right away. |
-| Section Header Text Color | Auto | The text color on the colored section bars. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
-| UI Scale % | 100 | Scales the text, buttons, and fields together, from 75 to 200. UI Scale times Font Scale can't go over 250%. |
-| Font Scale % | 100 | Scales the text, from 75 to 200. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
+| Color Palette | Colorful - Default | Colors for the toolbars and buttons. **Choose With Preview** opens a preview of every palette. Clicking one applies it right away. |
+| Toolbar Text Color | Auto | The text color on the toolbars. 'Auto' uses the Color Palette's own text color, which is white for most palettes. 'Black' always uses black. |
+| UI Scale % | 100 | Scales the text, buttons, and fields together, from 75 to 150. |
+| Font Scale % | 100 | Scales the text, from 75 to 150. 100 matches Maya's text size at your Interface Scaling. Raising it also raises Button Height when needed, so the text still fits in the buttons. |
 | Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below the height the text needs at the current Font Scale, which is higher with Compact Layout on, so the text still fits. |
 | Compact Layout | Off | Reduces the padding inside sections and around the separators between them, so more fits on screen. |
 | Only Use Short Buttons | Off | Makes the tall buttons the same height as the short ones, and scales their icons down to fit. Always on while Compact Layout is enabled. |
+| Native Maya Styling | Off | Uses Maya's native look instead of Sticky Mod's own fonts, colors, and rounded buttons. Turn on if the UI looks broken in your version of Maya. The settings it doesn't use are greyed out. |
 
 ### Common Buttons
 

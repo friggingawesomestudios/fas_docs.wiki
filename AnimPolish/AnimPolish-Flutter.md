@@ -4,10 +4,10 @@ Adds wind motion to meshes, such as for flags, leaves, banners, and loose cloth.
 
 1. Enable the sections you want. Flutter, Flap, and Turbulence are on by default.
 2. Select the meshes and press **Create Flutter**. Nurbs Curves work too.
-3. Move, rotate, and scale the bounds cube around the area that should move, or use **Resize Bounds To Selection**. The bottom of the cube is the root, where the motion starts.
+3. Move, rotate, and scale the bounds cube around the area that should move, or use **Resize Bounds To Selection** in the Utilities menu. The bottom of the cube is the root, where the motion starts.
 4. Select a section's control in the panel to change its values in the channel box, and rotate its arrows to change the direction.
 
-To start from a ready-made look, choose a preset in **Flutter Presets** and press **Apply Preset**. All the meshes in a system share the same deformers, so they move together.
+To start from a ready-made look, choose a preset in the **Presets** sub-toolbar and press **Apply Preset**. All the meshes in a system share the same deformers, so they move together.
 
 ## The Bounds Cube and Panel
 
@@ -80,7 +80,9 @@ Every section control has an Envelope, from 0 to 1, a Scale, a Solo, a Fluctuati
 
 The buttons that run on a system find it from the selection: Any of its controls, the bounds cube, the panel, or a mesh it deforms. Rename and the constraint buttons need one of the system's own nodes, not a mesh. If the scene only has one Flutter system, it's used with nothing selected.
 
-## Flutter Presets
+The eyedropper on the Flutter toolbar, **Load Settings From Selected Deformer**, enables the sections the selected Flutter system has, and sets Text Color, GUI Position, and Thick Nurbs Curves to match it. The toolbar's **Reset** puts the Flutter options back to their defaults.
+
+## Presets
 
 | Control | Description |
 | --- | --- |
@@ -101,23 +103,28 @@ The AnimPolish presets:
 
 Presets leave Dropoff and the bounds at their defaults, since those depend on the mesh.
 
-## Flutter Utilities
+## Constraint
 
 | Control | Description |
 | --- | --- |
-| Constrain To | Required for Create Constraint. The objects Create Constraint constrains the selected system to. More than one makes the system follow a blend of them. **Load** puts the selected objects in the field, and **Clear** empties it. |
+| Constrain To | Required for Create Constraint. The objects Create Constraint constrains the selected system to, with a space between each. More than one makes the system follow a blend of them. **Load** puts the selected objects in the field, and **Clear** empties it. |
 | Constraint Type | The type of constraint Create Constraint makes: 'Parent', 'Point', or 'Orient'. |
 | Maintain Offset | Keeps the system where it is when it gets constrained. If disabled, it snaps to the Constrain To objects. |
 | Create Constraint | Constrains the selected Flutter system to the Constrain To objects, such as a flag to its pole. Replaces any constraint it already has. |
 | Delete Constraint | Deletes the selected Flutter system's constraint. The system stays where it is on the current frame. |
-| Load Settings From Selected | Enables the sections the selected Flutter system has, and sets Text Color, GUI Position, and Thick Nurbs Curves to match it. |
-| Reset Settings | Sets the sections, Preset, Text Color, GUI Position, Hide Data, Thick Nurbs Curves, and Name back to their defaults. |
-| Reset Selected Values | Resets the selected Flutter controls to their default values on the current frame, and their arrows to no rotation. If attributes are selected in the channel box, only those are reset. |
-| Copy Current Weight Map To All Maps | Copies the Flutter map you're painting onto every other map in the same system, so all the features in the Flutter system deform the same areas. Requires painting one of the system's maps. |
-| Resize Bounds To Selection | Moves and scales the selected system's bounds cube to fit the selected objects or components, keeping its rotation. With only the Flutter selected, it fits the system's own meshes. |
-| Rebuild Flutter | Rebuilds the selected Flutter systems from scratch, or every one in the scene if nothing is selected. Their values, keys, placement, constraint, painted maps, and spot in each mesh's deformer stack are preserved. Use it to give older systems new Flutter features. |
 
 The constraint goes on the system's top group, `<name>_grp_Flut`, so the cube, the panel, and the hidden deformer handles move together.
+
+## Utilities Menu
+
+Opens from the wrench icon on the Flutter toolbar, and at the top of the toolbar's right-click menu.
+
+| Control | Description |
+| --- | --- |
+| Reset Selected Values | Under Values and Maps. Resets the selected Flutter controls to their default values on the current frame, and their arrows to no rotation. If attributes are selected in the channel box, only those are reset. |
+| Copy Current Weight Map To All Maps | Under Values and Maps. Copies the Flutter map you're painting onto every other map in the same system, so all the features in the Flutter system deform the same areas. Requires painting one of the system's maps. |
+| Resize Bounds To Selection | Under System. Moves and scales the selected system's bounds cube to fit the selected objects or components, keeping its rotation. With only the Flutter selected, it fits the system's own meshes. |
+| Rebuild Flutter | Under System. Rebuilds the selected Flutter systems from scratch, or every one in the scene if nothing is selected. Their values, keys, placement, constraint, painted maps, and spot in each mesh's deformer stack are preserved. Use it to give older systems new Flutter features. |
 
 Reset Selected Values works like changing the values by hand: Keyed values get a key if Auto Key is on, and locked, muted, or otherwise connected values are skipped. With system attributes selected in the channel box, they're set back to 1. Selecting the bounds cube alone doesn't reset anything.
 
@@ -154,6 +161,6 @@ The bounds cube stores the list of meshes, and the values and keys of removed se
 ## Extra Tips
 
 - Changing Constraint Type or Maintain Offset needs Create Constraint again.
-- Paint one map, then use **Copy Current Weight Map To All Maps** to give every section the same mask, such as to hold the attached edge of a flag still.
+- Paint one map, then use **Copy Current Weight Map To All Maps** from the Utilities menu to give every section the same mask, such as to hold the attached edge of a flag still.
 - Key the Envelope attribute to blend the wind in and out, from the mesh's channel box. Key a section control's Envelope to blend just that section.
 - Use a section's Scale to make its waves and bends bigger or smaller without touching the bounds cube.

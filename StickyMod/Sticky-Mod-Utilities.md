@@ -1,6 +1,8 @@
 
 Tools for existing Sticky Mods. Most of them work with the Sticky Mod, its offset, or its rivet selected.
 
+In AnimPolish, these are in the Sticky Mod Utilities menu, on the wrench icon of the Sticky Mod toolbar or its right-click menu. See [Toolbars](AnimPolish-Basic-Use#toolbars).
+
 ## Orient Offset To World
 
 Orients the offsets of the selected Sticky Mods to the world, setting their world rotation to 0, 0, 0. Keyed offsets get a key.
@@ -76,7 +78,7 @@ Lists every Sticky Mod in the scene under the mesh it's on. Meshes are in alphab
 - **Jump To Selected** refreshes the list, then highlights the rows of the meshes and Sticky Mods selected in the scene, and scrolls to the first one.
 - Muted Sticky Mods are shown in gray. Turn off **Gray Out Muted Sticky Mods** to show them like the rest.
 - **List Height** determines how tall the list is. Short is half of Medium, and Tall is half again.
-- **Filter** only shows Sticky Mods whose name contains this text. If a mesh name contains it, every Sticky Mod on that mesh is shown.
+- **Filter** only shows Sticky Mods whose name contains this text. If a mesh name contains it, every Sticky Mod on that mesh is shown. The button next to it clears the field.
 - The list updates when the section is opened and after most actions. Use **Refresh List** after changing the scene in other ways.
 
 ### Deformer Order

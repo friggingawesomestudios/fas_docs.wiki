@@ -3,7 +3,7 @@
 import animPolish2.sculptPose as sculptPose
 ```
 
-Sculpt meshes end in `_Scu` and have an `origGeo` attribute with the mesh they came from. Sculpt attributes are described in [API](AnimPolish-API#attribute-names).
+Sculpt meshes end in `_Scu` and have an `origGeo` attribute with the mesh they came from. Sculpt attributes are described in [API](AnimPolish-API#attribute-names). With Show Space In Attr on, sculpt Nice names end in ` | Local` or ` | World`. Strip that with `re.sub(sculptPose.SPACE_TAG, '', nice)` before splitting a Nice name on ` | `. No function reads the space from the name.
 
 Every `_sel` function below is a single undo. `curve` is one of `'Linear'`, `'Spline'`, `'Ease In/Out'`, or `'Stepped'`. `ihi` is Hide Data, and `local` is Local space, which needs Maya 2025+.
 
@@ -26,7 +26,7 @@ Every `_sel` function below is a single undo. `curve` is one of `'Linear'`, `'Sp
 | `apply_sel(ihi=True, prefix='Sculpt', blend_in=0, hold=0, blend_out=0, curve='Linear', local=False)` | Applies the selected sculpt meshes as standard sculpts. With `blend_in` or `blend_out` above 0, they're keyed around the current frame. |
 | `apply_p2p_sel(lv=1, ihi=True, curve='Linear', local=False)` | Applies them as P2P sculpts on level `lv`, and re-keys the level. |
 | `applyEdit_sel(ihi=True, local=False)` | Apply Edit. |
-| `apply(scu, mode='standard', lv=1, ihi=True, prefix='Sculpt', curve='Linear', local=False)` | Applies one sculpt mesh. `mode` is `'standard'` or `'p2p'`. Returns `(geo, attr)`, or `None`. Not an undo chunk on its own, and doesn't key standard sculpts. |
+| `apply(scu, mode='standard', lv=1, ihi=True, prefix='Sculpt', curve='Linear', local=False, num=None)` | Applies one sculpt mesh. `mode` is `'standard'` or `'p2p'`. `num` is the number in the attribute name, used if it's free, so sculpts applied together on several meshes match. Returns `(geo, attr)`, or `None`. Not an undo chunk on its own, and doesn't key standard sculpts. |
 | `key_sculpt(geo, a, fr, blend_in=0, hold=0, blend_out=0, curve='Linear')` | Keys a standard sculpt to 1 on frame `fr`, blending in and out. |
 | `createP2PZero_sel(lv, curve='Linear')` | Create P2P Zero on the selected meshes. |
 | `createP2PHold_sel(lv=1, ihi=True, curve='Linear')` | Create P2P Hold on the selected meshes. |
@@ -46,16 +46,19 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
 
 | Function | Description |
 | --- | --- |
-| `delete_sel(curve='Linear')` | Deletes the sculpts selected in the channel box on the one selected mesh. A selected P2P envelope deletes its whole level. Levels that still have sculpts are re-keyed with `curve`. |
+| `delete_sel(curve='Linear')` | Deletes the sculpts selected in the channel box from each selected mesh that has them, after asking when it's more than one mesh. A selected P2P envelope deletes its whole level. Levels that still have sculpts are re-keyed with `curve`. |
 | `delete(geo, a)` | Deletes one sculpt attribute with its target and keys. |
 | `update_curves_sel(curve='Linear')` | The Key Curves Update button. Gives the sculpts selected in the channel box new key tangents, or every keyed sculpt on the selected meshes if none are selected there. |
 | `update_keys_sel(blend_in=0, hold=0, blend_out=0, curve='Linear')` | Update Blend/Hold. Re-keys the standard sculpts selected in the channel box around the frame each one is fully on. P2P sculpts are skipped, since they're keyed by their level. |
 | `rename_sel(prefix)` | Gives the standard sculpts selected in the channel box a new prefix, IE: `'Sculpt \| Fr12_1'` to `'Smile \| Fr12_1'`. Only the Nice name changes. |
 | `sync_sel()` | Update Sculpt Names From Current Frames, on the selected meshes, or on every mesh with sculpts if nothing is selected. |
-| `setSpace_sel(local)` | Set To Local (`True`) or Set To World (`False`) on the sculpts selected in the channel box. |
-| `set_space(geo, a, local)` | The same for one sculpt. Run it on the sculpt's frame. Returns `True` if anything changed. |
+| `setSpace_sel(local)` | Set To Local (`True`) or Set To World (`False`) on the sculpts selected in the channel box. A selected P2P envelope sets its whole level, after asking. Each sculpt is converted on its own frame, so it looks the same there. |
+| `set_space(geo, a, local)` | The same for one sculpt. Run it on the sculpt's frame. Returns `True` if anything changed, or `None` if the mesh is collapsed flat under the sculpt and it stays World. |
+| `spaceName_sel(show=None)` | What toggling Show Space In Attr runs. Adds ` \| Local` or ` \| World` to the end of the sculpt names selected in the channel box, or takes it off with `show=False`. A selected P2P envelope stands for its whole level, and with no channels selected it does every sculpt on the selected meshes. `None` reads the checkbox. Returns how many it renamed. |
+| `space_name(geo, a, local, show=None)` | The same for one sculpt, with `local` as its space. Returns `True` if the name changed. |
 | `mirror_sel(direction='+X to -X', ihi=True)` | Mirrors the sculpts selected in the channel box. Directions are in `sculptPose.MIRRORS`. |
 | `restack_sel()` | Move Sculpts To Top of Deformer Stack, on the selected meshes. |
+| `jump_sel()` | Jump To Frame. Goes to the frame the sculpt selected in the channel box is keyed fully on, or the frame in its name if it isn't keyed. A mesh with only one sculpt doesn't need it selected. |
 | `restack(geo)` | The same for one mesh, as one blendShape per kind of sculpt. |
 | `sortCB(geos=None)` | Sorts the sculpt attributes in the channel box, on `geos` or the selected meshes. |
 | `export_sel(path)` | Saves the sculpts selected in the channel box, or all of them on the one selected mesh, to a .json file. |
@@ -80,7 +83,7 @@ import animPolish2.sculptLattice as sculptLattice
 | --- | --- |
 | `engage_sel(density=6, pad=6, falloff=0.5, space='Camera', camera='Active Viewport', ctrls=True, existing=None, deformed=None)` | Engage Lattice on the selected meshes or curves, or on every sculpt in progress if nothing is selected. With verts selected, it only covers those and fades out around them. `space` is `'Camera'`, `'World'`, or `'Object'`, `pad` is Padding %, and `ctrls` is Create Controls. `existing` (`'Add'`, `'Commit'`, or `'Abort'`) handles lattices already on them, and `deformed=True` goes ahead on meshes with other deformers, or it asks. Returns the lattice group. |
 | `update_sel(density=6, falloff=0.5)` | Update Lattice. Gives the selected lattices, or the ones on the selected meshes, or all of them if nothing is selected, a new Density and Falloff while preserving their shape. |
-| `commit_sel()` | Commit Lattice. Bakes the lattices into the meshes. Meshes with other deformers are skipped. Sculpt meshes can always be committed. |
+| `commit_sel()` | Commit Lattice. Bakes the lattices into the selected meshes, or into every mesh with one if nothing is selected. Meshes with other deformers, and curves with other history, are skipped. Sculpt meshes can always be committed. Returns how many it committed. |
 | `abort_sel()` | Abort Lattice. Removes the lattices without keeping what they did. |
 
 ## Finding Sculpts
@@ -92,6 +95,7 @@ import animPolish2.sculptLattice as sculptLattice
 | `attr_frame(a)` | The frame in a sculpt attribute's name. |
 | `attr_level(a)` | The P2P level, or `None` for a standard sculpt. |
 | `is_local_sculpt(geo, a)` | `True` if the sculpt is Local. |
+| `local_sculpts()` | `(geo, attr)` for every Local sculpt in the scene. |
 | `is_wip(node)` | `True` if the node is a sculpt mesh in progress. |
 | `sculpt_nodes(geo, which=None)` | The mesh's sculpt blendShapes. `which` is `'standard'` or `'p2p_lv1'`. |
 | `targets_of(geo, a)` | The `(blendShape, index)` of the targets the attribute drives. |

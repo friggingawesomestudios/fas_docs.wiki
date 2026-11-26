@@ -31,7 +31,8 @@ Lists the paintable deformers on the selected meshes or Sticky Mods, and paints 
 - With multiple meshes selected, each mesh's deformers are listed under its name.
 - With Sticky Mods selected, only those are listed, even if they're on different meshes.
 - With a deformer selected in the scene or the channel box instead of a mesh, the deformers on its mesh are listed.
-- Sticky Mods are always listed.
+- Sticky Mods are always listed, and the list shows how many deformers the Paint Options hid.
+- Deformers that Maya can't paint are greyed out. If Sticky Mod can move them so Maya can paint them, the list has a **Fix Stack So Maya Can Paint Them** item.
 
 The **Paint Options** at the bottom of the list, and in the Weights menu, are all off by default. Changing one saves it and closes the list.
 
@@ -81,7 +82,7 @@ The shortcut buttons pinned at the top of the window. Buttons with a small arrow
 | Paint Deformer Weights | See [Paint Deformer Weights](#paint-deformer-weights). Right-click for the deformers on the selected mesh and Paint Options. |
 | Delete Sticky Mod/s | Deletes the selected Sticky Mods and all associated nodes. |
 | Toggle Mute Sticky Mod/s | Mutes or unmutes the selected Sticky Mods, or all Sticky Mods on the selected meshes. With nothing selected, it runs on every Sticky Mod in the scene. Right-click to mute or unmute without toggling. |
-| Toggle Show/Hide Data | Shows or hides the softMod and helper nodes of the selected Sticky Mods, or of all Sticky Mods on the selected meshes, in the channel box and outliner. With nothing selected, it runs on every Sticky Mod in the scene. Right-click to show or hide without toggling. |
+| Toggle Show/Hide Data | Shows or hides the softMod and helper nodes of the selected Sticky Mods, or of all Sticky Mods on the selected meshes, in the channel box. With nothing selected, it runs on every Sticky Mod in the scene. Right-click to show or hide without toggling. |
 | Select Deformer/s From Attribute | Selects the deformer node of the attribute selected in the channel box, or of the selected Sticky Mod. |
 | Select All Meshes With Sticky Mods | Selects every mesh with Sticky Mods on it. Right-click for **Select Sticky Mods On Selected Meshes**. |
 | Settings | Opens the Sticky Mod Settings window. |

@@ -1,5 +1,7 @@
 
-Smaller tools that don't need a section, grouped under labeled dividers, with Maya's own deformers in a submenu at the bottom. The menu and the submenu can both be torn off. Data nodes are shown or hidden with the Toggle Show/Hide Data [common button](AnimPolish-Basic-Use#common-buttons) at the top of the window, and attribute values are copied and changed with the [Modify Attributes](AnimPolish-Basic-Use#modify-attributes) common button.
+The **Utilities** menu in the AnimPolish menu bar holds smaller tools that don't need a section, grouped under labeled dividers, with Maya's own deformers in a submenu at the bottom. The menu and the submenu can both be torn off. Data nodes are shown or hidden with the Toggle Show/Hide Data [common button](AnimPolish-Basic-Use#common-buttons) at the top of the window, and attribute values are copied and changed with the [Modify Attributes](AnimPolish-Basic-Use#modify-attributes) common button.
+
+Sculpt, Sticky Mod, and Flutter also have their own Utilities menus, on the wrench icon of their toolbar and at the top of the toolbar's right-click menu. See [Sculpt](AnimPolish-Sculpt), [Sticky Mod Utilities](Sticky-Mod-Utilities), and [Flutter](AnimPolish-Flutter). Convert SM2 To SM1 and Convert SM1 To SM2 are in the Sticky Mod one.
 
 ## Cameras
 
@@ -20,26 +22,20 @@ The viewport needs to be active. If it isn't, click the gray area above it.
 | Riveted Plane + Quick-Bake | The same, with a 1x1 polyPlane instead of a locator, such as for a surface to wrap or constrain to. |
 | Fix Viewport | Turns viewport refresh back on, if it's still disabled after an interrupted Quick-Bake. |
 
-## Sticky Mod
+## Mesh Utils
 
 | Item | Description |
 | --- | --- |
-| Convert SM2 To SM1 | Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 node setup. The Sticky Mod, its offset, keys, weights, and aim are preserved. |
-| Convert SM1 To SM2 | The same, with the Sticky Mod 2 node setup. See [How It Works](Sticky-Mod-How-It-Works). |
-
-## Smooth Preview
-
-| Item | Description |
-| --- | --- |
+| Extract Animated Faces | Duplicates the faces selected on one mesh as a new mesh in `anipol_extractFaces_Grp`, named like `body_GEO_1_extractFaces`. It stays connected to the original, so it follows the animation, and makes a simple surface to glue other meshes to with Glue To Mesh. |
+| Select Intersecting Vertices | Selects the vertices of the other selected meshes or groups that are inside the first selected mesh, such as clothing intersecting a body. It checks the current deformed pose, and works with holes, overlapping shells, and flipped normals. Vertices lying exactly on the surface aren't selected. |
 | Smooth Preview + (1-Div) | Turns on Smooth Mesh Preview with 1 division on the selected objects and everything under them, and switches the smoothing algorithm to one that prevents inaccurate clipping. |
 | Smooth Preview + (2-Div) | The same, with 2 divisions. |
 
-## Other
+## Misc
 
 | Item | Description |
 | --- | --- |
 | Parent Cluster Inverse Matrix | Connects the parent inverse matrix of each selected cluster handle to its cluster, so it only deforms when the handle itself moves, not when its parents move. Runs on selected cluster handles. |
-| Select Intersecting Vertices | Selects the vertices of the other selected meshes or groups that are inside the first selected mesh, such as clothing intersecting a body. It checks the current deformed pose, and works with holes, overlapping shells, and flipped normals. Vertices lying exactly on the surface aren't selected. |
 | Relink Moved Caches | Relinks missing Repel, Subdue, Smear, Jiggle, and Bake-n-Blend caches to the same files in the current scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. If a file is gone, Repel, Subdue, Smear, and Jiggle can be re-evaluated, but a Bake-n-Blend has to be baked again. |
 
 Smear and Subdue also relink automatically when they're re-evaluated or retimed. When a scene with moved caches opens, a warning says how many there are.

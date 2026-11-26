@@ -11,8 +11,8 @@ The functions that read the channel box take the attribute selected there. In th
 
 | Function | Description |
 | --- | --- |
-| `run(delay=1, hideData=True, advanced=False, overlap=0, settle=0, bounces=2, blend=0, name='', limits=False, limit=100, st=None, end=None, range_mode=None)` | Jiggles the selected transforms from `st` to `end` (the playback range by default), as one undo. `advanced` makes an Advanced Transform Jiggle, and `overlap`, `settle`, and `bounces` only apply to those. `blend` is Blend Start/End. `limits` adds translate limits, starting `limit` away. Returns the jiggled transforms. |
-| `convert_sel(overlap=0, settle=0, bounces=2)` | Convert Simple <--> Advanced on the Transform Jiggles selected in the channel box. New Advanced ones get these settings. The attribute names stay the same, and only the `(Smpl)` or `(Adv)` in the nice name changes. |
+| `run(delay=1, hideData=True, advanced=False, overlap=0, settle=0, bounces=2, strength=1, subdue=0, blend=0, name='', limits=False, limit=100, st=None, end=None, range_mode=None)` | Jiggles the selected transforms from `st` to `end` (the playback range by default), as one undo. `advanced` makes an Advanced Transform Jiggle, and `overlap` (Drag), `settle`, `bounces`, `strength`, and `subdue` (Subdue Motion) only apply to those. `strength` sets how far the settle swings, while `settle` and `bounces` only change the timing. `blend` is Blend Start/End. `limits` adds translate limits, starting `limit` away. Returns the jiggled transforms. |
+| `convert_sel(overlap=0, settle=0, bounces=2, strength=1, subdue=0)` | Convert Simple <--> Advanced on the Transform Jiggles selected in the channel box. New Advanced ones get these settings. The attribute names stay the same, and only the `(Smpl)` or `(Adv)` in the nice name changes. |
 
 Each Transform Jiggle saves the Frame Range it was made or last updated with on its duplicate, as `rangeMode`, `rangeStart`, and `rangeEnd`, before Cache Handle Frames are added. `range_mode` is the mode saved with a new `st` and `end`: `'Playback Range'`, `'Animation Range'`, or `'Custom'`. With no range, it saves `'Playback Range'`, and with a range but no `range_mode`, it saves `'Custom'`.
 
@@ -21,7 +21,7 @@ Each Transform Jiggle saves the Frame Range it was made or last updated with on 
 | Function | Description |
 | --- | --- |
 | `update_sel(st=None, end=None, range_mode=None, keep=False)` | Re-Evaluate on the selected Transform Jiggles. `st` and `end` are a new range, or each keeps its own range if left out. `keep` reuses the frames already baked and only bakes the new ones, the same as **Update Cache From Frame Range**. Transform Jiggles that depend on them are re-evaluated too. |
-| `settings_sel(**changes)` | Changes settings on the selected Advanced Transform Jiggles, reusing their bakes. Takes `overlap`, `settle`, `bounces`, and `blend`. Pass only what should change. The Re-Eval Overlap, Re-Eval Settle, and Re-Eval Bounces buttons call this. |
+| `settings_sel(**changes)` | Changes settings on the selected Advanced Transform Jiggles, reusing their bakes. Takes `overlap`, `settle`, `bounces`, `strength`, `subdue`, and `blend`. Pass only what should change. Transform Jiggles that depend on them are re-evaluated too. The Re-Evaluate Post-Processing button calls this with all but `blend`. |
 | `blend_sel(frames)` | Update Blend Keys, with Blend Start/End set to `frames`. |
 | `limits_sel(add=True, value=100)` | Add Translate Limits on the selected Transform Jiggles, starting `value` away. `add=False` is Remove Translate Limits. |
 | `rename_sel(name)` | Renames the selected Transform Jiggles. |
@@ -39,7 +39,7 @@ Each Transform Jiggle saves the Frame Range it was made or last updated with on 
 | `is_advanced(x, a)` | `True` if the Transform Jiggle is Advanced. |
 | `base(a)` | The main attribute that a delay, weight, or limit attribute belongs to. |
 | `has_limits(x, a)` | `True` if the Transform Jiggle has translate limits. |
-| `stored(dup)` | The saved settings, from the duplicate, as a dict of `overlap`, `settle`, `bounces`, and `blend`. |
+| `stored(dup)` | The saved settings, from the duplicate, as a dict of `overlap`, `settle`, `bounces`, `strength`, `subdue`, and `blend`. |
 
 ```python
 import maya.cmds as cmds

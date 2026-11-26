@@ -27,7 +27,7 @@ The selection stays after Create Arc Tracker, so pressing it again, such as with
 | Control | Description |
 | --- | --- |
 | Frame Range | The frames the arc is drawn over. |
-| Update Cache From Frame Range | Changes the selected Arc Trackers to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
+| Update Cache From Frame Range | Changes the selected Arc Trackers, or all of them if none are selected, to the Frame Range above. Each keeps its own Interval. Frames outside it are dropped, and only new frames are worked out from the animation. |
 
 The eyedropper next to Frame Range loads the frame range of the selected Arc Tracker. Re-Evaluate always uses each Arc Tracker's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
 
@@ -53,3 +53,4 @@ Arc Trackers aren't connected to the rig, so they don't slow down playback or af
 - To delete Arc Trackers, select them and press the **Delete AnimPolish Systems** common button. The display layer is deleted once it's empty.
 - If they get in the way of selecting controls, turn on Click Through Arcs.
 - Use a smaller Interval, such as 0.5, to see the path between frames on fast motion.
+- The eyedropper on the Arc Tracker toolbar loads the Interval, Average Into One Arc, Arc Display settings, and Frame Range from the selected Arc Tracker. Color is set to the closest one in the menu.

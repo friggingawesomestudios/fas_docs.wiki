@@ -11,7 +11,7 @@ The Mode buttons only change which apply buttons and options show under them.
 
 Multiple meshes can be sculpted at once. Each one gets its own duplicate.
 
-**Abort Sculpt** deletes the selected sculpt meshes, or all of them if nothing is selected.
+**Abort Sculpt** deletes the selected sculpt meshes, or all of them if nothing is selected. **Select Sculpts** selects every sculpt mesh in progress.
 
 ## Standard Sculpts
 
@@ -25,13 +25,14 @@ A standard sculpt is a single fix. It gets an attribute named like `Sculpt | Fr1
 
 If Blend In and Blend Out are both 0, the sculpt stays on at all times, and can be keyed by hand. If only one of them is 0, the sculpt stays on that side. Key Curves sets the tangents of the keys.
 
-**Update Blend/Hold** re-keys the standard sculpts selected in the channel box with the current Blend In, Hold, Blend Out, and Key Curves, around the frame each one is fully on. With Blend In and Blend Out at 0, their keys are removed and they stay on at all times. P2P sculpts are skipped.
+**Update Blend/Hold**, the button after Blend Out, re-keys the standard sculpts selected in the channel box with the current Blend In, Hold, Blend Out, and Key Curves, around the frame each one is fully on. If any of them already have keys, it asks before replacing them. With Blend In and Blend Out at 0, their keys are removed and they stay on at all times. P2P sculpts are skipped.
 
 ## Pose-To-Pose Sculpts
 
 A Pose-To-Pose (P2P) sculpt is a whole pose, named like `P2P Sculpt | Lv1 | Fr1001_1`. Each pose is keyed to 1 on its frame and 0 on the frames of the other poses, so the mesh blends from one pose to the next automatically. Add a pose on any frame and the keys around it are redone.
 
-- **P2P Lv** determines which level a new pose is added to. The automatic keying only takes poses on the same level into account, so use separate levels to keep sets of poses from affecting each other. Each level gets a `P2P Envelope | Lv1` attribute to dial the whole level back.
+- **P2P Level** determines which level a new pose is added to. The automatic keying only takes poses on the same level into account, so use separate levels to keep sets of poses from affecting each other. Each level gets a `P2P Envelope | Lv1` attribute to dial the whole level back.
+- The eyedropper after P2P Level sets it from the P2P sculpt or P2P Envelope selected in the channel box. With nothing selected there, it uses the selected mesh's P2P level, if it only has one.
 - **Create P2P Zero** adds a pose with no deformation on the current frame, skipping the sculpt step. Use it to return to the rig's own shape between poses.
 - **Create P2P Hold** adds a pose that holds the previous pose on this level until the current frame.
 - To delete a whole level, select its `P2P Envelope | Lv1` attribute in the channel box and press the **Delete AnimPolish Systems** common button. Every pose on the level goes with it.
@@ -55,7 +56,7 @@ The From Zero menu and Sculpt From Zero (below) decide what you see when you sta
 | World | The sculpt stays fixed in the mesh's object space. If the arm swings away, the sculpt stays behind. |
 | Local | The sculpt follows along with the surface and rotates with it, so it travels with the arm, such as for a sculpt held over a move. Works on rigs, referenced rigs, and caches. Maya 2025+. |
 
-New sculpts use the Space menu. **Set To Local** and **Set To World** convert the sculpts selected in the channel box. Each one is converted on its own frame, so it still looks the same there. Local sculpts end in `| Local` in the channel box.
+New sculpts use the Space menu. **Set To Local** and **Set To World**, in the [Utilities menu](#utilities-menu), convert the sculpts selected in the channel box. Each one is converted on its own frame, so it still looks the same there. With Show Space In Attr on, sculpt names end in `| Local` or `| World` in the channel box.
 
 ## Options
 
@@ -63,26 +64,29 @@ New sculpts use the Space menu. **Set To Local** and **Set To World** convert th
 | --- | --- |
 | Sculpt Color | The material the sculpt meshes get, so they're easy to spot. 'None' leaves the mesh's own shader. Also recolors any sculpt meshes in progress. |
 | From Zero | Which sculpts Sculpt From Zero zeroes out. |
+| Show Space In Attr | If enabled, sculpt names end in their space, IE: `Sculpt \| Fr12_1 \| Local`. If disabled, the space is left out. Toggling it also renames the sculpts selected in the channel box, or every sculpt on the selected meshes if no channels are selected. On by default. |
 | Vis Toggle | Hides the original mesh while its sculpt mesh is out, and shows it again on apply. |
 | Hide Data | Hides the sculpt blendShapes from the channel box's inputs. |
 | Space | World or Local, for new sculpts. Starts on Local in Maya 2025+. |
 | Key Curves | The tangents of the keys sculpts get: Linear, Spline, Ease In/Out, or Stepped. Starts on the Auto-Envelope Key Tangent from Settings. |
 | Update (after Key Curves) | Changes the keys of the sculpts selected in the channel box to the Key Curves type, standard and P2P alike. With none selected there, every keyed sculpt on the selected meshes changes. |
 
-## Sculpt Utilities
+## Utilities Menu
 
-| Button | Description |
+Open it with the wrench icon on the Sculpt toolbar, or by right-clicking the toolbar. See [Basic Use](AnimPolish-Basic-Use) for the rest of the toolbar's icons.
+
+| Item | Description |
 | --- | --- |
-| Mirror | Copies one side of the sculpts selected in the channel box onto the opposite side, in the direction set in the menu, IE: +X to -X. Only works on symmetrical, rigged meshes, not caches, since it matches vertices by the rig's rest pose. |
-| Set To Local / Set To World | Converts the sculpts selected in the channel box. See Space. |
-| Select Active Sculpts | Selects every sculpt mesh in progress. |
+| Mirror Selected Sculpts | Copies one side of the sculpts selected in the channel box onto the opposite side, in the direction picked from its submenu, IE: '+X to -X'. Only works on symmetrical, rigged meshes, not caches, since it matches vertices by the rig's rest pose. |
+| Set To Local / Set To World | Converts the sculpts selected in the channel box. See Space. Set To Local needs Maya 2025+. |
 | Sort Channel Box | Sorts the sculpt attributes in the channel box. Only needed if undo after a delete left them out of order. |
 | Move Sculpts To Top of Deformer Stack | If other deformers were added after the sculpts on the selected meshes, moves the sculpts back to the top of the stack. Existing sculpts stop being affected by those deformers. |
-| Export | Saves the sculpts selected in the channel box to a .json file, with their keys. With none selected, saves every sculpt on the mesh. |
-| Import | Loads sculpts from a file onto the selected meshes. The vertex count needs to match the mesh they were exported from. With **Import At Current Frame** on, the sculpts are offset so the first one lands on the current frame. |
+| Jump To Frame | Goes to the frame the sculpt selected in the channel box was made on. If the mesh has only one sculpt, it doesn't need to be selected. |
 | Update Sculpt Names From Current Frames | Renames sculpts whose keys were moved to another frame, so each name matches the frame it's keyed on now. P2P levels with a moved pose are re-keyed too. Runs on the selected meshes, or on all meshes with sculpts if nothing is selected. |
-
-**Update Sculpt Names On Key Shift** renames a sculpt as soon as its keys are moved, instead of waiting for the button. It's off by default, and needs Script Jobs on in Settings.
+| Update Sculpt Names On Key Shift | A checkbox. If enabled, a sculpt is renamed as soon as its keys are moved, instead of waiting for the item above. Off by default, and needs Script Jobs on in Settings. |
+| Export | Saves the sculpts selected in the channel box to a .json file, with their keys. With none selected, saves every sculpt on the mesh. |
+| Import | Loads sculpts from a file onto the selected meshes. The vertex count needs to match the mesh they were exported from. |
+| Import At Current Frame | Imports like Import, but offsets the sculpts so the first one lands on the current frame. |
 
 ## Blend Sculpt
 
@@ -144,8 +148,8 @@ Moving them back merges any extra blendShapes into one. Painted weights are pres
 
 ## Extra Tips
 
-- Edit Sculpt, Update Blend/Hold, Delete AnimPolish Systems, Mirror, Set To Local, Set To World, and Export run on the sculpts selected in the channel box. Select the mesh, then click the sculpt's attribute.
+- Edit Sculpt, Update Blend/Hold, Delete AnimPolish Systems, Mirror Selected Sculpts, Set To Local, Set To World, and Export run on the sculpts selected in the channel box. Select the mesh, then click the sculpt's attribute.
+- The eyedropper on the Sculpt toolbar, Load Settings From Selected Deformer, sets the Mode from the sculpt selected in the channel box, plus Blend In, Hold, and Blend Out for a standard sculpt, or P2P Level for a P2P sculpt.
 - To paint part of a sculpt out, press **Paint Deformer Weights** and select the sculpt from the list. It paints the sculpt's own target weights.
 - Moving a sculpt's keys to a different frame leaves its name on the old frame, until you press **Update Sculpt Names From Current Frames**, or turn on **Update Sculpt Names On Key Shift** to rename it right away.
 - Delete sculpts with the **Delete AnimPolish Systems** common button at the top of the window, without other attributes selected in the channel box.
-- Sculpt buttons that can't do anything with the current selection are grayed out, such as Sculpt while a sculpt mesh is selected. This needs Script Jobs on in Settings. With them off, or after reopening AnimPolish or using Reset UI State, every button is on until the selection changes.

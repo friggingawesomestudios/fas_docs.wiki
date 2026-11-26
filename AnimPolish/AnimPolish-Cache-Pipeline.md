@@ -17,7 +17,7 @@ These are at the top of Cache Pipeline.
 | Control | Description |
 | --- | --- |
 | Path | Required. The folder where polish caches are saved. Each asset gets its own folder inside it. It needs to be a full path, without spaces, accents, or `;`. Environment variables such as `$JOB` or `%SHOW%` work, and are preserved as typed, so the scene still works on other machines. |
-| Default (icon next to Path) | Sets the Path to an `apCaches` folder at the top of the Scene Data path from [Settings](AnimPolish-Settings-and-Menus), so the anim and polish scenes share it. By default, that's the `animPolish` folder next to the scene. |
+| Default (icon next to Path) | Sets the Path to an `apCaches` folder at the top of the Scene Data Path from [Settings](AnimPolish-Settings-and-Menus), so the anim and polish scenes share it. By default, that's the `animPolish` folder next to the scene. **Reset To Default** in the Path field's right-click menu does the same. |
 | Browse (icon next to Path) | Sets the Path to a folder you choose. A folder that already holds caches or exported cameras is used as is. Otherwise, the Path is set to an `apCaches` folder inside it, under an `animPolish` folder if the folder isn't already in one. |
 | Asset | The current asset. Export, Exported Caches, and Caches In Scene all use it. If the scene's asset isn't in the Path folder, it shows as **(Missing)**. |
 | Edit Assets | Opens the Edit Assets window, where each asset's geo is set. |
@@ -40,7 +40,7 @@ After the first Load, Export finds the asset's geo automatically:
 
 Each asset is a folder with an `asset.json` that stores what it caches, with its numbered versions next to it. Exported meshes are tagged with the asset's name, so geo tagged with an old name still counts as that asset after a Rename.
 
-The sections below are closed by default.
+The sub-tools below are closed by default.
 
 ## Export & Import
 
@@ -111,13 +111,15 @@ Attach finds the original geo by the path it had on export, even under a differe
 
 Cameras belong to the shot, so they don't need an asset. They're saved as `cameras.ma`, or as `cameras.mb` if the scene is a .mb with data from plugins that aren't loaded.
 
-## Cache Pipeline Settings
+## Settings
+
+These are in the Settings sub-tool of Cache Pipeline, not in the AnimPolish Settings window.
 
 | Control | Description |
 | --- | --- |
 | Adjust Frame Range On Import | Matches the frame range to the cache when importing or swapping. With it off, the current frame and frame range are not changed. |
-| Export Normals | Also writes `geometry_normals.abc`, with normals baked in, for renders or other software that reads the cache directly. AnimPolish doesn't need it. Exports take up to about 3 times as long. |
-| Export Subframes | Also exports each mesh a quarter frame before and after every frame, for motion blur in renders. The cache is about 3 times larger. |
+| Export Normals | Also writes `geometry_normals.abc`, with normals baked in, for renders or other software that reads the cache directly. AnimPolish doesn't need it. Exports take 2 to 3 times as long. |
+| Export Subframes | Also exports each mesh a quarter frame before and after every frame, for motion blur in renders. The cache is about 3 times larger, and takes about 3 times as long to export. |
 | Import Normals (Slower Playback, Accurate Shading) | Applies each mesh's saved hard edges on import, so hard-surface parts shade like the original. With it off, every edge shades soft, which is usually preferable while polishing. |
 | Shader Mode | Determines which shaders imported geo gets. See [Shader Mode](#shader-mode). |
 | Sort Lists | The order of both lists. **Date Created** sorts by version number in Exported Caches, and by import time in Caches In Scene. **Date Modified** sorts by the last export in Exported Caches, and by the last import or swap in Caches In Scene. **Alphabetical** sorts by the names shown. Dates are sorted oldest first. |

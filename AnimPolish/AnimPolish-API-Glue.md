@@ -10,7 +10,9 @@ The `_sel` functions take `verts` as a string holding a list of vertex names, th
 | Function | Description |
 | --- | --- |
 | `glueToMesh_sel(verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False, target='')` | Glue To Mesh. Glues every selected mesh to the last selected one. `shrink` is Include Shrink Wrap Attribute. `target` is Target Faces text, like `'body.f[0:40] body.f[80]'` or a mesh name; when it's set, every selected mesh is glued onto just those faces. |
-| `glueToMesh_proximity(drvn, drvr, verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False, faces=None)` | Glues one mesh to another with a proximity wrap. `faces` limits it to those face numbers on the driver. |
+| `glueToMesh_proximity(drvn, drvr, verts=[], smooth=3, hideData=True, falloff=1000, name='', shrink=False, faces=None, points=None)` | Glues one mesh to another with a proximity wrap. `faces` limits it to those face numbers on the driver. `points` is the world space pose to freeze, or `None` for the mesh as it is on this frame. |
+| `glue_wrap(geo, a)` | The proximityWrap of a Glue To Mesh, or `None` for a Glue To World. |
+| `glue_driver(wrap)` | The mesh a Glue To Mesh proximity wrap glues to. |
 | `target_faces(wrap)` | The face numbers a Glue To Mesh proximity wrap glues onto, saved in its `glueTargetFaces` attribute, or None for the whole mesh. |
 | `selected_target()` | The Target Faces field text for the selection: the faces fully inside the selected vertices, edges, or faces on one mesh, or a mesh name. |
 | `reevaluate_sel(target='', current=False)` | Re-Glue on the Glues selected in the channel box. `target` is Target Faces text on the same driver mesh, or empty to keep each Glue's faces. `current` is Re-Glue From Current Frame, which also renames its attribute for the current frame. Glue To World Glues are skipped. |

@@ -1,5 +1,5 @@
 
-The AnimPolish window opens docked to the side of Maya. It has shortcut buttons pinned above the tabs, then two tabs: **Deformers** for the tools that change the mesh, and **Workflows** for the tools that manage a shot. Each tool is a section that opens and closes, with its own Help section at the bottom.
+The AnimPolish window opens docked to the side of Maya. It has shortcut buttons pinned above the tabs, then two tabs: **Deformers** for the tools that change the mesh, and **Workflows** for the tools that manage a shot. Each tool is a section that opens and closes from its toolbar, with small icons on the toolbar for its options, utilities, and help.
 
 ## Channel Box Attributes
 
@@ -20,15 +20,15 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes, so you can select one to paint. Right-click for the same list as a menu. See [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights). More weight tools are in the [Weights](AnimPolish-Weights) menu. |
 | Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes. |
 | Delete AnimPolish Systems | Deletes the deformers selected in the channel box, such as Sculpts, Glues, Repels, Jiggles, and Bake-n-Blends, along with their keys and associated nodes. Also deletes any selected Sticky Mods, Flutters, and Arc Trackers. Delete sculpts on their own, without other attributes selected, and a P2P Envelope deletes its whole P2P Lv. A selected Flutter control deletes its section, and the panel, bounds cube, or envelope attribute deletes the whole system. |
-| Toggle Show/Hide Data | Shows or hides the data nodes of the AnimPolish deformers on the selected meshes, and of the selected Sticky Mods and Flutter systems, in the channel box. If deformers are selected in the channel box or scene, those become the targets instead. With nothing selected, it runs on every AnimPolish deformer, Sticky Mod, and Flutter system in the scene. Right-click for **Show Data** and **Hide Data**, which don't toggle. |
+| Toggle Show/Hide Data | Shows or hides the data nodes of the AnimPolish deformers on the selected meshes, and of the selected Sticky Mods and Flutter systems, in the channel box. If deformers are selected in the channel box or scene, those become the targets instead. With nothing selected, it runs on every AnimPolish deformer, Sticky Mod, and Flutter system in the scene. Right-click for **Show Data** and **Hide Data**, which don't toggle, and **All Hide Data Checkboxes: On** and **Off**, which tick or untick the Hide Data checkbox of every tool. |
 | Duplicate Deformer/s | Copies the deformers selected in the channel box, or the selected Sticky Mods, Flutter systems, clusters, soft mods, and nonlinears. Each copy gets the same settings, keys, and painted maps. See [Duplicate Deformer/s](#duplicate-deformers). |
 | Toggle Mute Deformer/s | Mutes or unmutes every AnimPolish deformer, Sticky Mod, and Flutter system on the selected meshes, or on all meshes if nothing is selected. Rig deformers, and anything muted by Bake-n-Blend, are not affected. Right-click for **Mute** and **Unmute**, which don't toggle. |
 | Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod or Flutter control, and closes the others. |
-| Select All Polished Meshes | Selects every mesh with AnimPolish deformers, Sticky Mods, or Flutter systems on it. Right-click for **Select Deformer/s From Attribute**, **Select Meshes With Non-Referenced Deformers**, and **Select Sticky Mods On Selected Meshes**. |
+| Select All Polished Meshes | Selects every mesh with AnimPolish deformers, Sticky Mods, or Flutter systems on it. Right-click for **Select Deformer/s From Attribute**, **Select Hidden Transforms From Selection**, **Select Meshes With Non-Referenced Deformers**, and **Select Sticky Mods On Selected Meshes**. |
 | Modify Attributes | Copies, pastes, blends, zeroes, and does math on attribute values. Click or right-click for its menu. See [Modify Attributes](#modify-attributes). |
 | Settings | Opens the [Settings](AnimPolish-Settings-and-Menus) window. |
 
-**Select Deformer/s From Attribute** selects the deformer node of the attribute selected in the channel box, or of the selected Sticky Mods. Selected Flutter controls select their deformers.
+**Select Deformer/s From Attribute** selects the deformer node of the attribute selected in the channel box, or of the selected Sticky Mods. Selected Flutter controls select their deformers. **Select Hidden Transforms From Selection** selects the hidden copies and groups in `anipol_Grp` that belong to the attributes selected in the channel box, or to a selected mesh with only one tool that has them.
 
 ### Duplicate Deformer/s
 
@@ -91,6 +91,7 @@ Most tools share these.
 | Evaluated Verts | Repel, Subdue, Smear, and Jiggle only. Optional. If filled, only these vertices get worked on, which is much faster on a big mesh, and the rest of the map is flooded to 0. These tools run on selected meshes, so load vertices here instead of selecting them. |
 | Flood Verts | Optional. If filled, the new deformer's map is flooded to 1 on these vertices and smoothed by Smooth Map. On Repel, Subdue, Smear, and Jiggle, an empty field floods the Evaluated Verts instead. Glue's is called Source Flood Verts. |
 | Field buttons | **Load** puts the selected vertices in the field, and selected edges and faces load their vertices. The arrow button next to it has **Select In Scene**, **Load From Selected Deformer** (the vertices saved on the deformer selected in the channel box), and **Clear**. |
+| Field right-click menu | Every text and number field has **Reset To Default**, **Copy**, **Paste**, and **Clear**. In number fields, Paste only takes a number, and Clear sets the field to 0, or as close as it allows. |
 | Update Evaluated Verts On Re-Evaluate | Off by default, so Re-Evaluate reuses the vertices saved on each deformer. On, it uses the current fields, and if they changed, the map is flooded again, which replaces painted weights. |
 | Naming | A sub-section with the Name field. Names the new deformer with this text instead of a number. IE: `tail` makes `subdue_tail`. **Rename** applies it to the deformers selected in the channel box, and **Clear** empties the field. |
 | Frame Range | A sub-section. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** puts the current frame in a field. Cached tools also have **Blend Start/End**, which keys the envelope in and out over that many frames. |
@@ -106,7 +107,7 @@ Each cached deformer saves the frame range it was made or last updated with, and
 
 The duplicates, caches, and helper objects AnimPolish makes go in the `anipol_Grp` group at the top of the outliner, with a group per tool inside, IE: `anipol_smear_Grp` or `anipol_glue_Grp`. Most of these groups are hidden, since they only hold copies the tools read from. The Flutter, Arc Tracker, and Sculpt groups stay shown, since they hold controls, arcs, and sculpt meshes.
 
-Nothing in `anipol_Grp` is hidden from the outliner, so it can be opened to see what's in a scene, or just left closed. Hide Data doesn't change it. To select a tool's group, right-click its toolbar and choose its Transform Group item, IE: **Select Smear Transform Group**.
+Nothing in `anipol_Grp` is hidden from the outliner, so it can be opened to see what's in a scene, or just left closed. Hide Data doesn't change it. To select a tool's group, right-click its toolbar and choose its Transform Group item, IE: **Select Smear Transform Group**. To select the hidden nodes of one deformer, use **Select Hidden Transforms From Selection** in the Select All Polished Meshes right-click menu.
 
 ## Button Colors
 
@@ -115,23 +116,55 @@ The button colors follow a loose logic. Green is the main feature of a tool. Blu
 ## Help
 
 - Hover over any control for its instructions. The same text shows in Maya's Help Line at the bottom of the window.
-- Each tool has a **Help** section at the bottom of its section, with basic use and extra tips.
+- Each tool's basic use and extra tips are in its **Quick Help** window. Open it with **Open <Tool> Quick Help**, from the ? icon on the tool's toolbar or the toolbar's right-click menu. The window can be resized taller.
 - **Help > Quick Tips** opens the tips window that shows the first time AnimPolish runs.
 - Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [API](AnimPolish-API).
+
+## Toolbars
+
+Each tool's toolbar opens and closes its section. The toolbar of an open tool has eight small icons, and a closed one shows them while the mouse is over it. Icons that don't apply to a tool are grayed out. With Native Maya Styling, all eight sit on the right end of the toolbar.
+
+| Icon | Description |
+| --- | --- |
+| Toolbar Menu | On the left end. Opens the Toolbar part of the right-click menu. |
+| Focus | Opens the tool, closes the others on its tab, and scrolls to it. |
+| + | **Force Open (Ignore OOAT Focus)**. Opens the tool and leaves the others open, even with One-At-A-Time UI Focus on. Grayed out while the tool is open. |
+| Arrow | **Expand Sub-Tools** opens the tool and every sub-tool in it. Once they're all open, the arrow flips to **Collapse Sub-Tools**, which closes them. Grayed out on tools with no sub-tools. |
+| Reset | On the right end. Puts the tool's options back to their defaults. Nothing in the scene changes. |
+| Load Settings | The eyedropper. Fills the tool's options from the one selected in the channel box, or on a selected object with only one of that tool. Grayed out on Deformer Overview, Shader Colors, Bake-n-Blend, and Cache Pipeline. |
+| Utilities | The wrench. Opens the tool's Utilities menu. Only Sculpt, Sticky Mod, and Flutter have one. |
+| ? | Opens the tool's Help menu: **Open <Tool> Documentation Page** (its page in this wiki), **Open <Tool> API Page**, and **Open <Tool> Quick Help**. |
+
+**Buttons On Active Toolbars**, in Settings and in the Toolbar menu, shows or hides the icons on every toolbar.
+
+### Toolbar Right-Click Menu
+
+Right-click a tool's toolbar for every icon's menu in one place:
+
+- **Utilities**: The tool's Utilities menu, for Sculpt, Sticky Mod, and Flutter.
+- **Toolbar**: **Reset <Tool> To Defaults**, **Load Settings From Selected Deformer**, **Select <Tool> Transform Group** (grayed out when the scene doesn't have one), **Expand Sub-Tools**, **Collapse Sub-Tools**, **Focus <Tool>**, **Force Open (Ignore OOAT Focus)**, the **One-At-A-Time UI Focus** submenu, and **Buttons On Active Toolbars**.
+- **Help**: The same three items as the ? icon.
+
+### Sub-Toolbars
+
+The sub-tools inside a tool, such as Naming or Frame Range, have smaller toolbars with four icons: Focus and + on the left, and Reset and Load Settings on the right. Their right-click menu has the same four items.
+
+- **Focus** opens the sub-tool and closes the other sub-tools in that tool. Other tools stay as they are.
+- **Reset** and **Load Settings** only change that sub-tool's options, and leave the rest of the tool as it is. They're grayed out on sub-tools with no options.
+
+Right-click a tab for **Expand All Tools** and **Collapse All Tools**.
+
+### One-At-A-Time UI Focus
+
+Set in Settings, or in the One-At-A-Time UI Focus submenu of any toolbar's right-click menu. Opening a toolbar closes the others at its level, and scrolls the open one to the top.
+
+- **Main Toolbars**: Works on the tools on each tab.
+- **Sub-Toolbars**: Works on the sub-tools inside a tool.
+- **Both**: Works on both. This is the default.
+- **None**: Turns it off.
+
+Force Open, the + icon, opens a tool or sub-tool without closing the others.
 
 ## UI State
 
 With Remember UI State on in Settings (the default), the open sections, field values, and menu choices are saved when the window closes, and restored the next time it opens. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved. **General > Reset UI State** restores the defaults.
-
-With One-At-A-Time UI Focus on, opening a tool's section closes the other sections on that tab and scrolls it to the top.
-
-Right-click a tool's title bar for:
-
-- **Reset <Tool> To Defaults**: Puts that tool's options back to their defaults. Nothing in the scene changes.
-- **Load Settings From Selected Deformer**: Fills that tool's options from the one selected in the channel box, or on a selected object with only one of that tool.
-- **Expand Sub-Tools** and **Collapse Sub-Tools**: Opens or closes every sub-section in it.
-- **Focus <Tool>**: Opens it and closes the others on its tab.
-- **One-At-A-Time UI Focus**: The same checkbox as in Settings.
-- **Open <Tool> Documentation Page**: Opens its page in this wiki.
-
-Right-click a tab for **Expand All Tools** and **Collapse All Tools**.

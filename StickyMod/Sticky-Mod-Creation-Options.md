@@ -9,7 +9,7 @@ These are for new Sticky Mods. Falloff Radius and Smooth Map are only used when 
 | Show Axis | Shows the local axes of new Sticky Mods. Sets the Local Rotation Axis attribute. |
 | Force Display | Turns on Nurbs Curves in every visible viewport on creation, so the new Sticky Mod is visible. Also turns on Handles if Mod Style is Display Handle or Show Axis is enabled. |
 | Create Layer | Makes the `stickyMods_Lay` display layer on creation, if it doesn't exist, and adds `stickyMods_Grp` to it. |
-| Hide Data | Hides the Sticky Mod's softMod (`_Dfrm`) and helper nodes from the channel box and outliner. The **Toggle Show/Hide Data** common button at the top of the window shows or hides them again later. |
+| Hide Data | Hides the Sticky Mod's softMod (`_Dfrm`) and helper nodes from the channel box. The **Toggle Show/Hide Data** common button at the top of the window shows or hides them again later. |
 | Mod Color | The color of new Sticky Mod Controls. Default is Maya's usual yellow (color index 22), and the others are set as RGB. |
 | Offset Color | The color of the offset circles on new Sticky Mods, set as RGB. Default is Light Blue. |
 | Nurbs Scale | Size of the Nurbs Curve on new Sticky Mods. Has no effect on the Display Handle. |

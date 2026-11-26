@@ -14,10 +14,10 @@ Subdue reads the mesh as it is on each frame, with every deformer on it, so crea
 
 | Setting | Description |
 | --- | --- |
-| Re-Evaluate | Rebuilds the Subdues selected in the channel box from the current animation, with the current Mode and Subdue Motion settings. Each keeps its own frame range, and its Evaluated Verts unless Update Evaluated Verts On Re-Evaluate is on. Painted weights, blend keys, and the name are preserved. |
+| Re-Evaluate | Rebuilds the Subdues selected in the channel box from the current animation, with the current Mode and Subdue Motion settings. Each keeps its own frame range, and its Evaluated Verts unless Update Evaluated Verts On Re-Evaluate is on. Painted weights, blend keys, and the name are preserved. If nothing is selected in the channel box, it runs on the selected mesh's only Subdue. |
 | Evaluated Verts | Optional. If filled, only these vertices are subdued, which is much faster on a big mesh, and all other vertices are flooded to 0 on the map. |
 | Flood Verts | Optional. If filled, the map is flooded to 1 on these vertices and smoothed by Smooth Map. If empty, the Evaluated Verts are flooded. |
-| Mode | **Subdue Motion** blurs the motion. **Denoise** only removes one or two frame pops. **Subdue Motion + Denoise** removes the pops first, then blurs. |
+| Mode | What Subdue does to the motion. **Subdue Motion** blurs the motion. **Denoise** only removes one or two frame pops, so the Subdue Motion field is grayed out. **Both** removes the pops first, then blurs. |
 | Subdue Motion | How many frames the motion is blurred over. Higher values are smoother, but lose more detail. |
 | Smooth Map | How many times the map is smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
 | Update Evaluated Verts On Re-Evaluate | If enabled, Re-Evaluate uses the Evaluated Verts and Flood Verts fields instead of the ones saved on each Subdue. If they changed, the map is flooded again with the current Smooth Map, which replaces painted weights. Off by default. |
@@ -59,7 +59,8 @@ Denoise compares each value to the 5 frames around it, and replaces it with thei
 
 ## Extra Tips
 
-- Re-Evaluate, Update Keys, Rename, and Load From Selected Deformer run on the Subdue attributes selected in the channel box.
+- Update Keys, Rename, and Load From Selected Deformer run on the Subdue attributes selected in the channel box. Re-Evaluate and Update Cache From Frame Range do too, or run on a selected mesh's only Subdue when nothing is selected in the channel box.
+- The eyedropper on the Subdue toolbar loads the Mode, Subdue Motion, Evaluated Verts, Flood Verts, Smooth Map, Blend Start/End, and Frame Range from the Subdue selected in the channel box.
 - Re-Evaluate after the animation changes. A Subdue is a cache, so it doesn't update with the animation.
 - Delete a Subdue with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.
 - Red errors about faces on referenced meshes can be ignored.

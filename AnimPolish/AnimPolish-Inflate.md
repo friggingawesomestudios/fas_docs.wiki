@@ -26,6 +26,8 @@ The long name is `inflate_1`. A Name replaces the number, IE: `Inflate Belly`, w
 | Smooth Map | If components are selected, the edge of the map is smoothed this many times. |
 | Hide Data | Hides the Inflate's deformer and nodes from the channel box's inputs. |
 
+The eyedropper on the Inflate toolbar, Load Settings From Selected Deformer, sets Value and Smooth Map from the Inflate selected in the channel box.
+
 ## Naming
 
 | Control | Description |

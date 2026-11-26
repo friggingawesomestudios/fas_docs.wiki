@@ -89,15 +89,15 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `shadeSections_bool` | `true`, `false` | `true` |
 | `boldFont_bool` | `true`, `false` | `false` |
 | `lockHorizontalResizing_bool` | `true`, `false` | `false` |
-| `useNativeMayaStyling_bool` | `true`, `false` | `false` |
 | `forceBlackButtonText_bool` | `true`, `false` | `true` |
 | `colorPalette_string` | Any name from the Color Palette menu | `"Colorful - Default"` |
 | `frameTextColor_string` | `"Auto"`, `"Black"` | `"Auto"` |
-| `uiScale_int` | 75 to 200 | 100 |
-| `fontScale_int` | 75 to 200 | 100 |
+| `uiScale_int` | 75 to 150 | 100 |
+| `fontScale_int` | 75 to 150 | 100 |
 | `buttonHeight_int` | 60 to 200 | 100 |
 | `compactLayout_bool` | `true`, `false` | `false` |
 | `shortButtons_bool` | `true`, `false` | `false` |
+| `useNativeMayaStyling_bool` | `true`, `false` | `false` |
 | `pillPlacement_string` | `"Pill At Top Of UI"`, `"Common Menu"`, `"Hide All"` | `"Pill At Top Of UI"` |
 | `pillMultiRow_bool` | `true`, `false` | `true` |
 | `pillScale_int` | 50 to 200 | 100 |

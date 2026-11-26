@@ -17,7 +17,7 @@ The attribute is named the same way, IE: `fr1001_1_glue`, and drives the blendSh
 
 ## Extract Animated Faces
 
-Select faces on one mesh and press **Extract Animated Faces**. A new mesh of only those faces is created in `anipol_extractFaces_Grp`, named like `body_GEO_1_extractFaces`. It stays connected to the original, so it follows the animation, and makes a simple surface to glue other meshes to with Glue To Mesh.
+Select faces on one mesh and choose **Extract Animated Faces** from the [Utilities menu](AnimPolish-Utilities-Menu) in the AnimPolish menu bar. A new mesh of only those faces is created in `anipol_extractFaces_Grp`, named like `body_GEO_1_extractFaces`. It stays connected to the original, so it follows the animation, and makes a simple surface to glue other meshes to with Glue To Mesh.
 
 ## Options
 
@@ -31,10 +31,12 @@ These apply to both Glue To Mesh and Glue To World, except Target Faces, Include
 | Hide Data | Hides the blendShape from the channel box. |
 | Include Shrink Wrap Attribute | Glue To Mesh also adds a keyable Shrink attribute, IE: `fr1001_1_glue_shrink`, shown as `Glue \| Fr1001_1 Shrink`, that pulls the Glue onto the surface it's glued to. 0 is a normal Glue, and 1 sits right on the surface. Off by default, and the attribute starts at 0. |
 | Glue Falloff | The falloff of new proximity wraps, in scene units. The default of 1000 reaches the whole mesh. The button after the field sets it on the Glues selected in the channel box. |
-| Re-Glue | Rebuilds the Glue To Mesh Glues selected in the channel box onto the Target Faces, which have to be on the mesh each Glue already glues to. If the field is empty, they keep the faces they have, rebuilt from the current animation. Keys, painted maps, and the Shrink attribute are preserved. |
+| Re-Glue | Rebuilds the Glue To Mesh Glues selected in the channel box onto the Target Faces, which have to be on the mesh each Glue already glues to. If the field is empty, they keep the faces they have, rebuilt from the current animation. Keys, painted maps, and the Shrink attribute are preserved. If nothing is selected in the channel box, it runs on the selected mesh's only Glue. |
 | Re-Glue From Current Frame | Re-Glue rebuilds on the current frame, and the frame in the attribute name changes to match, IE: `fr1001_1_glue` becomes `fr1010_1_glue`. If disabled, each Glue is rebuilt on its own frame. On by default. |
 
 Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Load From Selected Deformer fills the field with what the Glue selected in the channel box was made with. For Target Faces, a Glue made without them loads the whole mesh it glues to.
+
+The eyedropper on the Glue toolbar, Load Settings From Selected Deformer, fills Target Faces, Glue Falloff, Source Flood Verts, Smooth Map, and Include Shrink Wrap Attribute from the Glue selected in the channel box.
 
 ## Naming
 

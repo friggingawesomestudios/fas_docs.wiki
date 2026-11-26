@@ -28,12 +28,14 @@ Each function below that changes the scene is a single undo.
 | `unconstrain(prefix)` | Delete Constraint. Deletes the system's constraint, leaving it where it is now. Returns the deleted constraint, or `None`. |
 | `reset_values(prefix, nodes=None)` | Puts the controls back to their default values, deleting their keys, and their arrows back to no rotation. With no `nodes`, it resets every control in the system. |
 | `reset_at_frame(prefix, nodes, attrs=None)` | Reset Selected Values. Sets the controls in `nodes` back to their defaults on the current frame. Keyed values get a key if Auto Key is on. With `attrs`, only those are reset. Returns how many values it reset. |
+| `reset_master(prefix, attrs=None)` | Sets the system's envelope back to 1 on the current frame, or with `attrs`, those of its master attributes. Keyed ones get a key if Auto Key is on. Returns how many it reset. |
 | `copy_map(src, meshes=None)` | Copies the weights of the Flutter map `src` onto every other map you paint in its system (the other section maps, and the deformers of sections without one), on `meshes`, or all of the system's meshes. Returns how many maps it changed. |
 | `place_maps(prefix)` | Moves the deformer holding each section map back above the others it drives on every mesh, IE: after reordering them by hand. Returns how many moves it made. |
 | `set_hidden(prefix, hide)` | Hides or shows the system's deformers and math nodes in the channel box. |
 | `set_text_color(prefix, color)` | Colors the panel's labels. `color` is `'White'` or `'Black'`, the keys of `flutter.TEXT_COLORS`. |
 | `rebuild_gui(prefix)` | Redraws the bounds cube and panel curves. Transforms, attributes, and keys are not changed. |
 | `set_gui_position(prefix, pos)` | Moves the panel to another side of the bounds cube. `pos` is one of `flutter.GUI_POSITIONS`. Any move, rotation, or scale you gave the panel is preserved on top. |
+| `set_wind_axis(prefix, axis)` | Sets the bounds axis the wind direction dial turns the wind around, `'X'`, `'Y'`, or `'Z'`. |
 | `set_thick(prefix, on)` | Turns Thick Nurbs Curves on or off and redraws the controls. |
 | `fit_bounds(prefix, nodes)` | Resize Bounds To Selection. Moves and scales the bounds cube to fit around the nodes, or around their selected components, keeping its rotation. Returns `False` if there's nothing to fit. |
 
@@ -48,12 +50,15 @@ Presets are the system's sections and the values of their controls. `'Zero'` and
 | `apply_preset(prefix, data, top=False)` | Apply Preset. Gives the system the preset's sections and values. Everything else goes back to its default, and keys on the section controls are removed. `top` works like it does in `set_sections`. |
 | `save_preset(prefix, name)` | Save Preset. Saves the system's sections and current values. Returns the file path. |
 | `delete_preset(name)` | Delete Preset. Raises a `RuntimeError` on a built-in preset. |
+| `blend_targets(prefix, data)` | The values a preset wants on the system, as `{plug: value}`. Sections the system doesn't have, and locked, muted, driven, or enum attributes, are left out. The Amount slider blends from the current values toward these. |
+| `set_blend(values, key=False)` | Sets each plug in a `{plug: value}` dict, kept inside the attribute's limits. With `key`, keyed plugs get a key on the current frame if Auto Key is on. Returns how many keyed plugs were set without a key. |
 
 ## Finding Flutter Systems
 
 | Function | Returns |
 | --- | --- |
 | `all_prefixes()` | The name of every Flutter system in the scene. |
+| `prefix_of(node, prefixes=None)` | The system a node belongs to, going by its name, or `None`. |
 | `find_systems(nodes=None, meshes=True)` | The systems the nodes belong to, from any of their nodes, or from a mesh they deform if `meshes` is on. Uses the selection if no nodes are given. |
 | `built(prefix)` | The system's sections, in panel order. |
 | `system_meshes(prefix)` | The meshes the system deforms, as long names. |
