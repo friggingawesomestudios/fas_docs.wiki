@@ -26,7 +26,7 @@ See [Utilities Menu](AnimPolish-Utilities-Menu).
 
 | Item | Description |
 | --- | --- |
-| Quick Tips | Opens the Quick Tips window, which also shows the first time AnimPolish runs. |
+| Getting Started | Opens the Getting Started window, which also shows the first time AnimPolish runs. |
 | Walkthrough Video | Opens the walkthrough video, with instructions for each tool. |
 | Documentation | Opens this wiki. |
 | API | Opens the [API](AnimPolish-API) docs, for running the tools with Python commands. |
