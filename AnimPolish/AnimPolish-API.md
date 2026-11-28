@@ -89,12 +89,26 @@ A Name takes the place of the number, IE: `iron_tail_envelope`. Sculpt Nice name
 
 ## UI Functions
 
-The functions in `animPolish2.ui` read the current options in the UI, so they only work while AnimPolish is open. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
+The functions in `animPolish2.ui` read the current options in the UI, so they only work while AnimPolish is open, or while their tool is open in its own window. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
 
 ```python
 import animPolish2.ui as ui
 ui.ui()                 # Opens or rebuilds the window
 ```
+
+## Tools In Their Own Windows
+
+`tear_off` opens one tool in its own window, without opening the rest of AnimPolish. It's what the toolbar's Tear Off button and the shelf button's right-click menu call. With the main UI open, the tool moves out of it, and closing the window puts it back with the same settings.
+
+```python
+import animPolish2.ui as ui
+ui.tear_off('Smear')               # The tool's name, its short name ('smear'), or its toolbar's control name ('anipol_smear_fl')
+ui.tear_off('Deformer Overview')
+ui.dock_back('anipol_smear_fl')    # Closes the window and puts the tool back in the main UI, opening it if needed
+ui.shelf_items()                   # (label, command) for every tool, like the shelf button's right-click menu
+```
+
+The window loads Settings and the saved field values each time it opens. A tool's fields are only ever in one window at a time and save from there, so the main UI and the tool's own window share them.
 
 | Section | Functions |
 | --- | --- |
@@ -116,7 +130,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Bake-n-Blend | `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
 | Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()` |
 | Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_gradient()`, `paint_gradient(reverse=True)`, `paint_gradWindow('hair')`, `paint_gradWindow('proj')`, `paint_smooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()`, `paint_clearRecent()` |
-| Toolbar icons | `reset_section('anipol_iron_fl')` (Reset) and `load_section('anipol_iron_fl')` (Load Settings), given the toolbar's control name |
+| Toolbar icons | `reset_section('anipol_iron_fl')` (Reset), `load_section('anipol_iron_fl')` (Load Settings), and `tear_off('anipol_iron_fl')` (Tear Off), given the toolbar's control name |
 | General and Utilities menus | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()`, `relinkCaches()` |
 
 A hotkey that applies the sculpt mesh with the current UI options:
