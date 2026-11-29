@@ -158,7 +158,7 @@ Shapes sculpts in progress, or any meshes or curves, with a lattice. In Camera s
 | --- | --- |
 | Engage Lattice | Adds a lattice group named like `body_GEO_1_Scu_Lat1_Grp`. With vertices selected, it only covers those and fades out around them. Meshes with other deformers ask first, since their lattice can only be aborted later, not committed. |
 | Commit Lattice | Bakes the lattices into the selected meshes or curves and removes them, or every Silhouette Lattice if nothing is selected. Meshes with other deformers, such as a rig, are skipped. Sculpts in progress can always be committed. |
-| Update Lattice | Gives the selected lattices the current Space, Density, Padding %, Falloff, and Create Controls while preserving their shape, or every Silhouette Lattice if nothing is selected. Changing Space keeps the shape close, but not exact. |
+| Update Lattice | Gives the selected lattices the current Space, Density, Padding %, Falloff, and Create Controls while preserving their shape, or every Silhouette Lattice if nothing is selected. Lowering Density or changing Space keeps the shape close, but not exact. Undo after an Update puts the lattice back as it was. |
 | Abort Lattice | Removes the selected lattices without keeping what they did, or every Silhouette Lattice if nothing is selected. |
 | Space | How the lattice orients when it's engaged. **Camera** faces the camera, **World** orients to the world, and **Object** orients to the first selected object. |
 | Camera | On the same row as Space. The camera the lattice faces in Camera space. 'Active Viewport' uses the camera in the viewport you last clicked in. |
