@@ -150,16 +150,16 @@ Right-click a tool's toolbar for every icon's menu in one place:
 
 ### Tear Off
 
-Tear Off opens a tool in its own window, which can be resized, and docked to the left or right side of Maya. A torn off tool leaves a closed, faded toolbar in its place in the main UI. Tear a tool off from:
+Tear Off opens a tool in its own window, which can be resized, and docked to the left or right side of Maya. The tool opens with its sub-tools closed, and a new floating window fits the tool's height. A torn off tool leaves a closed, faded toolbar in its place in the main UI. Tear a tool off from:
 
 - The Tear Off icon on its toolbar.
 - **Tear Off <Tool>** in its toolbar's right-click menu.
 - The AnimPolish shelf button's right-click menu, which lists every tool. This opens the tool without opening the main UI.
 - `ui.tear_off('Smear')`. See [API](AnimPolish-API).
 
-The window has the common buttons at the top, without Jump To Associated UI Section and Select All Polished Meshes, and with Sculpt Geometry Tool only on Sculpt. Under them is a bar with the tool's name and the toolbar's icons: Toolbar Menu, **Dock To Main UI**, and Reset on the left, and Load Settings, Utilities, and ? on the right. Right-click the bar for the whole toolbar menu.
+The window has the common buttons at the top, without Jump To Associated UI Section and Select All Polished Meshes, and with Sculpt Geometry Tool only on Sculpt. Under them is a bar with the tool's name and the toolbar's icons: Toolbar Menu, **Reattach To Main UI**, and Reset on the left, and Load Settings, Utilities, and ? on the right. Right-click the bar for the whole toolbar menu.
 
-Closing the window, or **Dock <Tool> To Main UI**, puts the tool back in the main UI with the same settings. Dock To Main UI also opens the main UI if it's closed. A torn off window stays open when the main UI closes, and reopens docked or floating where it was left.
+Closing the window, or **Reattach <Tool> To Main UI**, puts the tool back in the main UI with the same settings. Reattach To Main UI also opens the main UI if it's closed. A torn off window stays open when the main UI closes, and reopens docked or floating where it was left.
 
 ### Sub-Toolbars
 
