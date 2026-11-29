@@ -50,7 +50,7 @@ These only show when **Advanced** is chosen, and only apply to Advanced Smears. 
 | Directional Shaping Smoothness | How gradually Directionally Aware Smearing fades from the trailing side to the leading side, from 0 to 1. 1 fades across the whole mesh, and 0 is a hard cut. Grayed out while Directionally Aware Smearing is off. |
 | Re-Evaluate Post-Processing | Applies the current Ease In/Out, Max Stretch, Directionally Aware Smearing, and Directional Shaping Smoothness to the Advanced Smears selected in the channel box, or to the selected mesh's only Smear. It's quick, since the caches are reused. Use the main Re-Evaluate button after the animation or frame range change. |
 
-Max Stretch and Directionally Aware Smearing read each Smear's Delay attribute, so after changing the Delay, press Re-Evaluate Post-Processing again.
+Max Stretch and Directionally Aware Smearing read each Smear's Delay attribute, so after changing the Delay, press Re-Evaluate Post-Processing again. Max Stretch is exact with a whole-number Delay. With a Delay like 1.5, vertices can pass the limit slightly on frames where the speed changes.
 
 ## Frame Range
 
