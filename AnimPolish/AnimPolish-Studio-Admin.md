@@ -150,6 +150,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `general > never_hide_data` | Never Hide Data | `true`, `false` |
 | `general > auto_envelope_key_tangent` | Auto-Envelope Key Tangent | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
 | `general > cache_handle_frames` | Cache Handle Frames | 0 to 100 |
+| `appearance > ui_drawing_style` | UI Drawing Style | `"Rounded Modern (Slow Launch, Recommended)"`, `"Maya Native - Emulated (Faster Launch)"`, `"Maya Native - True (Fastest Launch, High Compatibility)"` |
 | `appearance > show_logo` | Show Logo | `true`, `false` |
 | `appearance > emojis` | Emojis | `true`, `false` |
 | `appearance > black_text_outlines` | Black Text Outlines | `true`, `false` |
@@ -161,7 +162,6 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > color_palette` | Color Palette | A name from its menu, like `"Colorful - Default"`, `"Colorful - Vibrant"`, `"Colorful - Faded"` |
 | `appearance > toolbar_text_color` | Toolbar Text Color | `"Auto"`, `"Black"` |
 | `appearance > lock_horizontal_resizing` | Lock Horizontal Resizing | `true`, `false` |
-| `appearance > native_maya_styling` | Native Maya Styling | `true`, `false` |
 | `appearance > force_black_button_text` | Force Black Button Text (Native) | `true`, `false` |
 | `appearance > force_colored_warnings` | Force Colored Warnings | `true`, `false` |
 | `appearance > ui_scale` | UI Scale % | 75 to 150 |
@@ -191,6 +191,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `help_messages > message_position` | Position | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` |
 | `help_messages > message_time` | Message Time (sec) | 1 to 10 |
 | `help_messages > help_messages_on_ui_hover` | Help Messages On UI Hover | `true`, `false` |
+| `help_messages > help_messages_on_menu_hover` | Help Messages On Menu Hover | `true`, `false` |
 | `docking > launch_docked` | Launch Docked | `true`, `false` |
 | `docking > dock_side` | Dock Side | `"Right"`, `"Left"` |
 | `user_data > user_data_folder` | User Data Folder | Text in quotes |
@@ -229,9 +230,11 @@ The Sculpt section.
 | `blend_in` | Blend In | A whole number from 0 up |
 | `hold` | Hold | A whole number from 0 up |
 | `blend_out` | Blend Out | A whole number from 0 up |
-| `p2p_level` | P2P Level | A whole number from 1 up |
+| `automatic_blend_shape_assignment` | Automatic Blend Shape Assignment | `true`, `false` |
+| `level` | Level (Pose-To-Pose) | A whole number from 1 up |
 | `update_sculpt_names_on_key_shift` | Update Sculpt Names On Key Shift (Sculpt Utilities menu) | `true`, `false` |
 | `blend_sculpt > mode` | Mode | A name from its menu, like `"No Existing Sculpts"`, `"No Current Sculpt"`, `"Previous/Next Sculpt"` |
+| `blend_sculpt > blend_style` | Blend Style | `"Replace"`, `"Add"`, `"Subtract"` |
 | `blend_sculpt > blend_in_mirror` | Blend In Mirror | `"+X to -X"`, `"-X to +X"`, `"+Y to -Y"`, `"-Y to +Y"`, `"+Z to -Z"`, `"-Z to +Z"` |
 | `blend_sculpt > blend_in_smeared` | Blend In Smeared | `"Last Frame"`, `"Last Sculpt"`, `"Custom"` |
 | `blend_sculpt > frame` | Frame | Any whole number |
@@ -240,7 +243,7 @@ The Sculpt section.
 | `silhouette_lattice > camera` | Camera | `"Active Viewport"`, or a camera name |
 | `silhouette_lattice > density` | Density | 2 to 15 |
 | `silhouette_lattice > padding` | Padding % | 0 to 50 |
-| `silhouette_lattice > falloff` | Falloff | A number from 0 up |
+| `silhouette_lattice > falloff` | Falloff | A number from 0.01 up |
 | `silhouette_lattice > create_controls` | Create Controls | `true`, `false` |
 
 ### sticky_mod

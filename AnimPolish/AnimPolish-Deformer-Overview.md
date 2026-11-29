@@ -9,7 +9,7 @@ Lists the deformers on the meshes in the scene, grouped by mesh in deformer stac
 
 Each mesh is a row, with its deformers listed under it, the last one evaluated at the top. Each deformer shows its type in parentheses, IE: `(Iron)`, `(Sticky Mod)`, or `(Skin Cluster)`. Muted deformers show in gray, and deformers that are keyed and above 0 on the current frame show in yellow.
 
-Sculpts are listed by their blendShape, with one row for a mesh's standard sculpts and one row for each P2P level, IE: `Standard Sculpts` and `P2P Lv1 Sculpts`. Selecting one of those rows selects every sculpt on it. Turn on List Sculpts Individually to see each sculpt under its row.
+Sculpts are listed by their blendShape, with one row for each standard sculpt blendShape and one row for each P2P level, IE: `Standard Sculpts` and `P2P Lv1 Sculpts`, or `P2P Lv1 Jaw Sculpts` on a named level. If a mesh has more than one standard sculpt blendShape, the rows are numbered, with the first one made as 1. Selecting one of those rows selects every sculpt on it. P2P poses with nothing sculpted, such as Zero poses and Holds of them, stay in their level's row. Turn on List Sculpts Individually to see each sculpt under its row.
 
 Each Flutter system gets one row under every mesh it deforms, with its maps listed under it in panel order, such as Flutter X and Flap Vertical, if List Flutter Maps Individually is on.
 
@@ -62,7 +62,7 @@ The options are grouped under Contents, Appearance, and Behavior.
 | Select In List Selects In Channel Box | On | Clicking rows in the list also selects their attributes in the channel box. Only works while Select In List Selects In Scene is on. |
 | Select Deformer Transforms When Available | On | Clicking a deformer selects its transform if it has one, such as a Sticky Mod, cluster handle, or lattice. When off, it selects the deformer node and its envelope in the channel box. |
 | Sort Channel Box On Re-Order | Off | Sorts the channel box of a mesh whenever its deformers are reordered with the arrows or Move To Top. |
-| Re-Order Grouped Deformers Together | On | Moves each Flutter system as one block when reordering. Off lists every deformer flat, so each Flutter map gets its own row and can be moved on its own. Sculpts on the same blendShape always move together. |
+| Re-Order Grouped Deformers Together | On | Moves each Flutter system as one block when reordering. Off lists every deformer flat, so each Flutter map gets its own row and can be moved on its own, and each P2P level's Envelope is listed right above its poses. Sculpts on the same blendShape always move together. |
 | Sort Meshes | Alphabetical | **Alphabetical** sorts the meshes by name. **Hierarchy** sorts them in outliner order. |
 | List Height | Medium | How tall the list is. Short is half the height of Medium, and Tall is one and a half times the height. |
 

@@ -1,9 +1,9 @@
 
-The AnimPolish window opens docked to the side of Maya. It has shortcut buttons pinned above the tabs, then two tabs: **Deformers** for the tools that change the mesh, and **Workflows** for the tools that manage a shot. Each tool is a section that opens and closes from its toolbar, with small icons on the toolbar for its options, utilities, and help.
+The AnimPolish window opens docked to the side of Maya. It has shortcut buttons pinned above the tabs, then two tabs: **Deformers** for the tools that change the mesh, and **Workflows** for the tools that manage a shot. Each tool is a section that opens and closes from its toolbar, with small icons on the toolbar for its options, utilities, and help. Any tool can also be torn off into its own window.
 
 ## Channel Box Attributes
 
-Every deformer tool adds a keyable attribute to the mesh, usually from 0 to 1, IE: `Sculpt | Fr1001_1`, `Iron 1`, or `Smear 1`. That attribute is how you control the tool:
+Every deformer tool adds a keyable attribute to the mesh, usually from 0 to 1, IE: `Sculpt | Fr 1001 1`, `Iron 1`, or `Smear 1`. That attribute is how you control the tool:
 
 - Key it to blend the fix in and out, or lower it to reduce the fix.
 - Select it in the channel box to paint its weights, mute it, delete it, duplicate it, rename it, re-evaluate it, or jump to its section in the UI.
@@ -20,7 +20,7 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes, so you can select one to paint. Right-click for the same list as a menu. See [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights). More weight tools are in the [Weights](AnimPolish-Weights) menu. |
 | Sculpt Geometry Tool | Activates Maya's Sculpt Geometry Tool. Right-click for Maya's sculpting brushes. |
 | Delete AnimPolish Systems | Deletes the deformers selected in the channel box, such as Sculpts, Glues, Repels, Jiggles, and Bake-n-Blends, along with their keys and associated nodes. Also deletes any selected Sticky Mods, Flutters, and Arc Trackers. Delete sculpts on their own, without other attributes selected, and a P2P Envelope deletes its whole P2P Lv. A selected Flutter control deletes its section, and the panel, bounds cube, or envelope attribute deletes the whole system. |
-| Toggle Show/Hide Data | Shows or hides the data nodes of the AnimPolish deformers on the selected meshes, and of the selected Sticky Mods and Flutter systems, in the channel box. If deformers are selected in the channel box or scene, those become the targets instead. With nothing selected, it runs on every AnimPolish deformer, Sticky Mod, and Flutter system in the scene. Right-click for **Show Data** and **Hide Data**, which don't toggle, and **All Hide Data Checkboxes: On** and **Off**, which tick or untick the Hide Data checkbox of every tool. |
+| Toggle Show/Hide Data | Shows or hides the data nodes of the AnimPolish deformers on the selected meshes, and of the selected Sticky Mods and Flutter systems, in the channel box. If deformers are selected in the channel box or scene, those become the targets instead. With nothing selected, it runs on every AnimPolish deformer, Sticky Mod, and Flutter system in the scene. Right-click for **Show Data** and **Hide Data**, which don't toggle, and **All Hide Data Checkboxes: On** and **Off**, which tick or untick the Hide Data checkbox of every tool. The menu ends with a **Never Hide Data** checkbox, which is the same setting as in Settings. |
 | Duplicate Deformer/s | Copies the deformers selected in the channel box, or the selected Sticky Mods, Flutter systems, clusters, soft mods, and nonlinears. Each copy gets the same settings, keys, and painted maps. See [Duplicate Deformer/s](#duplicate-deformers). |
 | Toggle Mute Deformer/s | Mutes or unmutes every AnimPolish deformer, Sticky Mod, and Flutter system on the selected meshes, or on all meshes if nothing is selected. Rig deformers, and anything muted by Bake-n-Blend, are not affected. Right-click for **Mute** and **Unmute**, which don't toggle. |
 | Jump To Associated UI Section | Opens the section of the deformer selected in the channel box, or of the selected Sticky Mod or Flutter control, and closes the others. |
@@ -115,35 +115,51 @@ The button colors follow a loose logic. Green is the main feature of a tool. Blu
 
 ## Help
 
-- Hover over any control for its instructions. The same text shows in Maya's Help Line at the bottom of the window.
+- Hover over any control, menu item, or toolbar icon for its instructions. The same text shows in Maya's Help Line at the bottom of the window. **Help Messages On UI Hover** and **Help Messages On Menu Hover**, in Settings, turn the popups off.
 - Each tool's basic use and extra tips are in its **Quick Help** window. Open it with **Open <Tool> Quick Help**, from the ? icon on the tool's toolbar or the toolbar's right-click menu. The window can be resized taller.
-- **Help > Getting Started** opens the tips window that shows the first time AnimPolish runs.
+- **Help > Getting Started** opens the tips window that shows the first time AnimPolish runs. **Watch Walkthrough Video**, next to Close, opens the walkthrough video.
+- A **Random Tip** shows on the loading screen while AnimPolish opens. **New Tip** shows another, and **Open In New Window** opens it in its own window. **Help > Random Tip** opens that window at any time, starting on the last tip from the loading screen the first time.
 - Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [API](AnimPolish-API).
 
 ## Toolbars
 
-Each tool's toolbar opens and closes its section. The toolbar of an open tool has eight small icons, and a closed one shows them while the mouse is over it. Icons that don't apply to a tool are grayed out. With Native Maya Styling, all eight sit on the right end of the toolbar.
+Each tool's toolbar opens and closes its section. The toolbar of an open tool has eight small icons, and a closed one shows them while the mouse is over it. Every toolbar shows all eight. Icons that don't apply to a tool are grayed out, and their tooltip ends in `(N/A to this tool)`. Hovering over an icon shows its own tooltip, in the popup and in Maya's Help Line.
 
 | Icon | Description |
 | --- | --- |
 | Toolbar Menu | On the left end. Opens the Toolbar part of the right-click menu. |
 | Focus | Opens the tool, closes the others on its tab, and scrolls to it. |
 | + | **Force Open (Ignore OOAT Focus)**. Opens the tool and leaves the others open, even with One-At-A-Time UI Focus on. Grayed out while the tool is open. |
-| Arrow | **Expand Sub-Tools** opens the tool and every sub-tool in it. Once they're all open, the arrow flips to **Collapse Sub-Tools**, which closes them. Grayed out on tools with no sub-tools. |
-| Reset | On the right end. Puts the tool's options back to their defaults. Nothing in the scene changes. |
+| Tear Off | Opens the tool in its own window. See [Tear Off](#tear-off). |
+| Reset | On the right end. Puts the tool's options back to their defaults, apart from its Mode buttons. Nothing in the scene changes. |
 | Load Settings | The eyedropper. Fills the tool's options from the one selected in the channel box, or on a selected object with only one of that tool. Grayed out on Deformer Overview, Shader Colors, Bake-n-Blend, and Cache Pipeline. |
 | Utilities | The wrench. Opens the tool's Utilities menu. Only Sculpt, Sticky Mod, and Flutter have one. |
 | ? | Opens the tool's Help menu: **Open <Tool> Documentation Page** (its page in this wiki), **Open <Tool> API Page**, and **Open <Tool> Quick Help**. |
 
-**Buttons On Active Toolbars**, in Settings and in the Toolbar menu, shows or hides the icons on every toolbar.
+**Buttons On Active Toolbars**, in Settings and in the Toolbar menu, shows or hides the icons on every toolbar. With the UI Drawing Style on 'Maya Native - Emulated', all eight sit on the right end of the toolbar. 'Maya Native - True' has no toolbar icons, so use the right-click menu.
 
 ### Toolbar Right-Click Menu
 
 Right-click a tool's toolbar for every icon's menu in one place:
 
 - **Utilities**: The tool's Utilities menu, for Sculpt, Sticky Mod, and Flutter.
-- **Toolbar**: **Reset <Tool> To Defaults**, **Load Settings From Selected Deformer**, **Select <Tool> Transform Group** (grayed out when the scene doesn't have one), **Expand Sub-Tools**, **Collapse Sub-Tools**, **Focus <Tool>**, **Force Open (Ignore OOAT Focus)**, the **One-At-A-Time UI Focus** submenu, and **Buttons On Active Toolbars**.
+- **Toolbar**: **Reset <Tool> To Defaults**, **Load Settings From Selected Deformer**, **Select <Tool> Transform Group** (grayed out when the scene doesn't have one), **Expand Sub-Tools**, **Collapse Sub-Tools**, **Focus <Tool>**, **Force Open (Ignore OOAT Focus)**, **Tear Off <Tool>**, the **One-At-A-Time UI Focus** submenu, and **Buttons On Active Toolbars**.
 - **Help**: The same three items as the ? icon.
+
+**Expand Sub-Tools** opens the tool and every sub-tool in it, and **Collapse Sub-Tools** closes them.
+
+### Tear Off
+
+Tear Off opens a tool in its own window, which can be resized, and docked to the left or right side of Maya. A torn off tool leaves a closed, faded toolbar in its place in the main UI. Tear a tool off from:
+
+- The Tear Off icon on its toolbar.
+- **Tear Off <Tool>** in its toolbar's right-click menu.
+- The AnimPolish shelf button's right-click menu, which lists every tool. This opens the tool without opening the main UI.
+- `ui.tear_off('Smear')`. See [API](AnimPolish-API).
+
+The window has the common buttons at the top, without Jump To Associated UI Section and Select All Polished Meshes, and with Sculpt Geometry Tool only on Sculpt. Under them is a bar with the tool's name and the toolbar's icons: Toolbar Menu, **Dock To Main UI**, and Reset on the left, and Load Settings, Utilities, and ? on the right. Right-click the bar for the whole toolbar menu.
+
+Closing the window, or **Dock <Tool> To Main UI**, puts the tool back in the main UI with the same settings. Dock To Main UI also opens the main UI if it's closed. A torn off window stays open when the main UI closes, and reopens docked or floating where it was left.
 
 ### Sub-Toolbars
 
@@ -167,4 +183,4 @@ Force Open, the + icon, opens a tool or sub-tool without closing the others.
 
 ## UI State
 
-With Remember UI State on in Settings (the default), the open sections, field values, and menu choices are saved when the window closes, and restored the next time it opens. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved. **General > Reset UI State** restores the defaults.
+With Remember UI State on in Settings (the default), the open sections, field values, and menu choices are saved when the window closes, and restored the next time it opens. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved. **General > Reset UI State** restores the defaults. Tools in their own windows are reset too, and their windows stay open.

@@ -40,12 +40,13 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - Most tools have a paintable weight map, and can be limited to part of the mesh on creation.
 - Multiple meshes can be polished at once, and every action is a single undo.
 - Hover over any control for its instructions, and open each tool's Quick Help window from the ? icon on its toolbar for the basics.
+- Any tool can be torn off into its own window from its toolbar, or opened on its own from the shelf button's right-click menu.
 - Empty fields that the current Mode needs show **Required** in red. Fields that are optional but speed things up show **Recommended** in yellow.
 
 ## Pages
 
 - [Installation](AnimPolish-Installation)
-- [Basic Use](AnimPolish-Basic-Use): The window layout, the shortcut buttons, the toolbars and their menus, the controls every tool shares, and the logic of the button colors.
+- [Basic Use](AnimPolish-Basic-Use): The window layout, the shortcut buttons, the toolbars and their menus, Tear Off windows, the controls every tool shares, and the logic of the button colors.
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
 - [Studio Admin](AnimPolish-Studio-Admin): Shared installs, per-user settings folders, and locking settings for everyone with `settings_overrides.json`.

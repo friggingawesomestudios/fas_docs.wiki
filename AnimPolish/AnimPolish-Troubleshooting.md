@@ -13,9 +13,14 @@ Repel, Subdue, Smear, Jiggle, and Transform Jiggle are cached. Press **Re-Evalua
 
 Deformers were added after the Sticky Mods. Select them in the Sticky Mod List and press **Move To Top**, or select them in the scene and press it with nothing selected in the list. See [Workflow](AnimPolish-Workflow#deformer-order).
 
-## Sculpt Asks To Move the Sculpts
+## Sculpt Shows a Higher Deformation Warning
 
-Other deformers were added on top of the sculpts since you last sculpted. Say yes, so the new sculpts are added to the same blendShape as the old ones. **Move Sculpts To Top of Deformer Stack**, in Sculpt's Utilities menu on the wrench icon of its toolbar, does it at any time.
+Other deformers, or Local sculpts, sit above the blendShape the sculpt is going into, so they'd change how it comes out. **Start New Deformer** or **Start New P2P Level** puts the sculpt on top of them, and is the default for new sculpts. See [Higher Deformation Warning](AnimPolish-Sculpt#higher-deformation-warning) for the other choices. **Move Sculpts To Top of Deformer Stack**, in Sculpt's Utilities menu on the wrench icon of its toolbar, moves a mesh's sculpts back to the top at any time.
+
+## A Local Sculpt Pops or Shifts
+
+- Local sculpts can pop on vertices where faces fold back over each other, such as on hair cards. Use World there.
+- A Local sculpt follows the deformation under it, so moving its blendShape in the deformer stack, or changing the deformers below it, can shift it.
 
 ## Local Space Is Greyed Out
 
@@ -63,7 +68,8 @@ Turn off Script Jobs in Settings. The lists stop updating automatically, so use 
 
 ## UI Issues
 
-- If the window looks broken, turn on **Native Maya Styling** in Settings.
+- If the window looks broken, set **UI Drawing Style** to 'Maya Native - True' in Settings.
+- If the window takes a long time to open, set **UI Drawing Style** to one of the Maya Native styles.
 - If the window is the wrong size, or a field is stuck, use **General > Reset UI State**. To reset one field, right-click it and choose **Reset To Default**, or use the Reset icon on a toolbar to reset that tool.
 - If emojis show up as boxes, turn off **Emojis** in Settings.
 - If warnings don't show in color in Maya 2025+, turn on **Force Colored Warnings**.

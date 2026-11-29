@@ -120,6 +120,7 @@ The common buttons are the shortcut buttons pinned at the top of the window, whi
 | Viewport Messages | On | Shows a short message in the viewport when a Sticky Mod is created or changed. The same message is always printed to the command line too. **Position** determines where in the viewport it's shown. Default is Top Center. |
 | Message Time (sec) | 3 | How many seconds each message stays up before it fades, from 1 to 10. |
 | Help Messages On UI Hover | On | Shows popup tips when you hover over a control. With it off, the same text only shows in Maya's Help Line. |
+| Help Messages On Menu Hover | On | Shows popup tips when you hover over a menu item. With it off, the same text only shows in Maya's Help Line. Greyed out while Help Messages On UI Hover is off. |
 
 ### Docking
 

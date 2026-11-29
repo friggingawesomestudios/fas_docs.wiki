@@ -68,10 +68,10 @@ The channel box shows Nice names. Scripts use the long names.
 
 | Tool | Long name | Nice name |
 | --- | --- | --- |
-| Standard sculpt | `fr1001_1_Scu` (`frm12_1_Scu` for frame -12) | `Sculpt \| Fr1001_1 \| World` |
-| P2P sculpt | `lv1_fr1001_1_P2p` | `P2P Sculpt \| Lv1 \| Fr1001_1 \| World` |
-| P2P envelope | `p2pLv1Envelope` | `P2P Envelope \| Lv1` |
-| Glue | `fr1001_1_glue`, `fr1001_1_glue_shrink` | `Glue \| Fr1001_1`, `Glue \| Fr1001_1 Shrink` |
+| Standard sculpt | `fr1001_1_Scu` (`frm12_1_Scu` for frame -12) | `Sculpt \| Fr 1001 1 \| World` |
+| P2P sculpt | `lv1_fr1001_1_P2P`, or `lv1_Jaw_fr1001_1_P2P` on a level named Jaw | `P2P Sculpt \| Lv1 \| Fr 1001 1 \| World`, or `P2P Sculpt \| Lv1 Jaw \| Fr 1001 1 \| World` |
+| P2P envelope | `p2pLv1Envelope`, or `p2pLv1_JawEnvelope` | `P2P Envelope \| Lv1`, or `P2P Envelope \| Lv1 Jaw` |
+| Glue | `fr1001_1_glue`, `fr1001_1_glue_shrink` | `Glue \| Fr 1001 1`, `Glue \| Fr 1001 1 Shrink` |
 | Repel | `repel_1`, and `repel_1_iron` with Iron Deformation | `Repel 1 (Others)`, with the Mode in brackets, and `Repel 1 (Others): Iron` |
 | Iron | `iron_1_envelope`, `iron_1_iterations` | `Iron 1`, `Iron 1 Iterations` |
 | Inflate | `inflate_1` | `Inflate 1` |
@@ -96,24 +96,10 @@ import animPolish2.ui as ui
 ui.ui()                 # Opens or rebuilds the window
 ```
 
-## Tools In Their Own Windows
-
-`tear_off` opens one tool in its own window, without opening the rest of AnimPolish. It's what the toolbar's Tear Off button and the shelf button's right-click menu call. With the main UI open, the tool moves out of it, and closing the window puts it back with the same settings.
-
-```python
-import animPolish2.ui as ui
-ui.tear_off('Smear')               # The tool's name, its short name ('smear'), or its toolbar's control name ('anipol_smear_fl')
-ui.tear_off('Deformer Overview')
-ui.dock_back('anipol_smear_fl')    # Closes the window and puts the tool back in the main UI, opening it if needed
-ui.shelf_items()                   # (label, command) for every tool, like the shelf button's right-click menu
-```
-
-The window loads Settings and the saved field values each time it opens. A tool's fields are only ever in one window at a time and save from there, so the main UI and the tool's own window share them.
-
 | Section | Functions |
 | --- | --- |
 | Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `toggle_data()`, `duplicate_deformer()`, `mute_polish()`, `jump_to_section()`, `select_polished()`, `select_deformer()`, `select_hiddenTransforms()`, `select_localDeformed()`, `select_stickyOnMeshes()` |
-| Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete()`, `scu_updateCurves()`, `scu_updateKeys()`, `scu_rename()`, `scu_nameSync()`, `scu_mirror('+X to -X')`, `scu_setSpace(local)`, `scu_spaceNames()`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_import(here=True)`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()`, `scu_latticeEngage()`, `scu_latticeUpdate()`, `scu_latticeCommit()`, `scu_latticeAbort()` |
+| Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete()`, `scu_updateCurves()`, `scu_updateKeys()`, `scu_bsRefresh()`, `scu_newStandard()`, `scu_bsRename()`, `scu_levelFromSelected()`, `scu_levelRename()`, `scu_rename()`, `scu_nameSync()`, `scu_mirror('+X to -X')`, `scu_setSpace(local)`, `scu_spaceNames()`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_import(here=True)`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()`, `scu_latticeEngage()`, `scu_latticeUpdate()`, `scu_latticeCommit()`, `scu_latticeAbort()` |
 | Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror('x')`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
 | Glue | `glue_glueToMesh()`, `glue_glueToWorld()`, `glue_loadTarget()`, `glue_clearTarget()`, `glue_loadVerts()`, `glue_clearVerts()`, `glue_reevaluate()`, `glue_falloffUpdate()`, `glue_rename()` |
 | Repel | `repel_run()`, `repel_reevaluate()`, `repel_update()`, `repel_load('A')`, `repel_clear('A')`, `repel_blend()`, `repel_rename()` |
@@ -130,7 +116,7 @@ The window loads Settings and the saved field values each time it opens. A tool'
 | Bake-n-Blend | `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
 | Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()` |
 | Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_gradient()`, `paint_gradient(reverse=True)`, `paint_gradWindow('hair')`, `paint_gradWindow('proj')`, `paint_smooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()`, `paint_clearRecent()` |
-| Toolbar icons | `reset_section('anipol_iron_fl')` (Reset), `load_section('anipol_iron_fl')` (Load Settings), and `tear_off('anipol_iron_fl')` (Tear Off), given the toolbar's control name |
+| Toolbar icons and menu | `focus_section('anipol_iron_fl')` (Focus), `force_open('anipol_iron_fl')` (Force Open), `tear_off('anipol_iron_fl')` (Tear Off), `reset_section('anipol_iron_fl')` (Reset), `load_section('anipol_iron_fl')` (Load Settings), `expand_subs('anipol_iron_fl')` (Expand Sub-Tools), and `collapse_subs('anipol_iron_fl')` (Collapse Sub-Tools), given the toolbar's control name |
 | General and Utilities menus | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()`, `relinkCaches()` |
 
 A hotkey that applies the sculpt mesh with the current UI options:
@@ -139,6 +125,20 @@ A hotkey that applies the sculpt mesh with the current UI options:
 import animPolish2.ui as ui
 ui.scu_apply()
 ```
+
+## Tools In Their Own Windows
+
+`tear_off` opens one tool in its own window, without opening the rest of AnimPolish. It's what the toolbar's Tear Off button and the shelf button's right-click menu call. With the main UI open, the tool moves out of it, and closing the window puts it back with the same settings.
+
+```python
+import animPolish2.ui as ui
+ui.tear_off('Smear')               # The tool's name, its short name ('smear'), or its toolbar's control name ('anipol_smear_fl')
+ui.tear_off('Deformer Overview')
+ui.dock_back('anipol_smear_fl')    # Closes the window and puts the tool back in the main UI, opening it if needed
+ui.shelf_items()                   # (label, command) for every tool, like the shelf button's right-click menu
+```
+
+The window loads Settings and the saved field values each time it opens. A tool's fields are only ever in one window at a time and save from there, so the main UI and the tool's own window share them. See [Tear Off](AnimPolish-Basic-Use#tear-off) for the window itself.
 
 ## Finding Polish
 

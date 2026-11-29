@@ -9,7 +9,7 @@ AnimPolish doesn't use any plugins, so it can be installed at most studios and s
 4. Choose a shelf in **Add button to shelf**, or 'None'. It starts on your current shelf, or on 'None' if a button from an earlier install is already on a shelf.
 5. Press **Install**. The message after it has a **Launch** button that opens AnimPolish right away.
 
-The installer copies the `animPolish2` folder there, and adds an AnimPolish button to the chosen shelf. A button from an older install is replaced, so there's only one. The installer needs to stay next to the `animPolish2` folder from the download.
+The installer copies the `animPolish2` folder there, and adds an AnimPolish button to the chosen shelf. A button from an older install is replaced, so there's only one. Right-click the shelf button to open any tool in its own window, without opening the main UI. See [Tear Off](AnimPolish-Basic-Use#tear-off). The installer needs to stay next to the `animPolish2` folder from the download.
 
 AnimPolish 2 has its own `animPolish2` folder, so AnimPolish 1 (in an `animPolish` folder) can stay installed next to it.
 

@@ -106,10 +106,23 @@ import animPolish2.settings as settings
 | --- | --- |
 | `get(key)` | A setting's current value, IE: `settings.get('uiScale')`. The keys are listed in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
 | `window(keep_place=False)` | Opens the AnimPolish Settings window. `keep_place` rebuilds an open window in the same spot. |
+| `setUiScale(value)` | Sets UI Scale % and rebuilds the UI, the same as the UI Scale submenu in the General menu. The value is kept between 75 and 150. |
 | `dataFolder()` | The User Data Folder. |
 | `sceneFolder()` | The open scene's own folder in the Scene Data Path, or `None` if the scene isn't saved. |
 | `openDataFolder()` and `openSceneDataFolder()` | Explore User Data Folder and Explore Scene Data Folder. |
 | `pauseViewport()` and `resumeViewport()` | Pauses the viewport the way the bakes do, if Pause Viewport On Bakes is on, and turns it back on. `resumeViewport()` always turns it back on. |
+
+## Help Windows
+
+```python
+import animPolish2.quickTips as quickTips
+```
+
+| Function | Description |
+| --- | --- |
+| `window()` | Opens the Getting Started window. |
+| `tipWindow(text=None)` | Opens the Random Tip window, with a random tip, or with `text`. |
+| `quickHelp(frame)` | Opens a tool's Quick Help window, given its toolbar's control name, IE: `quickTips.quickHelp('anipol_smear_fl')`. |
 
 ## Updates
 
