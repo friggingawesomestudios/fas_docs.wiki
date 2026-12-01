@@ -54,7 +54,7 @@ Empty fields that the current Mode needs show **Required** in red, and ones wort
 
 **Re-Evaluate Post-Processing** updates the Repels selected in the channel box with the current settings, without baking the animation again. It starts from the saved push unless Gap, the Custom Neutral Frame, or, in Repel Self (Auto), Softness changed. A changed Iterations bakes the animation again, and turning Iron Deformation off is instant. Use the main Re-Evaluate button after the animation or frame range changes. The button next to it, **Load Post-Processing From Selected Deformer**, fills Gap, Softness, Ease, Iterations, Subdue Motion, Iron Deformation, Persistent Repel, and its Direction from the Repel selected in the channel box.
 
-The eyedropper on the Repel toolbar, Load Settings From Selected Deformer, fills the Mode, its fields, Custom Neutral Frame, and the post-processing settings. The Frame Range sub-toolbar's eyedropper loads the Frame Range.
+The eyedropper on the Repel toolbar, Load Settings From Selected Deformer, fills the Mode, its fields, Custom Neutral Frame, and the post-processing settings. The Frame Range sub-toolbar's eyedropper loads the Frame Range and Blend Start/End.
 
 ## Frame Range
 

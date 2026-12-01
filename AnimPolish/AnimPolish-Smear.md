@@ -81,6 +81,6 @@ Processed copies that the scene doesn't use are removed when it's saved, since t
 ## Extra Tips
 
 - Convert, Rename, Update Blend Keys, and Load From Selected Deformer run on the Smear attributes selected in the channel box. Re-Evaluate, Re-Evaluate Post-Processing, and Update Cache From Frame Range do too, or run on a selected mesh's only Smear when nothing is selected in the channel box.
-- The eyedropper on the Smear toolbar loads the type, Delay, Evaluated Verts, Flood Verts, and Smooth Map from the Smear selected in the channel box, plus the Advanced Settings from an Advanced Smear. The Frame Range sub-toolbar's eyedropper loads the Frame Range.
+- The eyedropper on the Smear toolbar loads the type, Delay, Evaluated Verts, Flood Verts, and Smooth Map from the Smear selected in the channel box, plus the Advanced Settings from an Advanced Smear. The Frame Range sub-toolbar's eyedropper loads the Frame Range and Blend Start/End.
 - Smears go on top of the deformer stack, so they drag everything under them. If other deformers are added on top of one later, move the Smear back to the top in the [Deformer Overview](AnimPolish-Deformer-Overview), then Re-Evaluate it.
 - Delete a Smear with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.

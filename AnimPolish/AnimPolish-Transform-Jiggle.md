@@ -106,5 +106,5 @@ Since the motion is baked, a Transform Jiggle doesn't update when the animation 
 
 - Delete a Transform Jiggle with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. On a Sticky Mod, this only deletes the Transform Jiggle.
 - Multiple Transform Jiggles can be stacked on one transform.
-- The eyedropper on the Transform Jiggle toolbar loads the Mode, Delay, Advanced Settings, and translate limit options from the Transform Jiggle selected in the channel box. The Frame Range sub-toolbar's eyedropper loads the Frame Range.
+- The eyedropper on the Transform Jiggle toolbar loads the Mode, Delay, Advanced Settings, and translate limit options from the Transform Jiggle selected in the channel box. The Frame Range sub-toolbar's eyedropper loads the Frame Range and Blend Start/End.
 - Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, so bake a Transform Jiggle to the channels before a [Cache Pipeline](AnimPolish-Cache-Pipeline) export.

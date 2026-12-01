@@ -60,7 +60,7 @@ Denoise compares each value to the 5 frames around it, and replaces it with thei
 ## Extra Tips
 
 - Update Keys, Rename, and Load From Selected Deformer run on the Subdue attributes selected in the channel box. Re-Evaluate and Update Cache From Frame Range do too, or run on a selected mesh's only Subdue when nothing is selected in the channel box.
-- The eyedropper on the Subdue toolbar loads the Mode, Subdue Motion, Evaluated Verts, Flood Verts, and Smooth Map from the Subdue selected in the channel box. The Frame Range sub-toolbar's eyedropper loads the Frame Range.
+- The eyedropper on the Subdue toolbar loads the Mode, Subdue Motion, Evaluated Verts, Flood Verts, and Smooth Map from the Subdue selected in the channel box. The Frame Range sub-toolbar's eyedropper loads the Frame Range and Blend Start/End.
 - Re-Evaluate after the animation changes. A Subdue is a cache, so it doesn't update with the animation.
 - Delete a Subdue with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.
 - Red errors about faces on referenced meshes can be ignored.
