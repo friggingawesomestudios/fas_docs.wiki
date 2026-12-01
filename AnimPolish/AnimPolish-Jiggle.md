@@ -85,7 +85,7 @@ While a Jiggle bakes, any Smears, Jiggles, and Repels above it in the deformer s
 ## Extra Tips
 
 - Convert, Rename, and Load From Selected Deformer run on the Jiggle attributes selected in the channel box. Re-Evaluate, Re-Evaluate Post-Processing, Update Blend Keys, and Update Cache From Frame Range do too, or run on a selected mesh's only Jiggle when nothing is selected in the channel box.
-- The eyedropper on the Jiggle toolbar loads the type, Strength, Settle, Bounces, Max Stretch, Subdue Motion, Evaluated Verts, Flood Verts, Smooth Map, Blend Start/End, and Frame Range from the Jiggle selected in the channel box.
+- The eyedropper on the Jiggle toolbar loads the type, Strength, Settle, Bounces, Max Stretch, Subdue Motion, Evaluated Verts, Flood Verts, and Smooth Map from the Jiggle selected in the channel box. The Frame Range sub-toolbar's eyedropper loads the Frame Range.
 - An Advanced Jiggle only jiggles the vertices that had weight on the map when it was last evaluated. After painting weight onto vertices that had none, Re-Evaluate it.
 - For a drag and then an overshoot, put a Jiggle on top of a [Smear](AnimPolish-Smear). After re-evaluating the Smear, Re-Evaluate the Jiggle too.
 - Multiple Jiggles can be stacked on one mesh, such as a slow one on the belly and a quick one on the cheeks. Re-Evaluated together, they're re-baked from the bottom of the stack up.

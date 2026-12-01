@@ -17,11 +17,11 @@ Paint Deformer Weights lists the paintable deformers on the selected meshes, Sti
 
 ### Recent Maps
 
-With one mesh selected, the top of the list shows the map last painted on it from these menus, with up to five more under **More Recent Maps**. They're saved per mesh on an `anipol_recentPaintMaps` node in the scene, so they're there the next time the scene opens. **Clear Recent Maps From Scene**, at the bottom of Paint Options, clears them for the whole scene. It can't be undone. Native Map List doesn't show Recent maps.
+With one mesh selected, the top of the list shows the map last painted on it from these menus, with up to five more under **More Recent Maps**. They're saved per mesh on an `anipol_recentPaintMaps` node in the scene, so they're there the next time the scene opens. **Clear Recent Maps From Scene**, at the bottom of Paint Deformer Weights Options, clears them for the whole scene. It can't be undone. Native Map List doesn't show Recent maps.
 
-### Paint Options
+### Paint Deformer Weights Options
 
-These options are at the bottom of the list, and in the Weights menu. They determine which deformers Paint Deformer Weights lists, and in what order. AnimPolish deformers and Sticky Mods are always listed, and the list shows how many deformers the options hid. Changing an option closes the list. The options are stored with the UI state.
+These options are in the **Paint Deformer Weights Options** submenu at the bottom of the list, and in the Weights menu. They determine which deformers Paint Deformer Weights lists, and in what order. AnimPolish deformers and Sticky Mods are always listed, and the list shows how many deformers the options hid. Changing an option closes the list. The options are stored with the UI state.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ While a map is being painted, the Weights menu runs on that map instead.
 | Item | Description |
 | --- | --- |
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes. Same as the common button. See [Paint Deformer Weights](#paint-deformer-weights). |
-| Paint Options | The options for that list. See [Paint Options](#paint-options). |
+| Paint Deformer Weights Options | The options for that list. See [Paint Deformer Weights Options](#paint-deformer-weights-options). |
 | Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
 | Copy | Copies the weights of the map. |
 | Paste | Pastes the copied weights onto the map, combined according to Paste Mode. Works across meshes with the same vertex count, and across Maya sessions. |
@@ -80,7 +80,7 @@ Maya can't paint weights on curves, so use the Flood items to edit a curve's map
 
 Both gradient windows take their map from a **Map** menu instead of the channel box or the paint tool. **Refresh** lists the maps on the selected meshes, curves, or Sticky Mods, the same way Paint Deformer Weights lists them. Opening a window lists what's selected, or keeps the last list if nothing is. Submenus become items like `Hurricane Flutter: Flap`, and mesh names and Categorize groups show as headers like `- pSphere1 -`.
 
-The window's **Map List Options** menu has the same [Paint Options](#paint-options), so Native Map List and the rest change the Map menu too. With Native Map List on, each blendShape target is its own item, and maps that aren't deformer weights, like vertex colors, are left out.
+The window's **Map List Options** menu has the same [Paint Deformer Weights Options](#paint-deformer-weights-options), so Native Map List and the rest change the Map menu too. With Native Map List on, each blendShape target is its own item, and maps that aren't deformer weights, like vertex colors, are left out.
 
 The windows, titled Proximity Gradient and Projection Gradient, can be resized. Dragging one taller gives the graph more room, and each window reopens at the size it was left at.
 

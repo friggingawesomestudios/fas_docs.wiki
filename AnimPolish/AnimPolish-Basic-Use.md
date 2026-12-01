@@ -34,7 +34,7 @@ The common buttons are the shortcut buttons pinned above the tabs, so they're av
 
 Duplicates Sculpts, Irons, Inflates, Glues, Repels, Subdues, Smears, Jiggles, Transform Jiggles, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. Deformers selected in the channel box come first. With none selected there, it duplicates the selected Sticky Mods, Flutter controls, and Maya deformers. The copies are selected when it's done.
 
-- A Sculpt copy is made on the same frame, or the same P2P level.
+- A Sculpt copy is made on the same frame, or the same P2P level. If other deformers sit on top of that P2P level, it asks to **Move To Top** first, since a level can't be split, and moving it can change the mesh.
 - A Glue To Mesh copy is glued to the same mesh, on the frame the original was made on.
 - Smear, Subdue, Repel, and Jiggle copies reuse the original's bake, so nothing is baked again.
 - Transform Jiggle copies are baked again, on top of the original.
@@ -123,7 +123,7 @@ The button colors follow a loose logic. Green is the main feature of a tool. Blu
 
 - Hover over any control, menu item, or toolbar icon for its instructions. The same text shows in Maya's Help Line at the bottom of the window. **Help Messages On UI Hover** and **Help Messages On Menu Hover**, in Settings, turn the popups off.
 - Each tool's basic use and extra tips are in its **Quick Help** window. Open it with **Open <Tool> Quick Help**, from the ? icon on the tool's toolbar or the toolbar's right-click menu. The window can be resized taller.
-- **Help > Getting Started** opens the tips window that shows the first time AnimPolish runs. **Watch Walkthrough Video**, next to Close, opens the walkthrough video.
+- **Help > Getting Started** opens the tips window that shows the first time AnimPolish runs. It shows one tip and picture at a time, with arrows to step through them. **Watch Walkthrough Video**, next to Close, opens the walkthrough video.
 - A **Random Tip** shows on the loading screen while AnimPolish opens. **New Tip** shows another, and **Open In New Window** opens it in its own window. **Help > Random Tip** opens that window at any time, starting on the last tip from the loading screen the first time.
 - Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [API](AnimPolish-API).
 
@@ -138,7 +138,7 @@ Each tool's toolbar opens and closes its section. The toolbar of an open tool ha
 | + | **Force Open (Ignore OOAT Focus)**. Opens the tool and leaves the others open, even with One-At-A-Time UI Focus on. Grayed out while the tool is open. |
 | Tear Off | Opens the tool in its own window. See [Tear Off](#tear-off). |
 | Reset | On the right end. Puts the tool's options back to their defaults, apart from its Mode buttons. Nothing in the scene changes. |
-| Load Settings | The eyedropper. Fills the tool's options from the one selected in the channel box, or on a selected object with only one of that tool. Grayed out on Deformer Overview, Shader Colors, Bake-n-Blend, and Cache Pipeline. |
+| Load Settings | The eyedropper. Fills the tool's options from the one selected in the channel box, or on a selected object with only one of that tool. Sub-tools, such as Frame Range and Naming, are left as they are, since they have their own. Grayed out on Deformer Overview, Shader Colors, Bake-n-Blend, and Cache Pipeline. |
 | Utilities | The wrench. Opens the tool's Utilities menu. Only Sculpt, Sticky Mod, and Flutter have one. |
 | ? | Opens the tool's Help menu: **Open <Tool> Documentation Page** (its page in this wiki), **Open <Tool> API Page**, and **Open <Tool> Quick Help**. |
 
@@ -173,6 +173,7 @@ The sub-tools inside a tool, such as Naming or Frame Range, have smaller toolbar
 
 - **Focus** opens the sub-tool and closes the other sub-tools in that tool. Other tools stay as they are.
 - **Reset** and **Load Settings** only change that sub-tool's options, and leave the rest of the tool as it is. They're grayed out on sub-tools with no options.
+- **Load Settings** reads from what that sub-tool works on: the deformer selected in the channel box for Frame Range and Naming, the blend on a selected sculpt mesh for Blend Sculpt, a selected lattice or the mesh it's on for Silhouette Lattice, the selected arc for Arc Display, and the selected Flutter system for Constraint. It's grayed out on Sticky Mod's Naming and List, and Flutter's Presets.
 
 Right-click a tab for **Expand All Tools** and **Collapse All Tools**.
 

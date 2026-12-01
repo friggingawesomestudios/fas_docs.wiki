@@ -28,7 +28,7 @@ Local sculpts need Maya 2025+. In older versions, the option is disabled, and im
 
 ## Mirror Does Nothing or Looks Wrong
 
-Sculpt's Mirror Selected Sculpts and Blend Sculpt's Mirror Current Sculpt use the rig's rest pose to match up the vertices, so they only work on symmetrical, rigged meshes, not caches. Sticky Mod's Mirror Across Undeformed Axis, in its Utilities menu, uses the undeformed mesh, across the axis chosen in its submenu. See [Sticky Mod Troubleshooting](Sticky-Mod-Troubleshooting).
+Sculpt's Mirror Selected Sculpts and Blend Sculpt's Mirror In-Progress Sculpt use the rig's rest pose to match up the vertices, so they only work on symmetrical, rigged meshes, not caches. Sticky Mod's Mirror Across Undeformed Axis, in its Utilities menu, uses the undeformed mesh, across the axis chosen in its submenu. See [Sticky Mod Troubleshooting](Sticky-Mod-Troubleshooting).
 
 ## Subdue Shows Red Errors
 

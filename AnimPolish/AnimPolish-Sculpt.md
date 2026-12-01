@@ -115,26 +115,31 @@ Open it with the wrench icon on the Sculpt toolbar, or by right-clicking the too
 
 ## Blend Sculpt
 
-While a sculpt mesh is out, Blend Sculpt blends it towards another shape with an attribute in the channel box, so you can see the fix at half strength, or mix in another sculpt, without committing to it.
+While a sculpt mesh is out, Blend Sculpt blends it towards another shape with the **Blend** slider, so you can see the fix at half strength, or mix in another sculpt, without committing to it.
 
-1. Select the sculpt mesh and set the Mode.
-2. Press **Engage Blend**. A blend attribute is added to the sculpt mesh. You can keep sculpting while it's engaged.
-3. Press **Commit Blend** to keep the blended result, or **Abort Blend** to cancel it. Anything sculpted in the meantime is preserved either way.
+1. Select the sculpt mesh and set **Blend To**.
+2. Press **Engage Blend**. You can keep sculpting while it's engaged. With a plain mesh selected instead, it offers to start a Sculpt or Sculpt From Zero first.
+3. Drag the **Blend** slider, or type a value in its field.
+4. Press **Commit Blend** to keep the blended result, or **Abort Blend** to cancel it. Anything sculpted in the meantime is preserved either way.
 
-| Mode | Blends towards |
+The slider sets the blends on the selected sculpt meshes, or every blend in the scene with nothing selected. It goes from 0 to 1, or from -1 to 1 for Previous/Next Sculpt, and a typed value can go past that, from -100 to 100. A locked `blend_sculpt` attribute on the sculpt mesh shows the value in the channel box, but only the slider sets it. With nothing selected, Commit Blend and Abort Blend run on every blend in the scene.
+
+| Blend To | Blends towards |
 | --- | --- |
-| No Existing Sculpts | The mesh with your applied sculpts turned off, and the current sculpt preserved. |
-| No Current Sculpt | The mesh before you started this sculpt. |
+| Erase All Sculpts | The mesh with your applied sculpts turned off, and the in-progress sculpt preserved. |
+| Erase In-Progress Sculpt | The mesh before you started this sculpt. |
 | Previous/Next Sculpt | The sculpt before the current frame (below 0) or after it (above 0). |
-| Other Sculpt | The sculpt selected in the Blend In Other Sculpt menu. |
-| Multiply Sculpts | The sculpts on the current frame, multiplied up. |
-| Multiply Current Sculpt | What you've sculpted, multiplied up. |
-| Relax Current Sculpt | What you've sculpted, relaxed. |
-| Mirror Current Sculpt | What you've sculpted, copied to the opposite side, in the direction set in Blend In Mirror. Rigs only. |
+| Custom Sculpt | The sculpt selected in the Blend In Custom Sculpt menu. |
+| Multiply Active Sculpts | The sculpts on the current frame, multiplied up. |
+| Multiply In-Progress Sculpt | What you've sculpted, multiplied up. |
+| Relax In-Progress Sculpt | What you've sculpted, relaxed. |
+| Mirror In-Progress Sculpt | What you've sculpted, copied to the opposite side, in the direction set in Blend In Mirror. Rigs only. |
 | Smeared | A smear from the current frame toward the frame set in Blend In Smeared, with the same directionally aware smearing as [Smear](AnimPolish-Smear): Only the trailing side of the mesh smears. |
 | Undeformed | The mesh with no deformers on it at all. |
 
-**Blend Style** determines how Previous/Next Sculpt and Other Sculpt blend their sculpt in. It's grayed out in the other Modes.
+**Blend Style** determines how Previous/Next Sculpt and Custom Sculpt blend their sculpt in. It's grayed out for the other Blend To choices.
+
+Blend To, Blend Style, and the slider follow the blends on the selected sculpt meshes, and gray out when those blends differ. Changing Blend To or Blend Style with blends on the selected meshes asks to **Update Blend**, which remakes them with the new choice and preserves their painted weights and value. **Refresh Selection** matches the controls to the selection by hand, and is only needed with Script Jobs off in Settings.
 
 | Blend Style | Description |
 | --- | --- |
@@ -161,7 +166,7 @@ Shapes sculpts in progress, or any meshes or curves, with a lattice. In Camera s
 | Update Lattice | Gives the selected lattices the current Space, Density, Padding %, Falloff, and Create Controls while preserving their shape, or every Silhouette Lattice if nothing is selected. Lowering Density or changing Space keeps the shape close, but not exact. Undo after an Update puts the lattice back as it was. |
 | Abort Lattice | Removes the selected lattices without keeping what they did, or every Silhouette Lattice if nothing is selected. |
 | Space | How the lattice orients when it's engaged. **Camera** faces the camera, **World** orients to the world, and **Object** orients to the first selected object. |
-| Camera | On the same row as Space. The camera the lattice faces in Camera space. 'Active Viewport' uses the camera in the viewport you last clicked in. |
+| Camera | On the same row as Space. The camera the lattice faces in Camera space. 'Active Viewport' uses the camera in the viewport you last clicked in. Grayed out in World and Object. |
 | Density | How many divisions the lattice gets along its longest side, from 2 to 15. The other sides get enough to keep the cells about square. The default is 4. |
 | Padding % | How much room the lattice leaves around the meshes or curves, as a percent of their size. The default is 6. |
 | Falloff | How far past its edges a lattice made from selected vertices fades out, as a fraction of the lattice's size, from 0.01 up. The default is 0.5. |
@@ -200,7 +205,7 @@ Edits get Extract Higher Deformation, the Move choice, and Cancel. Create P2P Ho
 ## Extra Tips
 
 - Edit Sculpt, the Blend In / Hold / Blend Out update icon, Delete AnimPolish Systems, Mirror Selected Sculpts, and Export run on the sculpts selected in the channel box. Select the mesh, then click the sculpt's attribute.
-- The eyedropper on the Sculpt toolbar, Load Settings From Selected Deformer, sets the Mode, Space, and Key Curves from the sculpt selected in the channel box, plus Blend In, Hold, and Blend Out for a standard sculpt, or Level and Name for a P2P sculpt.
+- The eyedropper on the Sculpt toolbar, Load Settings From Selected Deformer, sets the Mode, Space, and Key Curves from the sculpt selected in the channel box, plus Blend In, Hold, and Blend Out for a standard sculpt, or Level and Name for a P2P sculpt. The Blend Sculpt and Silhouette Lattice sub-toolbars have their own eyedroppers, which load from the blend on a selected sculpt mesh, or from a selected lattice or the mesh it's on.
 - To paint part of a sculpt out, press **Paint Deformer Weights** and select the sculpt from the list. It paints the sculpt's own target weights.
 - Moving a sculpt's keys to a different frame leaves its name on the old frame, until you press **Update Sculpt Names From Current Frames**, or turn on **Update Sculpt Names On Key Shift** to rename it right away.
 - Delete sculpts with the **Delete AnimPolish Systems** common button at the top of the window, without other attributes selected in the channel box. With several meshes selected, the sculpts are deleted from every mesh that has them, after a confirm.

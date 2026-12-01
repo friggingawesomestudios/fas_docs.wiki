@@ -75,10 +75,14 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
 
 | Function | Description |
 | --- | --- |
-| `engage_sel(mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, style='Replace', existing=None)` | Engage Blend on the selected sculpt meshes. `mode` is one of `sculptPose.BLEND_MODES`, `direction` is for Mirror Current Sculpt, `sculpt` is the attribute for Other Sculpt, and `smeared` (one of `sculptPose.SMEARED`), `frame` (for `'Custom'`), and `smoothness` (Directional Shaping Smoothness) are for Smeared. `style` is the Blend Style, one of `sculptPose.BLEND_STYLES`, for Previous/Next Sculpt and Other Sculpt. Blends already on them are committed or aborted first, by `existing` (`'Commit'` or `'Abort'`), or it asks. Returns how many engaged. |
-| `commit_sel()` | Commit Blend. |
-| `abort_sel()` | Abort Blend. |
+| `engage_sel(mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, style='Replace', existing=None)` | Engage Blend on the selected sculpt meshes. `mode` is the Blend To choice, one of `sculptPose.BLEND_MODES`, `direction` is for Mirror In-Progress Sculpt, `sculpt` is the attribute for Custom Sculpt, and `smeared` (one of `sculptPose.SMEARED`), `frame` (for `'Custom'`), and `smoothness` (Directional Shaping Smoothness) are for Smeared. `style` is the Blend Style, one of `sculptPose.BLEND_STYLES`, for Previous/Next Sculpt and Custom Sculpt. Blends already on them are committed or aborted first, by `existing` (`'Commit'` or `'Abort'`), or it asks. Returns how many engaged. |
+| `set_blend(nodes, value)` | The Blend slider. Sets the blends, from `blend_nodes()` or `blends_on()`, to `value`: 0 to 1, or -1 (previous) to 1 (next) for Previous/Next Sculpt. Values past that range work too. |
+| `blend_value(bs)` | A blend's Blend slider value. |
+| `update_blends(nodes, mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, style='Replace')` | Update Blend. Remakes the blends with a new Blend To or Blend Style, preserving their value and painted weights. |
+| `commit_sel()` | Commit Blend, on the blends of the selected sculpt meshes, or every blend if nothing is selected, after asking if there's more than one. |
+| `abort_sel()` | Abort Blend, on the blends of the selected sculpt meshes, or every blend if nothing is selected. |
 | `blend_nodes()` | The temporary blendShapes of every engaged blend. |
+| `blends_on(meshes)` | The temporary blendShapes of the blends on these sculpt meshes. |
 
 ## Silhouette Lattice
 

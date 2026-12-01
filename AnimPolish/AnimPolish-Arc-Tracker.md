@@ -53,4 +53,4 @@ Arc Trackers aren't connected to the rig, so they don't slow down playback or af
 - To delete Arc Trackers, select them and press the **Delete AnimPolish Systems** common button. The display layer is deleted once it's empty.
 - If they get in the way of selecting controls, turn on Click Through Arcs.
 - Use a smaller Interval, such as 0.5, to see the path between frames on fast motion.
-- The eyedropper on the Arc Tracker toolbar loads the Interval, Average Into One Arc, Arc Display settings, and Frame Range from the selected Arc Tracker. Color is set to the closest one in the menu.
+- The eyedropper on the Arc Tracker toolbar loads the Interval and Average Into One Arc from the selected Arc Tracker. The Arc Display and Frame Range sub-toolbars have their own eyedroppers, and Arc Display's sets Color to the closest one in the menu.

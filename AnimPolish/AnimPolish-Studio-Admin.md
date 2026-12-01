@@ -200,7 +200,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 
 ### menus
 
-The Weights menu's options. Paint Options are in its Paint Options submenu.
+The Weights menu's options. Paint Options are in its Paint Deformer Weights Options submenu.
 
 | Name | Option | Values |
 | --- | --- | --- |
@@ -233,7 +233,7 @@ The Sculpt section.
 | `automatic_blend_shape_assignment` | Automatic Blend Shape Assignment | `true`, `false` |
 | `level` | Level (Pose-To-Pose) | A whole number from 1 up |
 | `update_sculpt_names_on_key_shift` | Update Sculpt Names On Key Shift (Sculpt Utilities menu) | `true`, `false` |
-| `blend_sculpt > mode` | Mode | A name from its menu, like `"No Existing Sculpts"`, `"No Current Sculpt"`, `"Previous/Next Sculpt"` |
+| `blend_sculpt > blend_to` | Blend To | A name from its menu, like `"Erase All Sculpts"`, `"Erase In-Progress Sculpt"`, `"Previous/Next Sculpt"` |
 | `blend_sculpt > blend_style` | Blend Style | `"Replace"`, `"Add"`, `"Subtract"` |
 | `blend_sculpt > blend_in_mirror` | Blend In Mirror | `"+X to -X"`, `"-X to +X"`, `"+Y to -Y"`, `"-Y to +Y"`, `"+Z to -Z"`, `"-Z to +Z"` |
 | `blend_sculpt > blend_in_smeared` | Blend In Smeared | `"Last Frame"`, `"Last Sculpt"`, `"Custom"` |
