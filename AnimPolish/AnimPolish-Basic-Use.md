@@ -94,14 +94,20 @@ Most tools share these.
 | Field right-click menu | Every text and number field has **Reset To Default**, **Copy**, **Paste**, and **Clear**. In number fields, Paste only takes a number, and Clear sets the field to 0, or as close as it allows. |
 | Update Evaluated Verts On Re-Evaluate | Off by default, so Re-Evaluate reuses the vertices saved on each deformer. On, it uses the current fields, and if they changed, the map is flooded again, which replaces painted weights. |
 | Naming | A sub-section with the Name field. Names the new deformer with this text instead of a number. IE: `tail` makes `subdue_tail`. **Rename** applies it to the deformers selected in the channel box, and **Clear** empties the field. |
-| Frame Range | A sub-section. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** puts the current frame in a field. Cached tools also have **Blend Start/End**, which keys the envelope in and out over that many frames. |
+| Frame Range | A sub-section. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** puts the current frame in a field, or with a range shift-selected on the timeline, asks whether to fill both fields with it. Cached tools also have **Blend Start/End**, which keys the envelope in and out over that many frames. |
 | Load Frame Range From Selected Deformer | The eyedropper next to Frame Range. Sets the Frame Range to the one the deformer selected in the channel box was made or last updated with. With Script Jobs on, it also happens when the selection changes. |
 | Update Cache From Frame Range | At the bottom of the Frame Range sub-section of cached tools. Changes the deformers selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. Subdue works out the whole range again. |
 | Re-Evaluate | Rebuilds a cached deformer (Repel, Subdue, Smear, Jiggle, or Transform Jiggle), or an Arc Tracker, from the current animation. Its weights, keys, name, and frame range are preserved. |
 
-### Frame Ranges On Re-Evaluate
+### Shift-Selected Frame Ranges
 
-Each cached deformer saves the frame range it was made or last updated with, and Re-Evaluate always uses it. To re-evaluate over a different range, shift-select it on the timeline first. A dialog then asks whether to use the **Selected Range** or the **Saved Range**. To change a deformer's range for good, use **Update Cache From Frame Range**.
+Each cached deformer saves the frame range it was made or last updated with, and Re-Evaluate always uses it. To change a deformer's range for good, use **Update Cache From Frame Range**.
+
+With a range shift-selected on the timeline, a **Frame Range Selected** dialog asks whether to run on it instead. Closing the dialog cancels, and nothing is asked if the selected range already matches.
+
+- **Creating** a cached deformer, an Arc Tracker, or a Bake-n-Blend, plus **Select High Frequency Vertices** and **Update Cache From Frame Range**: the selected range or the Frame Range in the UI. A selected range is saved on the deformer as Custom.
+- **Re-Evaluate**: the selected range or each deformer's saved range.
+- **Set**: fills both Start and End with the selected range, or just puts the current frame in that field.
 
 ## The anipol_Grp Group
 

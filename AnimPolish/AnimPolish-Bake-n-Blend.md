@@ -28,7 +28,7 @@ Turn on **Mute Deformers Instead Of Deleting** to mute everything instead, so th
 | Unmute Deformers (Selected Meshes) | Unmutes the deformers that Bake-n-Blend muted on the selected meshes. The bake stays on until the `Bake-n-Blend` attribute is turned down. |
 | Remove Non-AnimPolish Deformers | On by default. Removes every deformer on the mesh, not just AnimPolish ones. Off keeps the rig's deformers under the bake. |
 | Mute Deformers Instead Of Deleting | Mutes the deformers instead of deleting them, so they can be unmuted later. Referenced deformers always get muted. |
-| Frame Range | The frames that get baked, in the Frame Range sub-section. Cache Handle Frames in Settings adds frames before and after it. |
+| Frame Range | The frames that get baked, in the Frame Range sub-section. Cache Handle Frames in Settings adds frames before and after it. With a range shift-selected on the timeline, baking asks whether to use it instead. |
 
 To delete a bake, select its `Bake-n-Blend` attribute in the channel box and press the **Delete AnimPolish Systems** common button. Muted deformers get unmuted, but deleted ones don't come back.
 

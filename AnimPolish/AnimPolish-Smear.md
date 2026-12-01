@@ -60,7 +60,7 @@ Max Stretch and Directionally Aware Smearing read each Smear's Delay attribute, 
 | Blend Start/End | Eases the Smear in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Blend Keys** applies it to the Smears selected in the channel box. |
 | Update Cache From Frame Range | Changes the Smears selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
 
-The eyedropper next to Frame Range loads the frame range of the Smear selected in the channel box. Re-Evaluate always uses each Smear's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
+The eyedropper next to Frame Range loads the frame range of the Smear selected in the channel box. Re-Evaluate always uses each Smear's saved frame range. With a range shift-selected on the timeline, creating and Re-Evaluate ask whether to run on it instead. See [Shift-Selected Frame Ranges](AnimPolish-Basic-Use#shift-selected-frame-ranges).
 
 ## Naming
 

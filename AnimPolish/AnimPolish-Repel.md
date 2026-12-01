@@ -64,7 +64,7 @@ The eyedropper on the Repel toolbar, Load Settings From Selected Deformer, fills
 | Blend Start/End | Eases the Repel in and out over this many frames at the start and end of its range, so it doesn't pop. 0 is off. **Update Keys** applies it to the Repels selected in the channel box. |
 | Update Cache From Frame Range | Changes the Repels selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
 
-Re-Evaluate always uses each Repel's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
+Re-Evaluate always uses each Repel's saved frame range. With a range shift-selected on the timeline, creating and Re-Evaluate ask whether to run on it instead. See [Shift-Selected Frame Ranges](AnimPolish-Basic-Use#shift-selected-frame-ranges).
 
 ## Naming
 

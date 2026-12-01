@@ -29,7 +29,7 @@ The selection stays after Create Arc Tracker, so pressing it again, such as with
 | Frame Range | The frames the arc is drawn over. |
 | Update Cache From Frame Range | Changes the selected Arc Trackers, or all of them if none are selected, to the Frame Range above. Each keeps its own Interval. Frames outside it are dropped, and only new frames are worked out from the animation. |
 
-The eyedropper next to Frame Range loads the frame range of the selected Arc Tracker. Re-Evaluate always uses each Arc Tracker's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
+The eyedropper next to Frame Range loads the frame range of the selected Arc Tracker. Re-Evaluate always uses each Arc Tracker's saved frame range. With a range shift-selected on the timeline, creating and Re-Evaluate ask whether to run on it instead. See [Shift-Selected Frame Ranges](AnimPolish-Basic-Use#shift-selected-frame-ranges).
 
 ## Arc Display
 

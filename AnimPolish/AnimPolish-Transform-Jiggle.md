@@ -79,7 +79,7 @@ Translate limits determine how far the transform can move from where it would be
 | Update Blend Keys | Applies Blend Start/End to the Transform Jiggles selected in the channel box. |
 | Update Cache From Frame Range | Changes the Transform Jiggles selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
 
-The eyedropper next to Frame Range loads the frame range of the Transform Jiggle selected in the channel box. Re-Evaluate always uses each one's saved frame range, unless a range is shift-selected on the timeline. See [Frame Ranges On Re-Evaluate](AnimPolish-Basic-Use#frame-ranges-on-re-evaluate).
+The eyedropper next to Frame Range loads the frame range of the Transform Jiggle selected in the channel box. Re-Evaluate always uses each one's saved frame range. With a range shift-selected on the timeline, creating and Re-Evaluate ask whether to run on it instead. See [Shift-Selected Frame Ranges](AnimPolish-Basic-Use#shift-selected-frame-ranges).
 
 ## Naming
 
