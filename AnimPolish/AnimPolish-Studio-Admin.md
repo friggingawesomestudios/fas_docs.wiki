@@ -65,9 +65,9 @@ eval("shelfButton -p \"" + $shelf + "\" -l \"animPolish2\" -ann \"Launch AnimPol
 
 ### Menu Buttons
 
-To launch AnimPolish from Maya's main menu bar instead, add one of these to the startup script you give users, `userSetup.py` or `userSetup.mel`. Maya doesn't save menus the way it saves shelves, so it has to run on every startup. The menu has **Launch AnimPolish** under a Main AnimPolish UI divider, then every tool under Standalone Deformer UI and Standalone Workflow UI dividers, each opening in its own window. It fills in the first time it's opened, so AnimPolish isn't loaded while Maya starts, and the tool list always matches the installed version.
+To launch AnimPolish from Maya's main menu bar instead, run one of these from your pipeline's Maya startup code, such as a studio module or launcher. A `userSetup.py` or `userSetup.mel` works too. Maya doesn't save menus the way it saves shelves, so it has to run every time Maya starts. To add the items to a studio menu you already have, call `anipol_menu_fill` (`anipolMenuFill` in MEL) with that menu's name. The menu has **Launch AnimPolish** under a Main AnimPolish UI divider, then every tool under Standalone Deformer UI and Standalone Workflow UI dividers, each opening in its own window. It fills in the first time it's opened, so AnimPolish isn't loaded while Maya starts, and the tool list always matches the installed version.
 
-Python (`userSetup.py`):
+Python:
 
 ```python
 import maya.cmds as cmds
@@ -100,7 +100,7 @@ def anipol_menu():
 cmds.evalDeferred(anipol_menu, lowestPriority=True)
 ```
 
-MEL (`userSetup.mel`):
+MEL:
 
 ```mel
 // Runs the first time the menu opens, so AnimPolish isn't loaded on startup
