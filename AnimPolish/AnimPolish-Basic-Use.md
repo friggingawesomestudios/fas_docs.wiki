@@ -26,7 +26,7 @@ The toolbar of an open tool shows eight icon buttons, and a closed one shows the
 | Utilities | The wrench. Opens this tool's utilities. Only Sculpt, Sticky Mod, and Flutter have them. |
 | ? | Opens **Open <Tool> Quick Help**, **Open <Tool> Documentation Page** (its page in this wiki), and **Open <Tool> API Page**. |
 
-**Buttons On Active Toolbars**, in Settings and in the Toolbar menu, shows or hides the icon buttons on every toolbar. With the UI Drawing Style on ‘Maya Native - Emulated’, all eight sit on the right end of the toolbar. ‘Maya Native - True’ has no toolbar icons, so use the right-click menu.
+**Buttons On Active Toolbars**, in Settings and in the Toolbar menu, shows or hides the icon buttons on every toolbar. With the UI Drawing Style on ‘Maya Native - Emulated’, all eight sit on the right end of the toolbar. With ‘Maya Native - True’, the buttons sit in a row at the top of each open tool instead, and right-clicking that row opens the toolbar's menu.
 
 ### Toolbar Right-Click Menu
 
@@ -89,7 +89,7 @@ A Colorblind palette, ‘Colorful - Colorblind Safe’, is available in the Colo
 
 The Common Buttons are the round buttons in the pill at the top of the UI, so they're available on both tabs. They run on whatever is selected in the channel box or the scene, no matter which tool is open. Some Common Buttons have small arrows on the right, indicating they can be right-clicked for extra features. Every one can be right-clicked for its own action.
 
-The **Common Buttons** section of Settings hides the pill (**Show Common Buttons**), hides any of the buttons, scales them, and lets them wrap to two rows. Torn off tool windows always show them.
+The **Common Buttons** section of Settings hides the pill (**Show Common Buttons**), hides any of the buttons, scales them, and lets them wrap to two rows. Torn off tool windows always show them, though they leave out buttons not relevant to that tool, such as Jump To Associated UI Section.
 
 | Button | Description |
 | --- | --- |
@@ -195,7 +195,7 @@ Under Settings, you can change the UI scale, font size, docking side, state memo
 - **Remember UI State** (on by default) saves the state of the UI (open tools, fields, and menus) when it closes, and restores it next time. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved.
 - Want to close all toolbars and reset fields? Use **General > Reset UI State**. Torn off tools are reset too, and their windows stay open. Settings from the Settings window are not affected.
 - To reset one tool, use the Reset button on its toolbar. To reset one field, right-click it and choose **Reset To Default**.
-- **UI Drawing Style**, in Settings > Appearance, sets how the UI gets drawn. **Rounded Modern** uses AnimPolish's own fonts, colors, and rounded buttons. **Maya Native - Emulated** uses Maya's own look, with a few fixes like centered buttons and toolbar icons. **Maya Native - True** is the UI exactly as Maya draws it, with no toolbar icons. If the UI takes a long time to launch, try a Maya Native style. However, this will make the UI much less pretty.
+- **UI Drawing Style**, in Settings > Appearance, sets how the UI gets drawn. **Rounded Modern** uses AnimPolish's own fonts, colors, and rounded buttons. **Maya Native - Emulated** uses Maya's own look, with a few formatting fixes like centered buttons, and toolbar buttons. **Maya Native - True** is the UI exactly as Maya draws it, with each tool's toolbar buttons moved to a row inside the tool. If the UI takes a long time to launch, try a Maya Native style. However, this will make the UI much less pretty.
 
 ## The anipol_Grp Group
 

@@ -61,10 +61,10 @@ Opens from General > Settings, or the Common Button **Settings**. Every setting 
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| Script Jobs | On | Lets AnimPolish watch the scene and selection, so its lists update automatically, sculpt attributes are renamed when their keys are moved, and unused cache files are deleted on save. Turn it off if your studio doesn't allow script jobs, and use the Refresh buttons instead. |
+| Script Jobs | On | Lets AnimPolish watch the scene and selection, so its UI updates automatically, sculpt attributes are renamed when their keys are moved, and unused cache files are deleted on save. Turn it off if your studio doesn't allow script jobs, and use the Refresh buttons instead. |
 | Remember UI State | On | Saves the state of the UI (open sections, fields, and menus) when it closes, and restores it next time. Reset UI State in the General menu goes back to the defaults. |
 | Check For Updates | On | Checks for a newer version once a day when AnimPolish opens. You can also check from Help > Check For Updates. |
-| Buttons On Active Toolbars | On | Shows the small icon buttons on each toolbar while its tool is open, or while the mouse is over its toolbar: the toolbar menu, Focus, Force Open, and Tear Off on the left, and Reset, Load Parameters From Selection, Utilities, and Help on the right. Sub-toolbars get Focus, Force Open, Reset, and Load Parameters. Also in any toolbar's right-click menu. Greyed out with ‘Maya Native - True’, which has no toolbar icons. |
+| Buttons On Active Toolbars | On | Shows the small icon buttons on each toolbar while its tool is open, or while the mouse is over its toolbar: the toolbar menu, Focus, Force Open, and Tear Off on the left, and Reset, Load Parameters From Selection, Utilities, and Help on the right. Sub-toolbars get Focus, Force Open, Reset, and Load Parameters. Also in any toolbar's right-click menu. When off, use the toolbar's right-click menu for them. With ‘Maya Native - True’, they sit in a row at the top of each open tool instead, and this shows or hides that row. |
 | Pause Viewport On Bakes | On | Pauses the viewport while a tool steps through frames, such as Smear, Subdue, Bake-n-Blend, Quick-Bake, and Alembic exports, for speed. |
 | Use Sticky Mod 1 Tech | Off | Builds new Sticky Mods with the Sticky Mod 1 node setup, for scenes that need to stay compatible with Sticky Mod 1. Existing Sticky Mods aren't changed. **Convert SM2 To SM1** and **Convert SM1 To SM2** in the Sticky Mod Utilities menu (the wrench on its toolbar) convert them. |
 | Cache Pipeline: Always Export Normals | Off | Cache Pipeline's Export always writes `geometry_normals.abc` with normals baked in, and the Export Normals checkbox is greyed out. For studios whose renders or other software read the caches directly. Import Normals is not affected. |
@@ -82,10 +82,10 @@ Opens from General > Settings, or the Common Button **Settings**. Every setting 
 | --- | --- | --- |
 | UI Drawing Style | Rounded Modern | How the UI gets drawn, which also sets how fast it opens. The settings a style doesn't use are greyed out. See [UI Drawing Style](#ui-drawing-style). |
 | Show Logo | On | Shows the AnimPolish logo at the top of the UI. Turn it off to save space. |
-| Emojis | On | Shows emojis in toolbars, tabs, and menus. Turn it off if they show up as boxes or look wrong. |
-| Black Text Outlines | Off | Outlines the text in toolbars and tab names in black, so it stands out from the colors behind it. |
-| Black Emoji Outlines | On | Outlines the emojis in toolbars and tab names in black. Greyed out while Emojis is off. |
-| Shade Open Sections | On | Fills each open section with a slightly darker gray, so it's easy to see where it ends. |
+| Emojis | On | Shows emojis in toolbars, tabs, and menus. Turn it off if they show up as boxes or look wrong, or if you don't enjoy whimsy. |
+| Black Text Outlines | Off | Outlines the text in toolbars and tabs in black, so it stands out from the background. |
+| Black Emoji Outlines | On | Outlines the emojis in toolbars and tabs in black, so they stand out from the background. Greyed out while Emojis is off. |
+| Shade Open Sections | On | Instead of standard separator lines, each section of UI elements is encased in a darkened background, with rounded corners. |
 | Bold Font | Off | Makes all text in the UI bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width, including when docked. |
 | Force Black Button Text (Native) | On | Only works with a Maya Native UI Drawing Style. Newer versions of Maya draw light gray text on icon buttons, even light colored ones. This gives light colored buttons black text, the way older versions of Maya did. |
@@ -99,16 +99,16 @@ Opens from General > Settings, or the Common Button **Settings**. Every setting 
 | Darken Sub-Sections % | 0 | Darkens the toolbars of sub-sections, from 0 to 60, so they're easier to tell apart from the section they're in. 0 is off. |
 | Rounded Edges - Buttons % | 50 | How round the corners of buttons and menus are, from 0 to 100. 0 is square, and 100 is fully round. |
 | Rounded Edges - Misc % | 50 | How round the corners of tabs, toolbars, and section shading are, from 0 to 100. 0 is square. |
-| Compact Layout | Off | Reduces the spacing inside and between sections, so more fits on screen. It also halves the Common Buttons Padding. |
+| Compact Layout | Off | Shrinks and compacts many elements of the UI, to save space. Useful on small monitors and lower resolutions. It also halves the Common Buttons Padding. |
 | Only Use Short Buttons | Off | Makes the tall buttons the same height as the short ones. Always on while Compact Layout is on. |
 
 #### UI Drawing Style
 
 - **Rounded Modern (Slow Launch, Recommended)**: AnimPolish's own fonts, colors, and rounded buttons.
-- **Maya Native - Emulated (Faster Launch)**: Maya's own look, with a few fixes like centered buttons and toolbar icons.
-- **Maya Native - True (Fastest Launch, High Compatibility)**: The UI exactly as Maya draws it, with no toolbar icons. Use it if the UI looks broken in your version of Maya.
+- **Maya Native - Emulated (Faster Launch)**: Maya's own look, with a few formatting fixes like centered buttons, and toolbar buttons. Launches faster, but is less pretty.
+- **Maya Native - True (Fastest Launch, High Compatibility)**: The UI exactly as Maya draws it. Use it if the UI looks broken in your version of Maya. Toolbar buttons move to a row at the top of each open tool, and the toolbar's right-click menu still has them. Launches very fast, but is much less pretty.
 
-Both Maya Native styles hide the logo, and grey out Show Logo, both outline settings, Shade Open Sections, Bold Font, Lock Horizontal Resizing, Toolbar Text Color, Mode Picker Style, UI Scale, Font Scale, Padding Scale, Button Height, and both Rounded Edges settings. ‘Maya Native - True’ also greys out Buttons On Active Toolbars. Force Black Button Text (Native) is greyed out with ‘Rounded Modern’.
+Both Maya Native styles hide the logo, and grey out Show Logo, both outline settings, Shade Open Sections, Bold Font, Lock Horizontal Resizing, Toolbar Text Color, Mode Picker Style, UI Scale, Font Scale, Padding Scale, Button Height, and both Rounded Edges settings. Force Black Button Text (Native) is greyed out with ‘Rounded Modern’.
 
 ### Common Buttons
 
@@ -116,7 +116,7 @@ Whether the [Common Buttons](AnimPolish-Basic-Use#common-buttons) show, and how 
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| Show Common Buttons | On | Shows the Common Buttons in a pill at the top of the UI, above the tabs. Torn off tool windows always show them. With it off, the rest of this section is greyed out. |
+| Show Common Buttons | On | Shows the Common Buttons in a pill at the top of the UI, above the tabs. Torn off tool windows always show them, though they leave out buttons not relevant to that tool, such as Jump To Associated UI Section. With it off, the rest of this section is greyed out. |
 | Allow Multiple Rows | On | Lets the pill wrap to two rows when the buttons get too wide for the window. With it off, the buttons shrink to fit. |
 | Pill Scale % | 100 | Scales the whole pill, from 50 to 200: the round buttons, the spacing between them, and the padding around them. |
 | Button Scale % | 100 | Scales the round buttons only, from 50 to 200, without changing the spacing or padding. |

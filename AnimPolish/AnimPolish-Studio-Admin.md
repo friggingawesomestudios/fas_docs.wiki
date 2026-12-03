@@ -95,7 +95,7 @@ If the daily check can't connect, nothing is shown. A check run from **Help > Ch
 
 ## Settings Overrides
 
-`settings_overrides.json` sits in the `animPolish2` folder, next to `ui.py`. It lists every Settings window setting, Weights menu option, and UI parameter, all set to `null`, which changes nothing. Put a value in place of `null` to lock it for everyone:
+`settings_overrides.json` sits in the `animPolish2` folder, next to `ui.py`. It lists every Settings window setting, Weights menu option, and UI parameter, all set to `null`, which changes nothing. Fields that pick things in the scene, like the ones with a Load button and custom frame ranges, aren't in it. Put a value in place of `null` to lock it for everyone:
 
 - `true` and `false` for checkboxes and on/off settings.
 - The exact text from the menu or mode picker, in quotes, like `"Left"`.
