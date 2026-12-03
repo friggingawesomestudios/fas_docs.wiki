@@ -1,3 +1,13 @@
+<!-- contents -->
+**Contents**
+
+- [Installer](#installer)
+- [Manual Install](#manual-install)
+- [Updating](#updating)
+- [Studio Setup](#studio-setup)
+- [Sticky Mod](#sticky-mod)
+- [Uninstalling](#uninstalling)
+<!-- /contents -->
 
 AnimPolish doesn't use any plugins, so it can be installed at most studios and schools, as well as at home.
 

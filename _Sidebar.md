@@ -6,6 +6,7 @@
 - [Basic Use](AnimPolish-Basic-Use)
 - [Workflow](AnimPolish-Workflow)
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
+- [Settings Overrides](AnimPolish-Settings-Overrides)
 - [Studio Admin](AnimPolish-Studio-Admin)
 - [Troubleshooting](AnimPolish-Troubleshooting)
 - **[Deformers](AnimPolish-Deformers)**

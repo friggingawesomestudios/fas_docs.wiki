@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Filters](#filters)
+- [Buttons](#buttons)
+- [List Settings](#list-settings)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order. That includes everything AnimPolish added (Sculpts, Sticky Mods, Glues, Repels, Irons, Inflates, Subdues, Smears, Jiggles, and Flutter systems), plus other deformers such as clusters, lattices, and skin clusters. From the list, you can select and reorder deformers, and the Common Buttons at the top of the UI delete, mute, or paint whatever is selected.
 

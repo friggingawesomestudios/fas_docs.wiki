@@ -1,3 +1,17 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Modes](#modes)
+- [Create, Convert, and Re-Eval](#create-convert-and-re-eval)
+  - [Re-Evaluate Parameters Conflict](#re-evaluate-parameters-conflict)
+- [Parameters](#parameters)
+- [Strength, Settle, Bounces, and Max Stretch](#strength-settle-bounces-and-max-stretch)
+- [Frame Range](#frame-range)
+- [Naming](#naming)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Makes a mesh swing past and settle to a stop when its motion changes, like a belly or cheeks after a landing. Each Jiggle adds a keyable attribute to the mesh, from 0 to 1, with a paintable map. Steady motion doesn't drag behind, so only starts, stops, and turns jiggle.
 

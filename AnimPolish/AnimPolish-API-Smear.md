@@ -1,3 +1,10 @@
+<!-- contents -->
+**Contents**
+
+- [Creating](#creating)
+- [Updating](#updating)
+- [Finding Smears](#finding-smears)
+<!-- /contents -->
 
 ```python
 import animPolish2.smear as smear

@@ -1,3 +1,13 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Attributes](#attributes)
+- [Parameters](#parameters)
+- [Naming](#naming)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Inflates or deflates vertices along their normals, such as for restoring lost volume or bulging a muscle. Each Inflate adds a keyable attribute to the mesh and a paintable map. Multiple can be stacked. Works on meshes only.
 

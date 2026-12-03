@@ -1,3 +1,14 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Glue To Mesh](#glue-to-mesh)
+- [Glue To World](#glue-to-world)
+- [Extract Animated Faces](#extract-animated-faces)
+- [Parameters](#parameters)
+- [Naming](#naming)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Glues a mesh to another mesh, or pins it in world space. Each Glue adds a keyable attribute to the mesh, from 0 to 1, and a paintable map.
 

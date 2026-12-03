@@ -1,3 +1,13 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Controls](#controls)
+- [Frame Range](#frame-range)
+- [Arc Display](#arc-display)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Draws a curve along the path of a vertex, edge, face, curve CV, or transform, with a CV every Interval frames. Use it to check arcs and spacing while polishing. Arc Tracker is in the Workflows tab.
 

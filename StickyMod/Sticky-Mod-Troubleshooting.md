@@ -1,3 +1,16 @@
+<!-- contents -->
+**Contents**
+
+- [Doesn't Follow a Deformer](#doesnt-follow-a-deformer)
+- [No Deformation](#no-deformation)
+- [Deforms the Wrong Area](#deforms-the-wrong-area)
+- [Not Visible](#not-visible)
+- [Mirror Is Off](#mirror-is-off)
+- [Made in Sticky Mod 1](#made-in-sticky-mod-1)
+- [Referenced Sticky Mods](#referenced-sticky-mods)
+- [UI Issues](#ui-issues)
+- [Bug Reports](#bug-reports)
+<!-- /contents -->
 
 ## Doesn't Follow a Deformer
 

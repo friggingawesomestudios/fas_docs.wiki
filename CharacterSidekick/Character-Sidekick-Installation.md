@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [Install](#install)
+- [Shared Installs](#shared-installs)
+- [Updating](#updating)
+- [Uninstalling](#uninstalling)
+<!-- /contents -->
+
 Character Sidekick is included with the fRigging Awesome rigs, in your downloads on Gumroad. It doesn't use any plugins, so it can be installed at most studios and schools, as well as at home.
 
 ## Install

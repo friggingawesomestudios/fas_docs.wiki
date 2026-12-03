@@ -1,5 +1,13 @@
 # fRigging Awesome Studios Docs
 
+<!-- contents -->
+**Contents**
+
+- [Tools](#tools)
+- [Studios and Schools](#studios-and-schools)
+- [Links](#links)
+<!-- /contents -->
+
 Documentation for the fRigging Awesome Studios tools for Maya. None of them use plugins, so they can be installed at most studios and schools, as well as at home.
 
 ## Tools

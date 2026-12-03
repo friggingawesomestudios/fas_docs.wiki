@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [Creating](#creating)
+- [Editing](#editing)
+- [Presets](#presets)
+- [Finding Flutter Systems](#finding-flutter-systems)
+<!-- /contents -->
+
 ```python
 import animPolish2.flutter as flutter
 ```

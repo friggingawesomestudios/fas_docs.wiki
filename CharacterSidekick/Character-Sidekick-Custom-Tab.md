@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [General](#general)
+- [Appearance](#appearance)
+  - [Character Presets](#character-presets)
+  - [Shader Selection](#shader-selection)
+<!-- /contents -->
+
 Tools for customizing the character's look, proportions, and outfits.
 
 ## General

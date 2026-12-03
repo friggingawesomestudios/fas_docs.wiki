@@ -1,3 +1,13 @@
+<!-- contents -->
+**Contents**
+
+- [Polish Comes Last](#polish-comes-last)
+- [Two Ways To Work](#two-ways-to-work)
+- [A Typical Pass](#a-typical-pass)
+- [Deformer Order](#deformer-order)
+- [Weights](#weights)
+- [Files On Disk](#files-on-disk)
+<!-- /contents -->
 
 Where AnimPolish fits in a shot, and the order things usually go in.
 

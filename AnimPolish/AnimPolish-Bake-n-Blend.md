@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [What Gets Removed](#what-gets-removed)
+- [Controls](#controls)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Bakes your polished meshes to caches when a scene gets too heavy. Each mesh is baked to an Alembic cache, and its deformers are deleted, or muted if Mute Deformers Instead Of Deleting is on. The cache is blended back on with a `Bake-n-Blend` attribute that can be turned down.
 

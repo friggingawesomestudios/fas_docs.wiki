@@ -1,3 +1,23 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Modes](#modes)
+- [Sculpt Buttons](#sculpt-buttons)
+  - [Editing a Sculpt](#editing-a-sculpt)
+- [Parameters](#parameters)
+- [Space](#space)
+- [Standard Sculpts](#standard-sculpts)
+  - [Blend Shape](#blend-shape)
+- [Pose-To-Pose Sculpts](#pose-to-pose-sculpts)
+- [Utilities Menu](#utilities-menu)
+- [Blend Sculpt](#blend-sculpt)
+  - [Smeared](#smeared)
+- [Silhouette Lattice](#silhouette-lattice)
+- [Deformer Stack](#deformer-stack)
+  - [Higher Deformation Warning](#higher-deformation-warning)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Animate custom sculpts on meshes and Nurbs Curves. The mesh gets duplicated, you sculpt it using any tools you like, and then apply it as either a Standard or Pose-To-Pose sculpt. All sculpts are stored under blendShape nodes, driven by keyable attributes on the mesh, and sit on top of pre-existing deformers, so the rig keeps working underneath.
 

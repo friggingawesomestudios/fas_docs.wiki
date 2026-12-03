@@ -1,3 +1,20 @@
+<!-- contents -->
+**Contents**
+
+- [General menu](#general-menu)
+- [Weights menu](#weights-menu)
+- [Utilities menu](#utilities-menu)
+- [Attrs menu](#attrs-menu)
+- [Help menu](#help-menu)
+- [Settings window](#settings-window)
+  - [General](#general)
+  - [Appearance](#appearance)
+  - [Common Buttons](#common-buttons)
+  - [Help Messages](#help-messages)
+  - [Docking](#docking)
+  - [User Data](#user-data)
+  - [Settings Overrides (Advanced)](#settings-overrides-advanced)
+<!-- /contents -->
 
 The AnimPolish menu bar has five menus: General, Weights, Utilities, Attrs, and Help. Each one can be torn off. Hover over a menu item to see its help message, or read it in Maya's Help Line.
 
@@ -153,7 +170,7 @@ Every path can use `{anipol_user}`, environment variables like `%SHOT%` or `$SHO
 | Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Smear, Jiggle, and Bake-n-Blend. Each scene gets its own folder there, with a folder per tool inside. The default, ‘Auto’, is an `animPolish` folder next to the scene file, and the Maya project isn't used. The line under it shows where the current scene's caches will go, once the scene is saved. |
 | Flutter Presets Folder | `{anipol_userDataFolder}/flutterPresets` | Where Flutter presets are saved and read, such as a shared network folder. The default moves with the User Data Folder. |
 
-Each one can be locked in `settings_overrides.json`. See [Studio Admin](AnimPolish-Studio-Admin).
+Each one can be locked in `settings_overrides.json`. See [Settings Overrides](AnimPolish-Settings-Overrides).
 
 ### Settings Overrides (Advanced)
 
@@ -174,4 +191,4 @@ In the window Adjust Settings Overrides JSON Visually opens:
 - **Filter** only shows the settings with every word you type in their names, in any order.
 - **Open Settings Overrides JSON** and **Reset Settings Overrides** are there too, and work the same as in the Settings window.
 
-Set `settings_overrides.json` to read-only once it's set up, so the locks can't be changed from here. These buttons are greyed out while it's read-only. See [Studio Admin](AnimPolish-Studio-Admin).
+Set `settings_overrides.json` to read-only once it's set up, so the locks can't be changed from here. These buttons are greyed out while it's read-only. See [Settings Overrides](AnimPolish-Settings-Overrides).

@@ -1,3 +1,23 @@
+<!-- contents -->
+**Contents**
+
+- [Tooltips and Help](#tooltips-and-help)
+- [Toolbars](#toolbars)
+  - [Toolbar Right-Click Menu](#toolbar-right-click-menu)
+  - [Sub-Toolbars](#sub-toolbars)
+  - [One-At-A-Time UI Focus](#one-at-a-time-ui-focus)
+- [Channel Box Selection](#channel-box-selection)
+  - [One Tool On the Mesh](#one-tool-on-the-mesh)
+- [Button Colors](#button-colors)
+- [Common Buttons](#common-buttons)
+  - [Duplicate Deformer/s](#duplicate-deformers)
+- [Common Controls](#common-controls)
+  - [Re-Bake + Re-Eval](#re-bake--re-eval)
+  - [Shift-Selected Frame Ranges](#shift-selected-frame-ranges)
+- [Tear Off](#tear-off)
+- [Settings and UI State](#settings-and-ui-state)
+- [The anipol_Grp Group](#the-anipol_grp-group)
+<!-- /contents -->
 
 The AnimPolish UI opens docked to the side of Maya. From the top down, it has the menus (**General**, **Weights**, **Utilities**, **Attrs**, and **Help**), the Common Buttons pill, then two tabs: **Deformers**, for tools that create deformers on meshes, and **Workflows**, for workflows that support the deformation tools. Each tool opens and closes from its toolbar, which has small icon buttons for that tool's UI, utilities, and help. Any tool can also be opened in its own window.
 

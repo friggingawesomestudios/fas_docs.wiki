@@ -1,3 +1,16 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Modes](#modes)
+- [Re-Bake + Re-Eval](#re-bake--re-eval)
+- [Fields](#fields)
+- [Parameters](#parameters)
+- [Frame Range](#frame-range)
+- [Naming](#naming)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Keeps meshes, or parts of one mesh, from passing through each other, such as a shirt pushed off the body, or an arm kept out of the torso. The push is baked to a cache and blended onto the mesh with a keyable attribute, which can go past 1 to push further, and a paintable map.
 

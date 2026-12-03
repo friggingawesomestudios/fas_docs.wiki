@@ -1,5 +1,15 @@
 # AnimPolish 2
 
+<!-- contents -->
+**Contents**
+
+- [Tools](#tools)
+- [Overview](#overview)
+- [Pages](#pages)
+- [Requirements](#requirements)
+- [Links](#links)
+<!-- /contents -->
+
 A collection of mesh deformation tools for polishing finished animation in Maya. Each tool adds a deformer on top of the mesh's existing deformation, driven by a keyable attribute in the channel box, so the rig keeps working underneath and every fix can be keyed, painted, muted, or deleted on its own.
 
 AnimPolish works on any polygon mesh, animated or not, including rigs, referenced rigs, and Alembic caches. Most tools also work on Nurbs Curves, such as for nHair.
@@ -50,6 +60,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Basic Use](AnimPolish-Basic-Use): The UI layout, the toolbars and their buttons, channel box selection, the button color logic, the Common Buttons, the controls every tool shares, Re-Bake + Re-Eval, Tear Off windows, and Settings.
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
+- [Settings Overrides](AnimPolish-Settings-Overrides): Locking settings and UI parameters for everyone using an install with `settings_overrides.json`, and the name of every setting.
 - [Studio Admin](AnimPolish-Studio-Admin): Shared installs, shelf and menu launchers, per-user settings folders, and locking settings for everyone with `settings_overrides.json`.
 - [Troubleshooting](AnimPolish-Troubleshooting)
 - [API](AnimPolish-API): The Python functions behind every button.

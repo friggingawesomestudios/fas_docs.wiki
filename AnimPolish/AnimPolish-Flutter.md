@@ -1,3 +1,22 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [The Bounds Cube and Panel](#the-bounds-cube-and-panel)
+  - [System Attributes](#system-attributes)
+- [Sections](#sections)
+- [Attributes](#attributes)
+- [Controls](#controls)
+  - [The Selected Flutter System](#the-selected-flutter-system)
+- [Naming](#naming)
+- [Presets](#presets)
+- [Constraint](#constraint)
+- [Utilities Menu](#utilities-menu)
+- [Common Buttons and Other Tools](#common-buttons-and-other-tools)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
+
 Adds wind motion to meshes, such as for flags, leaves, banners, and loose cloth. A Flutter system is a set of Maya's own nonlinear deformers (sine, bend, wave, flare, squash, and twist), driven by a panel of controls next to a bounds cube. It plays on its own from the scene time, with no baking, so it never needs to be re-evaluated.
 
 ## Basic Use

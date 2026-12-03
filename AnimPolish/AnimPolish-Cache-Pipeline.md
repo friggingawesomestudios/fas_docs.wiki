@@ -1,3 +1,21 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Path and Assets](#path-and-assets)
+  - [Edit Assets Window](#edit-assets-window)
+- [Export & Import](#export--import)
+  - [Overwriting a Version](#overwriting-a-version)
+  - [Version Numbers](#version-numbers)
+  - [What Gets Exported](#what-gets-exported)
+  - [Imported Caches](#imported-caches)
+  - [Attach](#attach)
+  - [Swap](#swap)
+- [Cameras](#cameras)
+- [Settings](#settings)
+- [Shader Mode](#shader-mode)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Lets you polish in a separate, lightweight scene with only Alembic caches, instead of the full rigs. Each character or prop is an asset with its own versions, and the polished version is blended back onto the rigs in the anim scene.
 

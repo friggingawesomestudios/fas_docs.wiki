@@ -1,3 +1,14 @@
+<!-- contents -->
+**Contents**
+
+- [Standard Copy/Paste](#standard-copypaste)
+- [Multi-Object Copy/Paste](#multi-object-copypaste)
+- [Basic Math](#basic-math)
+- [Misc.](#misc)
+- [Paste Tween Window](#paste-tween-window)
+- [Attribute Math Tools Window](#attribute-math-tools-window)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 The **Attrs** menu in the AnimPolish menu bar copies, pastes, blends, zeroes, and does math on attribute values, grouped under labeled dividers. If attributes are selected in the channel box, only those are used. The menu can be torn off.
 

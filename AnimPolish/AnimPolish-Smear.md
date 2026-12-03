@@ -1,3 +1,16 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Modes](#modes)
+- [Re-Bake + Re-Eval](#re-bake--re-eval)
+- [Parameters](#parameters)
+- [Advanced Parameters](#advanced-parameters)
+- [Frame Range](#frame-range)
+- [Naming](#naming)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Makes a mesh drag behind itself on fast motion, like a smear frame in 2D animation. Each Smear adds a keyable attribute to the mesh, from 0 to 1, with a paintable map, and a Delay attribute for how many frames back it drags.
 

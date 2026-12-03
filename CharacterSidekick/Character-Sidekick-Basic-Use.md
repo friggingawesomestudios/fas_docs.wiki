@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [Loading a Character](#loading-a-character)
+- [Selection Modifiers](#selection-modifiers)
+- [Button Colors](#button-colors)
+- [Help](#help)
+<!-- /contents -->
+
 The Character Sidekick window has the character menu at the top, then four tabs: **Anim**, **Custom**, **Game**, and **Utils**. Each tab is made of sections that open and close. The header shows a picture of the loaded character.
 
 ## Loading a Character

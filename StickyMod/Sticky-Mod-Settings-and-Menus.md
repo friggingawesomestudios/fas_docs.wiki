@@ -1,3 +1,19 @@
+<!-- contents -->
+**Contents**
+
+- [General menu](#general-menu)
+- [Common menu](#common-menu)
+- [Weights menu](#weights-menu)
+- [Help menu](#help-menu)
+- [Field right-click menu](#field-right-click-menu)
+- [Settings window](#settings-window)
+  - [General](#general)
+  - [Appearance](#appearance)
+  - [Common Buttons](#common-buttons)
+  - [Help Messages](#help-messages)
+  - [Docking](#docking)
+  - [Settings Overrides](#settings-overrides)
+<!-- /contents -->
 
 ## General menu
 

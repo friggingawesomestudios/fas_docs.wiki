@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [Installer](#installer)
+- [Manual Install](#manual-install)
+- [Updating](#updating)
+- [Studio Setup](#studio-setup)
+- [Uninstalling](#uninstalling)
+<!-- /contents -->
 
 Sticky Mod doesn't use any plugins, so it can be installed at most studios and schools, as well as at home.
 

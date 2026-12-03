@@ -1,3 +1,23 @@
+<!-- contents -->
+**Contents**
+
+- [A Tool Won't Run](#a-tool-wont-run)
+- [The Fix Doesn't Follow the Animation](#the-fix-doesnt-follow-the-animation)
+- [Sticky Mods Sit Off the Surface](#sticky-mods-sit-off-the-surface)
+- [Sculpt Shows a Higher Deformation Warning](#sculpt-shows-a-higher-deformation-warning)
+- [A Local Sculpt Pops or Shifts](#a-local-sculpt-pops-or-shifts)
+- [Local Space Is Greyed Out](#local-space-is-greyed-out)
+- [Mirror Does Nothing or Looks Wrong](#mirror-does-nothing-or-looks-wrong)
+- [Subdue Shows Red Errors](#subdue-shows-red-errors)
+- [Playback Got Slow](#playback-got-slow)
+- [The Viewport Stopped Updating](#the-viewport-stopped-updating)
+- [Bake-n-Blend, Repel, Subdue, Smear, or Advanced Jiggle Won't Run](#bake-n-blend-repel-subdue-smear-or-advanced-jiggle-wont-run)
+- [Cache Pipeline Won't Export or Import](#cache-pipeline-wont-export-or-import)
+- [Channel Box Attributes Are Out of Order](#channel-box-attributes-are-out-of-order)
+- [Script Jobs Aren't Allowed](#script-jobs-arent-allowed)
+- [UI Issues](#ui-issues)
+- [Bug Reports](#bug-reports)
+<!-- /contents -->
 
 ## A Tool Won't Run
 

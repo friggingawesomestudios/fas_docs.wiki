@@ -1,3 +1,22 @@
+<!-- contents -->
+**Contents**
+
+- [Selection and Undo](#selection-and-undo)
+- [Creating](#creating)
+  - [`run_sel(...)`](#run_sel)
+  - [`run_vtx(vtx, surf, ...)` and `run_cp(cp, surf, ...)`](#run_vtxvtx-surf--and-run_cpcp-surf-)
+  - [Naming Parameters](#naming-parameters)
+- [Weights](#weights)
+  - [`setWeights(sm_dfrm, shape, vids, smooth=3)`](#setweightssm_dfrm-shape-vids-smooth3)
+- [Editing](#editing)
+- [Selection Functions](#selection-functions)
+- [Finding Sticky Mods](#finding-sticky-mods)
+- [Rivets](#rivets)
+  - [`rivet_sel(loc=False, oldTech=False)`](#rivet_sellocfalse-oldtechfalse)
+  - [`rivetMatrix(vtx, geom, name)`](#rivetmatrixvtx-geom-name)
+- [Examples](#examples)
+- [UI Functions](#ui-functions)
+<!-- /contents -->
 
 Every button in the UI calls a Python function, so Sticky Mods can be created and edited from scripts, shelf buttons, and pipeline tools.
 

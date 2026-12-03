@@ -1,3 +1,16 @@
+<!-- contents -->
+**Contents**
+
+- [Hierarchy](#hierarchy)
+- [Deformer](#deformer)
+- [Rivet (Sticky Mod 2 Tech)](#rivet-sticky-mod-2-tech)
+- [Sticky Mod 1 Tech](#sticky-mod-1-tech)
+- [Aim Offset At Selection](#aim-offset-at-selection)
+- [Drive Offset Rotation With Selected](#drive-offset-rotation-with-selected)
+- [Display](#display)
+- [Hidden Attributes](#hidden-attributes)
+- [Sticky Mod 1](#sticky-mod-1)
+<!-- /contents -->
 
 The node setup behind a Sticky Mod, for TDs, pipeline work, and debugging. Only stock Maya nodes are used, with no plugins.
 

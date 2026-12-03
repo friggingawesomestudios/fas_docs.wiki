@@ -1,3 +1,12 @@
+<!-- contents -->
+**Contents**
+
+- [Cameras](#cameras)
+- [Rivet + Bake](#rivet--bake)
+- [Mesh Utils](#mesh-utils)
+- [Misc](#misc)
+- [Native Maya Deformers](#native-maya-deformers)
+<!-- /contents -->
 
 The **Utilities** menu in the AnimPolish menu bar holds smaller tools that don't need a section, grouped under labeled dividers, with Maya's own deformers in a submenu at the bottom. The menu and the submenu can both be torn off. Attribute values are copied, pasted, and changed in the [Attrs Menu](AnimPolish-Attrs-Menu), and moved caches are relinked with **Relink Moved Caches** in the [General menu](AnimPolish-Settings-and-Menus#general-menu).
 

@@ -1,3 +1,17 @@
+<!-- contents -->
+**Contents**
+
+- [Before Scripting](#before-scripting)
+- [Window](#window)
+- [Selection](#selection)
+- [Anim](#anim)
+- [Copy and Paste Pose](#copy-and-paste-pose)
+- [Presets](#presets)
+- [Custom](#custom)
+- [Game](#game)
+- [Utils](#utils)
+<!-- /contents -->
+
 Every button in the UI calls a Python function, so Character Sidekick can be run from scripts, shelf buttons, and hotkeys.
 
 ```python

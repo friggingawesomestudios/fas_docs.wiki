@@ -1,3 +1,17 @@
+<!-- contents -->
+**Contents**
+
+- [Creating a Sticky Mod](#creating-a-sticky-mod)
+  - [Sliding](#sliding)
+- [Multiple Vertices](#multiple-vertices)
+- [Paint Deformer Weights](#paint-deformer-weights)
+  - [Paint Deformer Weights Options](#paint-deformer-weights-options)
+- [Nurbs Curves](#nurbs-curves)
+- [Channel Box Attributes](#channel-box-attributes)
+- [Add Geo and Remove Geo](#add-geo-and-remove-geo)
+- [Common Buttons](#common-buttons)
+- [Delete](#delete)
+<!-- /contents -->
 
 ## Creating a Sticky Mod
 

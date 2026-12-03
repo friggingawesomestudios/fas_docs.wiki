@@ -1,3 +1,16 @@
+<!-- contents -->
+**Contents**
+
+- [Shader Colors](#shader-colors)
+- [Show/Hide Data](#showhide-data)
+- [Rivet + Bake](#rivet--bake)
+- [Cameras, Smooth Preview, and Intersecting Vertices](#cameras-smooth-preview-and-intersecting-vertices)
+- [Attrs Menu](#attrs-menu)
+- [Duplicate Deformer/s](#duplicate-deformers)
+- [Settings](#settings)
+- [Help Windows](#help-windows)
+- [Updates](#updates)
+<!-- /contents -->
 
 The modules behind the Utilities and Attrs menus, the Common Button **Duplicate Deformer/s**, Shader Colors, and Settings.
 

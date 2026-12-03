@@ -1,3 +1,19 @@
+<!-- contents -->
+**Contents**
+
+- [Paint Deformer Weights](#paint-deformer-weights)
+  - [Recent Maps](#recent-maps)
+  - [Paint Deformer Weights Options](#paint-deformer-weights-options)
+- [Which Map](#which-map)
+- [Weights Menu](#weights-menu)
+  - [Selected Components](#selected-components)
+  - [Flood Curve Gradient](#flood-curve-gradient)
+  - [Gradient Window Map Menu](#gradient-window-map-menu)
+  - [Flood Gradient From Proximity](#flood-gradient-from-proximity)
+  - [Flood Gradient From Projection](#flood-gradient-from-projection)
+  - [Mirror](#mirror)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Every AnimPolish deformer has a weight map, and so do Maya's own deformers. The Common Button **Paint Deformer Weights** lists the deformers on the selected meshes and opens Maya's paint tool on the one you choose, and the **Weights** menu edits a map without painting.
 

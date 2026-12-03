@@ -1,5 +1,15 @@
 # Sticky Mod 2
 
+<!-- contents -->
+**Contents**
+
+- [Overview](#overview)
+- [Pages](#pages)
+- [Sticky Mod in AnimPolish](#sticky-mod-in-animpolish)
+- [Requirements](#requirements)
+- [Links](#links)
+<!-- /contents -->
+
 A soft mod that follows along with the surface, for quick fixes on animated meshes, such as bulges, divots, contact squash, and skin or cloth adjustments.
 
 Each Sticky Mod is a Maya softMod parented under a rivet. The rivet follows deformation of a vertex (or a point on a Nurbs Curve), so the Sticky Mod and its falloff follow along with the surface, and only the fix itself needs to be animated.

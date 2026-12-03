@@ -1,3 +1,22 @@
+<!-- contents -->
+**Contents**
+
+- [Orient Offset To World](#orient-offset-to-world)
+- [Orient Offset To Selected](#orient-offset-to-selected)
+- [Restore Default Offset Orient](#restore-default-offset-orient)
+- [Drive Offset Rotation With Selected](#drive-offset-rotation-with-selected)
+- [Break Offset Rotation](#break-offset-rotation)
+- [Aim Offset At Selection](#aim-offset-at-selection)
+- [Mirror](#mirror)
+- [Toggle Vis For All](#toggle-vis-for-all)
+- [Select Driven Meshes](#select-driven-meshes)
+- [Attach To New Vertex](#attach-to-new-vertex)
+- [Copy To New Vertex](#copy-to-new-vertex)
+- [Create Rivet](#create-rivet)
+- [Sticky Mod List](#sticky-mod-list)
+  - [Deformer Order](#deformer-order)
+- [Convert SM2 To SM1 and Convert SM1 To SM2](#convert-sm2-to-sm1-and-convert-sm1-to-sm2)
+<!-- /contents -->
 
 Tools for existing Sticky Mods, such as aiming, orienting, mirroring, and toggling their visibility, plus Create Rivet. Most of them work with the Sticky Mod, its offset, or its rivet selected.
 

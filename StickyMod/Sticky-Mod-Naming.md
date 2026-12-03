@@ -1,3 +1,9 @@
+<!-- contents -->
+**Contents**
+
+- [Rename Selected](#rename-selected)
+- [Node Names](#node-names)
+<!-- /contents -->
 
 New Sticky Mods get a name, a number, then the suffix, like ‘arm_1_Stky’. The **Naming** section determines how new Sticky Mods get named, and renames existing ones. Mirror and Copy To New Vertex use it too.
 

@@ -1,3 +1,14 @@
+<!-- contents -->
+**Contents**
+
+- [Selection](#selection)
+- [General](#general)
+- [IK/FK Matching](#ikfk-matching)
+- [Space Switching](#space-switching)
+- [Transfer Attributes > Transforms](#transfer-attributes--transforms)
+- [More Anim Tools](#more-anim-tools)
+<!-- /contents -->
+
 The tools used most while animating. The buttons work on the character loaded in the menu at the top. See [Basic Use](Character-Sidekick-Basic-Use#loading-a-character).
 
 ## Selection

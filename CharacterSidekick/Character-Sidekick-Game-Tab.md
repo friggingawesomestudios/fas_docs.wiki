@@ -1,3 +1,11 @@
+<!-- contents -->
+**Contents**
+
+- [Optimize For FBX](#optimize-for-fbx)
+- [Export FBX](#export-fbx)
+- [Steps](#steps)
+<!-- /contents -->
+
 Cleans up a character and its animation for FBX export to a game engine. Use the Game version of the rig for this. It's built to stay within game engine limits, such as fewer skin influences and no non-uniform scale on its controls.
 
 ## Optimize For FBX

@@ -1,3 +1,14 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Re-Bake + Re-Eval](#re-bake--re-eval)
+- [Parameters](#parameters)
+- [Frame Range](#frame-range)
+- [Naming](#naming)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Smooths out jittery or poppy motion on a mesh by blurring each vertex's motion over time. It adds a keyable attribute to the mesh, from 0 to 1, to dial it back, and a paintable map.
 

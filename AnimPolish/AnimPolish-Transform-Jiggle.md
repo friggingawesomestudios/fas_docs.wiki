@@ -1,3 +1,19 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Modes](#modes)
+  - [Re-Evaluate Parameters Conflict](#re-evaluate-parameters-conflict)
+- [Attributes](#attributes)
+- [Parameters](#parameters)
+- [Advanced Parameters](#advanced-parameters)
+- [Translate Limits](#translate-limits)
+- [Frame Range](#frame-range)
+- [Naming](#naming)
+- [What Can't Be Jiggled](#what-cant-be-jiggled)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Delays the animation of a transform, such as a Sticky Mod or a control, so it lags behind its own motion. Advanced Transform Jiggles also add drag and settle, so the transform trails behind, swings past, and settles to a stop. Works well on Sticky Mods for bellies and cheeks, or on controls for antennae and ears. It runs on transforms, not meshes, and each Transform Jiggle adds keyable attributes to the transform.
 

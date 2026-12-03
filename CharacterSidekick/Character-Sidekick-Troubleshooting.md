@@ -1,3 +1,16 @@
+<!-- contents -->
+**Contents**
+
+- [The menu says No Character Loaded](#the-menu-says-no-character-loaded)
+- [A button works on the wrong character](#a-button-works-on-the-wrong-character)
+- [The Selection or Appearance sections are empty](#the-selection-or-appearance-sections-are-empty)
+- [FK To IK leaves the hand or foot spun around](#fk-to-ik-leaves-the-hand-or-foot-spun-around)
+- [Customization handles don't show](#customization-handles-dont-show)
+- [Textures don't show](#textures-dont-show)
+- [Delete Unused Geo or Delete Unused Joints doesn't do anything](#delete-unused-geo-or-delete-unused-joints-doesnt-do-anything)
+- [Contact](#contact)
+<!-- /contents -->
+
 ## The menu says No Character Loaded
 
 - Press **Refresh** if the character was added after the window opened.

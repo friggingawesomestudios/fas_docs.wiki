@@ -1,3 +1,11 @@
+<!-- contents -->
+**Contents**
+
+- [Finding Maps](#finding-maps)
+- [Editing Maps](#editing-maps)
+- [Gradient Windows](#gradient-windows)
+- [Recent Maps](#recent-maps)
+<!-- /contents -->
 
 ```python
 import animPolish2.paintTools as paintTools

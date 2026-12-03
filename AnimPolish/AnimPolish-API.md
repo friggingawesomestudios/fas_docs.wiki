@@ -1,3 +1,13 @@
+<!-- contents -->
+**Contents**
+
+- [Pages](#pages)
+- [Selection and Undo](#selection-and-undo)
+- [Attribute Names](#attribute-names)
+- [UI Functions](#ui-functions)
+- [Tools In Their Own Windows](#tools-in-their-own-windows)
+- [Finding Polish](#finding-polish)
+<!-- /contents -->
 
 Every button in the UI calls a Python function, so AnimPolish can be run from scripts, shelf buttons, hotkeys, and pipeline tools. Middle-click any button to print its command in the Script Editor.
 

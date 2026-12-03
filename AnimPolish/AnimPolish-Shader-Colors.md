@@ -1,3 +1,9 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Assigns bright matte (Lambert) or shiny (Blinn) materials to meshes, so you can easily spot where they interpenetrate.
 

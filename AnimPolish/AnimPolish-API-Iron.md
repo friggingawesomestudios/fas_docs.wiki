@@ -1,3 +1,11 @@
+<!-- contents -->
+**Contents**
+
+- [Creating](#creating)
+- [Editing](#editing)
+- [Finding](#finding)
+- [Shared Helpers](#shared-helpers)
+<!-- /contents -->
 
 ```python
 import animPolish2.iron as iron

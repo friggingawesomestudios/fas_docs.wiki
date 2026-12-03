@@ -1,3 +1,13 @@
+<!-- contents -->
+**Contents**
+
+- [Basic Use](#basic-use)
+- [Attributes](#attributes)
+- [Parameters](#parameters)
+- [Naming](#naming)
+- [How It Works](#how-it-works)
+- [Extra Tips](#extra-tips)
+<!-- /contents -->
 
 Smooths out lumps and pinches on the deformed mesh or Nurbs Curve. Each Iron adds keyable attributes to the mesh and a paintable map. Multiple can be stacked.
 

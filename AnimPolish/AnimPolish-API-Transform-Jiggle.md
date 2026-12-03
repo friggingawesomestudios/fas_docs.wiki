@@ -1,3 +1,11 @@
+<!-- contents -->
+**Contents**
+
+- [Creating](#creating)
+- [Updating](#updating)
+- [Finding Transform Jiggles](#finding-transform-jiggles)
+- [Arc Tracker](#arc-tracker)
+<!-- /contents -->
 
 ```python
 import animPolish2.transformJiggle as transformJiggle
