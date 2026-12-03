@@ -65,7 +65,7 @@ eval("shelfButton -p \"" + $shelf + "\" -l \"animPolish2\" -ann \"Launch AnimPol
 
 ### Menu Buttons
 
-To launch AnimPolish from Maya's main menu bar instead, add one of these to the startup script you give users, `userSetup.py` or `userSetup.mel`. Maya doesn't save menus the way it saves shelves, so it has to run on every startup. The menu has **Launch AnimPolish** under a Launch Main AnimPolish UI divider, then every tool under Deformers and Workflows dividers, each opening in its own window. It fills in the first time it's opened, so AnimPolish isn't loaded while Maya starts, and the tool list always matches the installed version.
+To launch AnimPolish from Maya's main menu bar instead, add one of these to the startup script you give users, `userSetup.py` or `userSetup.mel`. Maya doesn't save menus the way it saves shelves, so it has to run on every startup. The menu has **Launch AnimPolish** under a Launch Main AnimPolish UI divider, then every tool under Standalone Deformer UI and Standalone Workflow UI dividers, each opening in its own window. It fills in the first time it's opened, so AnimPolish isn't loaded while Maya starts, and the tool list always matches the installed version.
 
 Python (`userSetup.py`):
 
@@ -80,9 +80,10 @@ def anipol_menu_fill(menu):
     cmds.menuItem(parent=menu, divider=True, dividerLabel='Launch Main AnimPolish UI')
     cmds.menuItem(parent=menu, label='Launch AnimPolish', sourceType='python',
         command='import animPolish2.ui\nanimPolish2.ui.ui()')
+    headers = {'Deformers': 'Standalone Deformer UI', 'Workflows': 'Standalone Workflow UI'}
     for label, command in animPolish2.ui.shelf_items():
         if command == 'pass':
-            cmds.menuItem(parent=menu, divider=True, dividerLabel=label)
+            cmds.menuItem(parent=menu, divider=True, dividerLabel=headers.get(label, label))
         else:
             cmds.menuItem(parent=menu, label=label, sourceType='python', command=command)
 
@@ -111,8 +112,14 @@ global proc anipolMenuFill(string $menu)
     string $labels[] = python("[item[0] for item in animPolish2.ui.shelf_items()]");
     string $commands[] = python("[item[1] for item in animPolish2.ui.shelf_items()]");
     for ($i = 0; $i < size($labels); $i++) {
-        if ($commands[$i] == "pass")
-            menuItem -p $menu -divider true -dividerLabel $labels[$i];
+        if ($commands[$i] == "pass") {
+            string $header = $labels[$i];
+            if ($header == "Deformers")
+                $header = "Standalone Deformer UI";
+            else if ($header == "Workflows")
+                $header = "Standalone Workflow UI";
+            menuItem -p $menu -divider true -dividerLabel $header;
+        }
         else
             menuItem -p $menu -l $labels[$i] -stp "python" -c $commands[$i];
     }
