@@ -50,7 +50,7 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Basic Use](AnimPolish-Basic-Use): The UI layout, the toolbars and their buttons, channel box selection, the button color logic, the Common Buttons, the controls every tool shares, Re-Bake + Re-Eval, Tear Off windows, and Settings.
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
-- [Studio Admin](AnimPolish-Studio-Admin): Shared installs, per-user settings folders, and locking settings for everyone with `settings_overrides.json`.
+- [Studio Admin](AnimPolish-Studio-Admin): Shared installs, shelf and menu launchers, per-user settings folders, and locking settings for everyone with `settings_overrides.json`.
 - [Troubleshooting](AnimPolish-Troubleshooting)
 - [API](AnimPolish-API): The Python functions behind every button.
 

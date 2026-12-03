@@ -1,24 +1,26 @@
-For studios, schools, and anyone setting up AnimPolish for a group of users. AnimPolish doesn't use plugins or need admin rights, so it can go anywhere on Maya's Python path.
+Instructions for studios, schools, and anyone setting up AnimPolish for a group of users. Note that AnimPolish doesn't use plugins or need admin rights, so it can be installed anywhere on Maya's Python path.
 
-## Shared Install
+## Shared Install Instructions
 
-1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. If you want each user's [User Data Folder](#user-data-folder) somewhere other than their Maya application folder, such as a server, lock it in `animPolish2/settings_overrides.json`. In the Settings window's **Settings Overrides (Advanced)** section, press **Adjust Settings Overrides JSON Visually** to open the [Settings Overrides window](#settings-overrides-window). Type the folder in the **User Data Folder** row's **Value**, tick its **Lock** box, and press **Commit**. To edit the file by hand instead, set `main_settings > user_data > user_data_folder`. Either way, it can use the user name, like `"//server/animPolish_users/%USERNAME%"`. This is optional, since the default works with a shared or read-only install. Users can still move their own folder in **General > Settings > User Data** when it isn't locked.
-3. Lock any other settings or UI parameters the same way, such as a Scene Data Path for your pipeline (below), then make `animPolish2/settings_overrides.json` read-only.
-4. Give users the launch code, or a [shelf button](#shelf-button) with it:
+1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`. Alternatively, use the included [INSTALL_dragIntoMayaViewport.py](AnimPolish-Installation#installer), which lets you pick a custom install path.
+2. If you want each user's [User Data Folder](#user-data-folder) to be stored somewhere other than their personal Maya application folder, such as a server, change and lock it in the Settings UI under **Settings Overrides (Advanced)**, or manually in `animPolish2/settings_overrides.json`. Either way, it can use the user name, like `"//server/animPolish_users/%USERNAME%"`. It's also recommended to set `animPolish2/settings_overrides.json` to read only to prevent users from modifying it.
+3. In the same `Settings Overrides` UI/JSON mentioned above, you can set and lock nearly any setting or tool parameter in the UI from user access. Some recommendations can be found [here](#recommended-overrides).
+4. See the [shelf button](#shelf-button) section below to make a shelf launcher, complete with right click buttons to launch stand-alone windows for each tool. If you would prefer to make a menu launcher, consider using/modifying the code in the [menu buttons](#menu-buttons) section below.
 
-```python
-import animPolish2.ui
-animPolish2.ui.ui()
-```
-
-The installer can also install into a shared folder. Press **Browse** in it, and select the folder.
+When the installer is pointed at a folder that isn't in `PYTHONPATH` or `MAYA_SCRIPT_PATH`, it warns first, since users' Maya won't find AnimPolish there until that folder is added.
 
 The install folder can be read-only. AnimPolish only writes to it to make or update `settings_overrides.json`.
 
 One copy covers every Maya version a user has, so there's no need for a copy per version. See [Installation](AnimPolish-Installation) for the supported versions.
 
 ### Shelf Button
+
+The launch code is:
+
+```python
+import animPolish2.ui
+animPolish2.ui.ui()
+```
 
 The installer's shelf button has the AnimPolish icon, and right-clicking it opens any tool in its own window. Run either of these in a user's Maya to add the same button to the shelf that's showing. Both get the icon and the tool list from the installed copy, so they always match its version. The Deformers and Workflows items are headers, and turn grey once AnimPolish opens.
 
@@ -61,9 +63,75 @@ eval("shelfButton -p \"" + $shelf + "\" -l \"animPolish2\" -ann \"Launch AnimPol
     + " -c \"import animPolish2.ui\\nanimPolish2.ui.ui()\"" + $menu);
 ```
 
+### Menu Buttons
+
+To launch AnimPolish from Maya's main menu bar instead, add one of these to the startup script you give users, `userSetup.py` or `userSetup.mel`. Maya doesn't save menus the way it saves shelves, so it has to run on every startup. The menu has **Launch AnimPolish**, then every tool under Deformers and Workflows dividers, each opening in its own window. It fills in the first time it's opened, so AnimPolish isn't loaded while Maya starts, and the tool list always matches the installed version.
+
+Python (`userSetup.py`):
+
+```python
+import maya.cmds as cmds
+import maya.mel as mel
+
+
+def anipol_menu_fill(menu):
+    # Runs the first time the menu opens, so AnimPolish isn't loaded on startup
+    import animPolish2.ui
+    cmds.menuItem(parent=menu, label='Launch AnimPolish', sourceType='python',
+        command='import animPolish2.ui\nanimPolish2.ui.ui()')
+    for label, command in animPolish2.ui.shelf_items():
+        if command == 'pass':
+            cmds.menuItem(parent=menu, divider=True, dividerLabel=label)
+        else:
+            cmds.menuItem(parent=menu, label=label, sourceType='python', command=command)
+
+
+def anipol_menu():
+    # Adds an AnimPolish menu to Maya's main menu bar
+    main = mel.eval('global string $gMainWindow; $anipolMain = $gMainWindow')
+    if cmds.menu('animPolishMenu', exists=True):
+        cmds.deleteUI('animPolishMenu')
+    menu = cmds.menu('animPolishMenu', parent=main, label='AnimPolish', tearOff=True)
+    cmds.menu(menu, e=True, postMenuCommandOnce=True, postMenuCommand=lambda *args: anipol_menu_fill(menu))
+
+
+cmds.evalDeferred(anipol_menu, lowestPriority=True)
+```
+
+MEL (`userSetup.mel`):
+
+```mel
+// Runs the first time the menu opens, so AnimPolish isn't loaded on startup
+global proc anipolMenuFill(string $menu)
+{
+    python("import animPolish2.ui");
+    menuItem -p $menu -l "Launch AnimPolish" -stp "python" -c "import animPolish2.ui\nanimPolish2.ui.ui()";
+    string $labels[] = python("[item[0] for item in animPolish2.ui.shelf_items()]");
+    string $commands[] = python("[item[1] for item in animPolish2.ui.shelf_items()]");
+    for ($i = 0; $i < size($labels); $i++) {
+        if ($commands[$i] == "pass")
+            menuItem -p $menu -divider true -dividerLabel $labels[$i];
+        else
+            menuItem -p $menu -l $labels[$i] -stp "python" -c $commands[$i];
+    }
+}
+
+// Adds an AnimPolish menu to Maya's main menu bar
+global proc anipolMenu()
+{
+    global string $gMainWindow;
+    if (`menu -exists animPolishMenu`)
+        deleteUI animPolishMenu;
+    menu -p $gMainWindow -l "AnimPolish" -to true animPolishMenu;
+    menu -e -pmo true -pmc "anipolMenuFill animPolishMenu" animPolishMenu;
+}
+
+evalDeferred -lp "anipolMenu";
+```
+
 ### Updating a Shared Install
 
-Replace the files in the `animPolish2` folder with the new ones, and keep your `settings_overrides.json`. Users get the new version the next time they start Maya. Reopening the window isn't enough, since Maya keeps the old code loaded until it restarts.
+Replace the files in the `animPolish2` folder with the new ones, and keep your `settings_overrides.json`. Users get the new version the next time they start Maya. You can also use [INSTALL_dragIntoMayaViewport.py](AnimPolish-Installation#installer) to update the install without overriding overrides or user data.
 
 ## What It Saves and Where
 
@@ -83,7 +151,7 @@ Nothing else is written anywhere.
 
 ## Startup and Network
 
-Nothing runs when Maya starts. AnimPolish doesn't add anything to `userSetup.py`, set environment variables, or load plugins. The installer only copies the folder and adds a shelf button. Its script jobs only run while the window is open. Once a tool bakes a cache, a scene save callback stays until Maya closes, to clean up unused cache files (see [Scene Data Path](#scene-data-path)).
+Nothing runs when Maya starts. AnimPolish doesn't add anything to `userSetup.py`, set environment variables, or load plugins. The [menu buttons](#menu-buttons) code is your own startup code, and only loads AnimPolish once the menu is opened. The installer only copies the folder and adds a shelf button. Its script jobs only run while the window is open. Once a tool bakes a cache, a scene save callback stays until Maya closes, to clean up unused cache files (see [Scene Data Path](#scene-data-path)).
 
 The only internet access is the update check. At most once a day, when the window opens, it reads this file in the background, and sends nothing:
 
@@ -153,6 +221,20 @@ Lists everything in the file in **Feature**, **Value**, and **Lock** columns, ne
 | **Refresh Values From Current UI State** | Resets every value to the current state of your UI, so you can set things up in AnimPolish first. |
 | **Update Main UI From Overrides UI** | Applies the values from this window to the UI and Settings window, to try them out before committing them. Locked settings keep their locked values. |
 | **Commit** | Saves the locked settings to `settings_overrides.json`, and sets the rest back to `null`. |
+
+### Recommended Overrides
+
+Settings worth locking for a group of users. Every name is listed in [Settings Overrides Names](#settings-overrides-names).
+
+| Name | Recommendation |
+| --- | --- |
+| `main_settings > general > check_for_updates` | `false`, so users stay on the version you installed. It also skips the daily check on machines with no internet access. |
+| `main_settings > user_data > user_data_folder` | A server folder with the user name in it, for users who move between machines. See [User Data Folder](#user-data-folder). |
+| `main_settings > user_data > scene_data_path` | A path in your shot or cache folders, so geometry caches are written where your pipeline expects. See [Scene Data Path](#scene-data-path). |
+| `main_settings > user_data > flutter_presets_folder` | One network folder, so everyone shares the same Flutter presets. See [Flutter Presets Folder](#flutter-presets-folder). |
+| `main_settings > general > cache_handle_frames` | Your shot handle length, so baked caches cover the frames outside the cut. |
+| `menus > weights > paint_options > include_referenced_deformers` | `false` (the default), so rig deformers, like skin clusters, stay out of the Paint Deformer Weights list. |
+| `main_settings > appearance > ui_drawing_style` | `"Maya Native - True (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
 
 ## User Data Folder
 

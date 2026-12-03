@@ -43,7 +43,7 @@ If Check For Updates is enabled in Settings, AnimPolish checks for a newer versi
 
 ## Studio Setup
 
-For a shared or server install at a studio or school, see [Studio Admin](AnimPolish-Studio-Admin). It covers giving each user their own settings folder, and locking settings for everyone with `settings_overrides.json`.
+For a shared or server install at a studio or school, see [Studio Admin](AnimPolish-Studio-Admin). It covers giving each user their own settings folder, locking settings for everyone with `settings_overrides.json`, recommended locks, and shelf and menu launchers.
 
 ## Sticky Mod
 
