@@ -4,7 +4,7 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 
 1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
 2. Edit `animPolish2/settings_overrides.json` to lock any settings or UI parameters, such as a Scene Data Path for your pipeline (below), then make it read-only. You can edit it in a text editor, or in the [Settings Overrides window](#settings-overrides-window), which opens from **Adjust Settings Overrides JSON Visually** in the Settings window's **Settings Overrides (Advanced)** section.
-3. Give users the launch code, or a shelf button with it:
+3. Give users the launch code, or a [shelf button](#shelf-button) with it:
 
 ```python
 import animPolish2.ui
@@ -16,6 +16,49 @@ The installer can also install into a shared folder. Press **Browse** in it, and
 The install folder can be read-only. AnimPolish only writes to it to make or update `settings_overrides.json`.
 
 One copy covers every Maya version a user has, so there's no need for a copy per version. See [Installation](AnimPolish-Installation) for the supported versions.
+
+### Shelf Button
+
+The installer's shelf button has the AnimPolish icon, and right-clicking it opens any tool in its own window. Run either of these in a user's Maya to add the same button to the shelf that's showing. Both get the icon and the tool list from the installed copy, so they always match its version. The Deformers and Workflows items are headers, and turn grey once AnimPolish opens.
+
+Maya saves the shelf when it closes, so run it once per user, not on every startup.
+
+Python:
+
+```python
+import os
+import maya.cmds as cmds
+import maya.mel as mel
+import animPolish2.ui
+
+# Adds the button to the shelf that's showing
+top = mel.eval('global string $gShelfTopLevel; $anipolShelfTop = $gShelfTopLevel')
+shelf = top + '|' + cmds.tabLayout(top, q=True, st=True)
+icon = os.path.dirname(animPolish2.ui.__file__).replace(os.sep, '/') + '/images/animpolish2_shelfIcon.png'
+items = animPolish2.ui.shelf_items()
+cmds.shelfButton(parent=shelf, label='animPolish2', annotation='Launch AnimPolish 2!', docTag='animPolish2',
+    style='iconOnly', image=icon, image1=icon, sourceType='python',
+    command='import animPolish2.ui\nanimPolish2.ui.ui(dock=True)',
+    menuItem=items, menuItemPython=list(range(len(items))))
+```
+
+MEL:
+
+```mel
+// Adds the button to the shelf that's showing
+global string $gShelfTopLevel;
+string $shelf = $gShelfTopLevel + "|" + `tabLayout -q -st $gShelfTopLevel`;
+python("import os, animPolish2.ui");
+string $icon = python("os.path.dirname(animPolish2.ui.__file__).replace(os.sep, '/') + '/images/animpolish2_shelfIcon.png'");
+string $labels[] = python("[item[0] for item in animPolish2.ui.shelf_items()]");
+string $commands[] = python("[item[1] for item in animPolish2.ui.shelf_items()]");
+string $menu = "";
+for ($i = 0; $i < size($labels); $i++)
+    $menu += " -mi \"" + encodeString($labels[$i]) + "\" \"" + encodeString($commands[$i]) + "\" -mip " + $i;
+eval("shelfButton -p \"" + $shelf + "\" -l \"animPolish2\" -ann \"Launch AnimPolish 2!\" -dtg \"animPolish2\""
+    + " -style \"iconOnly\" -i \"" + $icon + "\" -i1 \"" + $icon + "\" -stp \"python\""
+    + " -c \"import animPolish2.ui\\nanimPolish2.ui.ui(dock=True)\"" + $menu);
+```
 
 ### Updating a Shared Install
 
