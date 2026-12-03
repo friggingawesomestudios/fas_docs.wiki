@@ -65,7 +65,7 @@ eval("shelfButton -p \"" + $shelf + "\" -l \"animPolish2\" -ann \"Launch AnimPol
 
 ### Menu Buttons
 
-To launch AnimPolish from Maya's main menu bar instead, add one of these to the startup script you give users, `userSetup.py` or `userSetup.mel`. Maya doesn't save menus the way it saves shelves, so it has to run on every startup. The menu has **Launch AnimPolish**, then every tool under Deformers and Workflows dividers, each opening in its own window. It fills in the first time it's opened, so AnimPolish isn't loaded while Maya starts, and the tool list always matches the installed version.
+To launch AnimPolish from Maya's main menu bar instead, add one of these to the startup script you give users, `userSetup.py` or `userSetup.mel`. Maya doesn't save menus the way it saves shelves, so it has to run on every startup. The menu has **Launch Main AnimPolish UI**, then every tool under Deformers and Workflows dividers, each opening in its own window. It fills in the first time it's opened, so AnimPolish isn't loaded while Maya starts, and the tool list always matches the installed version.
 
 Python (`userSetup.py`):
 
@@ -77,7 +77,7 @@ import maya.mel as mel
 def anipol_menu_fill(menu):
     # Runs the first time the menu opens, so AnimPolish isn't loaded on startup
     import animPolish2.ui
-    cmds.menuItem(parent=menu, label='Launch AnimPolish', sourceType='python',
+    cmds.menuItem(parent=menu, label='Launch Main AnimPolish UI', sourceType='python',
         command='import animPolish2.ui\nanimPolish2.ui.ui()')
     for label, command in animPolish2.ui.shelf_items():
         if command == 'pass':
@@ -105,7 +105,7 @@ MEL (`userSetup.mel`):
 global proc anipolMenuFill(string $menu)
 {
     python("import animPolish2.ui");
-    menuItem -p $menu -l "Launch AnimPolish" -stp "python" -c "import animPolish2.ui\nanimPolish2.ui.ui()";
+    menuItem -p $menu -l "Launch Main AnimPolish UI" -stp "python" -c "import animPolish2.ui\nanimPolish2.ui.ui()";
     string $labels[] = python("[item[0] for item in animPolish2.ui.shelf_items()]");
     string $commands[] = python("[item[1] for item in animPolish2.ui.shelf_items()]");
     for ($i = 0; $i < size($labels); $i++) {
