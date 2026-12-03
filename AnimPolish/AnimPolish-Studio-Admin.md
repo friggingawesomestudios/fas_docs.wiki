@@ -39,7 +39,7 @@ icon = os.path.dirname(animPolish2.ui.__file__).replace(os.sep, '/') + '/images/
 items = animPolish2.ui.shelf_items()
 cmds.shelfButton(parent=shelf, label='animPolish2', annotation='Launch AnimPolish 2!', docTag='animPolish2',
     style='iconOnly', image=icon, image1=icon, sourceType='python',
-    command='import animPolish2.ui\nanimPolish2.ui.ui(dock=True)',
+    command='import animPolish2.ui\nanimPolish2.ui.ui()',
     menuItem=items, menuItemPython=list(range(len(items))))
 ```
 
@@ -58,7 +58,7 @@ for ($i = 0; $i < size($labels); $i++)
     $menu += " -mi \"" + encodeString($labels[$i]) + "\" \"" + encodeString($commands[$i]) + "\" -mip " + $i;
 eval("shelfButton -p \"" + $shelf + "\" -l \"animPolish2\" -ann \"Launch AnimPolish 2!\" -dtg \"animPolish2\""
     + " -style \"iconOnly\" -i \"" + $icon + "\" -i1 \"" + $icon + "\" -stp \"python\""
-    + " -c \"import animPolish2.ui\\nanimPolish2.ui.ui(dock=True)\"" + $menu);
+    + " -c \"import animPolish2.ui\\nanimPolish2.ui.ui()\"" + $menu);
 ```
 
 ### Updating a Shared Install
