@@ -5,7 +5,7 @@
 - [From the Settings Window](#from-the-settings-window)
 - [Settings Overrides Window](#settings-overrides-window)
 - [Recommended Overrides](#recommended-overrides)
-- [Settings Overrides Names](#settings-overrides-names)
+- [Settings Overrides JSON Keys](#settings-overrides-json-keys)
   - [main_settings](#main_settings)
   - [menus](#menus)
   - [sculpt](#sculpt)
@@ -91,7 +91,7 @@ Lists everything in the file in **Feature**, **Value**, and **Lock** columns, ne
 
 ## Recommended Overrides
 
-Settings worth locking for a group of users. Every name is listed in [Settings Overrides Names](#settings-overrides-names).
+Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](#settings-overrides-json-keys).
 
 | Name | Recommendation |
 | --- | --- |
@@ -103,7 +103,7 @@ Settings worth locking for a group of users. Every name is listed in [Settings O
 | `menus > weights > paint_options > include_referenced_deformers` | `false` (the default), so rig deformers, like skin clusters, stay out of the Paint Deformer Weights list. |
 | `main_settings > appearance > ui_drawing_style` | `"Maya Native - True (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
 
-## Settings Overrides Names
+## Settings Overrides JSON Keys
 
 Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#settings-window), and each UI parameter on its tool's page. These are their names in `settings_overrides.json` as of this version, in the same order as the file. A `>` is a section inside a section.
 
