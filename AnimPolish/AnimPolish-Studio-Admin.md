@@ -3,8 +3,8 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 ## Shared Install
 
 1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. If you want each user's [User Data Folder](#user-data-folder) somewhere other than their Maya prefs folder, such as a server, set `main_settings > user_data > user_data_folder` in `animPolish2/settings_overrides.json`. It can use the user name, like `"//server/animPolish_users/%USERNAME%"`. This is optional, since the default works with a shared or read-only install.
-3. Edit `animPolish2/settings_overrides.json` to lock any other settings or UI parameters, such as a Scene Data Path for your pipeline (below), then make it read-only. You can edit it in a text editor, or in the [Settings Overrides window](#settings-overrides-window), which opens from **Adjust Settings Overrides JSON Visually** in the Settings window's **Settings Overrides (Advanced)** section.
+2. If you want each user's [User Data Folder](#user-data-folder) somewhere other than their Maya application folder, such as a server, lock it in `animPolish2/settings_overrides.json`. In the Settings window's **Settings Overrides (Advanced)** section, press **Adjust Settings Overrides JSON Visually** to open the [Settings Overrides window](#settings-overrides-window). Type the folder in the **User Data Folder** row's **Value**, tick its **Lock** box, and press **Commit**. To edit the file by hand instead, set `main_settings > user_data > user_data_folder`. Either way, it can use the user name, like `"//server/animPolish_users/%USERNAME%"`. This is optional, since the default works with a shared or read-only install. Users can still move their own folder in **General > Settings > User Data** when it isn't locked.
+3. Lock any other settings or UI parameters the same way, such as a Scene Data Path for your pipeline (below), then make `animPolish2/settings_overrides.json` read-only.
 4. Give users the launch code, or a [shelf button](#shelf-button) with it:
 
 ```python
