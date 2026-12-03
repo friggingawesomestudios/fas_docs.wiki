@@ -3,8 +3,9 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 ## Shared Install
 
 1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `animPolish2/settings_overrides.json` to lock any settings or UI parameters, such as a Scene Data Path for your pipeline (below), then make it read-only. You can edit it in a text editor, or in the [Settings Overrides window](#settings-overrides-window), which opens from **Adjust Settings Overrides JSON Visually** in the Settings window's **Settings Overrides (Advanced)** section.
-3. Give users the launch code, or a [shelf button](#shelf-button) with it:
+2. If you want each user's [User Data Folder](#user-data-folder) somewhere other than their Maya prefs folder, such as a server, set `main_settings > user_data > user_data_folder` in `animPolish2/settings_overrides.json`. It can use the user name, like `"//server/animPolish_users/%USERNAME%"`. This is optional, since the default works with a shared or read-only install.
+3. Edit `animPolish2/settings_overrides.json` to lock any other settings or UI parameters, such as a Scene Data Path for your pipeline (below), then make it read-only. You can edit it in a text editor, or in the [Settings Overrides window](#settings-overrides-window), which opens from **Adjust Settings Overrides JSON Visually** in the Settings window's **Settings Overrides (Advanced)** section.
+4. Give users the launch code, or a [shelf button](#shelf-button) with it:
 
 ```python
 import animPolish2.ui
