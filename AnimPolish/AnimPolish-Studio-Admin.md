@@ -1,14 +1,14 @@
 <!-- contents -->
 **Contents**
 
-- [Shared Install Instructions](#shared-install-instructions): [Shelf Button](#shelf-button) · [Menu Buttons](#menu-buttons) · [Updating a Shared Install](#updating-a-shared-install)
+- [Shared Install Instructions](#shared-install-instructions)
 - [What It Saves and Where](#what-it-saves-and-where)
 - [Startup and Network](#startup-and-network)
-- [Settings Overrides](#settings-overrides): [From the Settings Window](#from-the-settings-window) · [Settings Overrides Window](#settings-overrides-window) · [Recommended Overrides](#recommended-overrides)
+- [Settings Overrides](#settings-overrides)
 - [User Data Folder](#user-data-folder)
 - [Scene Data Path](#scene-data-path)
 - [Flutter Presets Folder](#flutter-presets-folder)
-- [Settings Overrides Names](#settings-overrides-names): [main_settings](#main_settings) · [menus](#menus) · [sculpt](#sculpt) · [sticky_mod](#sticky_mod) · [glue](#glue) · [repel](#repel) · [iron](#iron) · [inflate](#inflate) · [subdue](#subdue) · [smear](#smear) · [jiggle](#jiggle) · [flutter](#flutter) · [deformer_overview](#deformer_overview) · [shader_colors](#shader_colors) · [transform_jiggle](#transform_jiggle) · [arc_tracker](#arc_tracker) · [bake_n_blend](#bake_n_blend) · [cache_pipeline](#cache_pipeline)
+- [Settings Overrides Names](#settings-overrides-names)
 - [Sticky Mod](#sticky-mod)
 - [Scenes](#scenes)
 <!-- /contents -->
