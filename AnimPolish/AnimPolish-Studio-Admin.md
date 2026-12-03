@@ -3,7 +3,7 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 ## Shared Install
 
 1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `animPolish2/settings_overrides.json` to lock any settings or UI parameters, such as a Scene Data Path for your pipeline (below), then make it read-only.
+2. Edit `animPolish2/settings_overrides.json` to lock any settings or UI parameters, such as a Scene Data Path for your pipeline (below), then make it read-only. You can edit it in a text editor, or in the [Settings Overrides window](#settings-overrides-window), which opens from **Adjust Settings Overrides JSON Visually** in the Settings window's **Settings Overrides (Advanced)** section.
 3. Give users the launch code, or a shelf button with it:
 
 ```python
