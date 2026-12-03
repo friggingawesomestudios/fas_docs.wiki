@@ -69,7 +69,7 @@ Replace the files in the `animPolish2` folder with the new ones, and keep your `
 
 | What | Where |
 | --- | --- |
-| Settings, remembered UI state, copied attributes, copied paint weights, and recent Cache Pipeline paths | Each user's [User Data Folder](#user-data-folder). |
+| Settings, remembered UI state, copied attributes, copied paint weights, recent Cache Pipeline paths, and where each Tear Off window was last | Each user's [User Data Folder](#user-data-folder). |
 | Where the User Data Folder is, update check dates, and a few menu and window options, such as the Weights menu's Paste Mode and Smooth Count | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_` or `anipol_`. |
 | Geometry caches | The [Scene Data Path](#scene-data-path). |
 | Cache Pipeline caches | The Path in the [Cache Pipeline](AnimPolish-Cache-Pipeline) section. It's saved in the scene as typed, so environment variables still work on other machines. |
@@ -156,14 +156,14 @@ Lists everything in the file in **Feature**, **Value**, and **Lock** columns, ne
 
 ## User Data Folder
 
-Each user's settings, remembered UI state, copied attributes, copied paint weights, and recent Cache Pipeline paths are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one location for everyone, such as a server, set `main_settings > user_data > user_data_folder`:
+Each user's settings, remembered UI state, copied attributes, copied paint weights, recent Cache Pipeline paths, and Tear Off window positions are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one location for everyone, such as a server, set `main_settings > user_data > user_data_folder`:
 
 - Environment variables work, such as `%USERNAME%`, `$USER`, or your own, like `$STUDIO_USER_DIR`. So do `~` for the home folder and `{anipol_user}` for the user name.
 - The folder is created the first time it's used.
 - If it can't be created, the default folder is used instead, with a warning.
 - Empty quotes (`""`) lock everyone to the default folder.
 
-Users can see where theirs is in **General > Settings > User Data**, and open it with the **Explore** icon next to the field.
+Users can see where theirs is in **General > Settings > User Data**, and open it with the **Explore** icon next to the field. When a user moves their User Data Folder, their files are copied to the new folder and left in the old one. Files already in the new folder aren't replaced.
 
 ## Scene Data Path
 
@@ -183,7 +183,7 @@ For example: `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{anipol_user}"`.
 
 ## Flutter Presets Folder
 
-Flutter presets are saved and read here. The default is `{anipol_userDataFolder}/flutterPresets`, a `flutterPresets` folder in each user's User Data Folder, so it moves with it. To share presets, point everyone at the same network folder with `main_settings > user_data > flutter_presets_folder`. It can use `{anipol_userDataFolder}`, `{anipol_user}`, environment variables, and `~`.
+Flutter presets are saved and read here. The default is `{anipol_userDataFolder}/flutterPresets`, a `flutterPresets` folder in each user's User Data Folder, so it follows the User Data Folder. Presets already saved aren't copied when the User Data Folder moves, so copy the `flutterPresets` folder over by hand. To share presets, point everyone at the same network folder with `main_settings > user_data > flutter_presets_folder`. It can use `{anipol_userDataFolder}`, `{anipol_user}`, environment variables, and `~`.
 
 ## Settings Overrides Names
 
@@ -289,8 +289,10 @@ The Sculpt section.
 | `blend_in` | Blend In | A whole number from 0 up |
 | `hold` | Hold | A whole number from 0 up |
 | `blend_out` | Blend Out | A whole number from 0 up |
+| `prefix` | Prefix | Text in quotes |
 | `automatic_blend_shape_assignment` | Automatic Blend Shape Assignment | `true`, `false` |
 | `level` | Level (Pose-To-Pose) | A whole number from 1 up |
+| `name` | Name (Pose-To-Pose Level) | Text in quotes |
 | `update_sculpt_names_on_key_shift` | Update Sculpt Names On Key Shift (Sculpt Utilities menu) | `true`, `false` |
 | `blend_sculpt > blend_to` | Blend To | A name from its menu, like `"Erase All Sculpts"`, `"Erase In-Progress Sculpt"`, `"Previous/Next Sculpt"` |
 | `blend_sculpt > blend_style` | Blend Style | `"Replace"`, `"Add"`, `"Subtract"` |
@@ -322,6 +324,7 @@ The Sticky Mod section.
 | `force_display` | Force Display | `true`, `false` |
 | `create_layer` | Create Layer | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
+| `naming > name` | Name | Text in quotes |
 | `naming > suffix` | Suffix | Text in quotes |
 | `naming > underscore_stripping` | Underscore Stripping | A whole number from 0 up |
 | `naming > custom_stripping` | Custom Stripping | Text in quotes |
@@ -339,6 +342,7 @@ The Glue section.
 | `shrink_wrap_attribute` | Shrink Wrap Attribute | `true`, `false` |
 | `wrap_falloff` | Wrap Falloff | A whole number from 0 up |
 | `re_glue_from_current_frame` | Re-Glue From Current Frame | `true`, `false` |
+| `naming > name` | Name | Text in quotes |
 
 ### repel
 
@@ -363,6 +367,7 @@ The Repel section.
 | `repel_iron` | Iron Deformation (field) | A whole number from 1 to 100 |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `naming > name` | Name | Text in quotes |
 
 ### iron
 
@@ -373,6 +378,7 @@ The Iron section.
 | `iterations` | Iterations | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
+| `naming > name` | Name | Text in quotes |
 
 ### inflate
 
@@ -383,6 +389,7 @@ The Inflate section.
 | `value` | Value | A number from 0 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
+| `naming > name` | Name | Text in quotes |
 
 ### subdue
 
@@ -398,6 +405,7 @@ The Subdue section.
 | `select_high_frequency_vertices` | Select High Frequency Vertices | A number from 0 up |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `naming > name` | Name | Text in quotes |
 
 ### smear
 
@@ -416,6 +424,7 @@ The Smear section.
 | `directional_shaping_smoothness` | Directional Shaping Smoothness | 0 to 1 |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `naming > name` | Name | Text in quotes |
 
 ### jiggle
 
@@ -434,6 +443,7 @@ The Jiggle section.
 | `subdue_motion` | Subdue Motion | A whole number from 0 up |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `naming > name` | Name | Text in quotes |
 
 ### flutter
 
@@ -452,6 +462,7 @@ The Flutter section.
 | `gui_position` | GUI Position | `"Center"`, `"Left"`, `"Right"`, `"Top"`, `"Bottom"`, `"Front"`, `"Back"` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `thick_nurbs_curves` | Thick Nurbs Curves | `true`, `false` |
+| `naming > name` | Name | Text in quotes |
 | `presets > flutter_preset_mode` | AnimPolish Presets / Custom Presets | `"AnimPolish Presets"`, `"Custom Presets"` |
 | `presets > preset` | Preset | A name from its menu |
 | `constraint > constraint_type` | Constraint Type | `"Parent"`, `"Point"`, `"Orient"` |
@@ -511,6 +522,7 @@ The Transform Jiggle section.
 | `add_translate_limits_on_create` | Add Translate Limits On Create | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `naming > name` | Name | Text in quotes |
 
 ### arc_tracker
 
@@ -545,8 +557,9 @@ The Cache Pipeline section.
 | --- | --- | --- |
 | `settings > adjust_frame_range_on_import` | Adjust Frame Range On Import | `true`, `false` |
 | `settings > export_normals` | Export Normals | `true`, `false` |
-| `settings > export_subframes` | Export Subframes | `true`, `false` |
 | `settings > import_normals` | Import Normals | `true`, `false` |
+| `settings > use_subframes` | Use Subframes | `true`, `false` |
+| `settings > per_frame` | Per Frame (Use Subframes) | 1 to 9 |
 | `settings > shader_mode` | Shader Mode | `"None"`, `"Random Colors (Lambert)"`, `"Random Colors (Blinn)"`, `"Reassign Textures (Lambert)"`, `"Reassign Textures (Blinn)"` |
 | `settings > sort_lists` | Sort Lists | `"Alphabetical"`, `"Date Created"`, `"Date Modified"` |
 | `settings > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |

@@ -130,8 +130,8 @@ These are in the Settings sub-toolbar of Cache Pipeline, not in the AnimPolish S
 | --- | --- |
 | Adjust Frame Range On Import | Matches the frame range to the cache when importing or swapping. With it off, the current frame and frame range are not changed. |
 | Export Normals | Also writes `geometry_normals.abc`, with normals baked in, for renders or other software that reads the cache directly. AnimPolish doesn't need it. Exporting takes longer. |
-| Export Subframes | Also exports each mesh a quarter frame before and after every frame, for motion blur in renders. Caches get bigger and take longer to export. |
 | Import Normals (Accurate Shading) | Restores each mesh's saved hard edges on import or swap, so hard-surface parts shade like the original. Playback gets a little slower. With it off, every edge shades soft, which is usually preferable while polishing. |
+| Use Subframes | Also exports subframes, for motion blur in renders. **Per Frame** sets how many go between each frame, from 1 to 9: 1 adds one halfway, and 3 adds one every quarter frame. Caches get bigger and take longer to export. |
 | Shader Mode | Determines which shaders imported and swapped caches get. See [Shader Mode](#shader-mode). |
 | Sort Lists | The order of both lists. **Date Created** sorts by version number in Exported Caches, and by import time in Caches In Scene. **Date Modified** sorts by the last export in Exported Caches, and by the last import, swap, or rename in Caches In Scene. **Alphabetical** sorts by the names shown. Dates are sorted oldest first. |
 | List Height | The height of both lists. |
@@ -140,7 +140,7 @@ These are in the Settings sub-toolbar of Cache Pipeline, not in the AnimPolish S
 
 Cameras and Name are stored in the scene on an `anipol_cacheData` node in the `anipol_Grp` group, along with the Path and the current asset, so they're restored when the scene is opened. The scene's asset is only restored if the Path matches the scene's saved Path.
 
-Export Normals and Export Subframes can be forced on for all users with **Cache Pipeline: Always Export Normals** and **Cache Pipeline: Always Export Subframes** in [Settings](AnimPolish-Settings-and-Menus).
+Export Normals and Use Subframes can be forced on for all users with **Cache Pipeline: Always Export Normals** and **Cache Pipeline: Always Export Subframes** in [Settings](AnimPolish-Settings-and-Menus).
 
 ## Shader Mode
 
