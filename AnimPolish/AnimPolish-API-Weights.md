@@ -3,7 +3,7 @@
 import animPolish2.paintTools as paintTools
 ```
 
-The weight functions take an object and a map. A map is a dict from `maps(obj)` with the deformer (`node`), the weights attribute (`attr`), the blendShape target index (`tgt`, or `None`), the paint tool item (`paint`, IE: `'cluster.cluster1.weights'`), the channel box position of the attribute that drives it (`cb`, or `None` if AnimPolish didn't make it), and a `label` for messages. `obj` is the mesh the map is on.
+The weight functions take an object and a map. A map is a dict from `maps(obj)` with the deformer (`node`), the weights attribute (`attr`), the blendShape target index (`tgt`, or `None`), the paint tool item (`paint`, like `'cluster.cluster1.weights'`), the channel box position of the attribute that drives it (`cb`, or `None` if AnimPolish didn't make it), and a `label` for messages. `obj` is the mesh the map is on.
 
 ## Finding Maps
 
@@ -14,6 +14,7 @@ The weight functions take an object and a map. A map is a dict from `maps(obj)` 
 | `current_map()` | `(obj, map)` for the map the paint tool is on, or `(None, None)`. |
 | `painting()` | `True` if a paint tool is active. |
 | `drivers(obj)` | `{deformer: (nice name, channel box position)}` for the attributes that drive each deformer. |
+| `native_maps(obj, targets=False)` | Every map in Maya's own paint menu, in its order and named the way it names them, like `cluster1-weights`. With `targets`, a blendShape gets one map per target. |
 
 In the UI, `animPolish2.ui.paint_cbMap()` works out `(obj, map)` from the channel box the way the Weights menu does, and `animPolish2.ui.paint_target()` prefers the map being painted.
 
@@ -34,19 +35,22 @@ With components selected on `obj`, `paste`, `invert`, `flood`, `smooth`, `gradie
 | `from_verts(obj, m, smooth=0)` | Sets the selected vertices to 1 and the rest to 0, smoothed `smooth` times. |
 | `gradient(obj, m, reverse=False)` | Ramps the map along a curve, from 0 at the first CV to 1 at the last. `reverse` ramps from 1 to 0. |
 | `smooth(obj, m, cnt)` | Smooths the map `cnt` times. |
-| `mirror(obj, m, direction)` | Mirrors the map. Directions are in `paintTools.MIRRORS`, IE: `'+X to -X'`. Returns `'cache'` instead of `True` on a mesh read from a cache. |
+| `mirror(obj, m, direction)` | Mirrors the map. Directions are in `paintTools.MIRRORS`, like `'+X to -X'`. Returns `'cache'` instead of `True` on a mesh read from a cache. |
 | `save(obj, m, path)` | Saves the map to a .json file. |
 | `load(obj, m, path, mode='Replace')` | Loads a file onto the map. |
 | `invert_selection(obj)` | Inverts the vertex, edge, or face selection. |
+| `fix_stack(obj)` | Moves a referenced mesh's old shape down under the deformers stranded below it, so Maya can paint them. The deformer order doesn't change. Returns the deformers it freed. |
+| `old_gpu_maps()` | AnimPolish blendShapes that still hold their map in the base weights, which Maya 2024 and older draw wrong with GPU Override. Always empty in 2025+. |
+| `move_gpu_maps(bss)` | Moves those blendShapes' maps into their target weights, as one undo. The deformation doesn't change. Returns the ones it moved. |
 
 ## Gradient Windows
 
-`curve` is a ramp as a string of value, position, and interpolation triplets, the way Maya's gradient controls write it, IE: the presets in `paintTools.HAIR_PRESETS`.
+`curve` is a ramp as a string of value, position, and interpolation triplets, the way Maya's gradient controls write it, like the presets in `paintTools.HAIR_PRESETS`.
 
 | Function | Description |
 | --- | --- |
 | `hair_gradient(obj, m, scalp, curve)` | Flood Gradient From Proximity. Each vertex gets a value from how far it is from the `scalp` mesh (the Proximity Mesh), run through `curve`. |
-| `make_guide(box)` | Create Projection Control. Makes the `gradientProjection_Guide` square around `box`, a `(min, max)` world bounding box, IE: from `selection_box()`. |
+| `make_guide(box)` | Create Projection Control. Makes the `gradientProjection_Guide` square around `box`, a `(min, max)` world bounding box, like from `selection_box()`. |
 | `projection_gradient(obj, m, curve, ids=None)` | Flood Gradient From Projection. Each vertex gets a value from its spot between the control's ROOT edge (0) and TIP edge (1), run through `curve`. `ids` limits it to those vertex numbers. |
 | `delete_guide()` | Delete Projection Control. |
 

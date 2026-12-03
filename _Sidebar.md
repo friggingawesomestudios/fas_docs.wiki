@@ -28,6 +28,7 @@
   - [Cache Pipeline](AnimPolish-Cache-Pipeline)
   - [Weights](AnimPolish-Weights)
   - [Utilities Menu](AnimPolish-Utilities-Menu)
+  - [Attrs Menu](AnimPolish-Attrs-Menu)
 - **[API](AnimPolish-API)**
   - [Sculpt](AnimPolish-API-Sculpt)
   - [Sticky Mod](Sticky-Mod-API)

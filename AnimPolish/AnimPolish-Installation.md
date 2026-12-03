@@ -6,7 +6,7 @@ AnimPolish doesn't use any plugins, so it can be installed at most studios and s
 1. Unzip the download.
 2. Drag and drop `INSTALL_dragIntoMayaViewport.py` into a Maya viewport.
 3. Choose where to install. The default is `maya/scripts`. **Browse** selects a different folder, and **Default** sets it back to `maya/scripts`.
-4. Choose a shelf in **Add button to shelf**, or 'None'. It starts on your current shelf, or on 'None' if a button from an earlier install is already on a shelf.
+4. Choose a shelf in **Add button to shelf**, or ‘None’. It starts on your current shelf, or on ‘None’ if a button from an earlier install is already on a shelf.
 5. Press **Install**. The message after it has a **Launch** button that opens AnimPolish right away.
 
 The installer copies the `animPolish2` folder there, and adds an AnimPolish button to the chosen shelf. A button from an older install is replaced, so there's only one. Right-click the shelf button to open any tool in its own window, without opening the main UI. See [Tear Off](AnimPolish-Basic-Use#tear-off). The installer needs to stay next to the `animPolish2` folder from the download.

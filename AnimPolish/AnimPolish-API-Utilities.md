@@ -1,5 +1,5 @@
 
-The modules behind the Utilities menu, the Modify Attributes and Duplicate Deformer/s common buttons, Shader Colors, and Settings.
+The modules behind the Utilities and Attrs menus, the Common Button **Duplicate Deformer/s**, Shader Colors, and Settings.
 
 ## Shader Colors
 
@@ -63,25 +63,27 @@ import animPolish2.intersectingVerts as intersectingVerts
 | `smoothPreview.run(div=2)` | Smooth Mesh Preview with `div` divisions on the selected objects and everything under them. |
 | `intersectingVerts.run()` | Select Intersecting Vertices. Selects the vertices of the other selected meshes that are inside the first selected mesh. |
 
-## Modify Attributes
+## Attrs Menu
 
 ```python
 import animPolish2.copyPasteAttrs as copyPasteAttrs
 ```
 
-Each one runs on the selection, and only uses the attributes selected in the channel box if any are. `path` is a folder for the file, instead of the User Data Folder. Copy saves to `user_copyPasteAttrs.json`, and Multi-Object Copy to `user_copyPasteAttrsMulti.json`. `invert()`, `roundAttrs()`, and `average()` need attributes selected in the channel box. With Auto Key on, attributes that already have keys get keyed.
+The functions behind the [Attrs menu](AnimPolish-Attrs-Menu). Each one runs on the selection, and only uses the attributes selected in the channel box if any are. `path` is a folder for the file, instead of the User Data Folder. Copy saves to `user_copyPasteAttrs.json`, and Multi-Object Copy to `user_copyPasteAttrsMulti.json`. `invert()`, `roundAttrs()`, and `average()` need attributes selected in the channel box. With Auto Key on, attributes that already have keys get keyed. Attributes that tie a node to a cache, a tool, or a vertex, listed in `copyPasteAttrs.SKIP`, are never copied or pasted. Each function that changes values is a single undo.
 
 | Function | Description |
 | --- | --- |
-| `copy(path='', k=False)` | Copy, from the one selected object. `k` is Copy Keyable. |
+| `copy(path='', k=False)` | Copy, from the one selected object. With no attributes selected in the channel box, it copies every attribute, or only the keyable ones with `k`, which is Copy Keyable. |
+| `copied(path='')` | The copied attribute values, as `{attr: value}`, or `None` if nothing was copied. |
 | `paste(path='', op=None)` | Paste onto the selected objects. `op` is `'add'`, `'subtract'`, or `'multiply'` for Paste Add, Paste Subtract, and Paste Multiply. |
 | `tweenWindow()` | Opens the Paste Tween window. |
 | `multiCopy(path='')` | Multi-Object Copy. |
 | `multiPaste(path='')` | Multi-Object Paste, matched by the current Multi-Object Paste Mode. |
-| `setMultiMode(mode)` | Sets the Multi-Object Paste Mode, `'By Names'` or `'By Selection Order'`. It's stored in Maya's prefs. |
-| `zero()` | Zero on the selected objects. |
-| `invert()` | Invert on the selected objects. |
-| `roundAttrs()` | Round on the selected objects. |
+| `multiMode()` | The current Multi-Object Paste Mode, `'By Names'` or `'By Selection Order'`, from `copyPasteAttrs.MULTI_MODES`. |
+| `setMultiMode(mode)` | Sets the Multi-Object Paste Mode. It's stored in Maya's prefs. |
+| `zero()` | Zero. Sets the selected channels, or every keyable attribute if none are selected, back to their default values. |
+| `invert()` | Invert. Flips the sign of the selected channels. |
+| `roundAttrs()` | Round. Rounds the selected channels to whole numbers. |
 | `average()` | Average on the selected objects: each selected channel gets its average across them. With one object selected, its selected channels are averaged together. |
 | `mathWindow()` | Opens the Attribute Math Tools window. |
 
@@ -93,7 +95,7 @@ import animPolish2.duplicateDeformer as duplicateDeformer
 
 | Function | Description |
 | --- | --- |
-| `run_sel(naming=None, layer=True, falloff=4)` | Duplicate Deformer/s on the deformers selected in the channel box, or the selected Sticky Mods, Flutter controls, and Maya deformers, as one undo. `naming`, `layer`, and `falloff` are the Sticky Mod options used for Sticky Mod copies. Returns what it made, as `(kind, result)` pairs. |
+| `run_sel(naming=None, layer=True, falloff=4)` | Duplicate Deformer/s on the deformers selected in the channel box, or the selected Sticky Mods, Flutter controls, and Maya deformers, as one undo. `naming`, `layer`, and `falloff` are the Sticky Mod parameters used for Sticky Mod copies. Returns what it made, as `(kind, result)` pairs. |
 | `picked()` | What `run_sel` would duplicate, as `(kind, node, attr)` items. |
 
 ## Settings
@@ -104,12 +106,14 @@ import animPolish2.settings as settings
 
 | Function | Description |
 | --- | --- |
-| `get(key)` | A setting's current value, IE: `settings.get('uiScale')`. The keys are listed in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
+| `get(key)` | A setting's current value, like `settings.get('uiScale')`. The keys are listed in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
 | `window(keep_place=False)` | Opens the AnimPolish Settings window. `keep_place` rebuilds an open window in the same spot. |
 | `setUiScale(value)` | Sets UI Scale % and rebuilds the UI, the same as the UI Scale submenu in the General menu. The value is kept between 75 and 150. |
 | `dataFolder()` | The User Data Folder. |
-| `sceneFolder()` | The open scene's own folder in the Scene Data Path, or `None` if the scene isn't saved. |
-| `openDataFolder()` and `openSceneDataFolder()` | Explore User Data Folder and Explore Scene Data Folder. |
+| `sceneFolder(tokens=None, template=None)` | The open scene's own folder in the Scene Data Path, or `None` if the scene isn't saved. `template` is a Scene Data Path to use instead of the saved one. |
+| `sceneDataFolder(tool, make=True)` | A tool's folder inside `sceneFolder()`, like `'smear'`, made if needed with `make`. |
+| `openDataFolder()`, `openSceneDataFolder()`, and `openSceneFolder()` | Explore User Data Folder, Explore Scene Data Folder, and Explore Scene Folder, with your default OS file browser. |
+| `reloadScene()` | Reload Current Scene. Opens the scene file again, asking to save first if it has unsaved changes. |
 | `pauseViewport()` and `resumeViewport()` | Pauses the viewport the way the bakes do, if Pause Viewport On Bakes is on, and turns it back on. `resumeViewport()` always turns it back on. |
 
 ## Help Windows
@@ -122,7 +126,8 @@ import animPolish2.quickTips as quickTips
 | --- | --- |
 | `window()` | Opens the Getting Started window. |
 | `tipWindow(text=None)` | Opens the Random Tip window, with a random tip, or with `text`. |
-| `quickHelp(frame)` | Opens a tool's Quick Help window, given its toolbar's control name, IE: `quickTips.quickHelp('anipol_smear_fl')`. |
+| `quickHelp(frame)` | Opens a tool's Quick Help window, given its toolbar's control name, like `quickTips.quickHelp('anipol_smear_fl')`. |
+| `walkthroughVideo()` | Opens the Walkthrough Video in your web browser. |
 
 ## Updates
 

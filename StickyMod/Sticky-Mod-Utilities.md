@@ -1,7 +1,7 @@
 
-Tools for existing Sticky Mods. Most of them work with the Sticky Mod, its offset, or its rivet selected.
+Tools for existing Sticky Mods, such as aiming, orienting, mirroring, and toggling their visibility, plus Create Rivet. Most of them work with the Sticky Mod, its offset, or its rivet selected.
 
-In AnimPolish, these are in the Sticky Mod Utilities menu, on the wrench icon of the Sticky Mod toolbar or its right-click menu. See [Toolbars](AnimPolish-Basic-Use#toolbars).
+In the standalone tool, these are in the **Utilities** section. In AnimPolish, they're in the Sticky Mod Utilities menu, on the wrench button of the Sticky Mod toolbar or its right-click menu. See [Toolbars](AnimPolish-Basic-Use#toolbars).
 
 ## Orient Offset To World
 
@@ -15,7 +15,7 @@ Orients the offsets of the selected Sticky Mods to match the last selected objec
 
 Sets the offset rotation of the selected Sticky Mods back to 0, the way they were oriented on creation. Keyed offsets get a key.
 
-The three orient buttons skip any offset whose rotation is driven by a constraint or a direct connection. Use Break Offset Rotation first.
+The three orient tools skip any offset whose rotation is driven by a constraint or a direct connection. Use Break Offset Rotation first.
 
 ## Drive Offset Rotation With Selected
 
@@ -27,21 +27,22 @@ Disconnects whatever drives the offset rotation of the selected Sticky Mods, suc
 
 ## Aim Offset At Selection
 
-Aims the offsets of the selected Sticky Mods at the last selected object, and keeps them aimed at it as it moves. Select the Sticky Mods first, then the object. The offset's Z axis aims at the object, with Y up in world space.
+Aims the offsets of the selected Sticky Mods at the last selected object, and keeps them aiming as it moves. Select the Sticky Mods first, then the object. The offset's Z axis aims at the object, with Y up in world space.
 
-- **Add Camera To Selection** adds the camera of the active viewport to the end of the selection, such as for keeping a Sticky Mod oriented to camera.
+- **Add Camera To Selection** adds the camera of the active viewport to the end of the selection, so Aim Offset At Selection can aim at it, such as for keeping a Sticky Mod oriented to camera.
 
-The first time a Sticky Mod is aimed, it gets an **Aim** attribute (0 to 1) in the channel box that blends the aim on and off, and can be keyed. Aiming it at a different object reuses the same nodes and swaps the target. The falloff center stays in place, and the offset's rotation is zeroed so it points directly at the object.
+The first time a Sticky Mod is aimed, it gets an **Aim** attribute (0 to 1) in the channel box. Key it to blend the aim off and on. Aiming it at a different object reuses the same nodes and swaps the target. The falloff center stays in place, and the offset's rotation is zeroed so it points directly at the object.
 
 A Sticky Mod can't be aimed at anything inside its own hierarchy, since that would create a cycle. Sticky Mods made in Sticky Mod 1 are aimed once, without a live aim.
 
 ## Mirror
 
-Makes a copy of the selected Sticky Mods on the opposite side of the mesh, with the Sticky Mod's position and painted weights mirrored, and its rotations and settings copied as they are. Values are taken from the current frame, and the new Sticky Mod has no keys.
+Makes a copy of the selected Sticky Mods on the opposite side of the mesh, with the Sticky Mod's position and painted weights mirrored. Its rotations and other attribute values are copied as they are, from the current frame, and nothing is keyed.
 
-- **Across Undeformed Axis** determines which axis of the undeformed mesh Mirror flips across (X, Y, or Z), so the pose on the current frame doesn't matter. Most characters are symmetrical across X.
+- **Across Undeformed Axis** determines which axis of the undeformed mesh Mirror flips across (X, Y, or Z), so the pose on the current frame doesn't matter. Most characters are symmetrical across X. In AnimPolish, it's the **Mirror Across Undeformed Axis** submenu instead.
 - The opposite vertex is the one closest to the mirrored position on the undeformed mesh. Painted weights are mirrored by closest point.
-- Caches (IE: Alembic) don't have an undeformed mesh, so Mirror uses the mesh's shape on the current frame instead. Use it on a frame where the mesh is symmetrical.
+- Caches, like Alembic, don't have an undeformed mesh, so Mirror uses the mesh's shape on the current frame instead. Use it on a frame where the mesh is symmetrical.
+- The new Sticky Mod is named with the Naming parameters, and follows Create Layer and Hide Data.
 
 Works reliably on symmetrical, skinned meshes. Otherwise, results vary. Only works on Sticky Mods made on a vertex in Sticky Mod 2.
 
@@ -51,47 +52,49 @@ Shows or hides every Sticky Mod in the scene. Uses `stickyMods_Lay` if it exists
 
 ## Select Driven Meshes
 
-Selects every mesh the selected Sticky Mods deform, including ones added with Add Geo. To go the other way, right-click the Select All Meshes With Sticky Mods common button and select **Select Sticky Mods On Selected Meshes**.
+Selects every mesh the selected Sticky Mods deform, including ones added with Add Geo. To go the other way, right-click the Common Button **Select All Meshes With Sticky Mods** and select **Select Sticky Mods On Selected Meshes**.
 
 ## Attach To New Vertex
 
-Moves a Sticky Mod's rivet to another vertex (or curve point) on the same mesh. Its offset, pose, keys, and weights are preserved. Select 1 Sticky Mod and 1 vertex.
+Moves the selected Sticky Mod's rivet to the selected vertex (or curve point) on the same mesh. Its offset, pose, keys, and weights are preserved. Select 1 Sticky Mod and 1 vertex.
 
 Only works on Sticky Mods made in Sticky Mod 2, and not on referenced ones.
 
 ## Copy To New Vertex
 
-Makes a copy of a Sticky Mod on each selected vertex (or curve point), with the same settings, color, offset, pose, and keys. The vertices can be on any mesh. Select 1 Sticky Mod and the vertices to copy it to.
+Copies the selected Sticky Mod to each selected vertex (or curve point), with its color, display, attribute values, offset, pose, and keys. The vertices can be on any mesh. Select 1 Sticky Mod and the vertices to copy it to.
 
-Painted weights are copied when the new vertex is on the same mesh. On a different mesh, the copy uses the Falloff Radius field instead, since the map only fits the mesh it was painted on.
+Painted weights are only copied on the same mesh, since the map only fits the mesh it was painted on. A copy on a different mesh gets no map, and if the Sticky Mod was made on multiple vertices, it gets the Falloff Radius from the UI instead of 5000. The copies are named with the Naming parameters.
 
 ## Create Rivet
 
-Creates a locator on the selected vertex that follows deformation, using the same rivet as Sticky Mods, without a softMod. Select 1 vertex.
+Pins a locator to the selected vertex that follows deformation, using the same rivet as Sticky Mods, without a softMod. Select 1 vertex. The locator is named `<mesh>_Riv`, and follows every deformer on the mesh.
 
-## List
+## Sticky Mod List
 
-Lists every Sticky Mod in the scene under the mesh it's on. Meshes are in alphabetical order, and each mesh's Sticky Mods are in deformation order, the same order as Maya's List All Inputs window. A Sticky Mod on multiple meshes is listed under each. Namespaces are only shown when two names would look the same without them. Sticky Mods made in Sticky Mod 1 are marked `(SM1)`.
+The **List** section lists every Sticky Mod in the scene under its mesh, in deformation order. Meshes are in alphabetical order, and each mesh's Sticky Mods follow the same order as Maya's List All Inputs window. A Sticky Mod on multiple meshes is listed under each. Namespaces are only shown when two names would look the same without them. Sticky Mods made in Sticky Mod 1 are marked ‘(SM1)’.
 
-- Click a Sticky Mod to select it, or click a mesh to select the mesh. Shift-click or Ctrl-click to select multiple.
-- Double-click a mesh to select every Sticky Mod under it in the list. Double-click a Sticky Mod to frame it in the viewport.
-- **Jump To Selected** refreshes the list, then highlights the rows of the meshes and Sticky Mods selected in the scene, and scrolls to the first one.
-- Muted Sticky Mods are shown in gray. Turn off **Gray Out Muted Sticky Mods** to show them like the rest.
-- **List Height** determines how tall the list is. Short is half of Medium, and Tall is half again.
-- **Filter** only shows Sticky Mods whose name contains this text. If a mesh name contains it, every Sticky Mod on that mesh is shown. The button next to it clears the field.
-- The list updates when the section is opened and after most actions. Use **Refresh List** after changing the scene in other ways.
+| Control | Description |
+| --- | --- |
+| Refresh List | Updates the list. The list also updates when the section is opened and after most Sticky Mod actions. Use it after changing the scene in other ways. |
+| Filter | Only shows Sticky Mods and meshes with this text in their name. If a mesh name contains it, every Sticky Mod on that mesh is shown. The button next to it clears the field. |
+| List | Click a Sticky Mod or mesh to select it, and Shift-click or Ctrl-click to select multiple. Double-click a mesh to select all its Sticky Mods, or a Sticky Mod to frame it in the viewport. |
+| Up and down arrows | Move the selected Sticky Mods one spot up or down their mesh's deformer stack. Up means they're evaluated later. See [Deformer Order](#deformer-order). |
+| Move To Top | Moves the selected Sticky Mods to the top of their mesh's deformer stack, so they're evaluated last. Multiple Sticky Mods keep their order. |
+| Jump To Selected | Refreshes the list, selects the rows of the meshes and Sticky Mods selected in the scene, and scrolls to the first one. |
+| Launch Maya's List All Inputs Window | Opens Maya's List of input operations window for the first mesh selected in the list, where deformers can also be dragged into a new order. Deformers with their data hidden aren't shown in it. |
+| Gray Out Muted Sticky Mods | Shows muted Sticky Mods in gray in the list. Standalone only. In AnimPolish, muted Sticky Mods are always gray. |
+| Highlight Active On Current Frame | Shows a Sticky Mod in yellow when its Envelope is keyed and above 0 on the current frame. AnimPolish only. |
+| List Height | How tall the Sticky Mod List is. ‘Short’ is half of ‘Medium’, and ‘Tall’ is half again. |
 
 ### Deformer Order
 
-The buttons under the list reorder the Sticky Mods selected in the list in their mesh's deformer stack. With nothing selected in the list, the Sticky Mods selected in the scene are moved instead.
-
-- The **up and down arrows** move them one spot, up toward the top of the stack (evaluated later) or down.
-- **Move To Top** moves them above everything else on the mesh, so they're evaluated last. Multiple Sticky Mods keep their order.
-- **Launch Maya's List All Inputs Window** opens Maya's List of input operations window for the first mesh selected in the list, where deformers can also be dragged into a new order. Deformers with their data hidden aren't shown in it.
-- Referenced deformers, such as a rig's skinCluster, can't be moved, and nothing can be moved below them.
+The arrows and Move To Top reorder the Sticky Mods selected in the list. With nothing selected in the list, the Sticky Mods selected in the scene are moved instead. Referenced deformers, such as a rig's skinCluster, can't be moved, and nothing can be moved below them.
 
 New deformers are added to the top of the stack, so anything added to a mesh after its Sticky Mods (such as a delta mush or your own sculpts) deforms the mesh after the Sticky Mods do. The Sticky Mods then sit off the surface by however much the new deformer moved it. Move To Top moves the Sticky Mods back to the top and reconnects their rivets, so they sit on the surface and follow along with everything below them.
 
 ## Convert SM2 To SM1 and Convert SM1 To SM2
 
-In the General menu. Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 or Sticky Mod 2 node setup. The Sticky Mod, its offset, keys, weights, and aim are preserved, and nothing moves. To build new Sticky Mods with the Sticky Mod 1 setup from the start, enable **Use Sticky Mod 1 Tech** in Settings. See [How It Works](Sticky-Mod-How-It-Works) for the difference between the two.
+Rebuilds the rivet and falloff nodes of the selected Sticky Mods with the Sticky Mod 1 or Sticky Mod 2 node setup. The Sticky Mod, its offset, keys, weights, and aim are preserved, and nothing moves. In the standalone tool, these are in the General menu. In AnimPolish, they're at the bottom of the Sticky Mod Utilities menu.
+
+To build new Sticky Mods with the Sticky Mod 1 setup from the start, turn on **Use Sticky Mod 1 Tech** in Settings. See [How It Works](Sticky-Mod-How-It-Works) for the difference between the two.

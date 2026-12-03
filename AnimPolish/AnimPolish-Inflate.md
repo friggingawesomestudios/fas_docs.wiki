@@ -1,5 +1,5 @@
 
-Inflates or deflates vertices along their normals, such as for restoring lost volume or bulging a muscle. Each Inflate adds a keyable attribute to the mesh, and has a paintable map. Multiple Inflates can be stacked.
+Inflates or deflates vertices along their normals, such as for restoring lost volume or bulging a muscle. Each Inflate adds a keyable attribute to the mesh and a paintable map. Multiple can be stacked. Works on meshes only.
 
 ## Basic Use
 
@@ -7,7 +7,7 @@ Inflates or deflates vertices along their normals, such as for restoring lost vo
 2. Set the Value, then press **Create Inflate**.
 3. Adjust or key the Inflate attribute in the channel box. Negative values deflate.
 
-With components selected, all other vertices are flooded to 0 on the Inflate's map, and the edge of the map is smoothed according to Smooth Map.
+With components selected, all other vertices get flooded to 0 on the map, smoothed by Smooth Map.
 
 ## Attributes
 
@@ -15,24 +15,24 @@ With components selected, all other vertices are flooded to 0 on the Inflate's m
 | --- | --- |
 | Inflate 1 | How far the vertices move along their normals, in scene units. Positive values inflate, and negative values deflate. It starts at the value of the Value field. |
 
-The long name is `inflate_1`. A Name replaces the number, IE: `Inflate Belly`, with the long name `inflate_belly`.
+The long name is `inflate_1`. A Name replaces the number, so ‘belly’ makes ‘Inflate Belly’, with the long name ‘inflate_belly’.
 
-## Options
+## Parameters
 
 | Control | Description |
 | --- | --- |
-| Create Inflate | Creates an Inflate on the selected meshes, or on the selected components. |
-| Value | The starting value of new Inflates. The default is 0.1. It can be changed afterward on the mesh's Inflate attribute. |
-| Smooth Map | If components are selected, the edge of the map is smoothed this many times. |
-| Hide Data | Hides the Inflate's deformer and nodes from the channel box's inputs. |
+| Create Inflate | Creates a paintable deformer that inflates or deflates the selected meshes or components along their normals. |
+| Value | The starting value of new Inflates. Change it later with the Inflate attribute in the channel box. |
+| Smooth Map | With components selected, all other vertices get flooded to 0, and the map gets smoothed this many times. |
+| Hide Data | Hides the data nodes of new Inflates in the channel box and attribute editor. The Common Button **Toggle Show/Hide Data** shows them again. |
 
-The eyedropper on the Inflate toolbar, Load Settings From Selected Deformer, sets Value and Smooth Map from the Inflate selected in the channel box.
+**Load Parameters From Selection** on the Inflate toolbar sets Value, from the Inflate attribute's current value, and Smooth Map from the selected Inflate.
 
 ## Naming
 
 | Control | Description |
 | --- | --- |
-| Name | Names new Inflates with this instead of a number. IE: `belly` makes `inflate_belly`. Letters and numbers only. **Rename** applies it to the Inflates selected in the channel box, and all associated nodes, and **Clear** empties the field. |
+| Name | Names new Inflates with this instead of a number, so ‘belly’ makes ‘inflate_belly’. Letters and numbers only. **Rename** renames the Inflates selected in the channel box, and all associated nodes, to the Name. **Clear** clears the field. |
 
 ## How It Works
 
@@ -40,10 +40,9 @@ On most meshes, an Inflate is a `morph` deformer in Surface mode at the top of t
 
 On a mesh with something animated at the bottom of its deformer stack, such as an Alembic cache, the Orig shape changes every frame. Those meshes get a `textureDeformer` instead, named like `body_GEO_1_Infl`, with its Direction set to Normal. The Inflate attribute drives its Offset.
 
-Inflates only work on meshes, not Nurbs Curves.
-
 ## Extra Tips
 
-- Press **Paint Deformer Weights** and select the Inflate from the list to paint where it applies.
-- Delete an Inflate with the **Delete AnimPolish Systems** common button, with its attribute selected in the channel box.
+- Press the Common Button **Paint Deformer Weights** and select the Inflate from the list to paint where it applies.
+- To delete an Inflate, select its attribute in the channel box and press the Common Button **Delete AnimPolish Systems**.
+- Rename and Load Parameters From Selection run on the Inflates selected in the channel box, or on a selected mesh's only Inflate when nothing is selected in the channel box.
 - Very large values on thin parts, such as fingers, can push slightly sideways where the mesh folds tightly.

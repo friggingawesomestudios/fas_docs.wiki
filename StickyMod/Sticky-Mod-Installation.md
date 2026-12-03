@@ -6,8 +6,8 @@ Sticky Mod doesn't use any plugins, so it can be installed at most studios and s
 1. Unzip the download.
 2. Drag and drop `INSTALL_dragIntoMayaViewport.py` into a Maya viewport.
 3. Choose where to install. The default is `maya/scripts`. **Browse** selects a different folder, and **Default** sets it back to `maya/scripts`.
-4. Select a shelf in **Add button to shelf**, or 'None' for no shelf button. If a shelf already has a Sticky Mod button from an earlier install, selecting a different shelf moves it.
-5. Press **Install**, then **Launch Sticky Mod** to open it.
+4. Select a shelf in **Add button to shelf**, or ‘None’ for no shelf button. If a shelf already has a Sticky Mod button from an earlier install, selecting a different shelf moves it.
+5. Press **Install**, then **Launch Sticky Mod**.
 
 The installer copies the `stickyMod` folder to the chosen folder, and adds the shelf button. Keep the installer next to the `stickyMod` folder from the download, since that's where it copies from. To install into a folder Maya doesn't load scripts from on startup, press **Install Anyway** when asked.
 
@@ -20,7 +20,7 @@ Tested in Maya 2023+, but may work in 2022+.
    - macOS: `~/Library/Preferences/Autodesk/maya/scripts`
    - Linux: `~/maya/scripts`
 2. Restart Maya.
-3. Run the code below in a Python tab of the Script Editor, or make a shelf button by middle-mouse-dragging it to a shelf.
+3. Run the code below in a Python tab of the Script Editor, or middle-mouse-drag it to a shelf to make a shelf button.
 
 ```python
 import stickyMod.ui
@@ -37,12 +37,12 @@ Run the installer from the new download. If Sticky Mod is already installed in t
 
 Settings are stored in Maya's prefs as optionVars, not in the `stickyMod` folder, so they're preserved when reinstalling or updating.
 
-If Check For Updates is enabled in Settings, Sticky Mod checks for a newer version once a day when it opens. You can also check at any time with **Help > Check For Updates**.
+With Check For Updates on in Settings, Sticky Mod checks for a newer version once a day when it opens. You can also check from **Help > Check For Updates**.
 
 ## Studio Setup
 
-For a shared or server install at a studio or school, see [Studio Admin](Sticky-Mod-Studio-Admin). It also covers forcing settings for everyone with `settings_overrides.json`.
+For a shared or server install, see [Studio Admin](Sticky-Mod-Studio-Admin). It also covers locking settings for everyone with `settings_overrides.json`.
 
 ## Uninstalling
 
-Delete the `stickyMod` folder, and the shelf button. Sticky Mods in existing scenes keep working, since they only use stock Maya nodes.
+Delete the `stickyMod` folder and the shelf button. Sticky Mods in existing scenes keep working, since they only use stock Maya nodes.

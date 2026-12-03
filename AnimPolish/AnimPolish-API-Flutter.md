@@ -2,7 +2,7 @@
 import animPolish2.flutter as flutter
 ```
 
-A Flutter system goes by its name, `prefix` below, IE: `flutter1`. Its nodes are named `<prefix>_<part>_Flut`, such as `flutter1_bounds_Flut`. Sections go by their key in `flutter.ORDER`, in panel order: `'flutter'`, `'flap'`, `'turb'` (Turbulence), `'ripple'`, `'squash'`, `'flare'`, and `'twist'`. `flutter.LABELS` has their panel labels.
+A Flutter system goes by its name, `prefix` below, like `flutter1`. Its nodes are named `<prefix>_<part>_Flut`, such as `flutter1_bounds_Flut`. Sections go by their key in `flutter.ORDER`, in panel order: `'flutter'`, `'flap'`, `'turb'` (Turbulence), `'ripple'`, `'squash'`, `'flare'`, and `'twist'`. `flutter.LABELS` has their panel labels.
 
 Each function below that changes the scene is a single undo.
 
@@ -30,7 +30,7 @@ Each function below that changes the scene is a single undo.
 | `reset_at_frame(prefix, nodes, attrs=None)` | Reset Selected Values. Sets the controls in `nodes` back to their defaults on the current frame. Keyed values get a key if Auto Key is on. With `attrs`, only those are reset. Returns how many values it reset. |
 | `reset_master(prefix, attrs=None)` | Sets the system's envelope back to 1 on the current frame, or with `attrs`, those of its master attributes. Keyed ones get a key if Auto Key is on. Returns how many it reset. |
 | `copy_map(src, meshes=None)` | Copies the weights of the Flutter map `src` onto every other map you paint in its system (the other section maps, and the deformers of sections without one), on `meshes`, or all of the system's meshes. Returns how many maps it changed. |
-| `place_maps(prefix)` | Moves the deformer holding each section map back above the others it drives on every mesh, IE: after reordering them by hand. Returns how many moves it made. |
+| `place_maps(prefix)` | Moves the deformer holding each section map back above the others it drives on every mesh, like after reordering them by hand. Returns how many moves it made. |
 | `set_hidden(prefix, hide)` | Hides or shows the system's deformers and math nodes in the channel box. |
 | `set_text_color(prefix, color)` | Colors the panel's labels. `color` is `'White'` or `'Black'`, the keys of `flutter.TEXT_COLORS`. |
 | `rebuild_gui(prefix)` | Redraws the bounds cube and panel curves. Transforms, attributes, and keys are not changed. |
@@ -50,6 +50,8 @@ Presets are the system's sections and the values of their controls. `'Zero'` and
 | `apply_preset(prefix, data, top=False)` | Apply Preset. Gives the system the preset's sections and values. Everything else goes back to its default, and keys on the section controls are removed. `top` works like it does in `set_sections`. |
 | `save_preset(prefix, name)` | Save Preset. Saves the system's sections and current values. Returns the file path. |
 | `delete_preset(name)` | Delete Preset. Raises a `RuntimeError` on a built-in preset. |
+| `preset_problem(name)` | Why a name can't be used for a saved preset, or `None` if it's fine. |
+| `built_in(name)` | `True` for Zero, Default, and the other built-in presets. |
 | `blend_targets(prefix, data)` | The values a preset wants on the system, as `{plug: value}`. Sections the system doesn't have, and locked, muted, driven, or enum attributes, are left out. The Amount slider blends from the current values toward these. |
 | `set_blend(values, key=False)` | Sets each plug in a `{plug: value}` dict, kept inside the attribute's limits. With `key`, keyed plugs get a key on the current frame if Auto Key is on. Returns how many keyed plugs were set without a key. |
 
@@ -62,20 +64,20 @@ Presets are the system's sections and the values of their controls. `'Zero'` and
 | `find_systems(nodes=None, meshes=True)` | The systems the nodes belong to, from any of their nodes, or from a mesh they deform if `meshes` is on. Uses the selection if no nodes are given. |
 | `built(prefix)` | The system's sections, in panel order. |
 | `system_meshes(prefix)` | The meshes the system deforms, as long names. |
-| `section_deformers(prefix, sec=None, tag=None)` | The system's deformers in panel order. Only one section's if `sec` is given, and only one part's if `tag` is, IE: `'x'` for Flutter X. |
+| `section_deformers(prefix, sec=None, tag=None)` | The system's deformers in panel order. Only one section's if `sec` is given, and only one part's if `tag` is, like `'x'` for Flutter X. |
 | `map_info(node, prefixes=None)` | A dict describing a Flutter deformer, with its `prefix`, `sec`, `tag`, `label` (like `Flap Vertical`), `master` (`True` when it holds its section's map), `driven` (`True` when a section map drives its weights), and `paint_label` (its name in the paint menu, like `Flap`), or `None` if it isn't one. `prefixes` is `all_prefixes()`, passed in to save time in loops. |
 | `paint_nodes(prefix, sec=None)` | The deformers whose maps you paint, in panel order: the ones holding the Flutter, Flap, and Turbulence section maps, and the deformers of the other sections. Only one section's if `sec` is given. |
-| `map_node(prefix, sec)` | The deformer holding a section's map, IE: `flutter1_flap_horizontal_bend_Flut`. Only the sections in `flutter.MAP_SECS` (`'flutter'`, `'flap'`, and `'turb'`) have one. |
-| `map_plug(node, geo)` | A deformer's weights plug for `geo`, IE: `flutter1_flap_horizontal_bend_Flut.weightList[0].weights`, or `None` if it isn't on `geo`. |
+| `map_node(prefix, sec)` | The deformer holding a section's map, like `flutter1_flap_horizontal_bend_Flut`. Only the sections in `flutter.MAP_SECS` (`'flutter'`, `'flap'`, and `'turb'`) have one. |
+| `map_plug(node, geo)` | A deformer's weights plug for `geo`, like `flutter1_flap_horizontal_bend_Flut.weightList[0].weights`, or `None` if it isn't on `geo`. |
 | `picked_sections(nodes=None)` | What the nodes point to, as `{prefix: sections}`. A section's control or arrow gives that section, and the panel, bounds cube, or top group give `None`, for the whole system. Uses the selection if no nodes are given. |
-| `master_attr(prefix)` | The name of the system's envelope attribute, IE: `flutter1`, or `tree_Flut` for `tree`. |
-| `system_attr(prefix, kind)` | The name of one of the system's master attributes on the bounds cube, IE: `tree_Flut` for `'envelope'`, or `tree_Flut_speed` for `'speed'`. The kinds are in `flutter.SYSTEM_MASTERS`. |
-| `envelope_plug(prefix, sec)` | The control attribute that turns a section on and off, IE: `tree_flap_main_Flut.envelope`. |
+| `master_attr(prefix)` | The name of the system's envelope attribute, like `flutter1`, or `tree_Flut` for `tree`. |
+| `system_attr(prefix, kind)` | The name of one of the system's master attributes on the bounds cube, like `tree_Flut` for `'envelope'`, or `tree_Flut_speed` for `'speed'`. The kinds are in `flutter.SYSTEM_MASTERS`. |
+| `envelope_plug(prefix, sec)` | The control attribute that turns a section on and off, like `tree_flap_main_Flut.envelope`. |
 | `constraint_info(prefix)` | `(targets, kind, weights)` for the system's constraint, or `None`. |
 | `hidden(prefix)` | `True` if the system's Hide Data is on. |
 | `text_color(prefix)` | The panel's Text Color, `'White'` or `'Black'`. |
 | `name_problem(prefix)` | Why a name can't be used for a new system, or `None` if it's fine. |
-| `next_prefix(base='flutter')` | The first free name, IE: `flutter2`. |
+| `next_prefix(base='flutter')` | The first free name, like `flutter2`. |
 
 ```python
 import maya.cmds as cmds

@@ -1,13 +1,13 @@
 
 ## A Tool Won't Run
 
-Buttons that change an existing deformer need the mesh selected and the tool's attribute selected in the channel box, IE: Edit Sculpt, Re-Evaluate, Rename, and the Delete AnimPolish Systems common button. The warning at the bottom of Maya says what to select. Sticky Mods, Flutter controls, and Arc Trackers are selected in the scene instead.
+Buttons that change an existing deformer need the tool's attribute selected in the channel box, like Edit Sculpt, Re-Eval, Rename, and the Common Button **Delete AnimPolish Systems**. Most of them also run with just the mesh selected when it has only one of that tool, but with multiple on the mesh, select the one you want in the channel box. Delete buttons always need the channel box selection. The warning at the bottom of Maya says what to select. Sticky Mods, Flutter controls, and Arc Trackers are selected in the scene instead. See [Channel Box Selection](AnimPolish-Basic-Use#channel-box-selection).
 
 Repel, Subdue, Smear, and Jiggle run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
 
 ## The Fix Doesn't Follow the Animation
 
-Repel, Subdue, Smear, Jiggle, and Transform Jiggle are cached. Press **Re-Evaluate** after the animation changes. Arc Trackers also need Re-Evaluate. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
+Repel, Subdue, Smear, Jiggle, and Transform Jiggle are baked. Press **Re-Bake + Re-Eval** after the animation changes. **Re-Eval** alone only applies new parameters, and doesn't pick up animation changes. Arc Trackers need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
 
 ## Sticky Mods Sit Off the Surface
 
@@ -15,7 +15,7 @@ Deformers were added after the Sticky Mods. Select them in the Sticky Mod List a
 
 ## Sculpt Shows a Higher Deformation Warning
 
-Other deformers, or Local sculpts, sit above the blendShape the sculpt is going into, so they'd change how it comes out. **Start New Deformer** or **Start New P2P Level** puts the sculpt on top of them, and is the default for new sculpts. See [Higher Deformation Warning](AnimPolish-Sculpt#higher-deformation-warning) for the other choices. **Move Sculpts To Top of Deformer Stack**, in Sculpt's Utilities menu on the wrench icon of its toolbar, moves a mesh's sculpts back to the top at any time.
+Other deformers, or Local sculpts, sit above the blendShape the sculpt is going into, so they'd change how it comes out. **Start New Deformer** or **Start New P2P Level** puts the sculpt on top of them, and is the default for new sculpts. See [Higher Deformation Warning](AnimPolish-Sculpt#higher-deformation-warning) for the other choices. **Move Sculpts To Top of Deformer Stack**, in Sculpt's Utilities menu on the wrench button of its toolbar, moves a mesh's sculpts back to the top at any time.
 
 ## A Local Sculpt Pops or Shifts
 
@@ -42,7 +42,7 @@ Red errors about faces on referenced meshes during Subdue can be ignored.
 
 ## The Viewport Stopped Updating
 
-A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the viewport paused. Use **Utilities > Rivet + Bake > Fix Viewport**.
+A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the viewport paused. Use **Fix Viewport** in the Utilities menu.
 
 ## Bake-n-Blend, Repel, Subdue, Smear, or Advanced Jiggle Won't Run
 
@@ -68,9 +68,9 @@ Turn off Script Jobs in Settings. The lists stop updating automatically, so use 
 
 ## UI Issues
 
-- If the window looks broken, set **UI Drawing Style** to 'Maya Native - True' in Settings.
-- If the window takes a long time to open, set **UI Drawing Style** to one of the Maya Native styles.
-- If the window is the wrong size, or a field is stuck, use **General > Reset UI State**. To reset one field, right-click it and choose **Reset To Default**, or use the Reset icon on a toolbar to reset that tool.
+- If the UI looks broken, set **UI Drawing Style** to ‘Maya Native - True’ in Settings.
+- If the UI takes a long time to launch, set **UI Drawing Style** to one of the Maya Native styles.
+- If the UI is the wrong size, or a field is stuck, use **General > Reset UI State**. To reset one field, right-click it and choose **Reset To Default**, or use the Reset button on a toolbar to reset that tool.
 - If emojis show up as boxes, turn off **Emojis** in Settings.
 - If warnings don't show in color in Maya 2025+, turn on **Force Colored Warnings**.
 

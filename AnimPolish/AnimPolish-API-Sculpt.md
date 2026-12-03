@@ -13,7 +13,7 @@ The [Higher Deformation Warning](AnimPolish-Sculpt#higher-deformation-warning) d
 
 | Function | Description |
 | --- | --- |
-| `sculpt_sel(vis=True, shade=True)` | Starts a sculpt on each selected mesh, the same as the Sculpt button. `vis` hides the originals. `shade` is a color name from Shader Colors, IE: `'teal'`, or `False` to keep the mesh's shader. |
+| `sculpt_sel(vis=True, shade=True)` | Starts a sculpt on each selected mesh, the same as the Sculpt button. `vis` hides the originals. `shade` is a color name from Shader Colors, like `'teal'`, or `False` to keep the mesh's shader. |
 | `sculptFromZero_sel(vis=True, shade=True, lv=1, mode=1)` | Sculpt From Zero. `mode` is 1 for All Sculpts, 2 for Standard, 3 for P2P, or 4 for Current P2P Lv, which uses `lv`. |
 | `start_sculpts(geos, vis=True, shade=True, edit=None, without=None)` | Starts sculpts on a list of meshes, selects the sculpt meshes, and returns them, as one undo. |
 | `sculpt(geo, vis=True, shade=True, edit=None, without=None)` | Makes the sculpt mesh for one mesh and returns it. `without` is a list of deformers to leave out, and `edit` is a sculpt attribute to edit. Not an undo chunk on its own. |
@@ -28,7 +28,7 @@ The [Higher Deformation Warning](AnimPolish-Sculpt#higher-deformation-warning) d
 | `apply_sel(ihi=True, prefix='Sculpt', blend_in=0, hold=0, blend_out=0, curve='Linear', local=False, target=None)` | Applies the selected sculpt meshes as standard sculpts, or every sculpt in progress if nothing is selected. With `blend_in` or `blend_out` above 0, they're keyed around the current frame. `target` is the Blend Shape menu's choice: a sculpt blendShape's name, `sculptPose.NEW_PICK` for Create New, or `None` for each mesh's top one. |
 | `apply_p2p_sel(lv=1, ihi=True, curve='Linear', local=False, name=None)` | Applies them as P2P sculpts on level `lv`, and re-keys the level. `name` is the Name field, and only names a level that doesn't exist yet. |
 | `applyEdit_sel(ihi=True, local=False)` | Apply Edit, on the selected edit sculpt meshes, or all of them if nothing is selected. |
-| `apply(scu, mode='standard', lv=1, ihi=True, prefix='Sculpt', curve='Linear', local=False, num=None, top=False, target=None)` | Applies one sculpt mesh. `mode` is `'standard'` or `'p2p'`. `num` is the number in the attribute name, used if it's free, so sculpts applied together on several meshes match. `top` is the Higher Deformation Warning's choice when the blendShape has deformation above it: `'extract'`, `'new'` (standard only), or `'move'`. `target` is the same as in `apply_sel`. Returns `(geo, attr)`, or `None`. Not an undo chunk on its own, and doesn't key standard sculpts. |
+| `apply(scu, mode='standard', lv=1, ihi=True, prefix='Sculpt', curve='Linear', local=False, num=None, top=False, target=None)` | Applies one sculpt mesh. `mode` is `'standard'` or `'p2p'`. `num` is the number in the attribute name, used if it's free, so sculpts applied together on multiple meshes match. `top` is the Higher Deformation Warning's choice when the blendShape has deformation above it: `'extract'`, `'new'` (standard only), or `'move'`. `target` is the same as in `apply_sel`. Returns `(geo, attr)`, or `None`. Not an undo chunk on its own, and doesn't key standard sculpts. |
 | `newStandard_sel(ihi=True)` | New Sculpt Deformer. Starts a new standard sculpt blendShape on top of each selected mesh, named like `body_GEO_sculpt_1_Bs`, and returns them. New standard sculpts go in it from then on. |
 | `key_sculpt(geo, a, fr, blend_in=0, hold=0, blend_out=0, curve='Linear')` | Keys a standard sculpt to 1 on frame `fr`, blending in and out. |
 | `createP2PZero_sel(lv, curve='Linear')` | Create P2P Zero on the selected meshes. |
@@ -53,7 +53,7 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
 | `delete(geo, a)` | Deletes one sculpt attribute with its target and keys. |
 | `update_curves_sel(curve='Linear')` | The Key Curves Update button. Gives the sculpts selected in the channel box new key tangents, or every keyed sculpt on the selected meshes if none are selected there. |
 | `update_keys_sel(blend_in=0, hold=0, blend_out=0, curve='Linear')` | The update icon at the end of the Blend In / Hold / Blend Out row. Re-keys the standard sculpts selected in the channel box around the frame each one is fully on. P2P sculpts are skipped, since they're keyed by their level. |
-| `rename_sel(prefix)` | Gives the standard sculpts selected in the channel box a new prefix, IE: `'Sculpt \| Fr 12 1'` to `'Smile \| Fr 12 1'`. Only the Nice name changes. |
+| `rename_sel(prefix)` | Gives the standard sculpts selected in the channel box a new prefix, like `'Sculpt \| Fr 12 1'` to `'Smile \| Fr 12 1'`. Only the Nice name changes. |
 | `rename_level_sel(lv, name)` | Rename, next to the P2P Name field. Renames P2P level `lv` on the selected meshes, or takes its name off with `''`. Returns the meshes it renamed. |
 | `rename_level(geo, lv, name)` | The same for one mesh: The level's envelope, sculpt attributes, Nice names, and blendShapes. Returns `False` if a blendShape is referenced. |
 | `rename_standard(geo, bs, name)` | Renames a standard sculpt blendShape. Returns the new name, or `None` if it's referenced. |
@@ -83,6 +83,11 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
 | `abort_sel()` | Abort Blend, on the blends of the selected sculpt meshes, or every blend if nothing is selected. |
 | `blend_nodes()` | The temporary blendShapes of every engaged blend. |
 | `blends_on(meshes)` | The temporary blendShapes of the blends on these sculpt meshes. |
+| `sel_blends()` | The blends on the selected sculpt meshes, or every blend if nothing is selected. |
+| `blend_mesh(node)` | The sculpt mesh a blend is on, given its temporary blendShape. |
+| `blend_mode(bs)`, `blend_style(bs)`, `blend_opts(bs)` | The Blend To a blend was made with, its Blend Style (`None` for modes without one), and a dict of the mode's own UI parameters, like Mirror's direction. |
+
+Each sculpt mesh with a blend gets a locked `blend_sculpt` attribute that only shows the Blend slider's value. Set the blend with `set_blend`, not with that attribute.
 
 ## Silhouette Lattice
 

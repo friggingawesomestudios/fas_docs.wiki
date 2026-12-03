@@ -28,6 +28,8 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | `all_meshes()` | Every mesh and curve in the scene, skipping Bake-n-Blend's own duplicates and Swap's hidden copies. |
 | `group_sculpts(items)` | The items with a mesh's sculpts swapped for one `'Sculpt Blend Shape'` item per sculpt blendShape, the way the list shows them. Each one has its sculpts under `members`. |
 | `expand(items)` | The reverse: The items with each `'Sculpt Blend Shape'` item swapped for its sculpts. |
+| `flat(items)` | One mesh's items with each Flutter swapped for its `'Flutter Map'` items, in deformer order, so each map can be moved on its own. |
+| `of_type(item, choice)` | `True` if the item belongs under a Type menu choice, one of `sceneOverview.TYPES`, like `'All AP'` or `'Smear'`. |
 | `kind(a)` | The kind for an AnimPolish attribute name, or `None`. |
 | `is_muted(item)` | `True` if every node of the item is muted. |
 | `is_active(item)` | `True` if the item is keyed and above 0 on the current frame. |

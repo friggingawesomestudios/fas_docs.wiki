@@ -3,7 +3,7 @@ For studios, schools, and anyone setting up Sticky Mod for a group of users. Sti
 ## Shared Install
 
 1. Copy the `stickyMod` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `stickyMod/settings_overrides.json` to force any settings (below).
+2. Edit `stickyMod/settings_overrides.json` to lock any settings (below), then make it read-only.
 3. Give users the launch code, or a shelf button with it:
 
 ```python
@@ -43,17 +43,17 @@ The only internet access is the update check. At most once a day, when the windo
 https://raw.githubusercontent.com/friggingawesomestudios/fas_updates/main/stickyMod.json
 ```
 
-If the daily check can't connect, nothing is shown. A check run from **Help > Check For Updates** shows a message if it fails. Turn the daily check off for everyone with `checkForUpdates_bool` (below). The Help menu links only open a web browser when clicked.
+If the daily check can't connect, nothing is shown. A check run from **Help > Check For Updates** shows a message if it fails. Turn the daily check off for everyone with `checkForUpdates_bool` (below). The Help menu links only open a web browser when someone clicks them.
 
 ## Settings Overrides
 
-`settings_overrides.json` sits in the `stickyMod` folder. It lists every setting, set to `null`, which changes nothing. Put a value in place of `null` to force that setting for everyone:
+`settings_overrides.json` sits in the `stickyMod` folder. It lists every Settings window setting, set to `null`, which changes nothing. Put a value in place of `null` to lock that setting for everyone:
 
 - `_bool` settings take `true` or `false`.
 - `_string` settings take the exact text from their menu in the Settings window, in quotes, like `"Left"`.
 - `_int` and `_float` settings take a number in the range shown below.
 
-Forced settings are greyed out in the Settings window, their tooltips say they're locked in `settings_overrides.json`, and Restore Defaults doesn't affect them. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
+Locked settings are greyed out in the Settings window, their tooltips start with ‘Locked in settings_overrides.json.’, and Restore Defaults doesn't change them. Anything misspelled or out of range is skipped, with a warning in the Script Editor saying which one and why.
 
 This turns off update checks and the AnimPolish ad, and docks to the left at a larger size:
 
@@ -73,44 +73,50 @@ Settings missing from the file are added back as `null`, including settings adde
 
 ## Settings
 
-Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#settings-window). These are their names in `settings_overrides.json`, in the same order as the Settings window.
+Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#settings-window). These are their names in `settings_overrides.json`, in the same order as the file. The checkboxes under Buttons in Common Buttons show or hide each Common Button.
 
-| Name | Values | Default |
-| --- | --- | --- |
-| `rememberUiState_bool` | `true`, `false` | `false` |
-| `checkForUpdates_bool` | `true`, `false` | `true` |
-| `showAnimPolishAd_bool` | `true`, `false` | `true` |
-| `oneSectionOpen_bool` | `true`, `false` | `true` |
-| `useStickyMod1Tech_bool` | `true`, `false` | `false` |
-| `showLogo_bool` | `true`, `false` | `true` |
-| `enableEmojis_bool` | `true`, `false` | `true` |
-| `outlineText_bool` | `true`, `false` | `false` |
-| `outlineEmoji_bool` | `true`, `false` | `true` |
-| `shadeSections_bool` | `true`, `false` | `true` |
-| `boldFont_bool` | `true`, `false` | `false` |
-| `lockHorizontalResizing_bool` | `true`, `false` | `false` |
-| `forceBlackButtonText_bool` | `true`, `false` | `true` |
-| `colorPalette_string` | Any name from the Color Palette menu | `"Colorful - Default"` |
-| `frameTextColor_string` | `"Auto"`, `"Black"` | `"Auto"` |
-| `uiScale_int` | 75 to 150 | 100 |
-| `fontScale_int` | 75 to 150 | 100 |
-| `buttonHeight_int` | 60 to 200 | 100 |
-| `compactLayout_bool` | `true`, `false` | `false` |
-| `shortButtons_bool` | `true`, `false` | `false` |
-| `useNativeMayaStyling_bool` | `true`, `false` | `false` |
-| `pillPlacement_string` | `"Pill At Top Of UI"`, `"Common Menu"`, `"Hide All"` | `"Pill At Top Of UI"` |
-| `pillMultiRow_bool` | `true`, `false` | `true` |
-| `pillScale_int` | 50 to 200 | 100 |
-| `pillButtonScale_int` | 50 to 200 | 100 |
-| `pillPadding_float` | 0.0 to 20.0 | 4.0 |
-| `pillPaintSel_bool`, `pillDeleteSel_bool`, `pillMute_bool`, `pillSelectMeshesAll_bool`, `pillSelectDeformer_bool`, `pillShowData_bool`, `pillSettings_bool` | `true`, `false` | `true` |
-| `inViewMessages_bool` | `true`, `false` | `true` |
-| `messagePosition_string` | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
-| `messageTime_float` | 1.0 to 10.0 | 3.0 |
-| `showTooltips_bool` | `true`, `false` | `true` |
-| `showMenuTooltips_bool` | `true`, `false` | `true` |
-| `launchDocked_bool` | `true`, `false` | `false` |
-| `dockSide_string` | `"Right"`, `"Left"` | `"Right"` |
+| Name | Label | Values | Default |
+| --- | --- | --- | --- |
+| `rememberUiState_bool` | Remember UI State | `true`, `false` | `false` |
+| `checkForUpdates_bool` | Check For Updates | `true`, `false` | `true` |
+| `showAnimPolishAd_bool` | Show AnimPolish Ad | `true`, `false` | `true` |
+| `oneSectionOpen_bool` | One-At-A-Time UI Focus | `true`, `false` | `true` |
+| `useStickyMod1Tech_bool` | Use Sticky Mod 1 Tech | `true`, `false` | `false` |
+| `showLogo_bool` | Show Logo | `true`, `false` | `true` |
+| `enableEmojis_bool` | Emojis | `true`, `false` | `true` |
+| `outlineText_bool` | Black Text Outlines | `true`, `false` | `false` |
+| `outlineEmoji_bool` | Black Emoji Outlines | `true`, `false` | `true` |
+| `shadeSections_bool` | Shade Open Sections | `true`, `false` | `true` |
+| `boldFont_bool` | Bold Font | `true`, `false` | `false` |
+| `lockHorizontalResizing_bool` | Lock Horizontal Resizing | `true`, `false` | `false` |
+| `useNativeMayaStyling_bool` | Native Maya Styling | `true`, `false` | `false` |
+| `forceBlackButtonText_bool` | Force Black Button Text (Native) | `true`, `false` | `true` |
+| `colorPalette_string` | Color Palette | Any name from the Color Palette menu | `"Colorful - Default"` |
+| `frameTextColor_string` | Toolbar Text Color | `"Auto"`, `"Black"` | `"Auto"` |
+| `uiScale_int` | UI Scale % | 75 to 150 | 100 |
+| `fontScale_int` | Font Scale % | 75 to 150 | 100 |
+| `buttonHeight_int` | Button Height % | 60 to 200 | 100 |
+| `compactLayout_bool` | Compact Layout | `true`, `false` | `false` |
+| `shortButtons_bool` | Only Use Short Buttons | `true`, `false` | `false` |
+| `pillPlacement_string` | Common Button Placement | `"Pill At Top Of UI"`, `"Common Menu"`, `"Hide All"` | `"Pill At Top Of UI"` |
+| `pillMultiRow_bool` | Allow Multiple Rows | `true`, `false` | `true` |
+| `pillScale_int` | Pill Scale % | 50 to 200 | 100 |
+| `pillButtonScale_int` | Button Scale % | 50 to 200 | 100 |
+| `pillPadding_float` | Padding | 0.0 to 20.0 | 4.0 |
+| `pillPaintSel_bool` | Paint Deformer Weights | `true`, `false` | `true` |
+| `pillDeleteSel_bool` | Delete Sticky Mods | `true`, `false` | `true` |
+| `pillMute_bool` | Mute Sticky Mods | `true`, `false` | `true` |
+| `pillSelectMeshesAll_bool` | Select Meshes | `true`, `false` | `true` |
+| `pillSelectDeformer_bool` | Select Deformer | `true`, `false` | `true` |
+| `pillShowData_bool` | Show/Hide Data | `true`, `false` | `true` |
+| `pillSettings_bool` | Settings | `true`, `false` | `true` |
+| `inViewMessages_bool` | Viewport Messages | `true`, `false` | `true` |
+| `messagePosition_string` | Position | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` | `"Top Center"` |
+| `messageTime_float` | Message Time (sec) | 1.0 to 10.0 | 3.0 |
+| `showTooltips_bool` | Help Messages On UI Hover | `true`, `false` | `true` |
+| `showMenuTooltips_bool` | Help Messages On Menu Hover | `true`, `false` | `true` |
+| `launchDocked_bool` | Launch Docked | `true`, `false` | `false` |
+| `dockSide_string` | Dock Side | `"Right"`, `"Left"` | `"Right"` |
 
 ## Scenes
 

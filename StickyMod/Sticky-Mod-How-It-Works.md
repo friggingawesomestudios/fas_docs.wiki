@@ -16,9 +16,9 @@ stickyMods_Grp
 - The **Sticky Mod** is the softMod handle. Its softModHandle shape is hidden, and it has one Nurbs Curve shape (`arm_1_Stky_CrvShape`).
 - The handle's `offsetParentMatrix` gets 1 / the offset's scale, through a `multiplyDivide` (`arm_1_Stky_Scl_Div`) into a `composeMatrix` (`arm_1_Stky_Scl_Cmp`), so the Sticky Mod, its Nurbs Curve, and its keys are never scaled by the offset.
 
-Sticky Mods from earlier Sticky Mod 2 builds had a scale group (`_Scl`) between the offset and the handle. Update Selected, Rename, and Convert remove it, and keep the handle's values and keys.
+Sticky Mods from earlier Sticky Mod 2 builds had a scale group (`_Scl`) between the offset and the handle. Update Selected, Rename Selected, and Convert remove it, and preserve the handle's values and keys.
 
-If Create Layer is enabled, `stickyMods_Grp` is added to `stickyMods_Lay`.
+If Create Layer is on, `stickyMods_Grp` is added to `stickyMods_Lay`.
 
 ## Deformer
 
@@ -53,7 +53,7 @@ The offset's `worldMatrix` goes through a `decomposeMatrix` into the deformer's 
 
 ## Sticky Mod 1 Tech
 
-The node setup from Sticky Mod 1, available with **Convert SM2 To SM1**, or for new Sticky Mods with Use Sticky Mod 1 Tech in Settings:
+The Sticky Mod 1 node setup, available with **Convert SM2 To SM1**, or for new Sticky Mods with Use Sticky Mod 1 Tech in Settings:
 
 - One `curveFromMeshEdge` and `pointOnCurveInfo` drive the rivet's `translate`.
 - A `normalConstraint` orients the rivet to the surface, with X along the edge. It aims down the normal instead when the normal points into the mesh. Its rotation goes through a `pairBlend` for Follow Rotation.
@@ -82,7 +82,7 @@ Makes an orientConstraint called `arm_1_Stky_Off_Ori_Cnst` under the offset, dri
 
 - Visualization Mode (Handle or Nurbs Curve) is connected to the Nurbs Curve's visibility, and through a `reverse` node (`arm_1_Stky_Hdl_Rev`) to the handle's `displayHandle`.
 - The curve's shape is set by Create and Update Selected, which swaps in a new curve shape with the same name and connections. Nothing live drives it, and no history is left on it.
-- Sticky Mods from earlier Sticky Mod 2 builds, with a shape per style, are updated by Update Selected, Rename, and Convert.
+- Sticky Mods from earlier Sticky Mod 2 builds, with a shape per style, are updated by Update Selected, Rename Selected, and Convert.
 - The offset circles are three circle shapes on the offset (`arm_1_Stky_Off_XYShape`, `_XZShape`, and `_YZShape`), from `makeNurbCircle` nodes with their radius driven by Falloff Radius. The offset's scale scales them too, so they always match the falloff on the deformer. Offset Sphere drives their visibility.
 - All associated nodes have `isHistoricallyInteresting` set to 0, so they don't clutter the channel box's inputs.
 
@@ -95,10 +95,10 @@ These are on the handle, but not in the channel box. Sticky Mod's tools rely on 
 | `stickyModVersion` | long | Marks a Sticky Mod made in Sticky Mod 2. Currently 2. Sticky Mods are found by this attribute, not by name. |
 | `stickyModTech` | long | Only exists if it uses Sticky Mod 1 Tech. |
 | `stickyVertex` | long | The vertex the rivet is on. Used by Mirror, Attach, and Convert. Not on curve Sticky Mods. |
-| `stickyNodes` | message, multi | All associated nodes. Delete, Rename, and Convert use this. |
+| `stickyNodes` | message, multi | All associated nodes. Delete, Rename Selected, and Convert use this. |
 | `curveStyle` | enum | Cube, Sphere, Diamond, Locator, Square, Arrow, Dumbbell, or Half Dumbbell. The shape of the Nurbs Curve. Used by Mirror and Copy. |
 | `curveScale` | float | The Nurbs Scale of the Nurbs Curve. Used by Mirror and Copy. |
 
 ## Sticky Mod 1
 
-Sticky Mods made in Sticky Mod 1 don't have a `stickyModVersion` attribute, and are found by their `_MOD` suffix. Sticky Mod 2 can list, select, delete, orient, and recolor them, and aim them once. Attach, Copy, Mirror, and Convert only work on Sticky Mods made in Sticky Mod 2.
+Sticky Mods made in Sticky Mod 1 don't have a `stickyModVersion` attribute, and are found by their `_MOD` suffix. Sticky Mod 2 can list, select, delete, orient, and recolor them, and aim them once. They're marked ‘(SM1)’ in the Sticky Mod List. Attach, Copy, Mirror, and Convert only work on Sticky Mods made in Sticky Mod 2.

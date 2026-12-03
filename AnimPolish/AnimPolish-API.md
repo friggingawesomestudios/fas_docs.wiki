@@ -60,7 +60,7 @@ import animPolish2.shared as shared            # Helpers most tools use
 
 - Functions ending in `_sel` use the current selection, and the channel box where the button does, the same as the UI. Each one is a single undo, and prints the same messages and warnings as the UI.
 - The other functions take node names, and most of them don't open their own undo chunk. Wrap a script in `cmds.undoInfo(openChunk=True)` and `cmds.undoInfo(closeChunk=True)` to make it a single undo.
-- Functions that read the channel box, such as Re-Evaluate and Rename, need the tool's attribute selected there. Select it with `cmds.channelBox('mainChannelBox', e=True, select=['body_GEO.iron_1_envelope'])`, or call the lower-level function on the `(mesh, attr)` pair instead.
+- Functions that read the channel box, such as Re-Eval and Rename, need the tool's attribute selected there, or just the mesh selected when it has only one of that tool. Delete functions always need the attribute selected. Select it with `cmds.channelBox('mainChannelBox', e=True, select=['body_GEO.iron_1_envelope'])`, or call the lower-level function on the `(mesh, attr)` pair instead.
 
 ## Attribute Names
 
@@ -85,11 +85,11 @@ The channel box shows Nice names. Scripts use the long names.
 | Flutter envelope | `flutter1`, or `tree_Flut` | `Flutter1`, or `Tree Flut` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
-A Name takes the place of the number, IE: `iron_tail_envelope`. Sculpt Nice names end in ` | Local` or ` | World` while Show Space In Attr is on, and have no space at the end with it off.
+A Name takes the place of the number, like `iron_tail_envelope`. Sculpt Nice names end in ` | Local` or ` | World` while Show Space In Attr is on, and have no space at the end with it off.
 
 ## UI Functions
 
-The functions in `animPolish2.ui` read the current options in the UI, so they only work while AnimPolish is open, or while their tool is open in its own window. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
+The functions in `animPolish2.ui` read the current UI parameters, so they only work while AnimPolish is open, or while their tool is open in its own window. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
 
 ```python
 import animPolish2.ui as ui
@@ -101,25 +101,26 @@ ui.ui()                 # Opens or rebuilds the window
 | Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `toggle_data()`, `duplicate_deformer()`, `mute_polish()`, `jump_to_section()`, `select_polished()`, `select_deformer()`, `select_hiddenTransforms()`, `select_localDeformed()`, `select_stickyOnMeshes()` |
 | Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete()`, `scu_updateCurves()`, `scu_updateKeys()`, `scu_bsRefresh()`, `scu_newStandard()`, `scu_bsRename()`, `scu_levelFromSelected()`, `scu_levelRename()`, `scu_rename()`, `scu_nameSync()`, `scu_mirror('+X to -X')`, `scu_setSpace(local)`, `scu_spaceNames()`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_import(here=True)`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()`, `scu_blendFollow()` (Refresh Selection), `scu_latticeEngage()`, `scu_latticeUpdate()`, `scu_latticeCommit()`, `scu_latticeAbort()` |
 | Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror('x')`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
-| Glue | `glue_glueToMesh()`, `glue_glueToWorld()`, `glue_loadTarget()`, `glue_clearTarget()`, `glue_loadVerts()`, `glue_clearVerts()`, `glue_reevaluate()`, `glue_falloffUpdate()`, `glue_rename()` |
-| Repel | `repel_run()`, `repel_reevaluate()`, `repel_update()`, `repel_load('A')`, `repel_clear('A')`, `repel_blend()`, `repel_rename()` |
+| Glue | `glue_glueToMesh()`, `glue_glueToWorld()`, `glue_loadTarget()`, `glue_clearTarget()`, `glue_selectTarget()`, `glue_targetFromDeformer()`, `glue_loadVerts()`, `glue_clearVerts()`, `glue_selectVerts()`, `glue_vertsFromDeformer()`, `glue_update()`, `glue_reevaluate()` (Re-Glue), `glue_rename()` |
+| Repel | `repel_run()`, `repel_rebake()` (Re-Bake + Re-Eval), `repel_reeval()` (Re-Eval), `repel_load('A')`, `repel_clear('A')`, `repel_select('A')`, `repel_fromDeformer('A')`, `repel_blend()`, `repel_rename()` |
 | Iron | `iron_run()`, `misc_rename()` |
 | Inflate | `inflate_run()`, `inflate_rename()` |
-| Subdue | `subdue_run()`, `subdue_hiFreq()`, `subdue_reevaluate()`, `subdue_blend()`, `subdue_rename()` |
-| Smear | `smear_run(advanced=False)`, `smear_convert()`, `smear_update()`, `smear_blend()`, `smear_rename()`, `smear_post()` |
-| Jiggle | `jiggle_create()`, `jiggle_convert()`, `jiggle_update()`, `jiggle_post()`, `jiggle_blend()`, `jiggle_rename()` |
-| Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_loadTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_deletePreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
+| Subdue | `subdue_run()`, `subdue_hiFreq()`, `subdue_rebake()`, `subdue_reeval()`, `subdue_blend()`, `subdue_rename()` |
+| Smear | `smear_create()` (in the current Mode), `smear_run(advanced=False)`, `smear_rebake()`, `smear_reeval()`, `smear_convert()`, `smear_blend()`, `smear_rename()` |
+| Jiggle | `jiggle_create()`, `jiggle_rebake()`, `jiggle_reeval()`, `jiggle_convert()`, `jiggle_blend()`, `jiggle_rename()` |
+| Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_loadTarget()`, `flutter_clearTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_deletePreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
-| Transform Jiggle | `transformJiggle_run(advanced=False)`, `transformJiggle_convert()`, `transformJiggle_update()`, `transformJiggle_post()`, `transformJiggle_blend()`, `transformJiggle_limits(add)`, `transformJiggle_rename()` |
-| Arc Tracker | `arc_run()`, `arc_update()` |
+| Transform Jiggle | `transformJiggle_create()` (in the current Mode), `transformJiggle_run(advanced=False)`, `transformJiggle_rebake()`, `transformJiggle_reeval()`, `transformJiggle_convert()`, `transformJiggle_blend()`, `transformJiggle_limits(True)` (Add Translate Limits, or `False` to remove them), `transformJiggle_rename()` |
+| Arc Tracker | `arc_run()`, `arc_update()` (Re-Eval), `arc_dots()`, `arc_width()`, `arc_through()` |
 | Bake-n-Blend | `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
-| Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()` |
+| Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()`, `cache_renameData()`, `cache_renameScene()`, `cache_selectGeo()`, `cache_editAssets()`, `cache_explore()` |
 | Weights menu | `paint_copy()`, `paint_paste()`, `paint_invert()`, `paint_flood(0)`, `paint_flood(1)`, `paint_fromVerts()`, `paint_gradient()`, `paint_gradient(reverse=True)`, `paint_gradWindow('hair')`, `paint_gradWindow('proj')`, `paint_smooth()`, `paint_mirror('+X to -X')`, `paint_save()`, `paint_load()`, `paint_invertSelection()`, `paint_clearRecent()` |
-| Toolbar icons and menu | `focus_section('anipol_iron_fl')` (Focus), `force_open('anipol_iron_fl')` (Force Open), `tear_off('anipol_iron_fl')` (Tear Off), `reset_section('anipol_iron_fl')` (Reset), `load_section('anipol_iron_fl')` (Load Settings), `load_sub('anipol_sculptPose_fl', 'anipol_scuLattice_fl')` (a sub-toolbar's Load Settings), `expand_subs('anipol_iron_fl')` (Expand Sub-Tools), and `collapse_subs('anipol_iron_fl')` (Collapse Sub-Tools), given the toolbar's control name |
+| Toolbar icons and menu | `focus_section('anipol_iron_fl')` (Focus), `force_open('anipol_iron_fl')` (Force Open), `tear_off('anipol_iron_fl')` (Tear Off), `dock_back('anipol_iron_fl')` (Reattach To Main UI), `reset_section('anipol_iron_fl')` (Reset), `load_section('anipol_iron_fl')` (Load Parameters From Selection), `select_toolGrp('anipol_iron_fl')` (Select Transform Group), `expand_subs('anipol_iron_fl')` (Expand Sub-Tools), and `collapse_subs('anipol_iron_fl')` (Collapse Sub-Tools), given the toolbar's control name. A sub-toolbar's `reset_sub`, `load_sub`, and `focus_sub` take the toolbar's and the sub-toolbar's control names, like `load_sub('anipol_sculptPose_fl', 'anipol_scuLattice_fl')`. |
+| Shared fields and sub-toolbars | `points_load('anipol_subdue_deform')`, `points_select(...)`, `points_fromDeformer(...)`, and `points_clear(...)` for an Evaluated Verts or Flood Verts field, given its name without `_tf`, like `'anipol_smear_flood'`, and `range_update('smear')` (Update Cache From Frame Range), given the tool's key |
 | General and Utilities menus | `resetUi()`, `browseScriptFolder()`, `fixViewport()`, `pim()`, `relinkCaches()` |
 
-A hotkey that applies the sculpt mesh with the current UI options:
+A hotkey that applies the sculpt mesh with the current UI parameters:
 
 ```python
 import animPolish2.ui as ui

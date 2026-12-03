@@ -3,7 +3,7 @@ For studios, schools, and anyone setting up AnimPolish for a group of users. Ani
 ## Shared Install
 
 1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`.
-2. Edit `animPolish2/settings_overrides.json` to lock any settings, such as a Scene Data Path for your pipeline (below), then make it read-only.
+2. Edit `animPolish2/settings_overrides.json` to lock any settings or UI parameters, such as a Scene Data Path for your pipeline (below), then make it read-only.
 3. Give users the launch code, or a shelf button with it:
 
 ```python
@@ -25,10 +25,11 @@ Replace the files in the `animPolish2` folder with the new ones, and keep your `
 
 | What | Where |
 | --- | --- |
-| Settings, remembered UI state, copied attributes, and copied paint weights | Each user's [User Data Folder](#user-data-folder). |
-| Where the User Data Folder is, update check dates, and a few menu and window options, such as the Weights menu's Paste Mode and Smooth count | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_` or `anipol_`. |
+| Settings, remembered UI state, copied attributes, copied paint weights, and recent Cache Pipeline paths | Each user's [User Data Folder](#user-data-folder). |
+| Where the User Data Folder is, update check dates, and a few menu and window options, such as the Weights menu's Paste Mode and Smooth Count | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_` or `anipol_`. |
 | Geometry caches | The [Scene Data Path](#scene-data-path). |
-| Saved paint maps | Only where the user saves them. |
+| Cache Pipeline caches | The Path in the [Cache Pipeline](AnimPolish-Cache-Pipeline) section. It's saved in the scene as typed, so environment variables still work on other machines. |
+| Saved paint maps and exported settings | Only where the user saves them. |
 | Flutter presets | The [Flutter Presets Folder](#flutter-presets-folder). |
 | Recent paint maps | In the scene, on an `anipol_recentPaintMaps` node. |
 | Locked settings | `settings_overrides.json` in the `animPolish2` folder. |
@@ -38,7 +39,7 @@ Nothing else is written anywhere.
 
 ## Startup and Network
 
-Nothing runs when Maya starts. AnimPolish doesn't add anything to `userSetup.py`, set environment variables, or load plugins. The installer only copies the folder and adds a shelf button. Its script jobs only run while the window is open.
+Nothing runs when Maya starts. AnimPolish doesn't add anything to `userSetup.py`, set environment variables, or load plugins. The installer only copies the folder and adds a shelf button. Its script jobs only run while the window is open. Once a tool bakes a cache, a scene save callback stays until Maya closes, to clean up unused cache files (see [Scene Data Path](#scene-data-path)).
 
 The only internet access is the update check. At most once a day, when the window opens, it reads this file in the background, and sends nothing:
 
@@ -50,16 +51,16 @@ If the daily check can't connect, nothing is shown. A check run from **Help > Ch
 
 ## Settings Overrides
 
-`settings_overrides.json` sits in the `animPolish2` folder, next to `ui.py`. It lists every setting, menu option, and section option, all set to `null`, which changes nothing. Put a value in place of `null` to lock it for everyone:
+`settings_overrides.json` sits in the `animPolish2` folder, next to `ui.py`. It lists every Settings window setting, Weights menu option, and UI parameter, all set to `null`, which changes nothing. Put a value in place of `null` to lock it for everyone:
 
 - `true` and `false` for checkboxes and on/off settings.
-- The exact text from the menu, in quotes, IE: `"Left"`.
+- The exact text from the menu or mode picker, in quotes, like `"Left"`.
 - A number, in the range of the field.
 - A path or text, in quotes.
 
-Locked settings are greyed out in the UI, their tooltips say they're locked in `settings_overrides.json`, and Restore Defaults doesn't change them. Anything misspelled or out of range is skipped, with a warning in the Script Editor.
+Locked settings are greyed out in the UI, their tooltips start with ‘Locked in settings_overrides.json.’, and Restore Defaults doesn't change them. Anything misspelled or out of range is skipped, with a warning in the Script Editor.
 
-The file is nested like the UI: `main_settings` has a section for each part of the Settings window, `menus` has the Weights menu's options, and each tool has its own section, with its sub-sections inside. This example turns off update checks, docks to the left, gives each user their own folder on a server, and keeps Sculpt's Vis Toggle on:
+The file is nested like the UI: `main_settings` has a section for each part of the Settings window, `menus` has the Weights menu's options, and each tool has its own section, with a section inside it for each sub-toolbar. This example turns off update checks, docks to the left, gives each user their own folder on a server, and keeps Sculpt's Vis Toggle on:
 
 ```json
 {
@@ -88,17 +89,32 @@ Settings missing from the file are added back as `null`. If it's deleted or empt
 
 The **Settings Overrides (Advanced)** section of the Settings window has buttons for the file:
 
-- **Adjust Settings Overrides JSON Visually** opens a window that lists everything in the file, nested the same way. Check **Lock** for each setting to lock, set its value, and press **Commit**. **Refresh Values From Current UI State** fills the values in from your UI, so you can set things up in AnimPolish first. **Update Main UI From Overrides UI** does the opposite, to try values out before committing them. The checkbox in the **Lock** header locks or unlocks everything. **Filter** shows only the settings with every word you type in their names, in any order.
+- **Adjust Settings Overrides JSON Visually** opens the AnimPolish Settings Overrides window (below).
 - **Open Settings Overrides JSON** opens the file in your default text editor.
-- **Reset Settings Overrides** sets everything in it back to `null`.
+- **Reset Settings Overrides** sets everything in it back to `null`, so nothing is locked.
 
 Once it's set up, make `settings_overrides.json` read-only (or the whole install folder). The buttons are greyed out when the file is read-only, so the locks can't be changed from the Settings window.
 
+### Settings Overrides Window
+
+Lists everything in the file in **Feature**, **Value**, and **Lock** columns, nested the same way as the file.
+
+| Control | What It Does |
+| --- | --- |
+| **Filter** | Only shows settings with every word you type in their names, in any order. The Clear icon empties it. |
+| **Lock** | Locks the setting to the value next to it, once you press **Commit**. The checkbox in the **Lock** header locks or unlocks every setting in the list. |
+| **Value** | The value the setting gets locked to. |
+| **Open Settings Overrides JSON** | Opens the file in your default text editor. |
+| **Reset Settings Overrides** | Sets everything in the file back to `null`, so nothing is locked. |
+| **Refresh Values From Current UI State** | Resets every value to the current state of your UI, so you can set things up in AnimPolish first. |
+| **Update Main UI From Overrides UI** | Applies the values from this window to the UI and Settings window, to try them out before committing them. Locked settings keep their locked values. |
+| **Commit** | Saves the locked settings to `settings_overrides.json`, and sets the rest back to `null`. |
+
 ## User Data Folder
 
-Each user's settings, remembered UI state, copied attributes, and copied paint weights are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one location for everyone, such as a server, set `main_settings > user_data > user_data_folder`:
+Each user's settings, remembered UI state, copied attributes, copied paint weights, and recent Cache Pipeline paths are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one location for everyone, such as a server, set `main_settings > user_data > user_data_folder`:
 
-- Environment variables work, such as `%USERNAME%`, `$USER`, or your own, IE: `$STUDIO_USER_DIR`. So does `~` for the home folder.
+- Environment variables work, such as `%USERNAME%`, `$USER`, or your own, like `$STUDIO_USER_DIR`. So do `~` for the home folder and `{anipol_user}` for the user name.
 - The folder is created the first time it's used.
 - If it can't be created, the default folder is used instead, with a warning.
 - Empty quotes (`""`) lock everyone to the default folder.
@@ -111,13 +127,13 @@ Repel, Subdue, Smear, Jiggle, and Bake-n-Blend write geometry caches to the Scen
 
 The default (Auto) is `{anipol_sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
 
-- `{anipol_sceneFolder}`, `{anipol_sceneName}`, `{anipol_sceneFile}`, and `{anipol_user}` stand in for the open scene's folder, its name without the extension, its file name, and the user name.
+- `{anipol_sceneFolder}`, `{anipol_sceneName}`, `{anipol_sceneFile}`, `{anipol_user}`, and `{anipol_userDataFolder}` stand in for the open scene's folder, its name without the extension, its file name, the user name, and the user's User Data Folder.
 - Environment variables work, such as `%SHOT%` or `$SHOT`, and so does `~`.
 - The scene's name is added as a folder unless the path already uses `{anipol_sceneName}` or `{anipol_sceneFile}`, so two versions of a scene in one folder don't share caches.
 - The cache cleanup that runs on save only deletes files made since Maya was opened that no scene has been saved or exported with, and only in the saved scene's own folder. A file any scene was saved with is preserved, so Save As versions and scenes that share a folder don't lose their caches.
 - If the folder can't be created, the tool stops with a warning, and nothing is baked.
 
-IE: `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{anipol_user}"`.
+For example: `"scene_data_path": "$SHOT_ROOT/caches/animPolish/{anipol_user}"`.
 
 `main_settings > general > cache_handle_frames` adds frames before and after the range to every cache, for shot handles.
 
@@ -127,13 +143,13 @@ Flutter presets are saved and read here. The default is `{anipol_userDataFolder}
 
 ## Settings Overrides Names
 
-Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#settings-window) and on its tool's page. These are their names in `settings_overrides.json` as of this version, in the same order as the file. A `>` is a section inside a section.
+Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#settings-window), and each UI parameter on its tool's page. These are their names in `settings_overrides.json` as of this version, in the same order as the file. A `>` is a section inside a section.
 
 ### main_settings
 
-The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one section per part of it.
+The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one section per part of it. The checkboxes under Buttons in Common Buttons show or hide each Common Button.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `general > script_jobs` | Script Jobs | `true`, `false` |
 | `general > remember_ui_state` | Remember UI State | `true`, `false` |
@@ -171,12 +187,12 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > darken_sub_sections` | Darken Sub-Sections % | 0 to 60 |
 | `appearance > rounded_edges_buttons` | Rounded Edges - Buttons % | 0 to 100 |
 | `appearance > rounded_edges_misc` | Rounded Edges - Misc % | 0 to 100 |
-| `common_buttons > common_button_placement` | Common Button Placement | `"Pill At Top Of UI"`, `"Common Menu"`, `"Hide All"` |
+| `common_buttons > show_common_buttons` | Show Common Buttons | `true`, `false` |
 | `common_buttons > common_buttons_allow_multiple_rows` | Allow Multiple Rows | `true`, `false` |
 | `common_buttons > pill_scale` | Pill Scale % | 50 to 200 |
 | `common_buttons > common_button_scale` | Button Scale % | 50 to 200 |
 | `common_buttons > common_button_padding` | Padding | 0 to 20 |
-| `common_buttons > rounded_edges_common_buttons` | Rounded Edges - Common Buttons % | 0 to 100 |
+| `common_buttons > rounded_edges` | Rounded Edges % | 0 to 100 |
 | `common_buttons > common_button_paint_deformer_weights` | Paint Deformer Weights | `true`, `false` |
 | `common_buttons > common_button_sculpt_geometry_tool` | Sculpt Geometry Tool | `true`, `false` |
 | `common_buttons > common_button_delete_deformers` | Delete AnimPolish Systems | `true`, `false` |
@@ -185,7 +201,6 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `common_buttons > common_button_jump_to_section` | Jump To Section | `true`, `false` |
 | `common_buttons > common_button_duplicate_deformers` | Duplicate Deformers | `true`, `false` |
 | `common_buttons > common_button_show_hide_data` | Show/Hide Data | `true`, `false` |
-| `common_buttons > common_button_modify_attributes` | Modify Attributes | `true`, `false` |
 | `common_buttons > common_button_settings` | Settings | `true`, `false` |
 | `help_messages > viewport_messages` | Viewport Messages | `true`, `false` |
 | `help_messages > message_position` | Position | `"Top Left"`, `"Top Center"`, `"Top Right"`, `"Center"`, `"Bottom Left"`, `"Bottom Center"`, `"Bottom Right"` |
@@ -202,7 +217,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 
 The Weights menu's options. Paint Options are in its Paint Deformer Weights Options submenu.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `weights > paint_options > native_map_list` | Native Map List | `true`, `false` |
 | `weights > paint_options > include_referenced_deformers` | Include Referenced Deformers | `true`, `false` |
@@ -217,7 +232,7 @@ The Weights menu's options. Paint Options are in its Paint Deformer Weights Opti
 
 The Sculpt section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `sculpt_color` | Sculpt Color | A name from its menu, like `"None"`, `"Red"`, `"Orange"` |
 | `from_zero` | From Zero | `"All Sculpts"`, `"Standard"`, `"P2P"`, `"Current P2P Lv"` |
@@ -250,7 +265,7 @@ The Sculpt section.
 
 The Sticky Mod section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `falloff_radius` | Falloff Radius | A number from 0.01 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
@@ -273,25 +288,25 @@ The Sticky Mod section.
 
 The Glue section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
-| `include_shrink_wrap_attribute` | Include Shrink Wrap Attribute | `true`, `false` |
-| `glue_falloff` | Glue Falloff | A whole number from 0 up |
+| `shrink_wrap_attribute` | Shrink Wrap Attribute | `true`, `false` |
+| `wrap_falloff` | Wrap Falloff | A whole number from 0 up |
 | `re_glue_from_current_frame` | Re-Glue From Current Frame | `true`, `false` |
 
 ### repel
 
 The Repel section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `hide_data` | Hide Data | `true`, `false` |
 | `repel_mode` | Mode | `"Others"`, `"Self (Auto)"`, `"Self (Manual)"` |
 | `custom_neutral_frame` | Custom Neutral Frame (checkbox) | `true`, `false` |
 | `repel_neutral` | Custom Neutral Frame (field) | Any whole number |
-| `update_components_on_re_evaluate` | Update Components On Re-Evaluate | `true`, `false` |
+| `update_components_on_re_eval` | Update Components On Re-Eval | `true`, `false` |
 | `gap` | Gap | A number from 0 up |
 | `softness` | Softness | A whole number from 0 up |
 | `ease` | Ease | A number from 0 up |
@@ -309,7 +324,7 @@ The Repel section.
 
 The Iron section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `iterations` | Iterations | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
@@ -319,7 +334,7 @@ The Iron section.
 
 The Inflate section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `value` | Value | A number from 0 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
@@ -329,12 +344,12 @@ The Inflate section.
 
 The Subdue section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `subdue_mode` | Mode | `"Subdue Motion"`, `"Denoise"`, `"Both"` |
 | `subdue_motion` | Subdue Motion | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
-| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
+| `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `select_high_frequency_vertices` | Select High Frequency Vertices | A number from 0 up |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
@@ -344,12 +359,12 @@ The Subdue section.
 
 The Smear section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `smear_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
 | `delay` | Delay | A number from 0.1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
-| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
+| `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `ease_in_out` | Ease In/Out | A number from 1 up |
 | `max_stretch` | Max Stretch | A number from 0 up |
@@ -362,11 +377,11 @@ The Smear section.
 
 The Jiggle section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `jiggle_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
-| `update_evaluated_verts_on_re_evaluate` | Update Evaluated Verts On Re-Evaluate | `true`, `false` |
+| `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `strength` | Strength | A number from 0 up |
 | `settle` | Settle | A number from 0 up |
@@ -380,7 +395,7 @@ The Jiggle section.
 
 The Flutter section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `flutter` | Flutter | `true`, `false` |
 | `flap` | Flap | `true`, `false` |
@@ -402,7 +417,7 @@ The Flutter section.
 
 The Deformer Overview section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `meshes` | Meshes | `"All"`, `"All Deformed"`, `"All Polished"`, `"Selected"` |
 | `deformers` | Deformers | A name from its menu, like `"All"`, `"All AP"`, `"Sculpt"` |
@@ -430,7 +445,7 @@ The Deformer Overview section.
 
 The Shader Colors section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `color_mode` | Lambert / Blinn | `"Lambert"`, `"Blinn"` |
 
@@ -438,7 +453,7 @@ The Shader Colors section.
 
 The Transform Jiggle section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `transform_jiggle_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
 | `delay` | Delay | A number from 0 up |
@@ -457,7 +472,7 @@ The Transform Jiggle section.
 
 The Arc Tracker section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `interval` | Interval | A number from 0.01 up |
 | `average_into_one_arc` | Average Into One Arc | `true`, `false` |
@@ -472,7 +487,7 @@ The Arc Tracker section.
 
 The Bake-n-Blend section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `remove_non_animpolish_deformers` | Remove Non-AnimPolish Deformers | `true`, `false` |
 | `mute_deformers_instead_of_deleting` | Mute Deformers Instead Of Deleting | `true`, `false` |
@@ -482,16 +497,15 @@ The Bake-n-Blend section.
 
 The Cache Pipeline section.
 
-| Name | Option | Values |
+| Name | Label | Values |
 | --- | --- | --- |
 | `settings > adjust_frame_range_on_import` | Adjust Frame Range On Import | `true`, `false` |
 | `settings > export_normals` | Export Normals | `true`, `false` |
 | `settings > export_subframes` | Export Subframes | `true`, `false` |
 | `settings > import_normals` | Import Normals | `true`, `false` |
-| `settings > shader_mode` | Shader Mode | `"None"`, `"Random Colors (Lambert)"`, `"Random Colors (Blinn)"`, `"Reassign Textures (Lambert)"`, `"Reassign Textures (Blinn)"`, `"Recreate Network (Experimental)"` |
+| `settings > shader_mode` | Shader Mode | `"None"`, `"Random Colors (Lambert)"`, `"Random Colors (Blinn)"`, `"Reassign Textures (Lambert)"`, `"Reassign Textures (Blinn)"` |
 | `settings > sort_lists` | Sort Lists | `"Alphabetical"`, `"Date Created"`, `"Date Modified"` |
 | `settings > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
-| `settings > use_nice_names` | Use Nice Names | `true`, `false` |
 | `settings > highlight_attached_caches` | Highlight Attached Caches | `true`, `false` |
 | `settings > gray_out_muted_caches` | Gray Out Muted Caches | `true`, `false` |
 
