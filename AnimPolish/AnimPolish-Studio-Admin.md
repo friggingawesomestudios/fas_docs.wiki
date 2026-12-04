@@ -203,6 +203,8 @@ Settings worth locking for a group of users. Every name is listed in [Settings O
 | `main_settings > user_data > scene_data_path` | A path in your shot or cache folders, so geometry caches are written where your pipeline expects. See [Scene Data Path](#scene-data-path). |
 | `main_settings > user_data > flutter_presets_folder` | One network folder, so everyone shares the same Flutter presets. See [Flutter Presets Folder](#flutter-presets-folder). |
 | `main_settings > general > cache_handle_frames` | Your shot handle length, so baked caches cover the frames outside the cut. |
+| `cache_pipeline > settings > export_normals` | `true` if your renders or other software read the caches directly, since AnimPolish doesn't need normals. Otherwise `false` (the default), since exporting takes longer. |
+| `cache_pipeline > settings > import_normals` | `false` (the default), so cached scenes play back faster while polishing. `true` only if hard-surface parts need to shade like the original. |
 | `menus > weights > paint_options > include_referenced_deformers` | `false` (the default), so rig deformers, like skin clusters, stay out of the Paint Deformer Weights list. |
 | `main_settings > appearance > ui_drawing_style` | `"Maya Native - True (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
 
