@@ -1,20 +1,28 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Shader Colors](#shader-colors)
-- [Show/Hide Data](#showhide-data)
-- [Rivet + Bake](#rivet--bake)
-- [Cameras, Smooth Preview, and Intersecting Vertices](#cameras-smooth-preview-and-intersecting-vertices)
-- [Attrs Menu](#attrs-menu)
-- [Duplicate Deformer/s](#duplicate-deformers)
-- [Settings](#settings)
-- [Help Windows](#help-windows)
-- [Updates](#updates)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Shader Colors](#shader-colors)
+  - [Show/Hide Data](#showhide-data)
+  - [Rivet + Bake](#rivet--bake)
+  - [Cameras, Smooth Preview, and Intersecting Vertices](#cameras-smooth-preview-and-intersecting-vertices)
+  - [Attrs Menu](#attrs-menu)
+  - [Duplicate Deformer/s](#duplicate-deformers)
+  - [Settings](#settings)
+  - [Help Windows](#help-windows)
+  - [Updates](#updates)
 <!-- /contents -->
 
-The modules behind the Utilities and Attrs menus, the Common Button **Duplicate Deformer/s**, Shader Colors, and Settings.
+# Overview
+
+Python functions behind the extra general use tools in the Utilities menu, the Attrs menu, Shader Colors, the Common Button, **Duplicate Deformer/s**, the Settings window, and the Help windows. Each one has its own module in the `animPolish2` package, imported in its section below.
+
+# Technical Documentation
 
 ## Shader Colors
+
+Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
 
 ```python
 import animPolish2.assignColors as assignColors
@@ -40,7 +48,7 @@ import animPolish2.hideData as hideData
 | Function | Description |
 | --- | --- |
 | `run_sel(hide=True)` | Shows or hides the data nodes of the attributes selected in the channel box. |
-| `run(pairs, hide=True)` | The same for a list of `(mesh, attr)` pairs. One undo. |
+| `run(pairs, hide=True)` | The same for a list of `(mesh, attr)` pairs, as one undo. |
 | `data(geo, a)` | The nodes an attribute hides from the channel box. |
 
 Flutter systems use `flutter.set_hidden(prefix, hide)` instead. See [API: Flutter](AnimPolish-API-Flutter).
@@ -82,7 +90,11 @@ import animPolish2.intersectingVerts as intersectingVerts
 import animPolish2.copyPasteAttrs as copyPasteAttrs
 ```
 
-The functions behind the [Attrs menu](AnimPolish-Attrs-Menu). Each one runs on the selection, and only uses the attributes selected in the channel box if any are. `path` is a folder for the file, instead of the User Data Folder. Copy saves to `user_copyPasteAttrs.json`, and Multi-Object Copy to `user_copyPasteAttrsMulti.json`. `invert()`, `roundAttrs()`, and `average()` need attributes selected in the channel box. With Auto Key on, attributes that already have keys get keyed. Attributes that tie a node to a cache, a tool, or a vertex, listed in `copyPasteAttrs.SKIP`, are never copied or pasted. Each function that changes values is a single undo.
+The functions behind the [Attrs menu](AnimPolish-Attrs-Menu), which copies, pastes, blends, zeroes, and does math on attribute values. If attributes are selected in the channel box, only those are used.
+
+- `path` is a folder for the file, instead of the User Data Folder. Copy saves to `user_copyPasteAttrs.json`, and Multi-Object Copy to `user_copyPasteAttrsMulti.json`.
+- With Auto Key on, attributes that already have keys get keyed. Each function that changes values is a single undo.
+- Attributes that tie a node to a cache, a tool, or a vertex, listed in `copyPasteAttrs.SKIP`, are never copied or pasted.
 
 | Function | Description |
 | --- | --- |
@@ -93,11 +105,11 @@ The functions behind the [Attrs menu](AnimPolish-Attrs-Menu). Each one runs on t
 | `multiCopy(path='')` | Multi-Object Copy. |
 | `multiPaste(path='')` | Multi-Object Paste, matched by the current Multi-Object Paste Mode. |
 | `multiMode()` | The current Multi-Object Paste Mode, `'By Names'` or `'By Selection Order'`, from `copyPasteAttrs.MULTI_MODES`. |
-| `setMultiMode(mode)` | Sets the Multi-Object Paste Mode. It's stored in Maya's prefs. |
+| `setMultiMode(mode)` | Sets the Multi-Object Paste Mode, stored in Maya's prefs. |
 | `zero()` | Zero. Sets the selected channels, or every keyable attribute if none are selected, back to their default values. |
-| `invert()` | Invert. Flips the sign of the selected channels. |
-| `roundAttrs()` | Round. Rounds the selected channels to whole numbers. |
-| `average()` | Average on the selected objects: each selected channel gets its average across them. With one object selected, its selected channels are averaged together. |
+| `invert()` | Invert. Flips the sign of the selected channels. Needs attributes selected in the channel box. |
+| `roundAttrs()` | Round. Rounds the selected channels to whole numbers. Needs attributes selected in the channel box. |
+| `average()` | Average. Each selected channel gets its average across the selected objects, or with one object selected, its selected channels are averaged together. Needs attributes selected in the channel box. |
 | `mathWindow()` | Opens the Attribute Math Tools window. |
 
 ## Duplicate Deformer/s
@@ -119,15 +131,15 @@ import animPolish2.settings as settings
 
 | Function | Description |
 | --- | --- |
-| `get(key)` | A setting's current value, like `settings.get('uiScale')`. The keys are listed in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
-| `window(keep_place=False)` | Opens the AnimPolish Settings window. `keep_place` rebuilds an open window in the same spot. |
-| `setUiScale(value)` | Sets UI Scale % and rebuilds the UI, the same as the UI Scale submenu in the General menu. The value is kept between 75 and 150. |
+| `get(key)` | A setting's current value, like `settings.get('uiScale')`. The keys are in `settings.DEFAULTS`, and `settings.OVERRIDE_NAMES` has each one's name in `settings_overrides.json`. |
+| `window(keep_place=False)` | Opens the Settings window. `keep_place` rebuilds an open window in the same spot. |
+| `setUiScale(value)` | Sets UI Scale % and rebuilds the UI, like the UI Scale submenu in the General menu. The value is kept between 75 and 150. |
 | `dataFolder()` | The User Data Folder. |
 | `sceneFolder(tokens=None, template=None)` | The open scene's own folder in the Scene Data Path, or `None` if the scene isn't saved. `template` is a Scene Data Path to use instead of the saved one. |
 | `sceneDataFolder(tool, make=True)` | A tool's folder inside `sceneFolder()`, like `'smear'`, made if needed with `make`. |
 | `openDataFolder()`, `openSceneDataFolder()`, and `openSceneFolder()` | Explore User Data Folder, Explore Scene Data Folder, and Explore Scene Folder, with your default OS file browser. |
 | `reloadScene()` | Reload Current Scene. Opens the scene file again, asking to save first if it has unsaved changes. |
-| `pauseViewport()` and `resumeViewport()` | Pauses the viewport the way the bakes do, if Pause Viewport On Bakes is on, and turns it back on. `resumeViewport()` always turns it back on. |
+| `pauseViewport()` and `resumeViewport()` | Pauses the viewport the way the bakes do, if Pause Viewport On Bakes is on, and turns it back on. |
 
 ## Help Windows
 

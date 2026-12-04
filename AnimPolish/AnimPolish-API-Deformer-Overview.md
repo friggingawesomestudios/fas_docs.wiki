@@ -1,13 +1,21 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Listing](#listing)
-- [Acting On Items](#acting-on-items)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Items](#items)
+  - [Listing](#listing)
+  - [Acting On Items](#acting-on-items)
+  - [Example](#example)
 <!-- /contents -->
 
-```python
-import animPolish2.sceneOverview as sceneOverview
-```
+# Overview
+
+Python functions to list the deformers on the meshes in the scene, grouped by mesh in deformer stack order, and to move, select, and sort them. Import the module with `import animPolish2.sceneOverview as sceneOverview`.
+
+# Technical Documentation
+
+## Items
 
 The Deformer Overview works on items. Each item is a dict for one deformer on one mesh:
 
@@ -19,7 +27,7 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | `name` | The attribute, handle, or deformer name. |
 | `nodes` | The deformer nodes it drives, which are what gets muted. |
 | `dups` | The helper meshes it made. |
-| `handle` | The Sticky Mod handle, or a Flutter's bounds cube, or `None`. |
+| `handle` | The Sticky Mod handle, a Flutter's bounds cube, or `None`. |
 | `keys` | The `(first, last)` key on it, or `None`. |
 | `baked` | `True` if Bake-n-Blend muted it. |
 | `node_type`, `referenced`, `front_blend` | Non-AP deformers only. |
@@ -30,10 +38,10 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | Function | Returns |
 | --- | --- |
 | `mesh_items(geo)` | Everything on one mesh, in deformer order. |
-| `scene_items(geos=None, keep_empty=False, sort='Alphabetical', quick=False, changed=())` | `(geo, items)` for every polished mesh, or for `geos`. `keep_empty` includes meshes with nothing on them. `sort` is `'Alphabetical'` or `'Hierarchy'`. `quick` reuses the last scan, except on the meshes in `changed` and on meshes with deformers added or removed since. |
+| `scene_items(geos=None, keep_empty=False, sort='Alphabetical', quick=False, changed=())` | `(geo, items)` for every polished mesh, or for `geos`. `keep_empty` includes meshes with nothing on them, and `sort` is `'Alphabetical'` or `'Hierarchy'`. `quick` reuses the last scan, except on the meshes in `changed` and on meshes with deformers added or removed since. |
 | `all_meshes()` | Every mesh and curve in the scene, skipping Bake-n-Blend's own duplicates and Swap's hidden copies. |
 | `group_sculpts(items)` | The items with a mesh's sculpts swapped for one `'Sculpt Blend Shape'` item per sculpt blendShape, the way the list shows them. Each one has its sculpts under `members`. |
-| `expand(items)` | The reverse: The items with each `'Sculpt Blend Shape'` item swapped for its sculpts. |
+| `expand(items)` | The reverse: the items with each `'Sculpt Blend Shape'` item swapped for its sculpts. |
 | `flat(items)` | One mesh's items with each Flutter swapped for its `'Flutter Map'` items, in deformer order, so each map can be moved on its own. |
 | `of_type(item, choice)` | `True` if the item belongs under a Type menu choice, one of `sceneOverview.TYPES`, like `'All AP'` or `'Smear'`. |
 | `kind(a)` | The kind for an AnimPolish attribute name, or `None`. |
@@ -45,8 +53,10 @@ The Deformer Overview works on items. Each item is a dict for one deformer on on
 | Function | Description |
 | --- | --- |
 | `move(items, how)` | Moves the items' deformers in their mesh's stack, as a single undo. `how` is `'up'`, `'down'`, or `'top'`. |
-| `select(items, geos=(), transforms=True, channel_box=True)` | Selects the items, and selects their attributes in the channel box. `transforms` selects handles when there are any. `geos` are extra meshes to select. |
+| `select(items, geos=(), transforms=True, channel_box=True)` | Selects the items, and their attributes in the channel box. `transforms` selects handles when there are any, and `geos` are extra meshes to select. |
 | `sort_cb(geos)` | Sorts the AnimPolish attributes in the channel box into deformer order on the meshes. Needs undo on. |
+
+## Example
 
 ```python
 import animPolish2.sceneOverview as sceneOverview

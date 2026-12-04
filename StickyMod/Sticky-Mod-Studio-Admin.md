@@ -1,16 +1,22 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Shared Install](#shared-install)
-  - [Updating a Shared Install](#updating-a-shared-install)
-- [What It Saves and Where](#what-it-saves-and-where)
-- [Startup and Network](#startup-and-network)
-- [Settings Overrides](#settings-overrides)
-- [Settings](#settings)
-- [Scenes](#scenes)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Shared Install](#shared-install)
+    - [Updating a Shared Install](#updating-a-shared-install)
+  - [What It Saves and Where](#what-it-saves-and-where)
+  - [Startup and Network](#startup-and-network)
+  - [Settings Overrides](#settings-overrides)
+  - [Settings](#settings)
+  - [Scenes](#scenes)
 <!-- /contents -->
 
+# Overview
+
 For studios, schools, and anyone setting up Sticky Mod for a group of users. Sticky Mod doesn't use plugins or need admin rights, so it can go anywhere on Maya's Python path.
+
+# Technical Documentation
 
 ## Shared Install
 

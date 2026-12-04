@@ -1,28 +1,30 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Selection and Undo](#selection-and-undo)
-- [Creating](#creating)
-  - [`run_sel(...)`](#run_sel)
-  - [`run_vtx(vtx, surf, ...)` and `run_cp(cp, surf, ...)`](#run_vtxvtx-surf--and-run_cpcp-surf-)
-  - [Naming Parameters](#naming-parameters)
-- [Weights](#weights)
-  - [`setWeights(sm_dfrm, shape, vids, smooth=3)`](#setweightssm_dfrm-shape-vids-smooth3)
-- [Editing](#editing)
-- [Selection Functions](#selection-functions)
-- [Finding Sticky Mods](#finding-sticky-mods)
-- [Rivets](#rivets)
-  - [`rivet_sel(loc=False, oldTech=False)`](#rivet_sellocfalse-oldtechfalse)
-  - [`rivetMatrix(vtx, geom, name)`](#rivetmatrixvtx-geom-name)
-- [Examples](#examples)
-- [UI Functions](#ui-functions)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Selection and Undo](#selection-and-undo)
+  - [Creating](#creating)
+    - [`run_sel(...)`](#run_sel)
+    - [`run_vtx(vtx, surf, ...)` and `run_cp(cp, surf, ...)`](#run_vtxvtx-surf--and-run_cpcp-surf-)
+    - [Naming Parameters](#naming-parameters)
+  - [Weights](#weights)
+    - [`setWeights(sm_dfrm, shape, vids, smooth=3)`](#setweightssm_dfrm-shape-vids-smooth3)
+  - [Editing](#editing)
+  - [Selection Functions](#selection-functions)
+  - [Finding Sticky Mods](#finding-sticky-mods)
+  - [Rivets](#rivets)
+    - [`rivet_sel(loc=False, oldTech=False)`](#rivet_sellocfalse-oldtechfalse)
+    - [`rivetMatrix(vtx, geom, name)`](#rivetmatrixvtx-geom-name)
+  - [Examples](#examples)
+  - [UI Functions](#ui-functions)
 <!-- /contents -->
 
-Every button in the UI calls a Python function, so Sticky Mods can be created and edited from scripts, shelf buttons, and pipeline tools.
+# Overview
 
-```python
-import stickyMod.stickyMod_funcs as funcs
-```
+Python functions to create and edit Sticky Mods, soft mods that follow along with the surface, for quick fixes on animated meshes, from scripts, shelf buttons, and pipeline tools. Import the module with `import stickyMod.stickyMod_funcs as funcs`, or `import animPolish2.rivetStuff as funcs` in AnimPolish, which has the same functions.
+
+# Technical Documentation
 
 ## Selection and Undo
 
@@ -91,7 +93,7 @@ dfrm, hdl = funcs.run_vtx('face_GEO.vtx[88]', 'face_GEOShape', naming=naming)
 
 ### `setWeights(sm_dfrm, shape, vids, smooth=3)`
 
-Floods the weights of the listed vertex ids to 1, and all others to 0, then smooths the map `smooth` times. This is what Create does when multiple vertices are selected. The weights are set directly, so the selection and current tool aren't changed.
+Floods the weights of the listed vertex ids to 1, and all others to 0, then smooths the map `smooth` times, like Create does when multiple vertices are selected. The selection and current tool aren't changed.
 
 To match what Create does with multiple vertices, also set the Falloff Radius and hide the offset:
 
@@ -103,7 +105,7 @@ cmds.setAttr(f'{hdl}.falloffRadius', funcs.MULTI_RADIUS)
 cmds.setAttr(f'{hdl}.offsetSphere', 0)
 ```
 
-Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or higher as a multi-vertex Sticky Mod. Unless its painted map comes along to the same mesh, the copy gets the `falloff` value instead.
+Copy treats a Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or higher as a multi-vertex Sticky Mod. Unless it has a painted map and is copied to the same mesh, the copy gets the `falloff` value instead.
 
 ## Editing
 
@@ -113,7 +115,7 @@ Copy treats any Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or hig
 | `removeGeo(sm, geo)` | Removes a mesh from the Sticky Mod. `sm` is its softMod deformer here. The mesh it was created on can't be removed. Returns `True` if it was removed. |
 | `delete(sm)` | Deletes the Sticky Mod and all associated nodes, and deletes the groups and layer if they're left empty. |
 | `attach(sm, point)` | Moves the rivet to another vertex or curve point on the same mesh. The offset, handle, keys, and weights are preserved. |
-| `copy(sm, point, naming=None, layer=True, falloff=4)` | Copies the Sticky Mod, with its offset, handle pose, keys, and painted map, to a vertex or curve point on any mesh, and returns the new handle. `falloff` is only used for multi-vertex Sticky Mods. |
+| `copy(sm, point, naming=None, layer=True, falloff=4)` | Copies the Sticky Mod, with its offset, handle pose, and keys, to a vertex or curve point on any mesh, and returns the new handle. A painted map only comes along on the same mesh, and `falloff` is only used for multi-vertex Sticky Mods. Only Sticky Mods made in Sticky Mod 2 can be copied. |
 | `mirror(sm, naming=None, layer=True, axis='x')` | Mirrors across the undeformed mesh's `'x'`, `'y'`, or `'z'` axis. Only Sticky Mods made on a vertex can be mirrored. Returns the new handle, or `None` if it can't be mirrored. |
 | `aimAtObj(obj, sm)` | Aims the offset at `obj`, with a keyable Aim attr. |
 | `oriToWorld(sm)` | Orients the offset to the world. |
@@ -168,7 +170,7 @@ shapes = cmds.softMod(dfrm, q=True, g=True)
 
 ### `rivet_sel(loc=False, oldTech=False)`
 
-Creates a rivet on the selected vertex, the same as Create Rivet. If `loc=True`, it's a locator, otherwise it's an empty transform. Returns the rivet. Delete it with `deleteRivet(riv)`, so all associated nodes are deleted too.
+Create Rivet, on the selected vertex. `loc=True` makes a locator instead of an empty transform. Returns the rivet. Delete it with `deleteRivet(riv)`, so all associated nodes are deleted too.
 
 ### `rivetMatrix(vtx, geom, name)`
 
@@ -179,7 +181,7 @@ plug, nodes = funcs.rivetMatrix('body_GEO.vtx[5021]', 'body_GEOShape.worldMesh[0
 cmds.connectAttr(plug, 'necklace_CTRL_grp.offsetParentMatrix')
 ```
 
-The object's transforms then act as an offset from the vertex, so zero them to put it directly on the surface. These nodes aren't tracked by Sticky Mod, so keep the `nodes` list if they need to be deleted later.
+The object's transforms then act as an offset from the vertex, so zero them to put it on the surface. Sticky Mod doesn't track these nodes, so keep the `nodes` list to delete them later.
 
 ## Examples
 

@@ -1,17 +1,42 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Pages](#pages)
-- [Selection and Undo](#selection-and-undo)
-- [Attribute Names](#attribute-names)
-- [UI Functions](#ui-functions)
-- [Tools In Their Own Windows](#tools-in-their-own-windows)
-- [Finding Polish](#finding-polish)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Pages](#pages)
+  - [Modules](#modules)
+  - [Selection and Undo](#selection-and-undo)
+  - [Attribute Names](#attribute-names)
+  - [UI Functions](#ui-functions)
+  - [Tools In Their Own Windows](#tools-in-their-own-windows)
+  - [Finding Polish](#finding-polish)
 <!-- /contents -->
 
-Every button in the UI calls a Python function, so AnimPolish can be run from scripts, shelf buttons, hotkeys, and pipeline tools. Middle-click any button to print its command in the Script Editor.
+# Overview
 
-Each tool is its own module:
+The AnimPolish API, for running the tools with Python commands from scripts, shelf buttons, hotkeys, and pipeline tools. Each tool is its own module in the `animPolish2` package, like `import animPolish2.glue as glue`.
+
+# Technical Documentation
+
+## Pages
+
+- [Sculpt](AnimPolish-API-Sculpt)
+- [Sticky Mod](Sticky-Mod-API)
+- [Glue](AnimPolish-API-Glue)
+- [Repel](AnimPolish-API-Repel)
+- [Iron and Inflate](AnimPolish-API-Iron)
+- [Subdue](AnimPolish-API-Subdue)
+- [Smear](AnimPolish-API-Smear)
+- [Jiggle](AnimPolish-API-Jiggle)
+- [Flutter](AnimPolish-API-Flutter)
+- [Deformer Overview](AnimPolish-API-Deformer-Overview)
+- [Transform Jiggle and Arc Tracker](AnimPolish-API-Transform-Jiggle)
+- [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
+- [Cache Pipeline](AnimPolish-API-Cache-Pipeline)
+- [Weights](AnimPolish-API-Weights)
+- [Utilities and Settings](AnimPolish-API-Utilities)
+
+## Modules
 
 ```python
 import animPolish2.sculptPose as sculptPose
@@ -48,24 +73,6 @@ import animPolish2.intersectingVerts as intersectingVerts
 import animPolish2.shared as shared            # Helpers most tools use
 ```
 
-## Pages
-
-- [Sculpt](AnimPolish-API-Sculpt)
-- [Sticky Mod](Sticky-Mod-API)
-- [Glue](AnimPolish-API-Glue)
-- [Repel](AnimPolish-API-Repel)
-- [Iron and Inflate](AnimPolish-API-Iron)
-- [Subdue](AnimPolish-API-Subdue)
-- [Smear](AnimPolish-API-Smear)
-- [Jiggle](AnimPolish-API-Jiggle)
-- [Flutter](AnimPolish-API-Flutter)
-- [Deformer Overview](AnimPolish-API-Deformer-Overview)
-- [Transform Jiggle and Arc Tracker](AnimPolish-API-Transform-Jiggle)
-- [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
-- [Cache Pipeline](AnimPolish-API-Cache-Pipeline)
-- [Weights](AnimPolish-API-Weights)
-- [Utilities and Settings](AnimPolish-API-Utilities)
-
 ## Selection and Undo
 
 - Functions ending in `_sel` use the current selection, and the channel box where the button does, the same as the UI. Each one is a single undo, and prints the same messages and warnings as the UI.
@@ -99,7 +106,7 @@ A Name takes the place of the number, like `iron_tail_envelope`. Sculpt Nice nam
 
 ## UI Functions
 
-The functions in `animPolish2.ui` read the current UI parameters, so they only work while AnimPolish is open, or while their tool is open in its own window. They're what the buttons call, and what middle-click prints, so they're the easiest way to make hotkeys and shelf buttons that match the UI.
+The functions in `animPolish2.ui` read the current UI parameters, so they only work while AnimPolish is open, or while their tool is open in its own window. They're what the buttons call, so they're the easiest way to make hotkeys and shelf buttons that match the UI. Middle-click any button to print its command in the Script Editor.
 
 ```python
 import animPolish2.ui as ui
@@ -118,7 +125,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Subdue | `subdue_run()`, `subdue_hiFreq()`, `subdue_rebake()`, `subdue_reeval()`, `subdue_blend()`, `subdue_rename()` |
 | Smear | `smear_create()` (in the current Mode), `smear_run(advanced=False)`, `smear_rebake()`, `smear_reeval()`, `smear_convert()`, `smear_blend()`, `smear_rename()` |
 | Jiggle | `jiggle_create()`, `jiggle_rebake()`, `jiggle_reeval()`, `jiggle_convert()`, `jiggle_blend()`, `jiggle_rename()` |
-| Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_loadTarget()`, `flutter_clearTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_deletePreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
+| Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_loadTarget()`, `flutter_clearTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_createFromPreset()`, `flutter_fillFromPreset()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_updatePreset()`, `flutter_deletePreset()`, `flutter_whichPreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
 | Transform Jiggle | `transformJiggle_create()` (in the current Mode), `transformJiggle_run(advanced=False)`, `transformJiggle_rebake()`, `transformJiggle_reeval()`, `transformJiggle_convert()`, `transformJiggle_blend()`, `transformJiggle_limits(True)` (Add Translate Limits, or `False` to remove them), `transformJiggle_rename()` |
@@ -139,7 +146,7 @@ ui.scu_apply()
 
 ## Tools In Their Own Windows
 
-`tear_off` opens one tool in its own window, without opening the rest of AnimPolish. It's what the toolbar's Tear Off button and the shelf button's right-click menu call. With the main UI open, the tool moves out of it, and closing the window puts it back with the same settings.
+`tear_off` opens one tool in its own window, without opening the rest of AnimPolish. It's what the toolbar's Tear Off button and the shelf button's right-click menu call. With the main UI open, the tool moves out of it, and closing the window puts it back with the same parameters.
 
 ```python
 import animPolish2.ui as ui

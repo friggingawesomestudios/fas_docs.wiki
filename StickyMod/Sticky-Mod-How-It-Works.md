@@ -1,18 +1,26 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Hierarchy](#hierarchy)
-- [Deformer](#deformer)
-- [Rivet (Sticky Mod 2 Tech)](#rivet-sticky-mod-2-tech)
-- [Sticky Mod 1 Tech](#sticky-mod-1-tech)
-- [Aim Offset At Selection](#aim-offset-at-selection)
-- [Drive Offset Rotation With Selected](#drive-offset-rotation-with-selected)
-- [Display](#display)
-- [Hidden Attributes](#hidden-attributes)
-- [Sticky Mod 1](#sticky-mod-1)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Hierarchy](#hierarchy)
+  - [Deformer](#deformer)
+  - [Rivet (Sticky Mod 2 Tech)](#rivet-sticky-mod-2-tech)
+  - [Sticky Mod 1 Tech](#sticky-mod-1-tech)
+  - [Aim Offset At Selection](#aim-offset-at-selection)
+  - [Drive Offset Rotation With Selected](#drive-offset-rotation-with-selected)
+  - [Display](#display)
+  - [Hidden Attributes](#hidden-attributes)
+  - [Sticky Mod 1](#sticky-mod-1)
 <!-- /contents -->
 
-The node setup behind a Sticky Mod, for TDs, pipeline work, and debugging. Only stock Maya nodes are used, with no plugins.
+# Overview
+
+A Sticky Mod is a soft mod that follows along with the surface, built from stock Maya nodes with no plugins. This page covers the node setup behind it, for TDs, pipeline work, and debugging.
+
+# Technical Documentation
+
+**API:** [Sticky Mod API](Sticky-Mod-API)
 
 ## Hierarchy
 
@@ -25,26 +33,24 @@ stickyMods_Grp
 ```
 
 - The **rivet** is driven through its `offsetParentMatrix`, and its transforms are locked.
-- The **offset** sets the falloff center, and its Scale Y sets the falloff size along with Falloff Radius. Scale X and Z follow Scale Y and are locked, and Scale Y can't go below 0.01. Visibility is locked.
+- The **offset** sets the falloff center, and its Scale Y sets the falloff size along with Falloff Radius. Scale X and Z follow Scale Y and are locked, and Visibility is locked.
 - The **Sticky Mod** is the softMod handle. Its softModHandle shape is hidden, and it has one Nurbs Curve shape (`arm_1_Stky_CrvShape`).
-- The handle's `offsetParentMatrix` gets 1 / the offset's scale, through a `multiplyDivide` (`arm_1_Stky_Scl_Div`) into a `composeMatrix` (`arm_1_Stky_Scl_Cmp`), so the Sticky Mod, its Nurbs Curve, and its keys are never scaled by the offset.
+- The handle's `offsetParentMatrix` gets 1 / the offset's scale, through a `multiplyDivide` (`arm_1_Stky_Scl_Div`) into a `composeMatrix` (`arm_1_Stky_Scl_Cmp`), so the Sticky Mod and its keys are never scaled by the offset.
 
 Sticky Mods from earlier Sticky Mod 2 builds had a scale group (`_Scl`) between the offset and the handle. Update Selected, Rename Selected, and Convert remove it, and preserve the handle's values and keys.
 
-If Create Layer is on, `stickyMods_Grp` is added to `stickyMods_Lay`.
-
 ## Deformer
 
-Each Sticky Mod is one `softMod` deformer (`arm_1_Stky_Dfrm`) on the whole mesh. There's no component tag or membership limit, so the Falloff Radius and painted weights can reach any part of the mesh at any time.
+Each Sticky Mod is one `softMod` deformer (`arm_1_Stky_Dfrm`) on the whole mesh, with no component tag or membership limit, so the Falloff Radius and painted weights can reach any part of the mesh.
 
-- `falloffAroundSelection` is disabled, so the falloff comes from `falloffCenter`, which follows the offset's world position.
-- The deformer's `bindPreMatrix` is the inverse of where the handle sits with no local transforms: the offset's `worldInverseMatrix` times its scale, through a `composeMatrix` (`arm_1_Stky_Bind_Cmp`) and a `multMatrix` (`arm_1_Stky_Bind_Mult`). So only the handle's local transforms deform the mesh, and the rivet and offset can move it without deforming anything.
+- `falloffAroundSelection` is disabled, so the falloff comes from `falloffCenter`, which follows the offset's world position through a `decomposeMatrix`.
+- The `bindPreMatrix` is the offset's `worldInverseMatrix` times its scale, through a `composeMatrix` (`arm_1_Stky_Bind_Cmp`) and a `multMatrix` (`arm_1_Stky_Bind_Mult`). So only the handle's local transforms deform the mesh, and the rivet and offset can move without deforming anything.
 - Each mesh's `worldMatrix` is connected to the deformer's `geomMatrix`.
-- Envelope, Falloff Mode, and Falloff Curve on the handle are connected to the deformer. Falloff Radius goes through a `multiplyDivide` (`arm_1_Stky_falloff_Mult`) that multiplies it by the offset's Scale Y. Its output also drives the locked Falloff Radius Total attribute, so the channel box shows the real falloff.
+- Envelope, Falloff Mode, and Falloff Curve on the handle are connected to the deformer. Falloff Radius goes through a `multiplyDivide` (`arm_1_Stky_falloff_Mult`) that multiplies it by the offset's Scale Y, which also drives the locked Falloff Radius Total attribute.
 
 ## Rivet (Sticky Mod 2 Tech)
 
-The rivet reads the mesh as it comes into the softMod (the deformer's `input[0].inputGeometry`), so it follows every deformer before the Sticky Mod in the deformation order, and doesn't follow its own deformation.
+The rivet reads the mesh as it comes into the softMod (the deformer's `input[0].inputGeometry`), so it follows every deformer before the Sticky Mod in the deformation order, and not its own deformation.
 
 ```
 curveFromMeshEdge             one per edge used, around the vertex
@@ -56,23 +62,21 @@ curveFromMeshEdge             one per edge used, around the vertex
                     arm_1_Stky_Riv.offsetParentMatrix
 ```
 
-- The X span runs from the neighbor vertex on one side to the one on the other, along the edges closest to world X, pointing toward +X. The Z span does the same along the edges closest to square with those. Going side to side means a hard bend tilts it half as much as a single edge would, and every rivet on a flat patch faces the same way. Where there's no edge on the other side, the span starts at the vertex instead.
+- The X span runs between the neighbor vertices on either side, along the edges closest to world X, pointing toward +X. The Z span does the same along the edges closest to square with those. Spanning both sides keeps every rivet on a flat patch facing the same way.
 - If Y points into the mesh, Z is flipped. Which way is out comes from the volume of the piece of mesh the vertex is on, so meshes with reversed faces still get Y pointing out.
 - It only uses edges, so it works with or without UVs, on rigged meshes and caches.
-- The `blendMatrix` stores the matrix from creation in its `inputMatrix`, and Follow Rotation is connected to the target's `rotateWeight`. At 0, the position still follows deformation, but the rotation is held at what it was on creation, so blending it doesn't cause flipping.
+- The `blendMatrix` stores the matrix from creation in its `inputMatrix`, and Follow Rotation drives the target's `rotateWeight`. At 0, the position still follows deformation, but the rotation is held at what it was on creation.
 - Curve Sticky Mods use one `pointOnCurveInfo` into a `composeMatrix`, for position only.
-
-The offset's `worldMatrix` goes through a `decomposeMatrix` into the deformer's `falloffCenter`.
 
 ## Sticky Mod 1 Tech
 
-The Sticky Mod 1 node setup, available with **Convert SM2 To SM1**, or for new Sticky Mods with Use Sticky Mod 1 Tech in Settings:
+The Sticky Mod 1 node setup, used by **Convert SM2 To SM1**, and by new Sticky Mods with Use Sticky Mod 1 Tech on in Settings:
 
 - One `curveFromMeshEdge` and `pointOnCurveInfo` drive the rivet's `translate`.
-- A `normalConstraint` orients the rivet to the surface, with X along the edge. It aims down the normal instead when the normal points into the mesh. Its rotation goes through a `pairBlend` for Follow Rotation.
+- A `normalConstraint` orients the rivet to the surface, with X along the edge. Its rotation goes through a `pairBlend` for Follow Rotation.
 - The falloff center comes from a hidden `_Inf` transform, point constrained to the offset.
 
-Sticky Mods converted to Sticky Mod 1 Tech get a `stickyModTech` attribute, and can be converted back at any time.
+These Sticky Mods get a `stickyModTech` attribute, and can be converted back at any time.
 
 ## Aim Offset At Selection
 
@@ -89,14 +93,13 @@ The offset's translate and rotate still work on top of the aim.
 
 ## Drive Offset Rotation With Selected
 
-Makes an orientConstraint called `arm_1_Stky_Off_Ori_Cnst` under the offset, driving its rotate, and marks it with a `stickyDriveRot` attribute. If the offset's rotate is keyed, Maya puts a `pairBlend` between the keys and the offset, with the keys on its first input. Break Offset Rotation disconnects the constraint, hooks the keys back up to the offset, and deletes the constraint and `pairBlend`.
+Makes an orientConstraint called `arm_1_Stky_Off_Ori_Cnst` under the offset, driving its rotate, and marks it with a `stickyDriveRot` attribute. If the offset's rotate is keyed, Maya puts a `pairBlend` between the keys and the offset. Break Offset Rotation hooks the keys back up to the offset, and deletes the constraint and `pairBlend`.
 
 ## Display
 
-- Visualization Mode (Handle or Nurbs Curve) is connected to the Nurbs Curve's visibility, and through a `reverse` node (`arm_1_Stky_Hdl_Rev`) to the handle's `displayHandle`.
-- The curve's shape is set by Create and Update Selected, which swaps in a new curve shape with the same name and connections. Nothing live drives it, and no history is left on it.
-- Sticky Mods from earlier Sticky Mod 2 builds, with a shape per style, are updated by Update Selected, Rename Selected, and Convert.
-- The offset circles are three circle shapes on the offset (`arm_1_Stky_Off_XYShape`, `_XZShape`, and `_YZShape`), from `makeNurbCircle` nodes with their radius driven by Falloff Radius. The offset's scale scales them too, so they always match the falloff on the deformer. Offset Sphere drives their visibility.
+- Visualization Mode (Handle or Nurbs Curve) drives the Nurbs Curve's visibility, and through a `reverse` node (`arm_1_Stky_Hdl_Rev`) the handle's `displayHandle`.
+- Create and Update Selected set the curve's shape by swapping in a new curve shape with the same name and connections. Nothing live drives it, and no history is left on it.
+- The offset circles are three circle shapes on the offset (`arm_1_Stky_Off_XYShape`, `_XZShape`, and `_YZShape`), from `makeNurbCircle` nodes with their radius driven by Falloff Radius. With the offset's scale, they always match the falloff on the deformer. Offset Sphere drives their visibility.
 - All associated nodes have `isHistoricallyInteresting` set to 0, so they don't clutter the channel box's inputs.
 
 ## Hidden Attributes

@@ -1,32 +1,38 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [The Overrides File](#the-overrides-file)
-- [From the Settings Window](#from-the-settings-window)
-- [Settings Overrides Window](#settings-overrides-window)
-- [Recommended Overrides](#recommended-overrides)
-- [Settings Overrides JSON Keys](#settings-overrides-json-keys)
-  - [main_settings](#main_settings)
-  - [menus](#menus)
-  - [sculpt](#sculpt)
-  - [sticky_mod](#sticky_mod)
-  - [glue](#glue)
-  - [repel](#repel)
-  - [iron](#iron)
-  - [inflate](#inflate)
-  - [subdue](#subdue)
-  - [smear](#smear)
-  - [jiggle](#jiggle)
-  - [flutter](#flutter)
-  - [deformer_overview](#deformer_overview)
-  - [shader_colors](#shader_colors)
-  - [transform_jiggle](#transform_jiggle)
-  - [arc_tracker](#arc_tracker)
-  - [bake_n_blend](#bake_n_blend)
-  - [cache_pipeline](#cache_pipeline)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [The Overrides File](#the-overrides-file)
+  - [From the Settings Window](#from-the-settings-window)
+  - [Settings Overrides Window](#settings-overrides-window)
+  - [Recommended Overrides](#recommended-overrides)
+  - [Settings Overrides JSON Keys](#settings-overrides-json-keys)
+    - [main_settings](#main_settings)
+    - [menus](#menus)
+    - [sculpt](#sculpt)
+    - [sticky_mod](#sticky_mod)
+    - [glue](#glue)
+    - [repel](#repel)
+    - [iron](#iron)
+    - [inflate](#inflate)
+    - [subdue](#subdue)
+    - [smear](#smear)
+    - [jiggle](#jiggle)
+    - [flutter](#flutter)
+    - [deformer_overview](#deformer_overview)
+    - [shader_colors](#shader_colors)
+    - [transform_jiggle](#transform_jiggle)
+    - [arc_tracker](#arc_tracker)
+    - [bake_n_blend](#bake_n_blend)
+    - [cache_pipeline](#cache_pipeline)
 <!-- /contents -->
 
+# Overview
+
 `settings_overrides.json` locks nearly any setting or UI parameter, so it can't be changed in the UI. It applies to everyone using the install, so it works the same on your own install as on a shared one. For shared installs, see [Studio Admin](AnimPolish-Studio-Admin).
+
+# Technical Documentation
 
 ## The Overrides File
 

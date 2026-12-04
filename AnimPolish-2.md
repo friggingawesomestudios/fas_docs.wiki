@@ -1,42 +1,50 @@
-# AnimPolish 2
-
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Tools](#tools)
 - [Overview](#overview)
-- [Pages](#pages)
-- [Requirements](#requirements)
-- [Links](#links)
+- [Technical Documentation](#technical-documentation)
+  - [Tools](#tools)
+  - [Key Features](#key-features)
+  - [Pages](#pages)
+  - [Requirements](#requirements)
+  - [Links](#links)
 <!-- /contents -->
+
+# Overview
 
 A collection of mesh deformation tools for polishing finished animation in Maya. Each tool adds a deformer on top of the mesh's existing deformation, driven by a keyable attribute in the channel box, so the rig keeps working underneath and every fix can be keyed, painted, muted, or deleted on its own.
 
 AnimPolish works on any polygon mesh, animated or not, including rigs, referenced rigs, and Alembic caches. Most tools also work on Nurbs Curves, such as for nHair.
 
+Hover over any button or field to see what it does. Each tool's Quick Help window, from the ? button on its toolbar, has the basics, and **Help > Getting Started** has the essential tips.
+
+# Technical Documentation
+
+**API:** [AnimPolish API](AnimPolish-API)
+
 ## Tools
 
-**[Deformers tab](AnimPolish-Deformers)**
+**[Deformers tab](AnimPolish-Deformers)**: Tools that create deformers on meshes.
 
-- [Sculpt](AnimPolish-Sculpt): Animate custom sculpts on meshes and Nurbs Curves.
+- [Sculpt](AnimPolish-Sculpt): Animate custom sculpts on meshes and nurbs curves.
 - [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for quick fixes on animated meshes.
-- [Glue](AnimPolish-Glue): Glue meshes to other meshes, or lock them in world space.
-- [Repel](AnimPolish-Repel): Keep meshes, or parts of one mesh, from passing through each other.
-- [Iron](AnimPolish-Iron): Smooth out lumps and pinches.
-- [Inflate](AnimPolish-Inflate): Inflate or deflate vertices along their normals.
-- [Subdue](AnimPolish-Subdue): Soften vertex motion over time.
-- [Smear](AnimPolish-Smear): Smear meshes back towards where they were a few frames earlier.
-- [Jiggle](AnimPolish-Jiggle): Jiggle meshes on a spring when their motion changes.
-- [Flutter](AnimPolish-Flutter): Add wind motion to meshes.
+- [Glue](AnimPolish-Glue): Glue meshes to other meshes using proximity wraps, or lock them in world space.
+- [Repel](AnimPolish-Repel): Push the surface of a mesh away from a collider mesh, like footprints in snow, or a body against a mattress.
+- [Iron](AnimPolish-Iron): Smooth out lumps and creases in deformation, using a Delta Mush under the hood.
+- [Inflate](AnimPolish-Inflate): Inflate or deflate vertices along their normals, such as for restoring lost volume, bulging a muscle, or hiding skin inside clothing.
+- [Subdue](AnimPolish-Subdue): Smooth out jitter and pops in a mesh’s motion, such as from a noisy simulation or rushed animation.
+- [Smear](AnimPolish-Smear): Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames.
+- [Jiggle](AnimPolish-Jiggle): Jiggle meshes on a spring when their motion changes, like a belly or cheeks after a landing.
+- [Flutter](AnimPolish-Flutter): Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers.
 
-**[Workflows tab](AnimPolish-Workflows)**
+**[Workflows tab](AnimPolish-Workflows)**: Workflows that support the deformation tools.
 
 - [Deformer Overview](AnimPolish-Deformer-Overview): List the deformers on the meshes in the scene, grouped by mesh in deformer stack order.
-- [Shader Colors](AnimPolish-Shader-Colors): Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot interpenetrations.
+- [Shader Colors](AnimPolish-Shader-Colors): Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
 - [Transform Jiggle](AnimPolish-Transform-Jiggle): Delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle.
 - [Arc Tracker](AnimPolish-Arc-Tracker): Draw a curve along the path of a vertex, face, or transform over time.
-- [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bake heavy meshes to caches for faster playback.
-- [Cache Pipeline](AnimPolish-Cache-Pipeline): Export Alembic caches into their own lightweight scenes, for a fast polish workflow.
+- [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bake heavy meshes to blend shaped caches, and then delete all other live deformers, for faster playback.
+- [Cache Pipeline](AnimPolish-Cache-Pipeline): Export alembic caches and import into their own lightweight scenes, for a fast polish workflow. Then blend them back into the original meshes/curves, or just ship the final caches if your pipeline supports it.
 
 **Menus**
 
@@ -44,20 +52,18 @@ AnimPolish works on any polygon mesh, animated or not, including rigs, reference
 - [Utilities Menu](AnimPolish-Utilities-Menu): Extra general use tools, such as cycling cameras, rivets, Quick-Bake, mesh utilities, and Native Maya Deformers.
 - [Attrs Menu](AnimPolish-Attrs-Menu): Copies, pastes, blends, zeroes, and does math on attribute values.
 
-## Overview
+## Key Features
 
 - Only uses stock Maya nodes. No plugins are required, so scenes can be opened on any Maya install.
-- Every deformer puts a keyable attribute on the mesh, usually from 0 to 1. Select it in the channel box to paint, mute, delete, duplicate, rename, or Re-Eval that tool. Buttons that work on the channel box selection also run on a selected mesh with only one of that tool.
+- Every deformer puts a keyable attribute on the mesh, usually from 0 to 1. Select it in the channel box to paint, mute, delete, duplicate, rename, or Re-Eval that tool.
 - Most tools have a paintable weight map, and can be limited to part of the mesh on creation.
 - Multiple meshes can be polished at once, and every action is a single undo.
-- Hover over any button or field to see what it does, and open each tool's Quick Help window from the ? button on its toolbar for the basics. **Help > Getting Started** has the essential tips.
-- Right-click the AnimPolish shelf button to open any tool in its own window, without opening the main UI, or tear a tool off the main UI from its toolbar.
-- Empty fields that the current Mode needs show **Required** in red. Fields that are optional but speed things up show **Recommended** in yellow.
+- Right-click the AnimPolish shelf button to open any tool in its own window, without opening the main UI.
 
 ## Pages
 
 - [Installation](AnimPolish-Installation)
-- [Basic Use](AnimPolish-Basic-Use): The UI layout, the toolbars and their buttons, channel box selection, the button color logic, the Common Buttons, the controls every tool shares, Re-Bake + Re-Eval, Tear Off windows, and Settings.
+- [Basic Use](AnimPolish-Basic-Use): The UI layout, toolbars, channel box selection, button colors, the Common Buttons, the controls every tool shares, Re-Bake + Re-Eval, Tear Off windows, and Settings.
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
 - [Settings and Menus](AnimPolish-Settings-and-Menus)
 - [Settings Overrides](AnimPolish-Settings-Overrides): Locking settings and UI parameters for everyone using an install with `settings_overrides.json`, and the name of every setting.

@@ -1,15 +1,23 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Installer](#installer)
-- [Manual Install](#manual-install)
-- [Updating](#updating)
-- [Studio Setup](#studio-setup)
-- [Sticky Mod](#sticky-mod)
-- [Uninstalling](#uninstalling)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Installer](#installer)
+  - [Manual Install](#manual-install)
+  - [Updating](#updating)
+  - [Studio Setup](#studio-setup)
+  - [Sticky Mod](#sticky-mod)
+  - [Uninstalling](#uninstalling)
 <!-- /contents -->
 
-AnimPolish doesn't use any plugins, so it can be installed at most studios and schools, as well as at home.
+# Overview
+
+AnimPolish doesn't use any plugins, so it can be installed at most studios and schools, as well as at home. Drag the installer into a Maya viewport, choose a folder and a shelf, and press **Install**.
+
+Tested in Maya 2023+, but may work in 2022+.
+
+# Technical Documentation
 
 ## Installer
 
@@ -19,11 +27,9 @@ AnimPolish doesn't use any plugins, so it can be installed at most studios and s
 4. Choose a shelf in **Add button to shelf**, or ‘None’. It starts on your current shelf, or on ‘None’ if a button from an earlier install is already on a shelf.
 5. Press **Install**. The message after it has a **Launch** button that opens AnimPolish right away.
 
-The installer copies the `animPolish2` folder there, and adds an AnimPolish button to the chosen shelf. A button from an older install is replaced, so there's only one. Right-click the shelf button to open any tool in its own window, without opening the main UI. See [Tear Off](AnimPolish-Basic-Use#tear-off). The installer needs to stay next to the `animPolish2` folder from the download.
+The installer copies the `animPolish2` folder there, and adds an AnimPolish button to the chosen shelf, replacing a button from an older install. It needs to stay next to the `animPolish2` folder from the download. Right-click the shelf button to open any tool in its own window. See [Tear Off](AnimPolish-Basic-Use#tear-off).
 
 AnimPolish 2 has its own `animPolish2` folder, so AnimPolish 1 (in an `animPolish` folder) can stay installed next to it.
-
-Tested in Maya 2023+, but may work in 2022+.
 
 ## Manual Install
 
@@ -39,17 +45,15 @@ import animPolish2.ui
 animPolish2.ui.ui()
 ```
 
-A shelf icon is included at `animPolish2/images/animpolish2_shelfIcon.png`.
-
-The `animPolish2` folder can also go in any other folder on Maya's Python path, such as a studio scripts folder set with `PYTHONPATH` or `MAYA_APP_DIR`.
+A shelf icon is included at `animPolish2/images/animpolish2_shelfIcon.png`. The `animPolish2` folder can also go in any other folder on Maya's Python path, such as a studio scripts folder set with `PYTHONPATH` or `MAYA_APP_DIR`.
 
 ## Updating
 
-Run the installer from the new download. If AnimPolish is already installed there, it's replaced with the new version, and the new copy is used right away. To update manually, replace the `animPolish2` folder and restart Maya.
+Run the installer from the new download. It replaces the installed version, and the new copy is used right away. To update manually, replace the `animPolish2` folder and restart Maya.
 
-Your settings, remembered UI state, and copied attributes are saved in your User Data Folder, which is an `animPolish/userData` folder in your Maya application folder (next to your prefs), so reinstalling doesn't affect them. Locked settings are in `animPolish2/settings_overrides.json`, which the installer preserves when it reinstalls. If you replace the folder manually, copy that file over first.
+Your settings, remembered UI state, and copied attributes are saved in your User Data Folder, an `animPolish/userData` folder in your Maya application folder, so reinstalling doesn't affect them. Locked settings are in `animPolish2/settings_overrides.json`, which the installer preserves. If you replace the folder manually, copy that file over first.
 
-If Check For Updates is enabled in Settings, AnimPolish checks for a newer version once a day when it opens. You can also check with **Help > Check For Updates**.
+If Check For Updates is enabled in Settings, AnimPolish checks for a newer version once a day when it opens.
 
 ## Studio Setup
 

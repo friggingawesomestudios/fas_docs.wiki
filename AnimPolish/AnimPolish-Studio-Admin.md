@@ -1,22 +1,28 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Shared Install Instructions](#shared-install-instructions)
-  - [Shelf Button](#shelf-button)
-  - [Menu Buttons](#menu-buttons)
-  - [Updating a Shared Install](#updating-a-shared-install)
-- [What It Saves and Where](#what-it-saves-and-where)
-- [Startup and Network](#startup-and-network)
-- [Settings Overrides](#settings-overrides)
-  - [Recommended Overrides](#recommended-overrides)
-- [User Data Folder](#user-data-folder)
-- [Scene Data Path](#scene-data-path)
-- [Flutter Presets Folder](#flutter-presets-folder)
-- [Sticky Mod](#sticky-mod)
-- [Scenes](#scenes)
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Shared Install Instructions](#shared-install-instructions)
+    - [Shelf Button](#shelf-button)
+    - [Menu Buttons](#menu-buttons)
+    - [Updating a Shared Install](#updating-a-shared-install)
+  - [What It Saves and Where](#what-it-saves-and-where)
+  - [Startup and Network](#startup-and-network)
+  - [Settings Overrides](#settings-overrides)
+    - [Recommended Overrides](#recommended-overrides)
+  - [User Data Folder](#user-data-folder)
+  - [Scene Data Path](#scene-data-path)
+  - [Flutter Presets Folder](#flutter-presets-folder)
+  - [Sticky Mod](#sticky-mod)
+  - [Scenes](#scenes)
 <!-- /contents -->
 
+# Overview
+
 Instructions for studios, schools, and anyone setting up AnimPolish for a group of users. Note that AnimPolish doesn't use plugins or need admin rights, so it can be installed anywhere on Maya's Python path.
+
+# Technical Documentation
 
 ## Shared Install Instructions
 

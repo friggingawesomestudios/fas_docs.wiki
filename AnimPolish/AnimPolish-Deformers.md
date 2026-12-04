@@ -1,16 +1,28 @@
-# Deformers
+<!-- contents -->
+# Contents
 
-The Deformers tab has the tools that create deformers on meshes. Each one adds a deformer on top of the mesh's existing deformation, with a keyable attribute in the channel box, so every fix can be keyed, painted, muted, or deleted individually.
+- [Overview](#overview)
+- [Technical Documentation](#technical-documentation)
+  - [Deformers Tab Tools](#deformers-tab-tools)
+<!-- /contents -->
 
-- [Sculpt](AnimPolish-Sculpt): Animate custom sculpts on meshes and Nurbs Curves.
-- [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for quick fixes on animated meshes.
-- [Glue](AnimPolish-Glue): Glue meshes to other meshes, or lock them in world space.
-- [Repel](AnimPolish-Repel): Keep meshes, or parts of one mesh, from passing through each other.
-- [Iron](AnimPolish-Iron): Smooth out lumps and pinches.
-- [Inflate](AnimPolish-Inflate): Inflate or deflate vertices along their normals.
-- [Subdue](AnimPolish-Subdue): Soften vertex motion over time.
-- [Smear](AnimPolish-Smear): Smear meshes back towards where they were a few frames earlier.
-- [Jiggle](AnimPolish-Jiggle): Jiggle meshes on a spring when their motion changes.
-- [Flutter](AnimPolish-Flutter): Add wind motion to meshes.
+# Overview
+
+Tools that create deformers on meshes. Each one adds a deformer on top of the mesh's existing deformation, with a keyable attribute in the channel box, so every fix can be keyed, painted, muted, or deleted individually.
 
 See [Workflow](AnimPolish-Workflow) for what order to use them in, and [Basic Use](AnimPolish-Basic-Use#common-controls) for the controls they share.
+
+# Technical Documentation
+
+## Deformers Tab Tools
+
+- [Sculpt](AnimPolish-Sculpt): Animate custom sculpts on meshes and nurbs curves.
+- [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for quick fixes on animated meshes.
+- [Glue](AnimPolish-Glue): Glue meshes to other meshes using proximity wraps, or lock them in world space.
+- [Repel](AnimPolish-Repel): Push the surface of a mesh away from a collider mesh, like footprints in snow, or a body against a mattress.
+- [Iron](AnimPolish-Iron): Smooth out lumps and creases in deformation, using a Delta Mush under the hood.
+- [Inflate](AnimPolish-Inflate): Inflate or deflate vertices along their normals, such as for restoring lost volume, bulging a muscle, or hiding skin inside clothing.
+- [Subdue](AnimPolish-Subdue): Smooth out jitter and pops in a mesh’s motion, such as from a noisy simulation or rushed animation.
+- [Smear](AnimPolish-Smear): Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames.
+- [Jiggle](AnimPolish-Jiggle): Jiggle meshes on a spring when their motion changes, like a belly or cheeks after a landing.
+- [Flutter](AnimPolish-Flutter): Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers.

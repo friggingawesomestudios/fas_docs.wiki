@@ -1,25 +1,51 @@
 <!-- contents -->
-**Contents**
+# Contents
 
-- [Basic Use](#basic-use)
-- [Re-Bake + Re-Eval](#re-bake--re-eval)
-- [Parameters](#parameters)
-- [Frame Range](#frame-range)
-- [Naming](#naming)
-- [How It Works](#how-it-works)
-- [Extra Tips](#extra-tips)
+- [Overview](#overview)
+  - [Basic Use](#basic-use)
+  - [Modes](#modes)
+  - [Extra Tips](#extra-tips)
+- [Technical Documentation](#technical-documentation)
+  - [Subdue Attribute](#subdue-attribute)
+  - [Re-Bake + Re-Eval](#re-bake--re-eval)
+  - [Parameters](#parameters)
+  - [Frame Range](#frame-range)
+  - [Naming](#naming)
+  - [Subdue Nodes and Caches](#subdue-nodes-and-caches)
 <!-- /contents -->
 
-Smooths out jittery or poppy motion on a mesh by blurring each vertex's motion over time. It adds a keyable attribute to the mesh, from 0 to 1, to dial it back, and a paintable map.
+# Overview
+
+Smooths out jitter and pops in a mesh’s motion, such as from a noisy simulation. It adds a keyable attribute to the mesh to key it in/out.
 
 ## Basic Use
 
-1. Select a mesh or Nurbs Curve. To only subdue part of it, load those vertices into **Evaluated Verts**.
-2. Choose a Mode, set the Frame Range, and press **Create Subdue**. Subdue steps through the Frame Range once, smooths the motion, and blends the result back onto the mesh.
+1. Select a mesh. To only subdue part of it, load those vertices into **Evaluated Verts**.
+2. Choose a **Mode**, set the **Frame Range**, and press **Create Subdue**.
 
-The attribute is named ‘subdue1’, or ‘subdue_<name>’ with a Name. Key it to turn the Subdue on and off, or lower it to preserve some of the original motion.
+## Modes
 
-Subdue reads the mesh as it is on each frame, with every deformer on it, so create it after the other deformers. The scene has to be saved first.
+**Subdue Motion:** Smooths the overall motion over the Subdue Motion frames. Higher is smoother, but loses more detail.
+
+**Denoise:** Reduces high-frequency vertex pops.
+
+**Both:** Reduces high-frequency vertex pops, then smooths the overall motion.
+
+## Extra Tips
+
+- **Select High Frequency Vertices** loads the vertices that jitter or pop into Evaluated Verts, which can drastically shorten eval time. Lower the **Threshold** to catch more.
+- Subdue smooths everything under it in the deformer stack, so create it after your other polish to smooth that too.
+- Denoise keeps the overall motion as is, so it’s the safer pick when only a few vertices pop.
+
+# Technical Documentation
+
+**API:** [Subdue API](AnimPolish-API-Subdue)
+
+## Subdue Attribute
+
+Subdue works on meshes and Nurbs Curves, and adds a paintable map along with the attribute. The attribute is named ‘subdue1’, or ‘subdue_<name>’ with a Name. Key it to turn the Subdue on and off, or lower it to preserve some of the original motion.
+
+The scene has to be saved first.
 
 ## Re-Bake + Re-Eval
 
@@ -27,10 +53,10 @@ A Subdue is a cache, so it doesn't update with the animation.
 
 | Control | Description |
 | --- | --- |
-| Re-Bake + Re-Eval | Bakes the Subdues selected in the channel box again from the current animation, with the current Mode and Subdue Motion, such as after the animation changes. Each keeps its own frame range, and its Evaluated Verts unless Update Evaluated Verts On Re-Eval is on. Painted weights, Blend Start/End keys, and the name are preserved. |
+| Re-Bake + Re-Eval | Bakes the Subdues selected in the channel box again from the current animation, with the current Mode and Subdue Motion value, such as after the animation changes. Each keeps its own frame range, painted weights, and Blend Start/End keys. |
 | Re-Eval | Updates the Subdues selected in the channel box with the current Mode and Subdue Motion, without baking the animation again. It smooths again from the raw motion file saved by the last bake. |
 
-When the Mode or Subdue Motion doesn't match what a selected Subdue was made with, both buttons ask which to use in the **Re-Evaluate Parameters Conflict** dialog. **Re-Eval From Deformer Parameters** keeps each Subdue's own parameters and fills the UI with them, and **Re-Eval From UI Parameters** uses the UI's.
+When the Mode or Subdue Motion doesn't match a selected Subdue's saved ones, both buttons ask in the **Re-Evaluate Parameters Conflict** dialog: **Re-Eval From Deformer Parameters** or **Re-Eval From UI Parameters**.
 
 Both buttons, plus Update Keys, Update Cache From Frame Range, Rename, and Load From Selected Deformer, also run with just a mesh selected, when it has only one Subdue. With multiple Subdues on it, select which ones in the channel box.
 
@@ -38,51 +64,46 @@ Both buttons, plus Update Keys, Update Cache From Frame Range, Rename, and Load 
 
 | Control | Description |
 | --- | --- |
-| Evaluated Verts | Optional. If filled, only these vertices get subdued, which is much faster on a big mesh, and all other vertices are flooded to 0 on the map. |
-| Flood Verts | Optional. If filled, the weights are flooded to 1 on these vertices and smoothed by Smooth Map. If empty, the Evaluated Verts get flooded. |
-| Mode | What Subdue does to the motion. **Subdue Motion** blurs the motion. **Denoise** only removes one or two frame pops, so the Subdue Motion field is grayed out. **Both** removes the pops first, then blurs. |
-| Subdue Motion | How many frames the motion is blurred over. Higher is smoother, but loses more detail. |
-| Smooth Map | How many times the map is smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
-| Update Evaluated Verts On Re-Eval | If enabled, Re-Bake + Re-Eval and Re-Eval use the Evaluated Verts and Flood Verts fields instead of the ones saved on each Subdue. If they changed, the map is flooded again with the current Smooth Map, which replaces painted weights. |
-| Hide Data | Hides the data nodes of new Subdues in the channel box and attribute editor. The Common Button **Toggle Show/Hide Data** shows them again. |
-| Select High Frequency Vertices | Selects the vertices of the selected meshes that jitter or pop over the Frame Range, scoring above the Threshold in the field next to it, and loads them into Evaluated Verts. Lower the Threshold to select more. It needs at least 10 frames. |
+| Evaluated Verts | If filled, only these vertices get subdued, and all other vertices are flooded to 0 on the map. |
+| Flood Verts | If filled, the weights are flooded to 1 on these vertices and smoothed by Smooth Map. If empty, the Evaluated Verts get flooded. |
+| Update Evaluated Verts On Re-Eval | If enabled, Re-Bake + Re-Eval and Re-Eval use the Evaluated Verts and Flood Verts fields instead of the ones saved on the Subdue. New Evaluated Verts or Flood Verts replace painted weights. |
+| Mode | What Subdue does to the motion. The Subdue Motion field is grayed out in Denoise. |
+| Subdue Motion | How many frames the motion gets smoothed over. Higher is smoother, but loses more detail. |
+| Smooth Map | How many times the map gets smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
+| Hide Data | Hides the data nodes of new deformers in the channel box and attribute editor. The Common Button, **Toggle Show/Hide Data** (‘eye’ icon), shows them again. |
+| Select High Frequency Vertices | Selects the vertices of the selected meshes that jitter or pop over the Frame Range, based on the Threshold, and loads them into Evaluated Verts. It needs at least 10 frames. |
+| Threshold | The field next to Select High Frequency Vertices. How jittery a vertex needs to be to get selected. Lower values select more vertices. |
 
-On the Evaluated Verts and Flood Verts rows, **Load** puts the selected vertices in the field, selected edges and faces load their vertices, and a selected mesh or curve loads all of its vertices or CVs. The arrow button next to it has **Select In Scene**, **Load From Selected Deformer**, which loads the vertices saved on the Subdue selected in the channel box, and **Clear**.
+**Load** loads the selected vertices into the field, and a selected mesh or curve loads all of its vertices or CVs. The arrow button next to it opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**.
 
 If you press Create Subdue right after Select High Frequency Vertices, Smooth Map is treated as 0, so only those vertices are smoothed, with no falloff.
 
-The eyedropper on the Subdue toolbar, **Load Parameters From Selection**, fills the Mode, Subdue Motion, Evaluated Verts, Flood Verts, and Smooth Map from the Subdue selected in the channel box.
+The toolbar eyedropper, **Load Parameters From Selection**, fills the Mode, Subdue Motion, Evaluated Verts, and Flood Verts from the Subdue selected in the channel box.
 
 ## Frame Range
 
 | Control | Description |
 | --- | --- |
-| Frame Range | The frames that get subdued, also used by Select High Frequency Vertices. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held, so use Blend Start/End to ease them out. |
-| Blend Start/End | Eases the Subdue in and out over this many frames at the start and end of its range. 0 is off. **Update Keys** updates the Blend Start/End keys on the Subdues selected in the channel box. |
+| Frame Range | The frames that get subdued, also used by Select High Frequency Vertices. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. |
+| Blend Start/End | Keys the Subdue in and out over this many frames at the start and end of its range. 0 is off. **Update Keys** updates the Blend Start/End keys on the Subdues selected in the channel box. |
 | Update Cache From Frame Range | Changes the Subdues selected in the channel box to the Frame Range above. Unlike the other cached tools, the whole range is baked again. |
 
-The Frame Range sub-toolbar's eyedropper loads the Frame Range and Blend Start/End of the Subdue selected in the channel box. With Script Jobs on, this also happens when the selection changes.
+The Frame Range sub-toolbar's eyedropper loads the Frame Range and Blend Start/End of the Subdue selected in the channel box.
 
-Re-Bake + Re-Eval and Re-Eval use each Subdue's saved frame range. With a range shift-selected on the timeline, Create Subdue, Select High Frequency Vertices, Re-Bake + Re-Eval, and Update Cache From Frame Range ask whether to run on it instead. See [Shift-Selected Frame Ranges](AnimPolish-Basic-Use#shift-selected-frame-ranges).
+Re-Bake + Re-Eval and Re-Eval use each Subdue's saved frame range. With a range shift-selected on the time slider, Create Subdue, Select High Frequency Vertices, Re-Bake + Re-Eval, and Update Cache From Frame Range ask whether to run on it instead. See [Shift-Selected Frame Ranges](AnimPolish-Basic-Use#shift-selected-frame-ranges).
 
 ## Naming
 
 | Control | Description |
 | --- | --- |
-| Name | Names new Subdues with this instead of a number, so ‘tail’ makes ‘subdue_tail’. Letters and numbers only. **Rename** renames the Subdues selected in the channel box, and all associated nodes, to the Name, and **Clear** empties the field. |
+| Name | Names new Subdues with this instead of a number, so ‘tail’ makes ‘subdue_tail’. Letters and numbers only. **Rename** renames the Subdues selected in the channel box, and all associated nodes, to the Name. |
 
 The Naming sub-toolbar's eyedropper loads the Name of the Subdue selected in the channel box.
 
-## How It Works
+## Subdue Nodes and Caches
 
-Subdue creates a hidden duplicate of the mesh, named like ‘body_GEO_1_Sbd’, and writes the smoothed motion to an Alembic (.abc) cache on it, in the scene's folder in the Scene Data Path (see [Settings](AnimPolish-Settings-and-Menus)), under `<scene>/subdue`. The motion before smoothing is saved next to it as a raw file, which Re-Eval smooths again. The duplicate is blended onto the mesh with a blendShape named like ‘body_GEO_1_Sbd_Bs’, and the attribute drives its envelope. Since the caches are Alembic, Cached Playback still works with Subdues in the scene.
+Subdue creates a hidden duplicate of the mesh, like ‘body_GEO_1_Sbd’, blended onto the mesh with a blend shape like ‘body_GEO_1_Sbd_Bs’ whose envelope the attribute drives. The smoothed motion is written to an Alembic (.abc) cache under `<scene>/subdue` in the Scene Data Path (see [Settings](AnimPolish-Settings-and-Menus)), with the motion before smoothing saved next to it as a raw file for Re-Eval.
 
-The Evaluated Verts and Flood Verts are saved on the blendShape as `subdueDeformVerts` and `subdueFloodVerts`, the Mode and Subdue Motion as `subdueDenoise` and `subdueRate`, and the raw file's path as `subdueRawFile`.
+The blend shape stores the Evaluated Verts and Flood Verts as `subdueDeformVerts` and `subdueFloodVerts`, the Subdue Motion and Denoise state as `subdueRate` and `subdueDenoise`, and the raw file's path as `subdueRawFile`.
 
-Denoise compares each value to the frames around it, and replaces it if it jumps away from them. Subdue Motion is a Gaussian blur about that many frames wide.
-
-## Extra Tips
-
-- Select High Frequency Vertices finds the vertices that jitter or pop, so Create Subdue only smooths those.
-- After the animation changes, select the Subdue's attribute in the channel box and press Re-Bake + Re-Eval. Re-Eval applies a new Mode or Subdue Motion without baking again.
-- To delete a Subdue, select its attribute in the channel box and press the Common Button **Delete AnimPolish Systems**. Its cache files stay on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.
+Deleting a Subdue leaves its cache files on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.
