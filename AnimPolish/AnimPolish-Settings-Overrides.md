@@ -109,7 +109,6 @@ Settings worth locking for a group of users. Every name is listed in [Settings O
 | `main_settings > general > cache_handle_frames` | Your shot handle length, so baked caches cover the frames outside the cut. |
 | `cache_pipeline > settings > export_normals` | Usually left unlocked. The intended workflow is for artists to export without normals while working, then turn them back on for the final export in cache-based pipelines, where renders or other software read the caches directly. That leaves room for user error, so lock it to `true` if a final export without normals is a risk, at the cost of slower exports. |
 | `cache_pipeline > settings > import_normals` | `false` (the default), so cached scenes play back faster while polishing. Depending on the mesh, normals slow playback to some degree. `true` only if hard-surface parts need to shade like the original. |
-| `menus > weights > paint_options > include_referenced_deformers` | `false` (the default), so rig deformers, like skin clusters, stay out of the Paint Deformer Weights list. |
 | `main_settings > appearance > ui_drawing_style` | `"Maya Native - True (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
 
 ## Settings Overrides JSON Keys
