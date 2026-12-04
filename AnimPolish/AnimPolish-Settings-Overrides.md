@@ -87,6 +87,7 @@ Lists everything in the file in **Feature**, **Value**, and **Lock** columns, ne
 | Control | What It Does |
 | --- | --- |
 | **Filter** | Only shows settings with every word you type in their names, in any order. The Clear icon empties it. |
+| **Filter For Recommended Settings** | Filters the list to only show the settings recommended for locking for a group of users, or shows all of them again. These are the ones in [Recommended Overrides](#recommended-overrides), and it works together with **Filter**. |
 | **Lock** | Locks the setting to the value next to it, once you press **Commit**. The checkbox in the **Lock** header locks or unlocks every setting in the list. |
 | **Value** | The value the setting gets locked to. |
 | **Open Settings Overrides JSON** | Opens the file in your default text editor. |
@@ -97,7 +98,7 @@ Lists everything in the file in **Feature**, **Value**, and **Lock** columns, ne
 
 ## Recommended Overrides
 
-Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](#settings-overrides-json-keys).
+Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](#settings-overrides-json-keys). **Filter For Recommended Settings** in the [Settings Overrides window](#settings-overrides-window) shows only these.
 
 | Name | Recommendation |
 | --- | --- |

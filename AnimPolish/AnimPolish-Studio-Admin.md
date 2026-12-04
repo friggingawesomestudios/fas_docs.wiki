@@ -200,7 +200,7 @@ Lock nearly any setting or UI parameter for everyone using the install with `set
 
 ### Recommended Overrides
 
-Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](AnimPolish-Settings-Overrides#settings-overrides-json-keys).
+Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](AnimPolish-Settings-Overrides#settings-overrides-json-keys). To see just these in the Settings Overrides window, press **Filter For Recommended Settings** next to the Filter field.
 
 | Name | Recommendation |
 | --- | --- |
