@@ -134,7 +134,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `general > use_sticky_mod_1_tech` | Use Sticky Mod 1 Tech | `true`, `false` |
 | `general > cache_pipeline_always_export_subframes` | Cache Pipeline: Always Export Subframes | `true`, `false` |
 | `general > never_hide_data` | Never Hide Data | `true`, `false` |
-| `general > auto_envelope_key_tangent` | Auto-Envelope Key Tangent | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
+| `general > auto_envelope_key_tangent` | Auto-Envelope Key Tangent | `"Auto-Tangent"`, `"Linear"`, `"Stepped"` |
 | `general > cache_handle_frames` | Cache Handle Frames | 0 to 100 |
 | `appearance > ui_drawing_style` | UI Drawing Style | `"Rounded Modern (Slow Launch, Recommended)"`, `"Maya Native - Emulated (Faster Launch)"`, `"Maya Native - True (Fastest Launch, High Compatibility)"` |
 | `appearance > show_logo` | Show Logo | `true`, `false` |
@@ -207,7 +207,7 @@ The Sculpt section.
 | `sculpt_color` | Sculpt Color | A name from its menu, like `"None"`, `"Red"`, `"Orange"` |
 | `from_zero` | From Zero | `"All Sculpts"`, `"Standard"`, `"P2P"`, `"Current P2P Lv"` |
 | `space` | Space | `"World"`, `"Local"` |
-| `key_curves` | Key Curves | `"Linear"`, `"Spline"`, `"Ease In/Out"`, `"Stepped"` |
+| `key_curves` | Key Curves | `"Auto-Tangent"`, `"Linear"`, `"Stepped"` |
 | `show_space_in_attr` | Show Space In Attr | `true`, `false` |
 | `vis_toggle` | Vis Toggle | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |

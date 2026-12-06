@@ -77,7 +77,7 @@ The duplicate always has all deformation on, so you sculpt against the final sha
 | Sculpt Color | Color of the sculpt meshes, so they're easy to spot. ‘None’ keeps the mesh's original shader. |
 | From Zero | Which sculpts get zeroed out when using Sculpt From Zero. ‘Current P2P Lv’ is the level in the Level field. |
 | Space | World or Local for new sculpts. Local needs Maya 2025+, and Nurbs Curves always use World. |
-| Key Curves | The tangent type of auto-applied keyframes. Starts on the Auto-Envelope Key Tangent in Settings. |
+| Key Curves | The tangent type of auto-applied keyframes: ‘Auto-Tangent’, ‘Linear’, or ‘Stepped’. Auto-Tangent eases in and out of keys without overshooting. Starts on the Auto-Envelope Key Tangent in Settings. |
 | Update Key Curves | Changes the key tangents of the sculpts selected in the channel box to the Key Curves type. With none selected in the channel box, every sculpt on the selected meshes changes. |
 | Show Space In Attr | Includes the sculpt's space on the end of its channel box name, like ‘Sculpt \| Fr 12 1 \| Local’. Toggling it also renames the sculpts selected in the channel box, or every sculpt on the selected meshes. |
 | Vis Toggle | Automatically toggles visibility between the original meshes and their sculpt meshes when entering Sculpt mode. |

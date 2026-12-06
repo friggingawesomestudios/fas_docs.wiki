@@ -23,7 +23,7 @@ Python functions to animate custom sculpts on meshes and Nurbs Curves, including
 
 Sculpt meshes end in `_Scu` and have an `origGeo` attribute with the mesh they came from. Sculpt attribute names are listed in [API](AnimPolish-API#attribute-names). With Show Space In Attr on, sculpt Nice names end in ` | Local` or ` | World`, so strip that with `re.sub(sculptPose.SPACE_TAG, '', nice)` before splitting a Nice name on ` | `.
 
-Every `_sel` function below is a single undo. `curve` is one of `'Linear'`, `'Spline'`, `'Ease In/Out'`, or `'Stepped'`, `ihi` is Hide Data, and `local` is Local space, which needs Maya 2025+.
+Every `_sel` function below is a single undo. `curve` is one of `'Auto-Tangent'`, `'Linear'`, or `'Stepped'`, `ihi` is Hide Data, and `local` is Local space, which needs Maya 2025+.
 
 The [Higher Deformation Warning](AnimPolish-Sculpt#higher-deformation-warning) doesn't show in batch mode, such as mayapy. There, new standard sculpts start a new blendShape on top, new P2P sculpts move their level to the top of the stack, and edits extract the higher deformation.
 
@@ -60,7 +60,7 @@ import animPolish2.sculptPose as sculptPose
 scu = sculptPose.start_sculpts(['body_GEO'])[0]
 # ... sculpt body_GEO_1_Scu ...
 cmds.select(scu)
-sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Ease In/Out')
+sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Auto-Tangent')
 ```
 
 ## Editing
