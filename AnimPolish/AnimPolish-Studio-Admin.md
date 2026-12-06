@@ -10,7 +10,7 @@
   - [What It Saves and Where](#what-it-saves-and-where)
   - [Startup and Network](#startup-and-network)
   - [Settings Overrides](#settings-overrides)
-    - [Recommended Overrides](#recommended-overrides)
+    - [Common Studio Settings](#common-studio-settings)
   - [User Data Folder](#user-data-folder)
   - [Scene Data Path](#scene-data-path)
   - [Flutter Presets Folder](#flutter-presets-folder)
@@ -28,7 +28,7 @@ Instructions for studios, schools, and anyone setting up AnimPolish for a group 
 
 1. Copy the `animPolish2` folder into a scripts folder everyone can read, such as one on a server that's in each user's `PYTHONPATH`. Alternatively, use the included [INSTALL_dragIntoMayaViewport.py](AnimPolish-Installation#installer), which lets you pick a custom install path.
 2. If you want each user's [User Data Folder](#user-data-folder) to be stored somewhere other than their personal Maya application folder, such as a server, change and lock it in the Settings UI under **Settings Overrides (Advanced)**, or manually in `animPolish2/settings_overrides.json`. Either way, it can use the user name, like `"//server/animPolish_users/%USERNAME%"`. It's also recommended to set `animPolish2/settings_overrides.json` to read only to prevent users from modifying it.
-3. In the same `Settings Overrides` UI/JSON mentioned above, you can set and lock nearly any setting or tool parameter in the UI from user access. Some recommendations can be found [here](#recommended-overrides).
+3. In the same `Settings Overrides` UI/JSON mentioned above, you can set and lock nearly any setting or tool parameter in the UI from user access. The most common ones can be found [here](#common-studio-settings).
 4. See the [shelf button](#shelf-button) section below to make a shelf launcher, complete with right click buttons to launch stand-alone windows for each tool. If you would prefer to make a menu launcher, consider using/modifying the code in the [menu buttons](#menu-buttons) section below.
 
 When the installer is pointed at a folder that isn't in `PYTHONPATH` or `MAYA_SCRIPT_PATH`, it warns first, since users' Maya won't find AnimPolish there until that folder is added.
@@ -198,13 +198,15 @@ If the daily check can't connect, nothing is shown. A check run from **Help > Ch
 
 Lock nearly any setting or UI parameter for everyone using the install with `settings_overrides.json` in the `animPolish2` folder, and make it read-only once it's set up. See [Settings Overrides](AnimPolish-Settings-Overrides) for how it works and the name of every setting.
 
-### Recommended Overrides
+### Common Studio Settings
 
-Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](AnimPolish-Settings-Overrides#settings-overrides-json-keys). To see just these in the Settings Overrides window, press **Filter For Recommended Settings** next to the Filter field.
+Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](AnimPolish-Settings-Overrides#settings-overrides-json-keys). To see just these in the Settings Overrides window, press **Filter For Common Studio Settings** next to the Filter field.
 
 | Name | Recommendation |
 | --- | --- |
 | `main_settings > general > check_for_updates` | `false`, so users stay on the version you installed. It also skips the daily check on machines with no internet access. |
+| `main_settings > general > long_launch_popup` | `false`, so users aren't offered the Compatibility Wizard after slow launches, such as when you've already set the UI Drawing Style for them. |
+| `main_settings > general > os_compatibility_popup` | `false` once you've checked the UI on your studio's operating system, so users aren't asked to walk through the Compatibility Wizard. |
 | `main_settings > user_data > user_data_folder` | A server folder with the user name in it, for users who move between machines. See [User Data Folder](#user-data-folder). |
 | `main_settings > user_data > scene_data_path` | A path in your shot or cache folders, so geometry caches are written where your pipeline expects. See [Scene Data Path](#scene-data-path). |
 | `main_settings > user_data > flutter_presets_folder` | One network folder, so everyone shares the same Flutter presets. See [Flutter Presets Folder](#flutter-presets-folder). |

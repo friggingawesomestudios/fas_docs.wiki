@@ -6,7 +6,7 @@
   - [The Overrides File](#the-overrides-file)
   - [From the Settings Window](#from-the-settings-window)
   - [Settings Overrides Window](#settings-overrides-window)
-  - [Recommended Overrides](#recommended-overrides)
+  - [Common Studio Settings](#common-studio-settings)
   - [Settings Overrides JSON Keys](#settings-overrides-json-keys)
     - [main_settings](#main_settings)
     - [menus](#menus)
@@ -87,7 +87,7 @@ Lists everything in the file in **Feature**, **Value**, and **Lock** columns, ne
 | Control | What It Does |
 | --- | --- |
 | **Filter** | Only shows settings with every word you type in their names, in any order. The Clear icon empties it. |
-| **Filter For Recommended Settings** | Filters the list to only show the settings recommended for locking for a group of users, or shows all of them again. These are the ones in [Recommended Overrides](#recommended-overrides), and it works together with **Filter**. While it's on, the Filter field shows ‘Recommended’, and the Clear icon turns it off too. |
+| **Filter For Common Studio Settings** | Filters the list to only show the settings commonly locked for a group of users, or shows all of them again. These are the ones in [Common Studio Settings](#common-studio-settings), and it works together with **Filter**. While it's on, the Filter field shows ‘Common Studio Settings’, and the Clear icon turns it off too. |
 | **Lock** | Locks the setting to the value next to it, once you press **Commit**. The checkbox in the **Lock** header locks or unlocks every setting in the list. |
 | **Value** | The value the setting gets locked to. |
 | **Open Settings Overrides JSON** | Opens the file in your default text editor. |
@@ -96,13 +96,15 @@ Lists everything in the file in **Feature**, **Value**, and **Lock** columns, ne
 | **Update Main UI From Overrides UI** | Applies the values from this window to the UI and Settings window, to try them out before committing them. Locked settings keep their locked values. |
 | **Commit** | Saves the locked settings to `settings_overrides.json`, and sets the rest back to `null`. |
 
-## Recommended Overrides
+## Common Studio Settings
 
-Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](#settings-overrides-json-keys). **Filter For Recommended Settings** in the [Settings Overrides window](#settings-overrides-window) shows only these.
+Settings worth locking for a group of users. Every name is listed in [Settings Overrides JSON Keys](#settings-overrides-json-keys). **Filter For Common Studio Settings** in the [Settings Overrides window](#settings-overrides-window) shows only these.
 
 | Name | Recommendation |
 | --- | --- |
 | `main_settings > general > check_for_updates` | `false`, so users stay on the version you installed. It also skips the daily check on machines with no internet access. |
+| `main_settings > general > long_launch_popup` | `false`, so users aren't offered the Compatibility Wizard after slow launches, such as when you've already set the UI Drawing Style for them. |
+| `main_settings > general > os_compatibility_popup` | `false` once you've checked the UI on your studio's operating system, so users aren't asked to walk through the Compatibility Wizard. |
 | `main_settings > user_data > user_data_folder` | A server folder with the user name in it, for users who move between machines. See [User Data Folder](AnimPolish-Studio-Admin#user-data-folder). |
 | `main_settings > user_data > scene_data_path` | A path in your shot or cache folders, so geometry caches are written where your pipeline expects. See [Scene Data Path](AnimPolish-Studio-Admin#scene-data-path). |
 | `main_settings > user_data > flutter_presets_folder` | One network folder, so everyone shares the same Flutter presets. See [Flutter Presets Folder](AnimPolish-Studio-Admin#flutter-presets-folder). |
@@ -134,6 +136,8 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `general > use_sticky_mod_1_tech` | Use Sticky Mod 1 Tech | `true`, `false` |
 | `general > cache_pipeline_always_export_subframes` | Cache Pipeline: Always Export Subframes | `true`, `false` |
 | `general > never_hide_data` | Never Hide Data | `true`, `false` |
+| `general > long_launch_popup` | Long Launch Popup | `true`, `false` |
+| `general > os_compatibility_popup` | OS Compatibility Popup | `true`, `false` |
 | `general > auto_envelope_key_tangent` | Auto-Envelope Key Tangent | `"Auto-Tangent"`, `"Linear"`, `"Stepped"` |
 | `general > cache_handle_frames` | Cache Handle Frames | 0 to 100 |
 | `appearance > ui_drawing_style` | UI Drawing Style | `"Rounded Modern (Slow Launch, Recommended)"`, `"Maya Native - Emulated (Faster Launch)"`, `"Maya Native - True (Fastest Launch, High Compatibility)"` |
