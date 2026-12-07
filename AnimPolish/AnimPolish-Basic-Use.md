@@ -215,7 +215,7 @@ A torn off tool opens in its own window, which can be resized and docked to the 
 
 - The Tear Off button on its toolbar, or **Tear Off <Tool>** in its right-click menu.
 - The AnimPolish shelf button's right-click menu, which lists every tool under ‘Deformers’ and ‘Workflows’.
-- `ui.tear_off('Smear-O-Matic')`. See [API](AnimPolish-API).
+- `ui.tear_off('Schmear')`. See [API](AnimPolish-API).
 
 The window has the Common Buttons at the top, minus the ones that don't apply to that tool. Under them is a bar with the tool's name and its toolbar buttons, with **Reattach To Main UI** in place of Focus, +, and Tear Off.
 

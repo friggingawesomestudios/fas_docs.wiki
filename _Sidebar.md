@@ -17,7 +17,7 @@
   - [Iron](AnimPolish-Iron)
   - [Inflate](AnimPolish-Inflate)
   - [Subdue](AnimPolish-Subdue)
-  - [Smear-O-Matic](AnimPolish-Smear-O-Matic)
+  - [Schmear](AnimPolish-Schmear)
   - [Blubber](AnimPolish-Blubber)
   - [Flutter](AnimPolish-Flutter)
 - **[Workflows](AnimPolish-Workflows)**
@@ -37,7 +37,7 @@
   - [Repel](AnimPolish-API-Repel)
   - [Iron and Inflate](AnimPolish-API-Iron)
   - [Subdue](AnimPolish-API-Subdue)
-  - [Smear-O-Matic](AnimPolish-API-Smear-O-Matic)
+  - [Schmear](AnimPolish-API-Schmear)
   - [Blubber](AnimPolish-API-Blubber)
   - [Flutter](AnimPolish-API-Flutter)
   - [Searchlight](AnimPolish-API-Searchlight)

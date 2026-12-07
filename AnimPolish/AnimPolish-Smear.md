@@ -1,1 +1,1 @@
-Smear is now called Smear-O-Matic. Its docs are on the [Smear-O-Matic](AnimPolish-Smear-O-Matic) page.
+Smear is now called Schmear. Its docs are on the [Schmear](AnimPolish-Schmear) page.

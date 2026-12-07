@@ -32,7 +32,7 @@ Tools that read the animation over time (Repel, Subdue, Smear, Blubber, Whiplash
 ## A Typical Pass
 
 1. **Big fixes first:** [Sculpt](AnimPolish-Sculpt) and [Sticky Mod](Sticky-Mod) handle most of it, such as clipping, lost volume, contact, and shapes the rig can't make. [Glue](AnimPolish-Glue) pins clothes and props, [Repel](AnimPolish-Repel) pushes clothes and body parts out of each other, and [Inflate](AnimPolish-Inflate) restores volume.
-2. **Then the motion:** [Subdue](AnimPolish-Subdue) smooths out jitter and pops, [Smear-O-Matic](AnimPolish-Smear-O-Matic) adds drag on fast motion, [Blubber](AnimPolish-Blubber) adds overshoot and settle, [Flutter](AnimPolish-Flutter) adds wind, and [Iron](AnimPolish-Iron) smooths out lumps and creases.
+2. **Then the motion:** [Subdue](AnimPolish-Subdue) smooths out jitter and pops, [Schmear](AnimPolish-Schmear) adds drag on fast motion, [Blubber](AnimPolish-Blubber) adds overshoot and settle, [Flutter](AnimPolish-Flutter) adds wind, and [Iron](AnimPolish-Iron) smooths out lumps and creases.
 3. **Check and manage:** [Arc Rider](AnimPolish-Arc-Rider) draws the path of a vertex or control, for checking arcs and spacing. [Searchlight](AnimPolish-Searchlight) lists everything on every mesh, so you can reorder it. The Common Button, **Toggle Mute Deformer/s** (‘no’ icon), mutes or unmutes all the polish at once, for a before and after.
 4. **Keep it fast:** Lower the Iterations on Irons, and when the scene gets heavy, [Bake-N-Blend](AnimPolish-Bake-N-Blend) caches the polished meshes so they play back fast.
 

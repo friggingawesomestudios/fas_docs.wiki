@@ -91,7 +91,7 @@ Every setting is saved in `settings.json` in the User Data Folder.
 | OS Compatibility Popup | On | Shows the OS Compatibility Check popup, which offers the Compatibility Wizard, the first time the UI opens on an operating system other than Windows 11. **Don't Ask Again** on the popup turns this off. |
 | Use Subframes For In-Scene Caches | Off | In-scene caches also get samples between each frame, for smoother motion blur in renders. **Per Frame** sets how many, from 1 to 9. More subframes take longer to cache and make bigger files. |
 | One-At-A-Time UI Focus | Both | Opening a toolbar closes the others at its level, and scrolls the open one to the top. ‘Main Toolbars’ works on the tools on each tab, ‘Sub-Toolbars’ on the sub-tools inside a tool, and ‘Both’ on both. ‘None’ turns it off. |
-| Mode Picker Style | Modern Pill | How the mode pickers look, like Repel's and Smear-O-Matic's. ‘Modern Pill’ shows them as one rounded bar, and ‘Classic Radio’ shows plain radio buttons. The Maya Native styles always use ‘Classic Radio’. |
+| Mode Picker Style | Modern Pill | How the mode pickers look, like Repel's and Schmear's. ‘Modern Pill’ shows them as one rounded bar, and ‘Classic Radio’ shows plain radio buttons. The Maya Native styles always use ‘Classic Radio’. |
 | Auto-Envelope Key Tangent | Auto-Tangent | The tangent type of auto-applied envelope keys, such as Blend Start/End keys: ‘Auto-Tangent’, ‘Linear’, or ‘Stepped’. Also the default of Sculpt's Key Curves menu. |
 | Cache Handle Frames | 2 | Extra frames cached before and after the frame range, for tools that bake caches, up to 100. Set it to your shot handles so the caches cover the frames outside the cut. |
 

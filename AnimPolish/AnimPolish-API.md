@@ -26,7 +26,7 @@ The AnimPolish API, for running the tools with Python commands from scripts, she
 - [Repel](AnimPolish-API-Repel)
 - [Iron and Inflate](AnimPolish-API-Iron)
 - [Subdue](AnimPolish-API-Subdue)
-- [Smear-O-Matic](AnimPolish-API-Smear-O-Matic)
+- [Schmear](AnimPolish-API-Schmear)
 - [Blubber](AnimPolish-API-Blubber)
 - [Flutter](AnimPolish-API-Flutter)
 - [Searchlight](AnimPolish-API-Searchlight)
@@ -150,7 +150,7 @@ ui.scu_apply()
 
 ```python
 import animPolish2.ui as ui
-ui.tear_off('Smear-O-Matic')               # The tool's name, its short name ('smear'), or its toolbar's control name ('anipol_smear_fl')
+ui.tear_off('Schmear')                     # The tool's name, its short name ('smear'), or its toolbar's control name ('anipol_smear_fl')
 ui.tear_off('Searchlight')
 ui.dock_back('anipol_smear_fl')    # Closes the window and puts the tool back in the main UI, opening it if needed
 ui.shelf_items()                   # (label, command) for every tool, like the shelf button's right-click menu

@@ -116,5 +116,5 @@ While a Blubber bakes, any Smears, Blubbers, and Repels above it in the deformer
 - An Advanced Blubber only springs vertices with weight on its map. After painting weight onto vertices that had none, use Re-Bake + Re-Eval on it.
 - Multiple Blubbers can be stacked on one mesh, such as a slow one on the belly and a quick one on the cheeks. Re-baked together, they're baked from the bottom of the stack up.
 - Blubbers jiggle everything under them in the deformer stack. If other deformers are added on top of one later, move the Blubber back to the top in [Searchlight](AnimPolish-Searchlight), then use Re-Bake + Re-Eval on it.
-- On a Blubber over a [Smear-O-Matic](AnimPolish-Smear-O-Matic), use Re-Bake + Re-Eval on the Blubber after re-baking the Smear.
+- On a Blubber over a [Schmear](AnimPolish-Schmear), use Re-Bake + Re-Eval on the Blubber after re-baking the Smear.
 - Deleting an Advanced Blubber leaves its cache files on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.

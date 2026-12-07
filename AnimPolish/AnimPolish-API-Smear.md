@@ -1,1 +1,1 @@
-Smear is now called Smear-O-Matic. Its API is on the [Smear-O-Matic API](AnimPolish-API-Smear-O-Matic) page.
+Smear is now called Schmear. Its API is on the [Schmear API](AnimPolish-API-Schmear) page.

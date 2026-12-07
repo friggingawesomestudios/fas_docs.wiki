@@ -17,7 +17,7 @@
     - [iron](#iron)
     - [inflate](#inflate)
     - [subdue](#subdue)
-    - [smear_o_matic](#smear_o_matic)
+    - [schmear](#schmear)
     - [blubber](#blubber)
     - [flutter](#flutter)
     - [searchlight](#searchlight)
@@ -339,9 +339,9 @@ The Subdue section.
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 | `naming > name` | Name | Text in quotes |
 
-### smear_o_matic
+### schmear
 
-The Smear-O-Matic section.
+The Schmear section.
 
 | Name | Label | Values |
 | --- | --- | --- |
