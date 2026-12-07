@@ -38,7 +38,7 @@ Delay the animation of transforms, such as a Sticky Mod or a chain of controls, 
 
 ## Extra Tips
 
-- With Inherit Chain Motion From set to 'Root', every control in a chain lags by the same amount, except for the Stagger attribute (1 by default), which adds another Delay for each control down the chain, so the overlap builds toward the tip. 'Parent' builds the overlap up on each control down the chain, for a looser, whippier result, and starts Stagger at 0.
+- With Inherit Chain Motion From set to 'Root', each control down a chain gets another Delay, so the overlap builds toward the tip. 'Parent' builds the overlap up on each control down the chain, for a looser, whippier result. The envelope (Whiplash 1 in the channel box) blends it on from 0 to 1, and past 1 it delays each control down the chain even more (in 'Parent' mode, only past 1).
 - A smaller Delay, like 0.3 to 0.5, usually looks better on a chain.
 - Controls that aren't in a hierarchy can still jiggle as a chain. Turn on Always Emulate Hierarchy, then select them in chain order.
 - Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in 'Root' mode, only rotate, so they have no Translate attribute.
@@ -55,14 +55,14 @@ Delay the animation of transforms, such as a Sticky Mod or a chain of controls, 
 | --- | --- |
 | Create Simple Whiplash / Create Advanced Whiplash | Delays the animation of the selected transforms by the Delay value, as a Simple or Advanced Whiplash. Advanced ones also get the Advanced parameters. |
 | Convert Simple <--> Advanced | Converts the Whiplashes selected in the channel box between Simple and Advanced. New Advanced ones get the current Advanced parameters, and the existing bake is reused. |
-| Re-Bake + Re-Eval | Bakes the Whiplashes selected in the channel box again from the current animation, such as after the animation of the transform or its parents changes. In Advanced mode, Advanced ones also get the current Advanced parameters. In Simple mode, each keeps its own. |
-| Re-Eval | Updates the Advanced Whiplashes selected in the channel box with the current Advanced parameters, without baking the animation again. Only shows in Advanced mode. |
+| Re-Bake + Re-Eval | Bakes the Whiplashes selected in the channel box again from the current animation, such as after the animation of the transform or its parents changes. They also get the current UI parameters, like with Re-Eval. A root whose chain shares its attrs does the entire chain. |
+| Re-Eval | Updates the Whiplashes selected in the channel box with the current UI parameters, without baking the animation again. That's Inherit Chain Motion From, Shared Chain Attrs On Roots, and Always Emulate Hierarchy, plus the Advanced parameters for Advanced ones. A new Inherit Chain Motion From bakes just those Whiplashes again. On a chain, it asks whether to Re-Eval the entire chain or just the selected control. A root whose chain shares its attrs always does the entire chain. |
 
 Whiplashes that depend on the ones being updated, such as the controls further down a tail, are baked again too.
 
 ### Re-Evaluate Parameters Conflict
 
-In Advanced mode, when the Advanced parameters in the UI don't match the ones a selected Advanced Whiplash was made with, Re-Bake + Re-Eval and Re-Eval ask which to use. **Re-Eval From Deformer Parameters** keeps each one's own, and **Re-Eval From UI Parameters** gives them all the parameters in the UI. Strength, Settle, Bounces, Drag, Subdue Driver Motion, and Subdue Driven Motion are compared.
+When the UI parameters don't match the ones a selected Whiplash was made with, Re-Bake + Re-Eval and Re-Eval ask which to use. **Re-Eval From Deformer Parameters** keeps each one's own, and **Re-Eval From UI Parameters** gives them all the parameters in the UI. Inherit Chain Motion From is compared, and so are Shared Chain Attrs On Roots and Always Emulate Hierarchy on chains. In Advanced mode, Strength, Settle, Bounces, Drag, Subdue Driver Motion, Subdue Driven Motion, Rotation Style, and Aim Axis are compared on Advanced ones too.
 
 ## Parameters
 
@@ -103,7 +103,7 @@ The limits work in the parent's space, with a Min and a Max attribute for each a
 
 | Attribute | Description |
 | --- | --- |
-| Whiplash 1 (Smpl) | Blends the Whiplash on and off, from 0 to 1. An Advanced one shows ‘(Adv)’ instead. |
+| Whiplash 1 (Smpl) | The envelope. Blends the Whiplash on and off, from 0 to 1. Past 1, it delays each control down a chain even more (in 'Parent' mode, only past 1). An Advanced one shows ‘(Adv)’ instead. |
 | Whiplash 1 Delay | How many frames the animation is delayed. |
 | Whiplash 1 Translate | How much of the delayed translation is used, from 0 to 1. |
 | Whiplash 1 Rotate | How much of the delayed rotation is used, from 0 to 1. |
