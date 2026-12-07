@@ -32,13 +32,13 @@ Delay the animation of transforms, such as a Sticky Mod or a chain of controls, 
 
 ## Modes
 
-**Simple Whiplash:** Only delays the animation. On a chain, its Stagger attribute adds more delay for each control down the chain, so the overlap builds toward the tip.
+**Simple Whiplash:** Only delays the animation.
 
 **Advanced Whiplash:** Drags behind, swings past, and settles to a stop. With All Motion Drives Rotation, it swings away from all of its motion, like a car antenna.
 
 ## Extra Tips
 
-- With Inherit Chain Motion From set to 'Root', every control in a chain lags by the same amount, except for Simple's Stagger (1 by default), which adds another Delay for each control down the chain. 'Parent' builds the overlap up on each control down the chain, for a looser, whippier result, and starts Stagger at 0.
+- With Inherit Chain Motion From set to 'Root', every control in a chain lags by the same amount, except for the Stagger attribute (1 by default), which adds another Delay for each control down the chain, so the overlap builds toward the tip. 'Parent' builds the overlap up on each control down the chain, for a looser, whippier result, and starts Stagger at 0.
 - A smaller Delay, like 0.3 to 0.5, usually looks better on a chain.
 - Controls that aren't in a hierarchy can still jiggle as a chain. Turn on Always Emulate Hierarchy, then select them in chain order.
 - Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. In 'Root' mode, Advanced ones below a chain's root only rotate, so they have no Translate attribute.
