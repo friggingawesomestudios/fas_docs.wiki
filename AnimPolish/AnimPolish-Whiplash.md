@@ -41,7 +41,7 @@ Delay the animation of transforms, such as a Sticky Mod or a chain of controls, 
 - With Inherit Chain Motion From set to 'Root', every control in a chain lags by the same amount, except for the Stagger attribute (1 by default), which adds another Delay for each control down the chain, so the overlap builds toward the tip. 'Parent' builds the overlap up on each control down the chain, for a looser, whippier result, and starts Stagger at 0.
 - A smaller Delay, like 0.3 to 0.5, usually looks better on a chain.
 - Controls that aren't in a hierarchy can still jiggle as a chain. Turn on Always Emulate Hierarchy, then select them in chain order.
-- Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. In 'Root' mode, Advanced ones below a chain's root only rotate, so they have no Translate attribute.
+- Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in 'Root' mode, only rotate, so they have no Translate attribute.
 - When you're happy with it, Bake Selected To Anim Curves under Utilities (wrench icon) keys the jiggle onto the controls and deletes it.
 - Constrained transforms can't jiggle, so jiggle their parent control or a group above them instead.
 
