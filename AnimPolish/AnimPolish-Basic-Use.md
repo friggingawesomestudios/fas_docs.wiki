@@ -176,7 +176,7 @@ Most tools share these.
 | Evaluated Verts | Repel, Subdue, Smear, and Jiggle. If filled, only these vertices get evaluated. These tools run on selected meshes, so load vertices here instead of selecting them. |
 | Flood Verts | If filled, the weights are flooded to 1 on these vertices and smoothed by Smooth Map. On Repel, Subdue, Smear, and Jiggle, an empty field floods the Evaluated Verts instead. Glue's is called Source Flood Verts. |
 | Field buttons | **Load** loads the selected vertices into the field. A selected mesh or curve loads all of its vertices or CVs. The button next to it opens **Select In Scene**, **Load From Selected Deformer**, and **Clear**. |
-| Field right-click menu | Right-click any text or number field to **Reset To Default**, **Copy**, **Paste**, and **Clear**. |
+| Field right-click menu | Right-click any text or number field to **Reset To Default**, **Copy**, **Paste**, and **Clear** (**Zero** on number fields). |
 | Required and Recommended | Empty fields that the current Mode needs show **Required** in red. Fields that are optional but speed things up show **Recommended** in yellow. |
 | Update Evaluated Verts On Re-Eval | Subdue, Smear, and Jiggle. If enabled, Re-Bake + Re-Eval and Re-Eval use the Evaluated Verts and Flood Verts fields instead of the ones saved on the deformer. New Evaluated Verts or Flood Verts replace painted weights. Repel's is called Update Components On Re-Eval. |
 | Naming | Names new deformers with the Name field instead of a number, so ‘tail’ makes ‘subdue_tail’. **Rename** applies it to the deformers selected in the channel box. |

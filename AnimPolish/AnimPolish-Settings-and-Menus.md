@@ -71,7 +71,7 @@ Every setting is saved in `settings.json` in the User Data Folder.
 - **Apply** saves and keeps the window open, and **Okay** saves and closes it. AnimPolish reloads if needed.
 - **Restore Defaults** resets every setting in this window to its default. Nothing changes until you press Apply or Okay.
 - **Export** saves everything in this window to a .json file, to keep or share with others, and **Import** loads one. Anything missing from the file goes back to its default.
-- Every number and path field can be right-clicked to Reset To Default, Copy, Paste, and Clear.
+- Every number and path field can be right-clicked to Reset To Default, Copy, Paste, and Clear (Zero on number fields).
 - Settings that have no effect with your other choices are greyed out, and their tooltip says which setting is greying it out. Locked settings are greyed out, and their tooltips start with "Locked in settings_overrides.json."
 
 ### General
