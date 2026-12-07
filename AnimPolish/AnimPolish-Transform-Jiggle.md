@@ -21,24 +21,28 @@
 
 # Overview
 
-Makes a transform lag behind its own animation, with optional overlap and settle. Works well on Sticky Mods for bellies, cheeks, hair tips, or on controls for antennae and ears.
+Delay the animation of transforms, such as a Sticky Mod or a chain of controls, to create jiggle and overlapping action. Useful for antennae, tails, skirts, and strands of hair.
 
 ## Basic Use
 
 1. Choose **Simple** or **Advanced**.
-2. Select one or more transforms, like Sticky Mods or controls.
-3. Set the **Delay** and **Frame Range**, plus **Strength**, **Settle**, and **Bounces** for Advanced, then press **Create Simple Transform Jiggle** or **Create Advanced Transform Jiggle**.
+2. Select one or more transforms. For a chain, like a tail, select its 'root' first, then the rest of the chain in order.
+3. Set the **Delay** and **Frame Range**, plus the **Rotation Style**, **Strength**, **Settle**, **Bounces**, and **Drag** for Advanced.
+4. Press **Create Simple Transform Jiggle** or **Create Advanced Transform Jiggle**.
 
 ## Modes
 
 **Simple Transform Jiggle:** Only delays the animation.
 
-**Advanced Transform Jiggle:** Drags behind, swings past, and settles to a stop, from Strength, Settle, Bounces, and Drag.
+**Advanced Transform Jiggle:** Drags behind, swings past, and settles to a stop. With All Motion Drives Rotation, it swings away from all of its motion, like a car antenna.
 
 ## Extra Tips
 
+- With Inherit Chain Motion From set to 'Root', every control in a chain lags by the same amount. 'Parent' builds the overlap up on each control down the chain, for a looser, whippier result.
+- A smaller Delay, like 0.3 to 0.5, usually looks better on a chain.
+- Controls that aren't in a hierarchy can still jiggle as a chain. Turn on Always Simulate Hierarchy, then select them in chain order.
 - Each Transform Jiggle has Translate and Rotate attributes in the channel box, to lessen just its position or rotation.
-- Jiggle a whole chain at once, like a tail, and each control's overlap builds on the ones above it. A smaller Delay, like 0.3 to 0.5, usually looks better there.
+- When you're happy with it, Bake Selected To Anim Curves under Utilities (wrench icon) keys the jiggle onto the controls and deletes it.
 - Constrained transforms can't jiggle, so jiggle their parent control or a group above them instead.
 
 # Technical Documentation
