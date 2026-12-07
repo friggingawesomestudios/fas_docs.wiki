@@ -190,7 +190,7 @@ Most tools share these.
 Repel, Subdue, Smear, Blubber, and Whiplash bake the animation when they're created, so they have two buttons for updating them:
 
 - **Re-Bake + Re-Eval** bakes the animation again and re-evaluates the deformation with the current parameters, such as after the animation changes.
-- **Re-Eval** applies new parameters without baking the animation again. It doesn't pick up animation changes. On Smear and Whiplash, it only works on Advanced ones, so it's hidden in Simple mode.
+- **Re-Eval** applies new parameters without baking the animation again. It doesn't pick up animation changes. On Smear, it only works on Advanced ones, so it's hidden in Simple mode.
 
 Both run on the deformers selected in the channel box, or on the selected mesh's only one of that tool. Arc Rider has one **Re-Eval** button, which updates the selected Arc Riders to match the current animation, or all of them with none selected.
 
@@ -198,6 +198,8 @@ When the UI parameters differ from the deformer's saved ones, the **Re-Evaluate 
 
 - **Re-Eval From Deformer Parameters**: Each deformer keeps its own parameters. The UI is then filled with the parameters of the first one.
 - **Re-Eval From UI Parameters**: Applies the parameters in the UI to every selected deformer.
+
+Whiplash isn't a deformer, so its first button says **Re-Eval From Node Parameters**.
 
 ### Shift-Selected Frame Ranges
 

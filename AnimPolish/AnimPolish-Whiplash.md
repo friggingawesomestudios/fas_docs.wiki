@@ -62,7 +62,7 @@ Whiplashes that depend on the ones being updated, such as the controls further d
 
 ### Re-Evaluate Parameters Conflict
 
-When the UI parameters don't match the ones a selected Whiplash was made with, Re-Bake + Re-Eval and Re-Eval ask which to use. **Re-Eval From Deformer Parameters** keeps each one's own, and **Re-Eval From UI Parameters** gives them all the parameters in the UI. Inherit Chain Motion From is compared, and so are Shared Chain Attrs On Roots and Always Emulate Hierarchy on chains. In Advanced mode, Strength, Settle, Bounces, Drag, Subdue Driver Motion, Subdue Driven Motion, Rotation Style, and Aim Axis are compared on Advanced ones too.
+When the UI parameters don't match the ones a selected Whiplash was made with, Re-Bake + Re-Eval and Re-Eval ask which to use. **Re-Eval From Node Parameters** keeps each one's own, and **Re-Eval From UI Parameters** gives them all the parameters in the UI. Inherit Chain Motion From is compared, and so are Shared Chain Attrs On Roots and Always Emulate Hierarchy on chains. In Advanced mode, Strength, Settle, Bounces, Drag, Subdue Driver Motion, Subdue Driven Motion, Rotation Style, and Aim Axis are compared on Advanced ones too.
 
 ## Parameters
 
