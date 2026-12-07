@@ -19,7 +19,7 @@ For where polish sits in the pipeline, and in what order to do it, see [Workflow
 
 - [Deformer Overview](AnimPolish-Deformer-Overview): List the deformers on the meshes in the scene, grouped by mesh in deformer stack order.
 - [Shader Colors](AnimPolish-Shader-Colors): Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
-- [Dangler](AnimPolish-Dangler): Delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle.
+- [Whiplash](AnimPolish-Whiplash): Delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle.
 - [Arc Tracker](AnimPolish-Arc-Tracker): Draw a curve along the path of a vertex, face, or transform over time.
 - [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bake heavy meshes to blend shaped caches, and then delete all other live deformers, for faster playback.
 - [Cache Pipeline](AnimPolish-Cache-Pipeline): Export alembic caches and import into their own lightweight scenes, for a fast polish workflow. Then blend them back into the original meshes/curves, or just ship the final caches if your pipeline supports it.

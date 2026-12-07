@@ -6,30 +6,30 @@
   - [Naming](#naming)
   - [Creating](#creating)
   - [Updating](#updating)
-  - [Finding Danglers](#finding-danglers)
+  - [Finding Whiplashes](#finding-whiplashes)
   - [Arc Tracker](#arc-tracker)
 <!-- /contents -->
 
 # Overview
 
-Python functions to delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle, and to draw Arc Tracker curves along the path of a vertex, face, or transform over time. Import the modules with `import animPolish2.dangler as dangler` and `import animPolish2.arcTracker as arcTracker`.
+Python functions to delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle, and to draw Arc Tracker curves along the path of a vertex, face, or transform over time. Import the modules with `import animPolish2.whiplash as whiplash` and `import animPolish2.arcTracker as arcTracker`.
 
 # Technical Documentation
 
 ## Naming
 
-Dangler attributes are named `dangler_<n>`, for both Simple and Advanced, with a Name in place of `<n>`. Each has `_delay`, `_translate`, and `_rotate` attributes, plus `_minX` to `_maxZ` if translate limits were added.
+Whiplash attributes are named `whiplash_<n>`, for both Simple and Advanced, with a Name in place of `<n>`. Each has `_delay`, `_translate`, and `_rotate` attributes, plus `_minX` to `_maxZ` if translate limits were added.
 
-The type is saved on the duplicate, in its `danglerAdvanced` attribute, and the nice name ends in `(Smpl)` or `(Adv)`. The duplicate is named like `tail_ctrl_1_Dang`, in `anipol_dangler_Grp`, and holds the parameters, like `danglerSubdue` and `danglerSubdueDriven`.
+The type is saved on the duplicate, in its `whiplashAdvanced` attribute, and the nice name ends in `(Smpl)` or `(Adv)`. The duplicate is named like `tail_ctrl_1_Whip`, in `anipol_whiplash_Grp`, and holds the parameters, like `whiplashSubdue` and `whiplashSubdueDriven`.
 
-The functions that read the channel box take the attribute selected there. In the functions below, `x` is the transform and `a` is its Dangler attribute.
+The functions that read the channel box take the attribute selected there. In the functions below, `x` is the transform and `a` is its Whiplash attribute.
 
 ## Creating
 
 | Function | Description |
 | --- | --- |
 | `run(delay=1, hideData=True, advanced=False, overlap=0, settle=0, bounces=2, strength=1, subdue=0, driven=0, blend=0, name='', limits=False, limit=100, st=None, end=None, range_mode=None)` | Jiggles the selected transforms from `st` to `end` (the playback range by default), as one undo. `overlap` (Drag), `settle`, `bounces`, `strength`, `subdue`, and `driven` only apply to Advanced ones. `limits` is Add Translate Limits On Create, starting `limit` away. Returns the jiggled transforms. |
-| `convert_sel(overlap=0, settle=0, bounces=2, strength=1, subdue=0, driven=0)` | Convert Simple <--> Advanced on the Danglers selected in the channel box. New Advanced ones get these parameters. The attribute names stay the same. |
+| `convert_sel(overlap=0, settle=0, bounces=2, strength=1, subdue=0, driven=0)` | Convert Simple <--> Advanced on the Whiplashes selected in the channel box. New Advanced ones get these parameters. The attribute names stay the same. |
 
 - `strength` sets how far the settle swings, while `settle` and `bounces` only change the timing.
 - `subdue` is Subdue Driver Motion, the frames the motion is smoothed over before the spring follows it. `driven` is Subdue Driven Motion, the frames the finished jiggle is smoothed over.
@@ -40,36 +40,36 @@ The functions that read the channel box take the attribute selected there. In th
 
 | Function | Description |
 | --- | --- |
-| `update_sel(st=None, end=None, range_mode=None, keep=False, changes=None)` | Re-Bake + Re-Eval. Bakes the selected Danglers, and the ones that depend on them, again from the current animation, over `st` to `end` or each one's own range. `keep` is Update Cache From Frame Range, and `changes` is a dict of new parameters like `reeval_sel` takes. Returns the `(transform, attr)` pairs it updated. |
-| `reeval_sel(changes=None)` | Re-Eval. Updates the selected Advanced Danglers from their bakes with `changes`, a dict of `overlap`, `settle`, `bounces`, `strength`, `subdue`, `driven`, and `blend`, without baking the animation again. Ones where nothing changed are skipped, and Danglers that depend on them are baked again. Returns the pairs it updated. |
-| `settings_sel(**changes)` | Sets parameters on the selected Advanced Danglers and updates them from their bakes, even when nothing changed. Takes the same keys as `reeval_sel`. |
-| `rebake(pairs, st=None, end=None, keep=False, rng=None, **changes)` | Bakes the `(transform, attr)` pairs again, with the Danglers that depend on them, without an undo chunk or selection. `rng` is the `(mode, start, end)` Frame Range to save on them. Returns every pair it baked. |
+| `update_sel(st=None, end=None, range_mode=None, keep=False, changes=None)` | Re-Bake + Re-Eval. Bakes the selected Whiplashes, and the ones that depend on them, again from the current animation, over `st` to `end` or each one's own range. `keep` is Update Cache From Frame Range, and `changes` is a dict of new parameters like `reeval_sel` takes. Returns the `(transform, attr)` pairs it updated. |
+| `reeval_sel(changes=None)` | Re-Eval. Updates the selected Advanced Whiplashes from their bakes with `changes`, a dict of `overlap`, `settle`, `bounces`, `strength`, `subdue`, `driven`, and `blend`, without baking the animation again. Ones where nothing changed are skipped, and Whiplashes that depend on them are baked again. Returns the pairs it updated. |
+| `settings_sel(**changes)` | Sets parameters on the selected Advanced Whiplashes and updates them from their bakes, even when nothing changed. Takes the same keys as `reeval_sel`. |
+| `rebake(pairs, st=None, end=None, keep=False, rng=None, **changes)` | Bakes the `(transform, attr)` pairs again, with the Whiplashes that depend on them, without an undo chunk or selection. `rng` is the `(mode, start, end)` Frame Range to save on them. Returns every pair it baked. |
 | `blend_sel(frames)` | Update Blend Keys, with Blend Start/End set to `frames`. |
-| `limits_sel(add=True, value=100)` | Add Translate Limits on the selected Danglers, starting `value` away, or Remove Translate Limits with `add=False`. They limit how far the transform can move from where it would be, in its parent's space. |
-| `add_limits(x, a, value=100)` | Adds the `_minX` to `_maxZ` limit attributes to one Dangler. `dangler.LIMIT_DEFAULT` is the default. |
-| `rename_sel(name)` | Renames the selected Danglers. |
-| `delete_sel()` | Deletes the selected Danglers. |
-| `delete(x, a)` | Deletes one Dangler and its nodes. |
-| `delete_all(x)` | Deletes every Dangler on a transform. |
+| `limits_sel(add=True, value=100)` | Add Translate Limits on the selected Whiplashes, starting `value` away, or Remove Translate Limits with `add=False`. They limit how far the transform can move from where it would be, in its parent's space. |
+| `add_limits(x, a, value=100)` | Adds the `_minX` to `_maxZ` limit attributes to one Whiplash. `whiplash.LIMIT_DEFAULT` is the default. |
+| `rename_sel(name)` | Renames the selected Whiplashes. |
+| `delete_sel()` | Deletes the selected Whiplashes. |
+| `delete(x, a)` | Deletes one Whiplash and its nodes. |
+| `delete_all(x)` | Deletes every Whiplash on a transform. |
 
-## Finding Danglers
+## Finding Whiplashes
 
 | Function | Returns |
 | --- | --- |
-| `all_jiggled()` | Every transform in the scene with a Dangler. |
-| `chain(x)` | The transform's Dangler attributes, from the first one applied to the last. |
-| `nodes(x, a)` | The Dangler's `(blendMatrix, duplicate)`, or `(None, None)`. |
-| `is_advanced(x, a)` | `True` if the Dangler is Advanced. |
+| `all_jiggled()` | Every transform in the scene with a Whiplash. |
+| `chain(x)` | The transform's Whiplash attributes, from the first one applied to the last. |
+| `nodes(x, a)` | The Whiplash's `(blendMatrix, duplicate)`, or `(None, None)`. |
+| `is_advanced(x, a)` | `True` if the Whiplash is Advanced. |
 | `base(a)` | The main attribute that a delay, weight, or limit attribute belongs to. |
-| `has_limits(x, a)` | `True` if the Dangler has translate limits. |
+| `has_limits(x, a)` | `True` if the Whiplash has translate limits. |
 | `stored(dup)` | The saved parameters, from the duplicate, as a dict of `overlap`, `settle`, `bounces`, `strength`, `subdue`, `driven`, and `blend`. |
 
 ```python
 import maya.cmds as cmds
-import animPolish2.dangler as dangler
+import animPolish2.whiplash as whiplash
 
 cmds.select('tail_ctrl')
-dangler.run(delay=2, advanced=True, overlap=1, settle=12, bounces=2, subdue=2, blend=2)
+whiplash.run(delay=2, advanced=True, overlap=1, settle=12, bounces=2, subdue=2, blend=2)
 ```
 
 ## Arc Tracker

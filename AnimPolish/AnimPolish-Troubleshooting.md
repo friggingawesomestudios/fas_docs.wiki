@@ -35,7 +35,7 @@ Repel, Subdue, Smear, and Jiggle run on selected meshes. To work on part of a me
 
 ## The Fix Doesn't Follow the Animation
 
-Repel, Subdue, Smear, Jiggle, and Dangler are baked. Press **Re-Bake + Re-Eval** after the animation changes, since **Re-Eval** alone doesn't pick up animation changes. Arc Trackers need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
+Repel, Subdue, Smear, Jiggle, and Whiplash are baked. Press **Re-Bake + Re-Eval** after the animation changes, since **Re-Eval** alone doesn't pick up animation changes. Arc Trackers need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
 
 ## Sticky Mods Sit Off the Surface
 

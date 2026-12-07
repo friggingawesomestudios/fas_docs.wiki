@@ -155,12 +155,12 @@ The Common Buttons are the round buttons in the pill at the top of the UI. They 
 
 ### Duplicate Deformer/s
 
-Works on Sculpts, Irons, Inflates, Glues, Repels, Subdues, Smears, Jiggles, Danglers, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. The copies are selected when it's done.
+Works on Sculpts, Irons, Inflates, Glues, Repels, Subdues, Smears, Jiggles, Whiplashes, Sticky Mods, Flutter systems, and Maya's clusters, soft mods, and nonlinears. The copies are selected when it's done.
 
 - A Sculpt copy is made on the same frame, or the same P2P level. If other deformers sit on top of that P2P level, it asks to **Move To Top** first, since a level can't be split.
 - A Glue To Mesh copy is glued to the same mesh, on the frame the original was made on.
-- Smear, Subdue, Repel, and Jiggle copies reuse the original's bake. Dangler copies are baked again.
-- Sticky Mod copies sit on the same vertex, use the Naming parameters from the Sticky Mod tool, and bring their Danglers with them.
+- Smear, Subdue, Repel, and Jiggle copies reuse the original's bake. Whiplash copies are baked again.
+- Sticky Mod copies sit on the same vertex, use the Naming parameters from the Sticky Mod tool, and bring their Whiplashes with them.
 - A Flutter copy is the whole system, even with only one mode's control selected, named with the next number, like ‘flutter2’.
 
 A Smear, Subdue, Repel, or Advanced Jiggle copy holds the whole mesh as it was when baked, so it overrides any deformers on top of the original. It asks to **Continue** or **Cancel** first.
@@ -183,14 +183,14 @@ Most tools share these.
 | Frame Range | The frames evaluated. **Playback Range** uses the time slider's range, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** sets that field to the current frame. Cached tools also have **Blend Start/End**, which keys the envelope in and out over that many frames. |
 | Load Parameters From Selection (Frame Range) | Sets the Frame Range and Blend Start/End to the ones the deformer selected in the channel box was made or last updated with. With Script Jobs on, this also happens when the selection changes. |
 | Update Cache From Frame Range | Updates the deformers selected in the channel box to fit the Frame Range above. Frames outside it get dropped, and if possible, only new frames get evaluated from the animation. Subdue evaluates the whole range again. |
-| Re-Bake + Re-Eval and Re-Eval | Repel, Subdue, Smear, Jiggle, and Dangler. See [Re-Bake + Re-Eval](#re-bake--re-eval). |
+| Re-Bake + Re-Eval and Re-Eval | Repel, Subdue, Smear, Jiggle, and Whiplash. See [Re-Bake + Re-Eval](#re-bake--re-eval). |
 
 ### Re-Bake + Re-Eval
 
-Repel, Subdue, Smear, Jiggle, and Dangler bake the animation when they're created, so they have two buttons for updating them:
+Repel, Subdue, Smear, Jiggle, and Whiplash bake the animation when they're created, so they have two buttons for updating them:
 
 - **Re-Bake + Re-Eval** bakes the animation again and re-evaluates the deformation with the current parameters, such as after the animation changes.
-- **Re-Eval** applies new parameters without baking the animation again. It doesn't pick up animation changes. On Smear and Dangler, it only works on Advanced ones, so it's hidden in Simple mode.
+- **Re-Eval** applies new parameters without baking the animation again. It doesn't pick up animation changes. On Smear and Whiplash, it only works on Advanced ones, so it's hidden in Simple mode.
 
 Both run on the deformers selected in the channel box, or on the selected mesh's only one of that tool. Arc Tracker has one **Re-Eval** button, which updates the selected Arc Trackers to match the current animation, or all of them with none selected.
 

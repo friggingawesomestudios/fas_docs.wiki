@@ -73,7 +73,7 @@ In the functions below, `geo` is the mesh or curve, `a` is its Jiggle attribute,
 | `get_range(bs)` | The `(start, end)` the Jiggle was baked over. |
 | `get_driver(bs)` | A Simple Jiggle's driver vertex index, or `None`. |
 | `spring_offsets(frames, settle, bounces, step=1.0)` | How far a spring lags behind or swings past the frames, on each frame. `frames` is a list of value lists, `step` frames apart. |
-| `sized_offsets(frames, settle, bounces, strength, step=1.0, subdue=0)` | The same, scaled so `strength` alone sets the size of the biggest swing, with the frames smoothed over `subdue` frames first. Jiggle and Dangler use this. |
+| `sized_offsets(frames, settle, bounces, strength, step=1.0, subdue=0)` | The same, scaled so `strength` alone sets the size of the biggest swing, with the frames smoothed over `subdue` frames first. Jiggle and Whiplash use this. |
 
 ## Examples
 

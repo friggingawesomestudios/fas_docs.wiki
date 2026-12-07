@@ -21,7 +21,7 @@ AnimPolish is for finished animation. Each tool is a deformer added on top of th
 
 ## Polish Comes Last
 
-Tools that read the animation over time (Repel, Subdue, Smear, Jiggle, Dangler, and Bake-n-Blend) are baked. They need **Re-Bake + Re-Eval** after the animation changes, or a new bake for Bake-n-Blend, and Arc Trackers need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live, and update with the animation. See [Re-Bake + Re-Eval](AnimPolish-Basic-Use#re-bake--re-eval).
+Tools that read the animation over time (Repel, Subdue, Smear, Jiggle, Whiplash, and Bake-n-Blend) are baked. They need **Re-Bake + Re-Eval** after the animation changes, or a new bake for Bake-n-Blend, and Arc Trackers need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live, and update with the animation. See [Re-Bake + Re-Eval](AnimPolish-Basic-Use#re-bake--re-eval).
 
 ## Two Ways To Work
 
