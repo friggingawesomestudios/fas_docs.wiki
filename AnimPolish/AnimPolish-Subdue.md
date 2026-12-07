@@ -74,17 +74,17 @@ Both buttons, plus Update Keys, Update Cache From Frame Range, Rename, and Load 
 | Select High Frequency Vertices | Selects the vertices of the selected meshes that jitter or pop over the Frame Range, based on the Threshold, and loads them into Evaluated Verts. It needs at least 10 frames. |
 | Threshold | The field next to Select High Frequency Vertices. How jittery a vertex needs to be to get selected. Lower values select more vertices. |
 
-**Load** loads the selected vertices into the field, and a selected mesh or curve loads all of its vertices or CVs. The arrow button next to it opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**.
+**Load** loads the selected vertices into the field, and a selected mesh or curve loads all of its vertices or CVs. The arrow button next to it opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Right-click a field for **Reset To Default**, **Copy**, **Paste**, and **Clear**.
 
 If you press Create Subdue right after Select High Frequency Vertices, Smooth Map is treated as 0, so only those vertices are smoothed, with no falloff.
 
-The toolbar eyedropper, **Load Parameters From Selection**, fills the Mode, Subdue Motion, Evaluated Verts, and Flood Verts from the Subdue selected in the channel box.
+The toolbar eyedropper, **Load Parameters From Selection**, fills the Mode, Subdue Motion, Evaluated Verts, Flood Verts, and Smooth Map from the Subdue selected in the channel box.
 
 ## Frame Range
 
 | Control | Description |
 | --- | --- |
-| Frame Range | The frames that get subdued, also used by Select High Frequency Vertices. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. |
+| Frame Range | The frames that get subdued, also used by Select High Frequency Vertices. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. Cache Handle Frames in Settings adds frames before and after it. |
 | Blend Start/End | Keys the Subdue in and out over this many frames at the start and end of its range. 0 is off. **Update Keys** updates the Blend Start/End keys on the Subdues selected in the channel box. |
 | Update Cache From Frame Range | Changes the Subdues selected in the channel box to the Frame Range above. Unlike the other cached tools, the whole range is baked again. |
 

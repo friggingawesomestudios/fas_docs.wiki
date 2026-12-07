@@ -11,7 +11,7 @@
 
 # Overview
 
-Python functions to list the deformers on the meshes in the scene, grouped by mesh in deformer stack order, and to move, select, and sort them. Import the module with `import animPolish2.sceneOverview as sceneOverview`.
+Python functions to list the deformers on the meshes in the scene, grouped by mesh in deformer stack order, plus the Whiplashes on transforms, and to move, select, and sort them. Import the module with `import animPolish2.sceneOverview as sceneOverview`.
 
 # Technical Documentation
 
@@ -21,9 +21,9 @@ Searchlight works on items. Each item is a dict for one deformer on one mesh:
 
 | Key | Value |
 | --- | --- |
-| `geo` | The mesh, as a long name. |
+| `geo` | The mesh, as a long name. For Whiplashes, the transform. |
 | `attr` | The AnimPolish attribute on the mesh, or `None` for Sticky Mods, Flutters, and Non-AP deformers. |
-| `kind` | What it's shown as: `'Sculpt'`, `'P2P Sculpt'`, `'P2P Level'`, `'Iron'`, `'Inflate'`, `'Subdue'`, `'Smear'`, `'Advanced Smear'`, `'Blubber'`, `'Advanced Blubber'`, `'Glue'`, `'Repel'`, `'Sticky Mod'`, `'Flutter'`, or `'Non-AP'`. |
+| `kind` | What it's shown as: `'Sculpt'`, `'P2P Sculpt'`, `'P2P Level'`, `'Iron'`, `'Inflate'`, `'Subdue'`, `'Smear'`, `'Advanced Smear'`, `'Blubber'`, `'Advanced Blubber'`, `'Glue'`, `'Repel'`, `'Sticky Mod'`, `'Flutter'`, `'Whiplash'`, `'Advanced Whiplash'`, or `'Non-AP'`. |
 | `name` | The attribute, handle, or deformer name. |
 | `nodes` | The deformer nodes it drives, which are what gets muted. |
 | `dups` | The helper meshes it made. |
@@ -32,12 +32,14 @@ Searchlight works on items. Each item is a dict for one deformer on one mesh:
 | `baked` | `True` if Bake-N-Blend muted it. |
 | `node_type`, `referenced`, `front_blend` | Non-AP deformers only. |
 | `flutter`, `members` | Flutter items only: the system's name, and one `'Flutter Map'` item for each of its deformers on the mesh. |
+| `tjiggle` | `True` on Whiplash items. |
 
 ## Listing
 
 | Function | Returns |
 | --- | --- |
 | `mesh_items(geo)` | Everything on one mesh, in deformer order. |
+| `tjiggle_items(x)` | One item per Whiplash on a transform, in the order they were added. Whiplashes go on transforms, not meshes, so the list shows them in their own Whiplashes part. |
 | `scene_items(geos=None, keep_empty=False, sort='Alphabetical', quick=False, changed=())` | `(geo, items)` for every polished mesh, or for `geos`. `keep_empty` includes meshes with nothing on them, and `sort` is `'Alphabetical'` or `'Hierarchy'`. `quick` reuses the last scan, except on the meshes in `changed` and on meshes with deformers added or removed since. |
 | `all_meshes()` | Every mesh and curve in the scene, skipping Bake-N-Blend's own duplicates and Swap's hidden copies. |
 | `group_sculpts(items)` | The items with a mesh's sculpts swapped for one `'Sculpt Blend Shape'` item per sculpt blendShape, the way the list shows them. Each one has its sculpts under `members`. |

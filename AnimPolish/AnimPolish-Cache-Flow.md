@@ -82,7 +82,7 @@ Each Asset folder has an `asset.json` that stores its Geo/Group. Export finds th
 | Attach | Blends the caches selected in Caches In Scene onto their original geo/curves with blend shapes. If none are selected, it runs on all of the current Asset's caches. See [Attach](#attach). |
 | Swap | Swaps the cache selected in Caches In Scene to the version selected in Exported Caches. See [Swap](#swap). |
 | Rename (under Caches In Scene) | Renames the cache selected in Caches In Scene, along with its `_Abc` node. The version it reads keeps its name. |
-| Delete (under Caches In Scene) | Deletes the caches selected in Caches In Scene, along with the blend shapes Attach made from them and the AnimPolish deformers on their meshes. Needs at least one selected. It can be undone until the next Import or Swap. |
+| Delete (under Caches In Scene) | Deletes the caches selected in Caches In Scene, along with the blend shapes Attach made from them and the AnimPolish deformers on their meshes. Glues from other caches onto these meshes are removed too. A cache from a referenced polish scene only gets detached. It can be undone until the next Import or Swap. |
 
 The Caches In Scene buttons act on what's selected in the list, not the scene selection. Right-click a row in either list for more options:
 
@@ -98,6 +98,7 @@ Overwriting only works if the new cache matches the old one, since scenes readin
 - The same meshes and curves, in the same order, with the same vertex numbering.
 - The same frame rate, and a frame range that covers the old one.
 - The version isn't being read by the current scene, and its files aren't read-only.
+- Maya's PyAlembic module is available, to check the meshes.
 
 Otherwise, export a New Version.
 
@@ -107,6 +108,7 @@ Otherwise, export a New Version.
 - Each mesh's hard edges and shader assignments, saved next to `geometry.abc`. Curves have neither.
 - Meshes hidden for the whole frame range are skipped. Meshes hidden by LOD Visibility or a drawing override are still exported, since rigs use those to switch between proxy and render geo.
 - Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, such as from [Whiplash](AnimPolish-Whiplash). Bake that motion to the channels before exporting.
+- If nothing moves over the frame range, the version can't be imported or swapped to as a cache, but other programs can still read it.
 
 ### Attach
 
@@ -118,7 +120,7 @@ If some original meshes are already attached, you choose once for all of them: *
 
 - Both versions need to be from the same Asset, with the same vertex count and order on each mesh or curve. A version that's already in the scene can't be swapped to.
 - Meshes only in the new version are added. Meshes missing from it keep playing the old cache.
-- Deformers baked from the old version, such as Repel, Smear, Subdue, or Whiplash, don't follow the new one. Swap lists them so you can re-bake them.
+- Tools baked from the old version, such as Repel, Smear, Subdue, Whiplash, or Glue To World, don't follow the new one. Swap lists them so you can re-bake or remake them.
 - A cache from a referenced polish scene has to be swapped in that scene.
 - A hidden copy of the new version stays in the `anipol_swapTmp` namespace, so the swap can be undone.
 
@@ -140,7 +142,7 @@ These are in the Settings sub-toolbar of Cache Flow, not the Settings window.
 | --- | --- |
 | Adjust Frame Range On Import | Matches the frame range to the alembic cache when importing or swapping. |
 | Export Normals | Also exports `geometry_normals.abc` with normals baked in, for renders or other software that read the cache directly. AnimPolish doesn't use it. Exporting takes longer. |
-| Import Normals (Accurate Shading) | Restores each mesh's hard edges on import or swap, for accurate shading. Playback gets a little slower. |
+| Import Normals (Accurate Shading) | Restores each mesh's hard edges on import, for accurate shading. Playback gets a little slower. |
 | Use Subframes | Also exports subframes, for motion blur in renders. **Per Frame** sets how many go between each frame, from 1 to 9. Caches get bigger and take longer to export. |
 | Shader Mode | What shaders imported and swapped caches get. See [Shader Mode](#shader-mode). |
 | Sort Lists | How the Exported Caches and Caches In Scene lists are sorted: ‘Alphabetical’, ‘Date Created’, or ‘Date Modified’. |

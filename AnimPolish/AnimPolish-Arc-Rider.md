@@ -52,7 +52,7 @@ Draws a curve along the path of a vertex, edge, face, curve CV, or transform, wi
 | Show/Hide Arcs | Shows or hides every Arc Rider in the scene. |
 | Select Associated Component | Selects the vertices, edges, faces, curve CVs, or transforms the selected Arc Riders were made from. |
 
-**Load Parameters From Selection** on the Arc Rider toolbar loads the Interval and Average Into One Arc from the selected Arc Rider. To delete Arc Riders, select them and press the Common Button, **Delete AnimPolish Systems** (‘trashcan’ icon). The display layer is deleted once it's empty.
+**Load Parameters From Selection** on the Arc Rider toolbar loads the Interval and Average Into One Arc from the selected Arc Rider. To delete Arc Riders, select them and press the Common Button, **Delete AnimPolish Systems** (‘trashcan’ icon). The display layer is deleted once it's empty. Selecting an Arc Rider group counts as selecting every Arc Rider in it, for Re-Eval, Update Cache From Frame Range, Select Associated Component, and deleting.
 
 ## Frame Range
 

@@ -82,7 +82,7 @@ Both buttons, plus Update Keys, Update Cache From Frame Range, Rename, and Load 
 | Flood Verts | If filled, the weights are flooded to 1 on these vertices and smoothed by Smooth Map. If empty, Repel Others and Repel Self (Auto) flood the Evaluated Verts, and Repel Self (Manual) leaves the map at 1. |
 | Collider Faces | Repel Others. The selected meshes get pushed out of these faces, which can be on multiple meshes. Load a whole mesh to push out of all of it. |
 
-**Load** loads the selected components into the field, and a selected mesh loads all of its components. Collider Faces load as faces, and the other fields as vertices. Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**.
+**Load** loads the selected components into the field, and a selected mesh loads all of its components. Collider Faces load as faces, and the other fields as vertices. Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Right-click a field for **Reset To Default**, **Copy**, **Paste**, and **Clear**.
 
 ## Parameters
 
@@ -107,7 +107,7 @@ The toolbar eyedropper, **Load Parameters From Selection**, fills the Mode, its 
 
 | Control | Description |
 | --- | --- |
-| Frame Range | The frames that get repelled. Outside the range, the mesh plays without the Repel. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. |
+| Frame Range | The frames that get repelled. Outside the range, the mesh plays without the Repel. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Cache Handle Frames in Settings adds frames before and after it. |
 | Blend Start/End | Keys the Repel in and out over this many frames at the start and end of its range. 0 is off. **Update Keys** updates the Blend Start/End keys on the Repels selected in the channel box. |
 | Update Cache From Frame Range | Changes the Repels selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
 

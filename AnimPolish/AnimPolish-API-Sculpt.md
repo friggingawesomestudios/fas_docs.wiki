@@ -93,10 +93,11 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Auto-Tangent')
 
 | Function | Description |
 | --- | --- |
-| `engage_sel(mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, style='Replace', existing=None)` | Engage Blend on the selected sculpt meshes, and returns how many engaged. `mode` is the Blend To choice, one of `sculptPose.BLEND_MODES`, and `style` is the Blend Style, one of `sculptPose.BLEND_STYLES`. See the arguments below. |
+| `engage_sel(mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, style='Replace Sculpt Deltas', existing=None, level=None)` | Engage Blend on the selected sculpt meshes, and returns how many engaged. `mode` is the Blend To choice, one of `sculptPose.BLEND_MODES`, and `style` is the Blend Style, one of `sculptPose.BLEND_STYLES`. See the arguments below. |
 | `set_blend(nodes, value)` | The Blend slider. Sets the blends, from `blend_nodes()` or `blends_on(meshes)`, to `value`: 0 to 1, or -1 (previous) to 1 (next) for Previous/Next Sculpt. |
 | `blend_value(bs)` | A blend's Blend slider value. |
-| `update_blends(nodes, mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, style='Replace')` | Update Blend. Remakes the blends with a new Blend To or Blend Style, preserving their value and painted weights. |
+| `update_blends(nodes, mode, direction='+X to -X', sculpt=None, smeared='Last Frame', frame=None, smoothness=1.0, style='Replace Sculpt Deltas', level=None)` | Update Blend. Remakes the blends with a new Blend To or Blend Style, preserving their value and painted weights. |
+| `ask_commit(nodes, mode)` | For a Blend To that needs UI input first, so the blends can't just be remade. Returns `True` for Commit Blend. |
 | `commit_sel()` | Commit Blend, on the blends of the selected sculpt meshes, or every blend if nothing is selected. |
 | `abort_sel()` | Abort Blend, on the blends of the selected sculpt meshes, or every blend if nothing is selected. |
 | `blend_nodes()` | The temporary blendShapes of every engaged blend. |
@@ -105,7 +106,7 @@ sculptPose.apply_sel(blend_in=4, hold=2, blend_out=4, curve='Auto-Tangent')
 | `blend_mesh(node)` | The sculpt mesh a blend is on, given its temporary blendShape. |
 | `blend_mode(bs)`, `blend_style(bs)`, `blend_opts(bs)` | The Blend To a blend was made with, its Blend Style (`None` for modes without one), and a dict of the mode's own UI parameters. |
 
-**engage_sel arguments.** `direction` is for Mirror In-Progress Sculpt, and `sculpt` is the attribute for Custom Sculpt. `smeared` (one of `sculptPose.SMEARED`), `frame` (for `'Custom'`), and `smoothness` (Directional Shaping Smoothness) are for Smeared. `existing` (`'Commit'` or `'Abort'`) handles blends already on the meshes.
+**engage_sel arguments.** `direction` is for Mirror In-Progress Sculpt, and `sculpt` is the attribute for Custom Sculpt. `smeared` (one of `sculptPose.SMEARED`), `frame` (for `'Custom'`), and `smoothness` (Directional Shaping Smoothness) are for Smeared. `level` is Limit To Current P2P Lv For P2P Sculpts: Previous/Next Sculpt only blends toward sculpts on that P2P level, and with Replace Sculpt Deltas, only that level's sculpts come off first. `existing` (`'Commit'` or `'Abort'`) handles blends already on the meshes.
 
 Each sculpt mesh with a blend gets a locked `blend_sculpt` attribute that only shows the Blend slider's value. Set the blend with `set_blend`, not with that attribute.
 

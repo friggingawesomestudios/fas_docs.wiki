@@ -42,7 +42,7 @@ The Settings window opens from General > Settings, or the Common Button, **Setti
 | Explore User Data Folder | Opens your User Data Folder where your settings, remembered UI state, and copied attributes are saved, with your default OS file browser. |
 | Explore Scene Data Folder | Opens the current scene's AnimPolish Scene Data Path, where caches are stored, with your default OS file browser. The scene has to be saved, and the folder is made by the first bake. |
 | Explore Scene Folder | Opens the folder the current scene file is saved in with your default OS file browser. The scene has to be saved. |
-| Reload Current Scene | Opens the current scene file again. If it has unsaved changes, you can **Save**, **Save As**, or **Cancel** first. |
+| Reload Current Scene | Opens the current scene file again. If it has unsaved changes, you can **Save**, **Save As**, **Don't Save**, or **Cancel** first. |
 | UI Scale | Quickly makes the whole AnimPolish UI bigger or smaller. Same as UI Scale % in the Settings window. **Larger** and **Smaller** step it by 5%, or select a preset from 75% to 150%. **View In Settings** opens the Settings window on the Appearance toolbar. |
 
 When a scene with moved caches opens, a warning says how many there are.
@@ -52,6 +52,7 @@ When a scene with moved caches opens, a warning says how many there are.
 | Item | Description |
 | --- | --- |
 | Getting Started | Opens the Getting Started window, which also shows the first time AnimPolish runs. |
+| Compatibility Wizard | Opens the Compatibility Wizard window, which walks through the settings that speed up launching or fix display quirks, one step at a time. It's also on the Settings window, and the Long Launch and OS Compatibility popups offer it. |
 | Random Tip | Opens a window with a random AnimPolish tip, and a **New Tip** button for another. |
 | Walkthrough Video | Opens the walkthrough video, with instructions for each tool. |
 | Documentation | Opens the AnimPolish documentation, with detailed instructions for each tool. |
@@ -70,7 +71,9 @@ Every setting is saved in `settings.json` in the User Data Folder.
 
 - **Apply** saves and keeps the window open, and **Okay** saves and closes it. AnimPolish reloads if needed.
 - **Restore Defaults** resets every setting in this window to its default. Nothing changes until you press Apply or Okay.
-- **Export** saves everything in this window to a .json file, to keep or share with others, and **Import** loads one. Anything missing from the file goes back to its default.
+- **Export** saves everything in this window to a .json file, to keep or share with others. **Import** loads settings from an exported .json file into this window, and anything missing from the file goes back to its default. Press Apply or Okay to save them.
+- **Compatibility Wizard**, above the bottom buttons, opens the Compatibility Wizard, to speed up launching or fix display quirks.
+- Each number has up and down arrows, and a **Default** button that resets it to its default.
 - Every number and path field can be right-clicked to Reset To Default, Copy, Paste, and Clear (Zero on number fields).
 - Settings that have no effect with your other choices are greyed out, and their tooltip says which setting is greying it out. Locked settings are greyed out, and their tooltips start with "Locked in settings_overrides.json."
 
@@ -78,10 +81,10 @@ Every setting is saved in `settings.json` in the User Data Folder.
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| Script Jobs | On | Lets AnimPolish watch the scene and selection, so its UI updates automatically. It also renames sculpt attributes when their keys are moved, and deletes unused cache files on save. Turn off if your studio doesn't allow script jobs, and use the Refresh buttons instead. |
+| Script Jobs | On | Lets AnimPolish watch the scene and selection, so its UI updates automatically. Turn off if your studio doesn't allow script jobs, and use the Refresh buttons instead. Sculpt's Update Sculpt Names On Key Shift and the cleanup of unused cache files on save also need it. |
 | Remember UI State | On | Saves the state of the AnimPolish UI (open tools, fields, etc.) when it closes, and restores it next time. Reset UI State in the General menu reverts to the default state. |
 | Check For Updates | On | Checks for a newer version once a day when AnimPolish opens. |
-| Buttons On Active Toolbars | On | Shows the small icon buttons on each toolbar while its tool is open, or while the mouse is over its toolbar. When disabled, access them by right-clicking the toolbar. With ‘Maya Native - True’, they sit in a row at the top of each open tool instead. |
+| Buttons On Active Toolbars | On | Shows the small icon buttons on each toolbar while its tool is open, or while the mouse is over its toolbar. When disabled, access them by right-clicking the toolbar. With ‘Maya Native - True’, they sit in a row at the top of each open tool instead. The same checkbox is in each toolbar's right-click menu. |
 | Pause Viewport On Bakes | On | Pauses the viewport while a tool steps through frames, such as bakes and alembic exports, for speed. |
 | Use Sticky Mod 1 Tech | Off | Builds new Sticky Mods with the Sticky Mod 1 node setup. Existing Sticky Mods aren't changed. **Convert SM2 To SM1** and **Convert SM1 To SM2** in the Sticky Mod Utilities menu convert them. |
 | Cache Flow: Always Export Normals | Off | Cache Flow always exports `geometry_normals.abc` with normals baked in, and the Export Normals checkbox gets greyed out. For studios whose renders or other software read the caches directly. |
@@ -90,7 +93,7 @@ Every setting is saved in `settings.json` in the User Data Folder.
 | Long Launch Popup | On | Shows the Long Launch Detected popup, which offers the Compatibility Wizard, when the UI takes 10 seconds or more to launch. **Don't Ask Again** on the popup turns this off. |
 | OS Compatibility Popup | On | Shows the OS Compatibility Check popup, which offers the Compatibility Wizard, the first time the UI opens on an operating system other than Windows 11. **Don't Ask Again** on the popup turns this off. |
 | Use Subframes For In-Scene Caches | Off | In-scene caches also get samples between each frame, for smoother motion blur in renders. **Per Frame** sets how many, from 1 to 9. More subframes take longer to cache and make bigger files. |
-| One-At-A-Time UI Focus | Both | Opening a toolbar closes the others at its level, and scrolls the open one to the top. ‘Main Toolbars’ works on the tools on each tab, ‘Sub-Toolbars’ on the sub-tools inside a tool, and ‘Both’ on both. ‘None’ turns it off. |
+| One-At-A-Time UI Focus | Both | Opening a toolbar closes the others at its level, and scrolls the open one to the top. ‘Main Toolbars’ works on the tools on each tab, ‘Sub-Toolbars’ on the sub-tools inside a tool, and ‘Both’ on both. ‘None’ turns it off. Each toolbar's right-click menu has the same choices. |
 | Mode Picker Style | Modern Pill | How the mode pickers look, like Repel's and Schmear's. ‘Modern Pill’ shows them as one rounded bar, and ‘Classic Radio’ shows plain radio buttons. The Maya Native styles always use ‘Classic Radio’. |
 | Auto-Envelope Key Tangent | Auto-Tangent | The tangent type of auto-applied envelope keys, such as Blend Start/End keys: ‘Auto-Tangent’, ‘Linear’, or ‘Stepped’. Also the default of Sculpt's Key Curves menu. |
 | Cache Handle Frames | 2 | Extra frames cached before and after the frame range, for tools that bake caches, up to 100. Set it to your shot handles so the caches cover the frames outside the cut. |
@@ -112,10 +115,10 @@ Every setting is saved in `settings.json` in the User Data Folder.
 | Color Palette | Colorful - Default | Colors for the toolbars, tabs, and buttons. ‘Colorful - Colorblind Safe’ uses colors that stay distinct for the common kinds of colorblindness, and ‘Grayscale - Native’ matches Maya's own grays. **Choose With Preview** opens a window with a picture of every Color Palette, which you can click to apply. |
 | Toolbar Text Color | Auto | The text color of toolbars. ‘Auto’ uses the Color Palette's text color, and ‘Black’ always uses black. |
 | UI Scale % | 100 | Scales the entire UI, from 75 to 150. The UI Scale submenu in the General menu changes it too. |
-| Font Scale % | 100 | Scales the text, from 75 to 150. 100 matches Maya's text size. Raising it also raises Button Height when needed, so the text still fits. |
+| Font Scale % | 100 | Scales the text, from 75 to 150. 100 matches Maya's text size. Raising it also raises Button Height when needed, so the text still fits. UI Scale % and Font Scale % limit each other, so the window doesn't get too wide. |
 | Padding Scale % | 100 | Scales the padding between UI elements, from 25 to 200. |
 | Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below the height the text needs at the current Font Scale. |
-| Darken Sub-Sections % | 0 | Darkens the toolbars of sub-sections, so they're easier to tell apart from the section they're in. 0 is off. |
+| Darken Sub-Sections % | 0 | Darkens the toolbars of sub-sections, so they're easier to tell apart from the section they're in. 0 is off, up to 60. |
 | Rounded Edges - Buttons % | 50 | How round the corners of buttons and menus are. 0 is square. |
 | Rounded Edges - Misc % | 50 | How round the corners of tabs, toolbars, and section shading are. 0 is square. |
 | Compact Layout | Off | Shrinks and compacts many elements of the UI, to save space. Useful on small monitors and lower resolutions. It also halves the Common Buttons Padding. |
@@ -169,7 +172,7 @@ Every path can use `{anipol_user}`, environment variables like `%SHOT%` or `$SHO
 | Setting | Default | Description |
 | --- | --- | --- |
 | User Data Folder | `animPolish/userData` in your Maya application folder | Where your settings, remembered UI state, copied attributes, and copied weights are saved. Your files get copied to a new folder when you press Apply or Okay. Clear the field to go back to the default folder. |
-| Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Smear, Blubber, and Bake-N-Blend. Auto uses an ‘animPolish’ folder next to the scene file, and the Maya project isn't used. Each scene gets its own folder there, with a folder per tool inside. |
+| Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Schmear, Advanced Blubber, and Bake-N-Blend. Auto uses an ‘animPolish’ folder next to the scene file, and the Maya project isn't used. Each scene gets its own folder there, with a folder per tool inside. |
 | Flutter Presets Folder | `{anipol_userDataFolder}/flutterPresets` | Where Flutter presets are saved and read, such as a shared network folder. The default moves with the User Data Folder. |
 
 ### Settings Overrides (Advanced)
@@ -184,10 +187,12 @@ Tools for locking settings for everyone using this install, with `settings_overr
 
 In the window Adjust Settings Overrides JSON Visually opens:
 
-- **Commit** saves the current configuration to `settings_overrides.json`.
+- **Filter** only shows entries with every word in the Filter field, in any order. The Clear icon next to it clears the Filter field.
+- **Filter For Common Studio Settings** filters the list to only show the settings commonly locked for a group of users, or shows all of them again. These match [Common Studio Settings](AnimPolish-Settings-Overrides#common-studio-settings).
+- The checkbox in the **Lock** header locks or unlocks every setting in the list. Nothing is saved until you press Commit.
+- **Open Settings Overrides JSON** and **Reset Settings Overrides** work the same as the buttons in the Settings window.
 - **Refresh Values From Current UI State** resets every value in this window to the current state of the main AnimPolish window.
 - **Update Main UI From Overrides UI** applies the values to the main UI and the Settings window, so you can try them out first.
-- The checkbox in the **Lock** header locks or unlocks every setting in the list. Nothing is saved until you press Commit.
-- **Filter** only shows entries with every word in the Filter field, in any order.
+- **Commit** saves the current configuration to `settings_overrides.json`.
 
 Set `settings_overrides.json` to read-only once it's set up, to grey out these buttons for everyone.

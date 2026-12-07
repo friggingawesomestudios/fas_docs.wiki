@@ -34,7 +34,7 @@ Bake heavy meshes to blend shaped caches, and then delete all other live deforme
 
 | Control | Description |
 | --- | --- |
-| Bake-N-Blend Selected Meshes | Bakes each selected mesh to a cache, deletes or mutes its deformers, and blends the cache back on with a `Bake-N-Blend` attribute. The scene has to be saved first. Running it again on a mesh replaces its existing bake. |
+| Bake-N-Blend Selected Meshes | Bakes each selected mesh to a cache, deletes or mutes its deformers, and blends the cache back on with a `Bake-N-Blend` attribute. Also works on Nurbs Curves. The scene has to be saved first. Running it again on a mesh replaces its existing bake. |
 | Select All Polished Meshes | Selects all meshes with AnimPolish deformers on them, Sticky Mods and Flutters included. |
 | Unmute Deformers (Selected Meshes) | Unmutes the deformers that Bake-N-Blend muted on the selected meshes. Turn down the `Bake-N-Blend` attribute to see them. |
 | Remove Non-AnimPolish Deformers | Removes every deformer on the mesh, including pre-existing deformers like skin clusters and blend shapes, as long as they aren’t referenced. When off, turning down the `Bake-N-Blend` attribute shows the rig without your polish. |

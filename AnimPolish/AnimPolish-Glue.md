@@ -49,6 +49,8 @@ Each glued mesh gets a hidden duplicate, like ‘shirt_GEO_glueDriven_1’, driv
 
 The attribute is named for the frame it was created on, like ‘fr1001_1_glue’, shown as ‘Glue | Fr 1001 1’ in the channel box, and drives the blend shape's weight. Each Glue's duplicates go in a group of their own, like ‘shirt_GEO_glue_1_Grp’, inside `anipol_glue_Grp`.
 
+Each Glue To Mesh replaces the deformation under it, so on a mesh with multiple Glue To Mesh deformers, only the top one has an effect. The ones under it get their envelope set to 0.
+
 ## Glue To World
 
 Works on one or more meshes or Nurbs Curves. Each one gets a duplicate frozen in place on the current frame, blended back onto the original, such as for planting feet on the floor, or a hand on a table. The duplicate still follows the mesh's parent transform.
@@ -75,7 +77,7 @@ Target Faces, Shrink Wrap Attribute, Wrap Falloff, Update, and Re-Glue are for G
 | Re-Glue | Rebuilds the Glue To Mesh deformers selected in the channel box onto the Target Faces, which have to be on the mesh each Glue already glues to. If Target Faces is empty, each Glue keeps the faces it has. |
 | Re-Glue From Current Frame | If enabled, Re-Glue rebuilds on the current frame instead of the Glue's creation frame, and the frame in the attribute name changes to match, so ‘fr1001_1_glue’ becomes ‘fr1010_1_glue’. |
 
-Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Load From Selected Deformer loads what the Glue selected in the channel box saved for that field. A Glue made without Target Faces loads the whole mesh it glues to.
+Each field's arrow button opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Load From Selected Deformer loads what the Glue selected in the channel box saved for that field. A Glue made without Target Faces loads the whole mesh it glues to. Right-click a field for **Reset To Default**, **Copy**, **Paste**, and **Clear**.
 
 The toolbar eyedropper, **Load Parameters From Selection**, fills Target Faces, Source Flood Verts, Smooth Map, Shrink Wrap Attribute, and Wrap Falloff from the Glue selected in the channel box.
 

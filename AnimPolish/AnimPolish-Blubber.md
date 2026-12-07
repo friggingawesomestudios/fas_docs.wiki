@@ -7,12 +7,13 @@
   - [Extra Tips](#extra-tips)
 - [Technical Documentation](#technical-documentation)
   - [Blubber Types](#blubber-types)
-  - [Create, Convert, and Re-Eval](#create-convert-and-re-eval)
+  - [Create and Re-Eval](#create-and-re-eval)
     - [Re-Evaluate Parameters Conflict](#re-evaluate-parameters-conflict)
   - [Parameters](#parameters)
   - [Motion Parameters](#motion-parameters)
   - [Frame Range](#frame-range)
   - [Naming](#naming)
+  - [Utilities Menu](#utilities-menu)
   - [How It Works](#how-it-works)
   - [Notes](#notes)
 <!-- /contents -->
@@ -49,12 +50,11 @@ Blubbers work on meshes and Nurbs Curves. A Simple Blubber follows one vertex, o
 
 Both types use the same attribute name, like `jiggle_1`, from 0 to 1. Only the nice name in the channel box shows the type, like ‘Blubber 1 (Smpl)’ or ‘Blubber 1 (Adv)’.
 
-## Create, Convert, and Re-Eval
+## Create and Re-Eval
 
 | Control | Description |
 | --- | --- |
 | Create Simple Blubber / Create Advanced Blubber | Makes the selected meshes jiggle when their motion changes, as a Simple or Advanced Blubber. A Simple Blubber needs one vertex selected on each mesh. |
-| Convert Simple <--> Advanced | Converts the Blubbers selected in the channel box between Simple and Advanced, and bakes them again. A Simple Blubber follows the vertex selected on its mesh, or the one it used before. |
 | Re-Bake + Re-Eval | Bakes the Blubbers selected in the channel box again from the current animation, with the current parameters, such as after the animation changes. Each keeps its own frame range. |
 | Re-Eval | Updates the Blubbers selected in the channel box with the current parameters, without baking the animation again. Blubbers with nothing to change are skipped. |
 
@@ -72,7 +72,7 @@ When the parameters in the UI don't match the ones a selected Blubber was made w
 | Smooth Map | How many times the map gets smoothed after flooding the Flood Verts. 0 leaves a hard edge. |
 | Hide Data | Hides the data nodes of new deformers in the channel box and attribute editor. The Common Button, **Toggle Show/Hide Data** (‘eye’ icon), shows them again. |
 
-The menu button next to each Load button has **Load From Selected Deformer**, which loads the vertices saved on the selected Blubber.
+The menu button next to each Load button has **Load From Selected Deformer**, which loads the vertices saved on the selected Blubber. **Load Parameters From Selection** on the Blubber toolbar loads the type, the Motion Parameters, both vertex fields, and Smooth Map from the selected Blubber.
 
 ## Motion Parameters
 
@@ -102,6 +102,14 @@ The sub-toolbar's **Load Parameters From Selection** loads the frame range and B
 | Name | Names new Blubbers with this instead of a number, so ‘belly’ makes ‘jiggle_belly’. Letters and numbers only. |
 | Rename | Renames the Blubbers selected in the channel box, and all associated nodes, to the Name. |
 
+## Utilities Menu
+
+Open it with the wrench icon on the Blubber toolbar, or at the top of the toolbar's right-click menu.
+
+| Item | Description |
+| --- | --- |
+| Convert Simple <--> Advanced | Converts the Blubbers selected in the channel box between Simple and Advanced, and bakes them again. A Simple Blubber follows the vertex selected on its mesh, or the one it used before. Its blend shape, map, and place in the deformer stack stay the same. |
+
 ## How It Works
 
 Each Blubber adds a blend shape on top of the mesh's deformer stack, named like `belly_GEO_1_Blub_Bs`, and the Blubber attribute drives its envelope. The parameters, frame range, Evaluated Verts, and Flood Verts are saved on the blend shape.
@@ -117,4 +125,5 @@ While a Blubber bakes, any Smears, Blubbers, and Repels above it in the deformer
 - Multiple Blubbers can be stacked on one mesh, such as a slow one on the belly and a quick one on the cheeks. Re-baked together, they're baked from the bottom of the stack up.
 - Blubbers jiggle everything under them in the deformer stack. If other deformers are added on top of one later, move the Blubber back to the top in [Searchlight](AnimPolish-Searchlight), then use Re-Bake + Re-Eval on it.
 - On a Blubber over a [Schmear](AnimPolish-Schmear), use Re-Bake + Re-Eval on the Blubber after re-baking the Smear.
+- To jiggle a Sticky Mod or control instead of a mesh, use [Whiplash](AnimPolish-Whiplash), right after Blubber on the Deformers tab.
 - Deleting an Advanced Blubber leaves its cache files on disk, unless no scene was ever saved with them. Those are removed the next time the scene is saved.

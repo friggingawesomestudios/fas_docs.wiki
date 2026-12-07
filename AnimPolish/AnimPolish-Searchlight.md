@@ -6,6 +6,7 @@
   - [Extra Tips](#extra-tips)
 - [Technical Documentation](#technical-documentation)
   - [The List](#the-list)
+    - [Whiplashes](#whiplashes)
   - [Filters](#filters)
   - [Buttons](#buttons)
   - [List Settings](#list-settings)
@@ -13,7 +14,7 @@
 
 # Overview
 
-Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order.
+Lists the deformers on the meshes in the scene, grouped by mesh in deformer stack order. Whiplashes are listed at the end.
 
 ## Basic Use
 
@@ -33,23 +34,32 @@ Lists the deformers on the meshes in the scene, grouped by mesh in deformer stac
 
 ## The List
 
-Each mesh is a row, with its deformers under it and the last one evaluated at the top. The list includes every AnimPolish deformer and Sticky Mod, plus other deformers such as clusters, lattices, and skin clusters.
+Each mesh is a row, with its deformers under it and the last one evaluated at the top. The list includes every AnimPolish deformer and Sticky Mod, plus other deformers such as clusters, lattices, and skin clusters. Whiplashes get their own part at the end (see [Whiplashes](#whiplashes)).
 
 - **Sculpts** are listed by their blend shape, with one row for each Standard sculpt blend shape and one for each P2P level, like ‘Standard Sculpts’ or ‘P2P Lv1 Jaw Sculpts’. Selecting one selects every sculpt on it, along with the P2P level's Envelope.
 - **Flutter systems** get one row under every mesh they deform. A system with only one mode is a single row.
 - **Clicking a deformer** selects its mesh and its attribute in the channel box, so the Common Buttons and the tool sections run on it right away. Sticky Mods, clusters, and lattices select their handle instead, a Flutter system selects its bounds cube, and a Flutter map selects its mode's control.
+
+### Whiplashes
+
+Whiplashes go on transforms, not meshes, so they're listed after the meshes under a ‘Whiplashes’ row, in the same order as the Whiplash List. Each Whiplash is a row with its type, (Whiplash) or (Advanced Whiplash). A chain root without a Whiplash of its own shows as just its name.
+
+- Clicking a Whiplash row selects its transform and its `whiplash_N` attribute in the channel box. Clicking the ‘Whiplashes’ row selects all of them.
+- In ‘Selected’ mode, only the Whiplashes on the selected transforms are listed. Selecting any transform in a chain also lists the chain's root.
+- **List Whiplash Chain Children** and **Use Whiplash Control Names** in List Settings change how these rows are listed and named.
+- Whiplashes aren't in a mesh's deformer stack, so they can't be reordered. Sort Channel Box From Deformation Order and Launch Maya's List All Inputs Window skip them.
 
 ## Filters
 
 | Control | Description |
 | --- | --- |
 | Refresh List | Rescans the scene for deformed meshes. |
-| Meshes | Which meshes the list shows. ‘All’ lists every mesh, ‘All Deformed’ lists every mesh with deformers, ‘All Polished’ lists every mesh with AnimPolish deformers or Sticky Mods, and ‘Selected’ lists the selected meshes. ‘Selected’ is the default. |
-| Deformers | Which type of deformer the list shows. ‘All AP’ shows only AnimPolish deformers, and ‘Non-AP’ shows all others. The other choices show a single type, such as Sculpt or Sticky Mod. |
-| Filter Meshes | Only shows meshes with this text in their name. **Clear** clears the field. |
+| Meshes | Which meshes the list shows. ‘All’ lists every mesh, ‘All Deformed’ lists every mesh with deformers, ‘All Polished’ lists every mesh with AnimPolish deformers or Sticky Mods, and ‘Selected’ lists the selected meshes and Whiplashes. ‘Selected’ is the default. The other modes list every Whiplash. |
+| Deformers | Which type of deformer the list shows. ‘All AP’ shows only AnimPolish deformers, and ‘Non-AP’ shows all others. The other choices show a single type, such as Sculpt, Sticky Mod, or Whiplash. |
+| Filter Meshes | Only shows meshes and Whiplash transforms with this text in their name. **Clear** clears the field. |
 | Filter Deformers | Only shows deformers with this text in their name or type. **Clear** clears the field. |
 
-With Script Jobs on in Settings, ‘Selected’ follows the scene selection while the section is open, and the list refreshes after most AnimPolish actions. Selecting rows in the list doesn't change which meshes are listed. Press **Refresh List** after changing the scene in other ways.
+With Script Jobs on in [Settings](AnimPolish-Settings-and-Menus), ‘Selected’ follows the scene selection while the section is open, and the list refreshes after most AnimPolish actions. Selecting rows in the list doesn't change which meshes are listed. Press **Refresh List** after changing the scene in other ways.
 
 ## Buttons
 
@@ -57,7 +67,7 @@ With Script Jobs on in Settings, ‘Selected’ follows the scene selection whil
 | --- | --- |
 | Up / Down arrows | Moves the selected deformers one spot up or down their mesh's deformer stack. |
 | Move To Top | Moves the selected deformers to the top of their mesh's deformer stack, so they're evaluated last. |
-| Jump To Selected | Refreshes the list and scrolls to the selected meshes and Sticky Mods. |
+| Jump To Selected | Refreshes the list and scrolls to the selected meshes, Sticky Mods, and Whiplashes. |
 | Launch Maya's List All Inputs Window | Opens Maya's List of input operations window for the first mesh selected in the list. Deformers with hidden data don't show in it. |
 | Sort Channel Box From Deformation Order | Sorts the AnimPolish attributes in the channel box to match the order of the list, for the meshes selected in the list. |
 
@@ -81,7 +91,9 @@ The checkboxes are grouped under Contents, Appearance, and Behavior. **Defaults*
 | Show Pre-Skin Blend Shapes | Off | Shows blend shapes below the skin cluster in the deformer stack, such as a rig's corrective blend shapes. AnimPolish sculpts always show. |
 | List Sculpts Individually | Off | Lists each sculpt in italics under its sculpt blend shape. They're for display only, and can't be selected. Grayed out while Re-Order Grouped Deformers Together is off. |
 | List Flutter Maps Individually | Off | Lists each Flutter system's maps in italics under it, such as Flap Vertical. Clicking one selects it, but moving one moves the whole system. Grayed out while Re-Order Grouped Deformers Together is off. |
+| List Whiplash Chain Children | Off | Shows each Whiplash chain's transforms under its ‘root’, indented by their place in the chain. Otherwise, only ‘roots’ and transforms not in a chain are listed. |
 | Use Nice Names | On | Shows deformers by their channel box names, such as ‘Iron 1’ instead of ‘iron_1_envelope’. |
+| Use Whiplash Control Names | Off | Names Whiplash rows after their transforms instead of their channel box names, such as ‘tail_1’ instead of ‘Whiplash 1 (Adv)’. A transform with multiple Whiplashes shows both, like ‘tail_1 \| Whiplash 1 (Adv)’. |
 | Show Deformer Type | On | Shows each deformer's type after its name, such as (Sculpt) or (Skin Cluster). |
 | Show Keyed Range | On | Shows the first and last key of each deformer after its name, such as (1001-1024). AnimPolish deformers use their attribute on the mesh, and other deformers use their envelope. |
 | Show Namespaces On Name Conflict | On | Shows the namespace on names that would otherwise look identical, such as the same rig referenced twice. |

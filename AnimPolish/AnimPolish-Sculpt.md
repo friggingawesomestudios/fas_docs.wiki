@@ -14,6 +14,9 @@
   - [Pose-To-Pose Sculpts](#pose-to-pose-sculpts)
   - [Utilities Menu](#utilities-menu)
   - [Blend Sculpt](#blend-sculpt)
+    - [Blend To Modes](#blend-to-modes)
+    - [Blend Styles](#blend-styles)
+    - [Previous/Next Sculpt](#previousnext-sculpt)
     - [Smeared](#smeared)
   - [Silhouette Lattice](#silhouette-lattice)
   - [Deformer Stack](#deformer-stack)
@@ -74,7 +77,7 @@ The duplicate always has all deformation on, so you sculpt against the final sha
 
 | Control | Description |
 | --- | --- |
-| Sculpt Color | Color of the sculpt meshes, so they're easy to spot. ‘None’ keeps the mesh's original shader. |
+| Sculpt Color | Color of the sculpt meshes, so they're easy to spot. ‘None’ keeps the mesh's original shader. Also recolors any sculpt meshes in progress, though switching those to ‘None’ gives them the default shader. |
 | From Zero | Which sculpts get zeroed out when using Sculpt From Zero. ‘Current P2P Lv’ is the level in the Level field. |
 | Space | World or Local for new sculpts. Local needs Maya 2025+, and Nurbs Curves always use World. |
 | Key Curves | The tangent type of auto-applied keyframes: ‘Auto-Tangent’, ‘Linear’, or ‘Stepped’. Auto-Tangent eases in and out of keys without overshooting. Starts on the Auto-Envelope Key Tangent in Settings. |
@@ -95,7 +98,7 @@ A Standard sculpt gets an attribute named like `fr1001_1_Scu`, shown as ‘Sculp
 | Blend In | How many frames the sculpt blends in over, before the current frame. If 0, no keys are set. |
 | Hold | How many frames the sculpt holds at full strength before blending out. |
 | Blend Out | How many frames the sculpt blends out over, after the Hold. If 0, no keys are set. |
-| Update Blend/Hold | Re-keys the Standard sculpts selected in the channel box with the current Blend In, Hold, Blend Out, and Key Curves. Their old keys are replaced. |
+| Update Blend/Hold | Re-keys the Standard sculpts selected in the channel box with the current Blend In, Hold, Blend Out, and Key Curves. Their old keys are replaced, and with Blend In and Blend Out at 0, the sculpt is left fully on with no keys. |
 | Prefix | If filled, replaces ‘Sculpt’ in the ‘Nice’ attribute names of new Standard sculpts. Channel box names need to be set to ‘Nice’ to see this. |
 | Reset Prefix | Sets the Prefix field back to ‘Sculpt’. |
 | Rename Sculpts | Renames the Standard sculpts selected in the channel box to use the Prefix typed in the field, so ‘Sculpt \| Fr 12 1’ becomes ‘Smile \| Fr 12 1’. |
@@ -123,11 +126,11 @@ A P2P sculpt is keyed to 1 on its frame and 0 on the frames of the other poses o
 | Apply Pose-To-Pose | Applies the selected sculpt mesh as a Pose-To-Pose sculpt, or all in-progress sculpt meshes if nothing is selected, automatically keying in and out of the existing P2P sculpts on the same P2P level. |
 | Create P2P Zero | Creates a P2P sculpt with no deformation, skipping the sculpt step. The level needs at least one P2P sculpt already. |
 | Create P2P Hold | Creates a P2P sculpt that holds the pose of the previous P2P sculpt on this level, skipping the sculpt step. |
-| Level | When creating P2P sculpts, the automatic keying only takes P2P sculpts of the same level into account. |
+| Level | When creating P2P sculpts, the automatic keying only takes P2P sculpts of the same level into account. Use separate levels to keep sets of poses from affecting each other. |
 | Name | A custom name for the current P2P level to use. The name goes in its attributes, nice names, and blend shapes, so ‘Jaw’ makes `lv1_Jaw_fr1001_1_P2P`. Letters and numbers only, starting with a letter. |
 | Reset Name | Sets Name back to Auto. |
 | Rename Level | Renames the P2P level on the selected meshes to what’s in the field. Applying never renames an existing level. |
-| Level Eyedropper | Sets Level and Name from the P2P attribute selected in the channel box. |
+| Level Eyedropper | Sets Level and Name from the P2P attribute selected in the channel box. A P2P Envelope works too. |
 
 If the selected meshes have the same level under different names, nothing is applied, and the P2P Conflict dialog says to apply one mesh at a time. Deleting a P2P Envelope deletes every pose on its level.
 
@@ -141,7 +144,7 @@ Open it with the wrench icon on the Sculpt toolbar, or by right-clicking the too
 | Set To Local / Set To World | Converts the sculpts selected in the channel box to Local (2025+) or World. With no channels selected, it does every sculpt on the selected meshes, after asking. Each sculpt still looks the same on the frame it was created. |
 | Sort Channel Box | Sorts the sculpt attributes in the channel box. Only needed if you used undo after one of the delete buttons. |
 | Move Sculpts To Top of Deformer Stack | Moves the sculpts on the selected meshes to the top of the deformer stack. Local sculpts may look different afterwards. Referenced deformers can't be moved. |
-| Jump To Frame | Goes to the frame the sculpt selected in the channel box was made on. |
+| Jump To Frame | Goes to the frame the selected sculpt in progress started on, or the frame the sculpt selected in the channel box was made on. A mesh with only one sculpt doesn't need it selected in the channel box. |
 | Update Sculpt Names From Current Frames | Renames sculpts whose keys were moved to another frame, so each name matches the frame it's keyed on now. Works on the selected meshes, or on every mesh with sculpts if nothing is selected. |
 | Update Sculpt Names On Key Shift | Renames a sculpt as soon as its keys are moved to another frame. Needs Script Jobs on in Settings. May cause instabilities. |
 | Export | Saves the sculpts selected in the channel box to a .json file, with their keys. If none are selected, saves all sculpts on the mesh. |
@@ -152,24 +155,46 @@ Open it with the wrench icon on the Sculpt toolbar, or by right-clicking the too
 
 While sculpting, blends the sculpt mesh towards another shape, using the Blend slider. Press **Engage Blend**, drag the slider, then press **Commit Blend** to keep the result or **Abort Blend** to cancel it. Anything sculpted in the meantime is preserved either way.
 
+Each blend is a temporary blend shape on the sculpt mesh, named like `body_GEO_1_Scu_blendInto_Tmp`. Commit Blend bakes it into the sculpt mesh and deletes it.
+
 | Control | Description |
 | --- | --- |
-| Blend To | What pose Engage Blend blends the selected sculpt meshes towards, taking painted weight map into account. See below. |
-| Blend Style | How Previous/Next Sculpt and Custom Sculpt blend their deformation in: ‘Replace’, ‘Add’, or ‘Subtract’. |
-| Blend | Blends in the engaged blend on the selected sculpt meshes, live. With nothing selected, it sets every live sculpt blend in the scene. Goes from 0 to 1, or from -1 to 1 for Previous/Next Sculpt mode. |
-| Engage Blend | Starts a blend on the selected sculpt meshes, set with the Blend slider. A locked `blend_sculpt` attribute in the channel box shows its value. |
+| Blend To | What pose Engage Blend blends the selected sculpt meshes towards, taking painted weight map into account. See [Blend To Modes](#blend-to-modes). |
+| Blend Style | How Previous/Next Sculpt and Custom Sculpt blend their deformation in: ‘Replace Sculpt Deltas’, ‘Add Sculpt Deltas’, or ‘Replace All’. See [Blend Styles](#blend-styles). |
+| Blend | Blends in the engaged blend on the selected sculpt meshes, live. With nothing selected, it sets every live sculpt blend in the scene. Goes from 0 to 1, or from -1 to 1 for Previous/Next Sculpt mode, and typed values can go past that. |
+| Engage Blend | Starts a blend on the selected sculpt meshes, set with the Blend slider. A locked `blend_sculpt` attribute in the channel box shows its value. With a plain mesh selected, it offers to start a sculpt first, and a sculpt mesh that already has a blend asks to commit or abort it. |
 | Commit Blend | Commits the current blend. With nothing selected, it commits every blend in the scene. |
 | Abort Blend | Cancels the blend on the selected sculpt meshes. With nothing selected, it aborts every blend in the scene. |
+| Paint Blend | Paints the engaged blend’s weights on the selected sculpt mesh, so you can paint parts of the blend out. |
 | Refresh Selection | Sets Blend To, Blend Style, and the Blend slider to match the blends on the selected sculpt meshes. Only needed with Script Jobs turned off in Settings. |
 
-Changing Blend To or Blend Style with blends engaged offers to **Update Blend**, which remakes them and preserves their painted weights and value.
+Changing Blend To, Blend Style, or **Limit To Current P2P Lv For P2P Sculpts** with blends on the selected sculpt meshes offers to **Update Blend**, which remakes them and preserves their painted weights and value. Switching Blend To to ‘Custom Sculpt’ offers **Commit Blend** instead, since its sculpt has to be selected before you engage it.
 
-Most Blend To choices explain themselves. The ones with extra parameters:
+### Blend To Modes
 
-- **Previous/Next Sculpt:** The previous (-1) and next (1) sculpt on the time slider.
-- **Custom Sculpt:** The sculpt selected in **Blend In Custom Sculpt**.
-- **Mirror In-Progress Sculpt:** Copies your in-progress sculpt to the opposite side, set in **Blend In Mirror**. Symmetrical, rigged meshes only.
+- **Erase Existing Sculpts:** Turns off your applied sculpts.
+- **Erase In-Progress Sculpt:** The mesh before you started this sculpt.
+- **Erase Sculpts + In-Progress Sculpt:** Turns off your applied sculpts and your in-progress sculpt.
+- **Previous/Next Sculpt:** The previous (-1) and next (1) sculpt on the time slider. Every sculpt on that frame is included, unless limited to the current P2P level (see below).
+- **Custom Sculpt:** The sculpt selected in **Blend In Custom Sculpt**, which lists the sculpts on the selected mesh.
+- **Multiply Active Sculpts:** Multiplies the sculpts on the current frame.
+- **Multiply In-Progress Sculpt:** Multiplies your in-progress sculpt.
+- **Relax In-Progress Sculpt:** Relaxes your in-progress sculpt, without smoothing the mesh under it.
+- **Mirror In-Progress Sculpt:** Copies your in-progress sculpt to the opposite side, in the direction set in **Blend In Mirror**, like ‘+X to -X’. Symmetrical, rigged meshes only.
 - **Smeared:** A smear from the current frame toward the frame selected in **Blend In Smeared**, similar to [Schmear](AnimPolish-Schmear)’s Directionally Aware Smearing. Only the side facing away from the motion deforms.
+- **Undeformed:** The mesh with no deformers on it.
+
+### Blend Styles
+
+- **Replace Sculpt Deltas:** Takes off your in-progress sculpting and the sculpts on this frame, then adds that sculpt’s deltas.
+- **Add Sculpt Deltas:** Keeps everything and adds that sculpt’s deltas on top.
+- **Replace All:** Blends every vertex to exactly where it is on that sculpt’s frame, including the deformation from the rig.
+
+### Previous/Next Sculpt
+
+| Control | Description |
+| --- | --- |
+| Limit To Current P2P Lv For P2P Sculpts | Previous/Next Sculpt only blends toward sculpts on the current P2P level (the Level field), skipping frames without one. With Replace Sculpt Deltas, only that level’s sculpts come off first. Meshes without P2P sculpts aren’t affected. |
 
 ### Smeared
 
@@ -209,13 +234,13 @@ Apply Standard, Apply Pose-To-Pose, and Apply Edit ask what to do when the sculp
 | Extract Higher Deformation | Applies the sculpt to the existing blend shape, with the deformation above it worked back out. Results can vary. The default for edits. |
 | Start New Deformer | The sculpt goes in a new Standard blend shape at the top of the stack. The default for new Standard sculpts. |
 | Start New P2P Level | The pose goes on the next unused level, in a new blend shape at the top of the stack. A P2P level is never split across blend shapes. The default for new P2P sculpts. |
-| Move Deformer To Top Of Stack | Moves the sculpt blend shape to the top of the stack, then applies. Local sculpts it moves past can shift. |
+| Move Deformer To Top Of Stack | Moves the sculpt blend shape to the top of the stack, then applies. Reads like ‘Move P2P Lv1 To Top Of Stack’ for P2P sculpts. Local sculpts it moves past can shift. |
 
 Mirror Selected Sculpts and Import ask to **Move To Top** before adding to a P2P level that's under other deformers.
 
 ## Channel Box Selection
 
-- Edit Sculpt, Update Blend/Hold, Rename Sculpts, Mirror Selected Sculpts, and Export run on the sculpts selected in the channel box. Update Blend/Hold, Rename Sculpts, and Mirror Selected Sculpts also run with just the mesh selected, if it has only one sculpt they can use.
-- **Load Parameters From Selection** loads the mode, Space, Key Curves, and timing or level from the sculpt selected in the channel box. Blend Sculpt and Silhouette Lattice have their own.
+- Edit Sculpt, Update Blend/Hold, Rename Sculpts, Mirror Selected Sculpts, and Export run on the sculpts selected in the channel box. Update Blend/Hold, Rename Sculpts, Mirror Selected Sculpts, Jump To Frame, and the Level Eyedropper also run with just the mesh selected, if it has only one sculpt or P2P level they can use.
+- **Load Parameters From Selection** loads the mode, Space, Key Curves, and timing or level from the sculpt selected in the channel box. Smooth key tangents set by hand in the Graph Editor load as ‘Auto-Tangent’. Blend Sculpt and Silhouette Lattice have their own, which load from a selected sculpt mesh's blend or a selected Silhouette Lattice.
 - To paint part of a sculpt out, use the Common Button, **Paint Deformer Weights**, and select the sculpt from the list.
 - Delete sculpts or P2P Envelopes selected in the channel box with the Common Button, **Delete AnimPolish Systems** (‘trashcan’ icon).

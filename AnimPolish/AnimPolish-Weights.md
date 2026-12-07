@@ -20,7 +20,7 @@
 
 Every AnimPolish deformer has a weight map, and so do Maya's own deformers. The Common Button, **Paint Deformer Weights**, lists the paintable deformers on the selected meshes, Sticky Mods, or deformer nodes, and opens Maya's paint tool on the one you choose. The **Weights** menu in the AnimPolish menu bar handles painting, editing, flooding, mirroring, and exporting/importing deformer weights, without painting by hand.
 
-For most tools, selecting vertices before creating a deformer floods its map to those vertices, smoothed according to the tool's Smooth Map. Glue, Repel, Subdue, Smear, and Blubber use their Flood Verts fields instead. The Weights menu is for editing the map afterwards.
+For most tools, selecting vertices before creating a deformer floods its map to those vertices, smoothed according to the tool's Smooth Map. Glue, Repel, Subdue, Schmear, and Blubber use their Flood Verts fields instead. The Weights menu is for editing the map afterwards.
 
 # Technical Documentation
 

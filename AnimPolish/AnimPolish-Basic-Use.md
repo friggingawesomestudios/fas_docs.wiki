@@ -20,6 +20,7 @@
     - [Shift-Selected Frame Ranges](#shift-selected-frame-ranges)
   - [Tear Off](#tear-off)
   - [Settings and UI State](#settings-and-ui-state)
+  - [Compatibility Wizard](#compatibility-wizard)
   - [The anipol_Grp Group](#the-anipol_grp-group)
 <!-- /contents -->
 
@@ -45,13 +46,17 @@
 
 ## UI Layout
 
-The AnimPolish UI opens docked to the side of Maya. From the top down, it has the menus (**General**, **Weights**, **Utilities**, **Attrs**, and **Help**), the Common Buttons pill, then two tabs. **Deformers** has the tools that create deformers on meshes, and **Workflows** has the workflows that support the deformation tools.
+The AnimPolish UI opens docked to the side of Maya. From the top down, it has the menus (**General**, **Weights**, **Utilities**, **Attrs**, and **Help**), the Common Buttons pill, then two tabs:
+
+- **[Deformers](AnimPolish-Deformers)**: Tools that create deformers on meshes. Sculpt, Sticky Mod, Glue, Repel, Iron, Inflate, Subdue, Schmear, Blubber, Whiplash, and Flutter.
+- **[Workflows](AnimPolish-Workflows)**: Workflows that support the deformation tools. Searchlight, Shader Roulette, Arc Rider, Bake-N-Blend, and Cache Flow.
 
 ## Tooltips and Help
 
 - Tooltips also show in Maya's Help Line. **Help Messages On UI Hover** and **Help Messages On Menu Hover**, in Settings, turn the popups off.
 - **Open <Tool> Quick Help**, from the ? button on a toolbar or its right-click menu, opens a window with this tool's basic instructions.
 - **Help > Getting Started** opens the essential tips, which also show the first time AnimPolish opens. **Watch Walkthrough Video** in that window opens the walkthrough video, with instructions for each tool.
+- **Help > Compatibility Wizard** walks through the settings that speed up launching or fix display quirks. See [Compatibility Wizard](#compatibility-wizard).
 - **Help > Random Tip** opens a window with a random AnimPolish tip. A random tip also shows on the loading screen.
 - Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [API](AnimPolish-API).
 
@@ -67,7 +72,7 @@ Every toolbar shows the same eight icon buttons, on an open tool or while the mo
 | Tear Off | Opens this tool in its own window, which can be docked. See [Tear Off](#tear-off). |
 | Reset | **Reset <Tool> To Defaults**. Puts this tool's parameters back to their defaults, apart from its mode buttons. |
 | Load Parameters From Selection | The eyedropper. Fills this tool's parameters from the channel box selection, or from a relevant selected transform. Sub-tools keep their parameters, since they have their own Load Parameters buttons. |
-| Utilities | The wrench. Opens this tool's utilities. Only Sculpt, Sticky Mod, and Flutter have them. |
+| Utilities | The wrench. Opens this tool's utilities. Sculpt, Sticky Mod, Schmear, Blubber, Whiplash, and Flutter have them. |
 | ? | Opens links to this tool's documentation and API, and its Quick Help window. |
 
 **Buttons On Active Toolbars**, in Settings and the Toolbar menu, shows or hides the icon buttons on every toolbar. With the UI Drawing Style on ‘Maya Native - True’, the buttons sit in a row at the top of each open tool instead, and right-clicking that row opens the toolbar's menu.
@@ -76,7 +81,7 @@ Every toolbar shows the same eight icon buttons, on an open tool or while the mo
 
 Right-click a tool's toolbar for every icon button's menu in one place:
 
-- **Utilities**: The tool's utilities, for Sculpt, Sticky Mod, and Flutter.
+- **Utilities**: The tool's utilities, for Sculpt, Sticky Mod, Schmear, Blubber, Whiplash, and Flutter.
 - **Toolbar**: **Reset <Tool> To Defaults**, **Load Parameters From Selection**, **Select <Tool> Transform Group**, **Expand Sub-Tools**, **Collapse Sub-Tools**, **Focus <Tool>**, **Force Open (Ignore OOAT Focus)**, **Tear Off <Tool>**, the **One-At-A-Time UI Focus** submenu, and **Buttons On Active Toolbars**.
 - **Help**: **Open <Tool> Quick Help**, **Open <Tool> Documentation Page**, and **Open <Tool> API Page**.
 
@@ -106,7 +111,7 @@ Every deformer tool adds a keyable attribute to the mesh, usually from 0 to 1, l
 - Select it in the channel box to paint its weights, mute it, delete it, duplicate it, rename it, Re-Eval it, or jump to its tool in the UI.
 - Set the channel box to show ‘Nice’ names (**Channel Box > Edit > Channel Names > Nice**) to see the full names.
 
-Sticky Mods, Flutters, and Arc Riders are the exceptions. You select them in the viewport instead.
+Sticky Mods, Flutters, and Arc Riders are the exceptions. You select them in the viewport instead. Whiplash puts its attributes, like ‘Whiplash 1’, on the transforms it delays.
 
 ### One Tool On the Mesh
 
@@ -173,24 +178,24 @@ Most tools share these.
 | --- | --- |
 | Smooth Map | How many times the map gets smoothed after flooding vertices. 0 leaves a hard edge. |
 | Hide Data | Hides the data nodes of new deformers in the channel box and attribute editor. The Common Button, **Toggle Show/Hide Data** (‘eye’ icon), shows them again. |
-| Evaluated Verts | Repel, Subdue, Smear, and Blubber. If filled, only these vertices get evaluated. These tools run on selected meshes, so load vertices here instead of selecting them. |
-| Flood Verts | If filled, the weights are flooded to 1 on these vertices and smoothed by Smooth Map. On Repel, Subdue, Smear, and Blubber, an empty field floods the Evaluated Verts instead. Glue's is called Source Flood Verts. |
+| Evaluated Verts | Repel, Subdue, Schmear, and Blubber. If filled, only these vertices get evaluated. These tools run on selected meshes, so load vertices here instead of selecting them. |
+| Flood Verts | If filled, the weights are flooded to 1 on these vertices and smoothed by Smooth Map. On Repel, Subdue, Schmear, and Blubber, an empty field floods the Evaluated Verts instead. Glue's is called Source Flood Verts. |
 | Field buttons | **Load** loads the selected vertices into the field. A selected mesh or curve loads all of its vertices or CVs. The button next to it opens **Select In Scene**, **Load From Selected Deformer**, and **Clear**. |
 | Field right-click menu | Right-click any text or number field to **Reset To Default**, **Copy**, **Paste**, and **Clear** (**Zero** on number fields). |
 | Required and Recommended | Empty fields that the current Mode needs show **Required** in red. Fields that are optional but speed things up show **Recommended** in yellow. |
-| Update Evaluated Verts On Re-Eval | Subdue, Smear, and Blubber. If enabled, Re-Bake + Re-Eval and Re-Eval use the Evaluated Verts and Flood Verts fields instead of the ones saved on the deformer. New Evaluated Verts or Flood Verts replace painted weights. Repel's is called Update Components On Re-Eval. |
+| Update Evaluated Verts On Re-Eval | Subdue, Schmear, and Blubber. If enabled, Re-Bake + Re-Eval and Re-Eval use the Evaluated Verts and Flood Verts fields instead of the ones saved on the deformer. New Evaluated Verts or Flood Verts replace painted weights. Repel's is called Update Components On Re-Eval. |
 | Naming | Names new deformers with the Name field instead of a number, so ‘tail’ makes ‘subdue_tail’. **Rename** applies it to the deformers selected in the channel box. |
 | Frame Range | The frames evaluated. **Playback Range** uses the time slider's range, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. **Set** sets that field to the current frame. Cached tools also have **Blend Start/End**, which keys the envelope in and out over that many frames. |
 | Load Parameters From Selection (Frame Range) | Sets the Frame Range and Blend Start/End to the ones the deformer selected in the channel box was made or last updated with. With Script Jobs on, this also happens when the selection changes. |
 | Update Cache From Frame Range | Updates the deformers selected in the channel box to fit the Frame Range above. Frames outside it get dropped, and if possible, only new frames get evaluated from the animation. Subdue evaluates the whole range again. |
-| Re-Bake + Re-Eval and Re-Eval | Repel, Subdue, Smear, Blubber, and Whiplash. See [Re-Bake + Re-Eval](#re-bake--re-eval). |
+| Re-Bake + Re-Eval and Re-Eval | Repel, Subdue, Schmear, Blubber, and Whiplash. See [Re-Bake + Re-Eval](#re-bake--re-eval). |
 
 ### Re-Bake + Re-Eval
 
-Repel, Subdue, Smear, Blubber, and Whiplash bake the animation when they're created, so they have two buttons for updating them:
+Repel, Subdue, Schmear, Blubber, and Whiplash bake the animation when they're created, so they have two buttons for updating them:
 
 - **Re-Bake + Re-Eval** bakes the animation again and re-evaluates the deformation with the current parameters, such as after the animation changes.
-- **Re-Eval** applies new parameters without baking the animation again. It doesn't pick up animation changes. On Smear, it only works on Advanced ones, so it's hidden in Simple mode.
+- **Re-Eval** applies new parameters without baking the animation again. It doesn't pick up animation changes. On Schmear, it only works on Advanced Smears, so it's hidden in Simple mode.
 
 Both run on the deformers selected in the channel box, or on the selected mesh's only one of that tool. Arc Rider has one **Re-Eval** button, which updates the selected Arc Riders to match the current animation, or all of them with none selected.
 
@@ -231,6 +236,21 @@ See [Settings and Menus](AnimPolish-Settings-and-Menus) for every setting.
 - **General > Reset UI State** also resets torn off tools, and leaves their windows open. Settings from the Settings window are not affected.
 - To reset one tool, use the Reset button on its toolbar. To reset one field, right-click it and choose **Reset To Default**.
 - **UI Drawing Style**, in Settings > Appearance: **Rounded Modern** uses AnimPolish's own fonts, colors, and rounded buttons. **Maya Native - Emulated** uses Maya's own look, with a few formatting fixes and the toolbar buttons. **Maya Native - True** is the UI exactly as Maya draws it, with each tool's toolbar buttons moved to a row inside the tool.
+
+## Compatibility Wizard
+
+The Compatibility Wizard (‘star’ icon) walks through the settings that speed up launching or fix display quirks, one step at a time. Open it from **Help > Compatibility Wizard**, the **Compatibility Wizard** button in the Settings window, or **Open Compatibility Wizard** on the loading screen.
+
+- **Steps:** UI Drawing Style, Shade Open Sections, Emojis, Error/Warning Status Bar Colors, Viewport Messages, Launch Docked, and UI Scale and Font Scale. The UI Drawing Style step shows each style's launch time on your machine, measured from your launches or estimated.
+- **Apply** saves that step's settings. Settings that change the look rebuild the UI. The button next to each setting opens it in the Settings window.
+- Shade Open Sections, UI Scale, and Font Scale are only available in the Rounded Modern UI Drawing Style.
+
+Two popups offer the wizard:
+
+- **Long Launch Detected**: When the UI takes 10 seconds or more to launch, or every 10th launch when the last 10 launches average 10 seconds or more.
+- **OS Compatibility Check**: The first time the UI opens on an operating system other than Windows 11.
+
+**Don't Ask Again** closes the popup and turns it off. Turn them back on with **Long Launch Popup** and **OS Compatibility Popup** in Settings > General. Launch times are saved in `launch_times.json` in the User Data Folder.
 
 ## The anipol_Grp Group
 

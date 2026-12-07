@@ -10,6 +10,7 @@
   - [Attrs Menu](#attrs-menu)
   - [Duplicate Deformer/s](#duplicate-deformers)
   - [Settings](#settings)
+    - [Settings Overrides Window](#settings-overrides-window)
   - [Help Windows](#help-windows)
   - [Updates](#updates)
 <!-- /contents -->
@@ -49,6 +50,8 @@ import animPolish2.hideData as hideData
 | --- | --- |
 | `run_sel(hide=True)` | Shows or hides the data nodes of the attributes selected in the channel box. |
 | `run(pairs, hide=True)` | The same for a list of `(mesh, attr)` pairs, as one undo. |
+| `apply(pairs, hide=True)` | Like `run`, without the undo chunk or message. Returns how many nodes it changed. |
+| `mesh_pairs(geos)` | Every `(mesh, attr)` pair on the meshes that Hide Data works on. |
 | `data(geo, a)` | The nodes an attribute hides from the channel box. |
 
 Flutter systems use `flutter.set_hidden(prefix, hide)` instead. See [API: Flutter](AnimPolish-API-Flutter).
@@ -122,6 +125,8 @@ import animPolish2.duplicateDeformer as duplicateDeformer
 | --- | --- |
 | `run_sel(naming=None, layer=True, falloff=4)` | Duplicate Deformer/s on the deformers selected in the channel box, or the selected Sticky Mods, Flutter controls, and Maya deformers, as one undo. `naming`, `layer`, and `falloff` are the Sticky Mod parameters used for Sticky Mod copies. Returns what it made, as `(kind, result)` pairs. |
 | `picked()` | What `run_sel` would duplicate, as `(kind, node, attr)` items. |
+| `dup_whiplash(x, a, dst=None)` | Copies one Whiplash onto the transform `dst`, or onto `x` again, baked fresh, so a copy on the same transform jiggles on top of the first one. |
+| `dup_sculpt(geo, a)`, `dup_glue(geo, a)`, `dup_smear(geo, a)`, and so on | Copies one tool's deformer on its mesh, with its parameters and maps. There's one for each tool: `dup_sculpt`, `dup_iron`, `dup_inflate`, `dup_glue`, `dup_subdue`, `dup_repel`, `dup_smear`, `dup_jiggle` (Blubber), `dup_sticky(hdl)`, `dup_flutter(prefix)`, and `dup_native(dfrm)` for Maya deformers. Copies go on top of the stack. |
 
 ## Settings
 
@@ -138,8 +143,26 @@ import animPolish2.settings as settings
 | `sceneFolder(tokens=None, template=None)` | The open scene's own folder in the Scene Data Path, or `None` if the scene isn't saved. `template` is a Scene Data Path to use instead of the saved one. |
 | `sceneDataFolder(tool, make=True)` | A tool's folder inside `sceneFolder()`, like `'smear'`, made if needed with `make`. |
 | `openDataFolder()`, `openSceneDataFolder()`, and `openSceneFolder()` | Explore User Data Folder, Explore Scene Data Folder, and Explore Scene Folder, with your default OS file browser. |
-| `reloadScene()` | Reload Current Scene. Opens the scene file again, asking to save first if it has unsaved changes. |
+| `reloadScene()` | Reload Current Scene, in the General menu. Opens the current scene file again. If it has unsaved changes, you can Save, Save As, Don't Save, or Cancel first. |
+| `adjustOverrides()` | Adjust Settings Overrides JSON Visually. Opens the Settings Overrides window. |
+| `openOverrides()` and `resetOverrides()` | Open Settings Overrides JSON, and Reset Settings Overrides, which sets every value in `settings_overrides.json` back to null. |
+| `nativeButtonText(name)` | Applies Force Black Button Text (Native) to the window `name`, when it's on and a Maya Native UI Drawing Style is used. The windows besides the main UI run it once per build. |
 | `pauseViewport()` and `resumeViewport()` | Pauses the viewport the way the bakes do, if Pause Viewport On Bakes is on, and turns it back on. |
+
+### Settings Overrides Window
+
+```python
+import animPolish2.overridesEditor as overridesEditor
+```
+
+| Function | Description |
+| --- | --- |
+| `window(keep_place=False)` | Opens the Settings Overrides window. `keep_place` keeps the Filter text and scroll spot of an open one. |
+| `toggleRecommended()` | Filter For Common Studio Settings. Filters the list to only show the settings commonly locked for a group of users (`overridesEditor.RECOMMENDED`), or shows all of them again. |
+| `clearFilter()` | Clears the Filter field and turns off the Recommended filter. |
+| `refresh()` | Refresh Values From Current UI State. |
+| `updateMainUi()` | Update Main UI From Overrides UI. |
+| `commit()` | Commit. Saves the locked settings to `settings_overrides.json`, and the rest as null. |
 
 ## Help Windows
 

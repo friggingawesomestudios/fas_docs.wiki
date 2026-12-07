@@ -21,7 +21,7 @@ AnimPolish is for finished animation. Each tool is a deformer added on top of th
 
 ## Polish Comes Last
 
-Tools that read the animation over time (Repel, Subdue, Smear, Blubber, Whiplash, and Bake-N-Blend) are baked. They need **Re-Bake + Re-Eval** after the animation changes, or a new bake for Bake-N-Blend, and Arc Riders need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live, and update with the animation. See [Re-Bake + Re-Eval](AnimPolish-Basic-Use#re-bake--re-eval).
+Tools that read the animation over time (Repel, Subdue, Schmear, Blubber, Whiplash, and Bake-N-Blend) are baked. They need **Re-Bake + Re-Eval** after the animation changes, or a new bake for Bake-N-Blend, and Arc Riders need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live, and update with the animation. See [Re-Bake + Re-Eval](AnimPolish-Basic-Use#re-bake--re-eval).
 
 ## Two Ways To Work
 
@@ -32,7 +32,7 @@ Tools that read the animation over time (Repel, Subdue, Smear, Blubber, Whiplash
 ## A Typical Pass
 
 1. **Big fixes first:** [Sculpt](AnimPolish-Sculpt) and [Sticky Mod](Sticky-Mod) handle most of it, such as clipping, lost volume, contact, and shapes the rig can't make. [Glue](AnimPolish-Glue) pins clothes and props, [Repel](AnimPolish-Repel) pushes clothes and body parts out of each other, and [Inflate](AnimPolish-Inflate) restores volume.
-2. **Then the motion:** [Subdue](AnimPolish-Subdue) smooths out jitter and pops, [Schmear](AnimPolish-Schmear) adds drag on fast motion, [Blubber](AnimPolish-Blubber) adds overshoot and settle, [Flutter](AnimPolish-Flutter) adds wind, and [Iron](AnimPolish-Iron) smooths out lumps and creases.
+2. **Then the motion:** [Subdue](AnimPolish-Subdue) smooths out jitter and pops, [Schmear](AnimPolish-Schmear) adds drag on fast motion, [Blubber](AnimPolish-Blubber) adds overshoot and settle, [Whiplash](AnimPolish-Whiplash) adds jiggle and overlapping action to Sticky Mods and chains of controls, [Flutter](AnimPolish-Flutter) adds wind, and [Iron](AnimPolish-Iron) smooths out lumps and creases.
 3. **Check and manage:** [Arc Rider](AnimPolish-Arc-Rider) draws the path of a vertex or control, for checking arcs and spacing. [Searchlight](AnimPolish-Searchlight) lists everything on every mesh, so you can reorder it. The Common Button, **Toggle Mute Deformer/s** (‘no’ icon), mutes or unmutes all the polish at once, for a before and after.
 4. **Keep it fast:** Lower the Iterations on Irons, and when the scene gets heavy, [Bake-N-Blend](AnimPolish-Bake-N-Blend) caches the polished meshes so they play back fast.
 
@@ -47,11 +47,11 @@ Maya evaluates a mesh's deformers in a stack. A new deformer goes on top, so it'
 
 ## Weights
 
-Most tools have a weight map. Press the Common Button, **Paint Deformer Weights**, and select the tool from the list to paint it, or use the [Weights](AnimPolish-Weights) menu to flood, copy, paste, mirror, invert, or export it. For most tools, selecting vertices before creating one floods the map to only those vertices, smoothed by Smooth Map. Glue, Repel, Subdue, Smear, and Blubber use their Flood Verts fields instead. See [Common Controls](AnimPolish-Basic-Use#common-controls).
+Most tools have a weight map. Press the Common Button, **Paint Deformer Weights**, and select the tool from the list to paint it, or use the [Weights](AnimPolish-Weights) menu to flood, copy, paste, mirror, invert, or export it. For most tools, selecting vertices before creating one floods the map to only those vertices, smoothed by Smooth Map. Glue, Repel, Subdue, Schmear, and Blubber use their Flood Verts fields instead. See [Common Controls](AnimPolish-Basic-Use#common-controls).
 
 ## Files On Disk
 
-- Repel, Subdue, Smear, Advanced Blubber, and Bake-N-Blend write geometry caches to the scene's folder in the Scene Data Path, under `<scene>/<tool>`. By default that's an `animPolish` folder next to the scene file, so the scene needs to be saved first.
+- Repel, Subdue, Schmear, Advanced Blubber, and Bake-N-Blend write geometry caches to the scene's folder in the Scene Data Path, under `<scene>/<tool>`. By default that's an `animPolish` folder next to the scene file, so the scene needs to be saved first.
 - With Script Jobs on in Settings, caches made since Maya was opened that the scene no longer uses are deleted when the scene is saved. A cache any scene was saved with is preserved, so Save As versions keep working.
 - Maya's Alembic node can't read folders with accents or other special characters, so keep the Scene Data Path to plain letters.
 - Cache Handle Frames in Settings adds frames before and after the range to every cache, for shot handles.

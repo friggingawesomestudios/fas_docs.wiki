@@ -449,6 +449,7 @@ The Whiplash section.
 | `delay` | Delay | A number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
 | `shared_chain_attrs_on_roots` | Shared Chain Attrs On Roots | `true`, `false` |
+| `always_emulate_hierarchy` | Always Emulate Hierarchy | `true`, `false` |
 | `inherit_chain_motion_from` | Inherit Chain Motion From | `"Parent"`, `"Root"` |
 | `translate` | Translate | `true`, `false` |
 | `rotate` | Rotate | `true`, `false` |

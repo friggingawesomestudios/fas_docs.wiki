@@ -7,6 +7,7 @@
   - [Extra Tips](#extra-tips)
 - [Technical Documentation](#technical-documentation)
   - [Smear Attributes](#smear-attributes)
+  - [Schmear Utilities Menu](#schmear-utilities-menu)
   - [Re-Bake + Re-Eval](#re-bake--re-eval)
   - [Parameters](#parameters)
   - [Advanced Parameters](#advanced-parameters)
@@ -50,6 +51,10 @@ Both types get the attributes ‘smear_1’ and ‘smear_1_delay’, or ‘smear
 - **Simple:** Key ‘smear_1’ on where you want the Smear, and key the delay attribute to change how far back it smears.
 - **Advanced:** The speed of the mesh on each frame is keyed on the Smear's blend shape, so fast motion smears a lot and slow motion barely at all. ‘smear_1’ stays free to key or lower.
 
+## Schmear Utilities Menu
+
+The wrench button on the Schmear toolbar opens this menu. It's also at the top of the toolbar's right-click menu.
+
 | Control | Description |
 | --- | --- |
 | Convert Simple <--> Advanced | Converts the Smears selected in the channel box between Simple and Advanced. The caches are reused and the attribute names don't change, so keys and scripts still work. Smears converted to Advanced get the current Advanced parameters and Blend Start/End. |
@@ -80,7 +85,7 @@ For both types of Smear.
 | Smooth Map | How many times the map gets smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
 | Hide Data | Hides the data nodes of new deformers in the channel box and attribute editor. The Common Button, **Toggle Show/Hide Data** (‘eye’ icon), shows them again. |
 
-**Load** loads the selected vertices into the field, and a selected mesh or curve loads all of its vertices or CVs. The arrow button next to it opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**.
+**Load** loads the selected vertices into the field, and a selected mesh or curve loads all of its vertices or CVs. The arrow button next to it opens a menu with **Select In Scene**, **Load From Selected Deformer**, and **Clear**. Right-click a field for **Reset To Default**, **Copy**, **Paste**, and **Clear**.
 
 The toolbar eyedropper, **Load Parameters From Selection**, fills the type, Delay, Evaluated Verts, Flood Verts, and Smooth Map from the Smear selected in the channel box, plus the Advanced parameters from an Advanced Smear.
 
@@ -101,7 +106,7 @@ Max Stretch and Directionally Aware Smearing read each Smear's delay attribute, 
 
 | Control | Description |
 | --- | --- |
-| Frame Range | The frames that get cached. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. |
+| Frame Range | The frames that get cached. **Playback Range** uses the time slider, **Animation Range** uses the full range, and **Custom** uses the Start and End fields. Outside the range, the first and last frames are held. Cache Handle Frames in Settings adds frames before and after it. |
 | Blend Start/End | Keys the Smear in and out over this many frames at the start and end of its range. 0 is off. **Update Blend Keys** updates the Blend Start/End keys on the Smears selected in the channel box. |
 | Update Cache From Frame Range | Changes the Smears selected in the channel box to the Frame Range above. Frames outside it are dropped, and only new frames are worked out from the animation. |
 

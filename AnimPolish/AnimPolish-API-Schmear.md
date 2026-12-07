@@ -7,6 +7,7 @@
   - [Creating](#creating)
   - [Updating](#updating)
   - [Finding Smears](#finding-smears)
+  - [Relinking Caches](#relinking-caches)
   - [Example](#example)
 <!-- /contents -->
 
@@ -51,6 +52,15 @@ The functions that read the channel box take the attribute selected there.
 | `base(a)` | The main Smear attribute that a delay attribute belongs to. |
 | `cached_range(geo, a)` | The `(start, end)` a Smear was cached over. |
 | `stored(bs)` | An Advanced Smear's saved parameters, from its blendShape, as a dict of `ease`, `directional`, `smoothness`, `stretch`, and `blend`. |
+
+## Relinking Caches
+
+Relink Moved Caches, in the General menu, lives in `smear` too.
+
+| Function | Description |
+| --- | --- |
+| `moved_count()` | How many Smear, Subdue, Bake-N-Blend, and Repel caches point at files that are gone but can be fixed. Changes nothing. |
+| `relink(dups=None, rebuild=True)` | Points those caches at the same files in this scene's Scene Data folder, with a new AlembicNode for each. With `rebuild`, a missing processed Advanced Smear file is made again from its original. Returns `(fixed, missing)`. |
 
 ## Example
 

@@ -70,6 +70,10 @@ import animPolish2.quickBake as quickBake
 import animPolish2.cycleCam as cycleCam
 import animPolish2.smoothPreview as smoothPreview
 import animPolish2.intersectingVerts as intersectingVerts
+import animPolish2.settings as settings
+import animPolish2.overridesEditor as overridesEditor  # Settings Overrides window
+import animPolish2.quickTips as quickTips      # Getting Started, Random Tip, and Quick Help windows
+import animPolish2.updates as updates
 import animPolish2.shared as shared            # Helpers most tools use
 ```
 
@@ -116,8 +120,8 @@ ui.ui()                 # Opens or rebuilds the window
 | Section | Functions |
 | --- | --- |
 | Common buttons | `paint_selected()`, `sculpt_tool()`, `delete_deformer()`, `toggle_data()`, `duplicate_deformer()`, `mute_polish()`, `jump_to_section()`, `select_polished()`, `select_deformer()`, `select_hiddenTransforms()`, `select_localDeformed()`, `select_stickyOnMeshes()` |
-| Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete()`, `scu_updateCurves()`, `scu_updateKeys()`, `scu_bsRefresh()`, `scu_newStandard()`, `scu_bsRename()`, `scu_levelFromSelected()`, `scu_levelRename()`, `scu_rename()`, `scu_nameSync()`, `scu_mirror('+X to -X')`, `scu_setSpace(local)`, `scu_spaceNames()`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_import(here=True)`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()`, `scu_blendFollow()` (Refresh Selection), `scu_latticeEngage()`, `scu_latticeUpdate()`, `scu_latticeCommit()`, `scu_latticeAbort()` |
-| Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror('x')`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()` |
+| Sculpt | `scu_sculpt()`, `scu_sculptFromZero()`, `scu_editSculpt()`, `scu_applyEdit()`, `scu_abortSculpt()`, `scu_apply()`, `scu_apply_p2p()`, `scu_createP2PZero()`, `scu_createP2PHold()`, `scu_delete()`, `scu_updateCurves()`, `scu_updateKeys()`, `scu_bsRefresh()`, `scu_newStandard()`, `scu_bsRename()`, `scu_levelFromSelected()`, `scu_levelRename()`, `scu_rename()`, `scu_nameSync()`, `scu_mirror('+X to -X')`, `scu_setSpace(local)`, `scu_spaceNames()`, `scu_sortCB()`, `scu_export()`, `scu_import()`, `scu_import(here=True)`, `scu_blendEngage()`, `scu_blendCommit()`, `scu_blendAbort()`, `scu_blendFollow()` (Refresh Selection), `scu_blendPaint()` (Paint Blend), `scu_latticeEngage()`, `scu_latticeUpdate()`, `scu_latticeCommit()`, `scu_latticeAbort()` |
+| Sticky Mod | `sticky_create()`, `sticky_update()`, `sticky_mirror('x')`, `sticky_attach()`, `sticky_copy()`, `sticky_rename()`, `sticky_rivet()`, `sticky_listRefresh()`, `sticky_listJump()` |
 | Glue | `glue_glueToMesh()`, `glue_glueToWorld()`, `glue_loadTarget()`, `glue_clearTarget()`, `glue_selectTarget()`, `glue_targetFromDeformer()`, `glue_loadVerts()`, `glue_clearVerts()`, `glue_selectVerts()`, `glue_vertsFromDeformer()`, `glue_update()`, `glue_reevaluate()` (Re-Glue), `glue_rename()` |
 | Repel | `repel_run()`, `repel_rebake()` (Re-Bake + Re-Eval), `repel_reeval()` (Re-Eval), `repel_load('A')`, `repel_clear('A')`, `repel_select('A')`, `repel_fromDeformer('A')`, `repel_blend()`, `repel_rename()` |
 | Iron | `iron_run()`, `misc_rename()` |
@@ -128,7 +132,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_loadTarget()`, `flutter_clearTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_createFromPreset()`, `flutter_fillFromPreset()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_updatePreset()`, `flutter_deletePreset()`, `flutter_whichPreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
 | Searchlight | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Roulette | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
-| Whiplash | `whiplash_create()` (in the current Mode), `whiplash_run(advanced=False)`, `whiplash_rebake()`, `whiplash_reeval()`, `whiplash_convert()`, `whiplash_blend()`, `whiplash_limits(True)` (Add Translate Limits, or `False` to remove them), `whiplash_rename()` |
+| Whiplash | `whiplash_create()` (in the current Mode), `whiplash_run(advanced=False)`, `whiplash_rebake()`, `whiplash_reeval()`, `whiplash_convert()`, `whiplash_blend()`, `whiplash_limits(True)` (Add Translate Limits, or `False` to remove them), `whiplash_rename()`, `whiplash_bake()` (Bake Selected To Anim Curves), `whiplash_assignRoot()` (Re-Assign Chain From Selection), `whiplash_listRefresh()`, `whiplash_listJump()` |
 | Arc Rider | `arc_run()`, `arc_update()` (Re-Eval), `arc_dots()`, `arc_width()`, `arc_through()` |
 | Bake-N-Blend | `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
 | Cache Flow | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()`, `cache_renameData()`, `cache_renameScene()`, `cache_selectGeo()`, `cache_editAssets()`, `cache_explore()` |

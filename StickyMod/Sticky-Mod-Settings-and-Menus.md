@@ -77,7 +77,7 @@ The **❓ Help** section at the bottom of the UI has short instructions for the 
 
 ## Field right-click menu
 
-Right-click any text or number field, in the UI or the Settings window, to **Reset To Default**, **Copy**, **Paste**, or **Clear** it. Number fields only take a number, and show **Zero** in place of Clear, which sets them to 0, or as close as they allow.
+Right-click any text or number field, in the UI or the Settings window, to **Reset To Default**, **Copy**, **Paste**, or **Clear** it. On number fields, **Zero** takes the place of Clear, and sets the field to 0, or as close as its range allows. Paste only works there when the clipboard holds a number.
 
 ## Settings window
 

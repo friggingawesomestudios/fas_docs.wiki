@@ -59,17 +59,19 @@ Code that most of the tools use lives in `animPolish2.shared`:
 import animPolish2.shared as shared
 ```
 
-| Function | Returns |
+| Function | Description |
 | --- | --- |
 | `shared.cb_sel(pattern, label, single=False, base=None, quiet=False, keep=None)` | `(mesh, attr)` pairs for the attributes selected in the channel box that match `pattern`, each one swapped for its `main_attr`. With `single`, a selected mesh with only one of that tool counts when no attributes are selected. `base` gives a tool's main attribute, like `smear.base`, `keep(geo, attr)` determines which ones `single` counts, and `quiet` skips the warnings. |
 | `shared.main_attr(geo, a)` | The attribute that stands for the whole tool: an Iron's Envelope attribute, a Glue's own attribute instead of its Shrink one, or a Repel's own attribute instead of its Iron one. Any other attribute is returned as it is. |
 | `shared.blended(geo, a)` | The blendShapes, duplicates, and history of a Subdue, Smear, Repel, or Glue. |
 | `shared.flood(verts, bs, smooth=3)` | Sets a deformer's weights to 1 on the vertices and 0 everywhere else, then smooths them. |
-| `shared.key_blend(bs, st, end, frames, plug=None)` | Keys a blendShape's weight to ease in over `frames` at the start and out at the end. `plug` keys another attribute instead of the first weight. |
+| `shared.key_blend(bs, st, end, frames, plug=None)` | Keys a blendShape's weight to ease in over `frames` at the start and out at the end, with the Auto-Envelope Key Tangent setting's key tangents. 0 frames sets it to 1 with no keys. The values are saved on the blendShape as `blendFrames`, `blendStart`, and `blendEnd`, and `plug` keys another attribute instead of the first weight. |
 | `shared.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the scene's folder in the Scene Data Path. `None` if the scene isn't saved. |
 | `shared.sweep_caches()` | Deletes Smear, Subdue, Repel, Blubber, and Bake-N-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
 | `shared.custom_name(text)` | Strips a Name down to letters and numbers. |
 | `shared.next_num(geo, prefix)` | The next free number for a new attribute. |
+| `shared.KeepSel()` | A `with` block that puts the selection and channel box picks back the way they were, without adding an undo step. The Re-Eval, Re-Bake, and Update buttons use it. |
+| `shared.cb_picks()` and `shared.pick_cb(picks)` | The highlighted channel box attributes as plugs, like `'body_GEO.iron_1_envelope'`, and a function that highlights them again. |
 | `shared.repaint_cb()` | Redraws the channel box. Call it after changing the Nice names of attributes it's showing. |
 
 ## Example

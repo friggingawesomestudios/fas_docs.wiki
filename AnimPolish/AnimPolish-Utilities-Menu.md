@@ -14,7 +14,7 @@
 
 The **Utilities** menu in the AnimPolish menu bar holds extra general use tools, grouped under labeled dividers, with Maya's own deformers in the **Native Maya Deformers** submenu at the bottom. The menu and the submenu can both be torn off.
 
-Attribute values are copied, pasted, and changed in the [Attrs Menu](AnimPolish-Attrs-Menu), and moved caches are relinked with **Relink Moved Caches** in the [General menu](AnimPolish-Settings-and-Menus#general-menu). Sculpt, Sticky Mod, and Flutter have their own Utilities menus, on the wrench icon of their toolbar. See [Sculpt](AnimPolish-Sculpt), [Sticky Mod Utilities](Sticky-Mod-Utilities), and [Flutter](AnimPolish-Flutter).
+Attribute values are copied, pasted, and changed in the [Attrs Menu](AnimPolish-Attrs-Menu), and moved caches are relinked with **Relink Moved Caches** in the [General menu](AnimPolish-Settings-and-Menus#general-menu). Sculpt, Sticky Mod, Schmear, Blubber, Whiplash, and Flutter have their own Utilities menus, on the wrench icon of their toolbar and at the top of its right-click menu. See [Sculpt](AnimPolish-Sculpt), [Sticky Mod Utilities](Sticky-Mod-Utilities), [Schmear](AnimPolish-Schmear), [Blubber](AnimPolish-Blubber), [Whiplash](AnimPolish-Whiplash), and [Flutter](AnimPolish-Flutter).
 
 # Technical Documentation
 
@@ -34,7 +34,7 @@ Attribute values are copied, pasted, and changed in the [Attrs Menu](AnimPolish-
 | Rivet | Pins a locator to the selected vertex that follows the position and rotation of the surface underneath it, named like `body_GEO_Riv`. It's the same rivet Sticky Mods use. See [Create Rivet](Sticky-Mod-Utilities#create-rivet). |
 | Quick-Bake Selected | Bakes keys on the selected objects over the playback range, with the viewport disabled for speed. If interrupted, use Fix Viewport to turn viewport refresh back on. |
 | Rivet + Quick-Bake | Creates a rivet on the selected vertex and bakes keys on it, with the viewport disabled for speed. The rivet is then deleted, leaving a plain keyed locator. |
-| Riveted Plane + Quick-Bake | Same as Rivet + Quick-Bake, but with a 1x1 polyPlane instead of a locator, such as for a surface to wrap or constrain to. |
+| Riveted Plane + Quick-Bake | Same as Rivet + Quick-Bake, but with a 1x1 polyPlane instead of a locator, named like `body_GEO_Pol`, such as for a surface to wrap or constrain to. |
 | Fix Viewport | Turns viewport refresh back on, if it's still disabled after an interrupted Quick-Bake. |
 
 ## Mesh Utils
@@ -54,7 +54,7 @@ Attribute values are copied, pasted, and changed in the [Attrs Menu](AnimPolish-
 
 ## Native Maya Deformers
 
-Maya's own deformers from the Deform menu, with their option boxes. Each one runs on the selection the same way it does in Maya. Deformers your version of Maya doesn't have are left out.
+Maya's own deformers from the Deform menu, most with their option boxes. Each one runs on the selection the same way it does in Maya. Deformers your version of Maya doesn't have are left out.
 
 | Item | Description |
 | --- | --- |

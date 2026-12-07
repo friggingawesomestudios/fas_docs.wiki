@@ -13,7 +13,8 @@
   - [Subdue Shows Red Errors](#subdue-shows-red-errors)
   - [Playback Got Slow](#playback-got-slow)
   - [The Viewport Stopped Updating](#the-viewport-stopped-updating)
-  - [Bake-N-Blend, Repel, Subdue, Smear, or Advanced Blubber Won't Run](#bake-n-blend-repel-subdue-smear-or-advanced-blubber-wont-run)
+  - [Whiplash Won't Jiggle a Transform](#whiplash-wont-jiggle-a-transform)
+  - [Bake-N-Blend, Repel, Subdue, Schmear, or Advanced Blubber Won't Run](#bake-n-blend-repel-subdue-schmear-or-advanced-blubber-wont-run)
   - [Cache Flow Won't Export or Import](#cache-flow-wont-export-or-import)
   - [Channel Box Attributes Are Out of Order](#channel-box-attributes-are-out-of-order)
   - [Script Jobs Aren't Allowed](#script-jobs-arent-allowed)
@@ -31,11 +32,11 @@ Fixes for the most common problems. The warning at the bottom of Maya usually sa
 
 Buttons that change an existing deformer need the tool's attribute selected in the channel box, like Edit Sculpt, Re-Eval, Rename, and the Common Button, **Delete AnimPolish Systems** (‘trashcan’ icon). Most of them also run with just the mesh selected when it has only one of that tool. Delete buttons always need the channel box selection. Sticky Mods, Flutter controls, and Arc Riders are selected in the scene instead. See [Channel Box Selection](AnimPolish-Basic-Use#channel-box-selection).
 
-Repel, Subdue, Smear, and Blubber run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
+Repel, Subdue, Schmear, and Blubber run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
 
 ## The Fix Doesn't Follow the Animation
 
-Repel, Subdue, Smear, Blubber, and Whiplash are baked. Press **Re-Bake + Re-Eval** after the animation changes, since **Re-Eval** alone doesn't pick up animation changes. Arc Riders need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
+Repel, Subdue, Schmear, Blubber, and Whiplash are baked. Press **Re-Bake + Re-Eval** after the animation changes, since **Re-Eval** alone doesn't pick up animation changes. Arc Riders need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
 
 ## Sticky Mods Sit Off the Surface
 
@@ -72,7 +73,11 @@ Red errors about faces on referenced meshes during Subdue can be ignored.
 
 A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the viewport paused. Use **Fix Viewport** in the Utilities menu.
 
-## Bake-N-Blend, Repel, Subdue, Smear, or Advanced Blubber Won't Run
+## Whiplash Won't Jiggle a Transform
+
+Constrained transforms can't jiggle, so jiggle their parent control or a group above them instead.
+
+## Bake-N-Blend, Repel, Subdue, Schmear, or Advanced Blubber Won't Run
 
 Save the scene first. The caches go in the scene's folder in the Scene Data Path, set in Settings.
 
@@ -96,10 +101,11 @@ Turn off Script Jobs in Settings. The lists stop updating automatically, so use 
 ## UI Issues
 
 - If the UI looks broken, set **UI Drawing Style** to ‘Maya Native - True’ in Settings.
-- If the UI takes a long time to launch, set **UI Drawing Style** to one of the Maya Native styles.
+- If the UI takes a long time to launch or looks off, use **Help > Compatibility Wizard**. It walks through the settings that speed up launching or fix display quirks, like setting **UI Drawing Style** to one of the Maya Native styles. See [Compatibility Wizard](AnimPolish-Basic-Use#compatibility-wizard).
 - If the UI is the wrong size, or a field is stuck, use **General > Reset UI State**. To reset one field, right-click it and choose **Reset To Default**.
 - If emojis show up as boxes, turn off **Emojis** in Settings.
 - If warnings don't show in color in Maya 2025+, turn on **Force Colored Warnings**.
+- If the UI jumps around or won't dock, turn off **Launch Docked** in Settings to open it as a floating window.
 
 ## Bug Reports
 

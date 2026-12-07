@@ -123,6 +123,7 @@ Copy treats a Sticky Mod with a Falloff Radius of `MULTI_RADIUS` (5000) or highe
 | `convert(sm, oldTech=False)` | Rebuilds the rivet with Sticky Mod 2 Tech, or Sticky Mod 1 Tech if `oldTech=True`. |
 | `setCtrlColor(hdl, color)` | Sets the Control's color, as an index or RGB, the same as `run_sel`. |
 | `ctrlColor(hdl)` | Returns the Control's color, as an index or RGB. |
+| `showData(handles, hide=True)` | Hides or shows the data nodes of a list of Sticky Mods in the channel box. |
 
 ## Selection Functions
 
@@ -158,6 +159,10 @@ The buttons and menu items that work on the selection call these. Each one is a 
 | `findDeformer(hdl)` | The softMod deformer. |
 | `isV2(hdl)` | `True` if it was made in Sticky Mod 2. |
 | `isOldTech(hdl)` | `True` if it uses Sticky Mod 1 Tech. |
+| `isMuted(hdl)` | `True` if its softMod is muted. |
+| `isActive(hdl)` | `True` if it's keyed and above 0 on the current frame. |
+| `dataHidden(hdl)` | `True` if its softMod is hidden from the channel box. |
+| `listRows(text='')` | The Sticky Mod list's rows, as `(label, mesh, handle)`: each mesh, then its Sticky Mods in deformer order. `text` is the Filter. |
 
 To get the meshes a Sticky Mod deforms:
 
@@ -220,4 +225,4 @@ ui.sm_mirror()   # Mirror, with the current axis
 ui.sm_copy()     # Copy To New Vertex
 ```
 
-The others are `sm_rivet()` (Create Rivet), `sm_update()` (Update Selected), `sm_rename()` (Rename Selected), `sm_delete()`, `sm_mute(mute=None)` (Mute or Unmute), `sm_data(hide=None)` (Show Data or Hide Data), and `sm_selectAllMeshes()`.
+The others are `sm_rivet()` (Create Rivet), `sm_update()` (Update Selected), `sm_rename()` (Rename Selected), `sm_delete()`, `sm_mute(mute=None)` (Mute or Unmute), `sm_data(hide=None)` (Show Data or Hide Data), and `sm_selectAllMeshes()`. The list's buttons call `list_refresh()` (Refresh List) and `list_jump()` (Jump To Selected).

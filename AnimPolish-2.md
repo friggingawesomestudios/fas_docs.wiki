@@ -16,7 +16,7 @@ A collection of mesh deformation tools for polishing finished animation in Maya.
 
 AnimPolish works on any polygon mesh, animated or not, including rigs, referenced rigs, and Alembic caches. Most tools also work on Nurbs Curves, such as for nHair.
 
-Hover over any button or field to see what it does. Each tool's Quick Help window, from the ? button on its toolbar, has the basics, and **Help > Getting Started** has the essential tips.
+Hover over any button or field to see what it does. Each tool's Quick Help window, from the ? button on its toolbar, has the basics, and **Help > Getting Started** has the essential tips. If the UI is slow to launch or looks wrong, **Help > Compatibility Wizard** walks through the settings that speed up launching or fix display quirks.
 
 # Technical Documentation
 
@@ -35,13 +35,13 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 - [Subdue](AnimPolish-Subdue): Smooth out jitter and pops in a mesh’s motion, such as from a noisy simulation or rushed animation.
 - [Schmear](AnimPolish-Schmear): Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames.
 - [Blubber](AnimPolish-Blubber): Jiggle meshes on a spring when their motion changes, like a belly or cheeks after a landing.
+- [Whiplash](AnimPolish-Whiplash): Delay the animation of transforms, such as a Sticky Mod or a chain of controls, to create jiggle and overlapping action. Useful for antennae, tails, skirts, and strands of hair.
 - [Flutter](AnimPolish-Flutter): Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers.
 
 **[Workflows tab](AnimPolish-Workflows)**: Workflows that support the deformation tools.
 
 - [Searchlight](AnimPolish-Searchlight): List the deformers on the meshes in the scene, grouped by mesh in deformer stack order.
 - [Shader Roulette](AnimPolish-Shader-Roulette): Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
-- [Whiplash](AnimPolish-Whiplash): Delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle.
 - [Arc Rider](AnimPolish-Arc-Rider): Draw a curve along the path of a vertex, face, or transform over time.
 - [Bake-N-Blend](AnimPolish-Bake-N-Blend): Bake heavy meshes to blend shaped caches, and then delete all other live deformers, for faster playback.
 - [Cache Flow](AnimPolish-Cache-Flow): Export alembic caches and import into their own lightweight scenes, for a fast polish workflow. Then blend them back into the original meshes/curves, or just ship the final caches if your pipeline supports it.
