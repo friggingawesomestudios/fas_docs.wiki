@@ -13,8 +13,8 @@
   - [Subdue Shows Red Errors](#subdue-shows-red-errors)
   - [Playback Got Slow](#playback-got-slow)
   - [The Viewport Stopped Updating](#the-viewport-stopped-updating)
-  - [Bake-n-Blend, Repel, Subdue, Smear, or Advanced Jiggle Won't Run](#bake-n-blend-repel-subdue-smear-or-advanced-jiggle-wont-run)
-  - [Cache Pipeline Won't Export or Import](#cache-pipeline-wont-export-or-import)
+  - [Bake-N-Blend, Repel, Subdue, Smear, or Advanced Blubber Won't Run](#bake-n-blend-repel-subdue-smear-or-advanced-blubber-wont-run)
+  - [Cache Flow Won't Export or Import](#cache-flow-wont-export-or-import)
   - [Channel Box Attributes Are Out of Order](#channel-box-attributes-are-out-of-order)
   - [Script Jobs Aren't Allowed](#script-jobs-arent-allowed)
   - [UI Issues](#ui-issues)
@@ -29,13 +29,13 @@ Fixes for the most common problems. The warning at the bottom of Maya usually sa
 
 ## A Tool Won't Run
 
-Buttons that change an existing deformer need the tool's attribute selected in the channel box, like Edit Sculpt, Re-Eval, Rename, and the Common Button, **Delete AnimPolish Systems** (‘trashcan’ icon). Most of them also run with just the mesh selected when it has only one of that tool. Delete buttons always need the channel box selection. Sticky Mods, Flutter controls, and Arc Trackers are selected in the scene instead. See [Channel Box Selection](AnimPolish-Basic-Use#channel-box-selection).
+Buttons that change an existing deformer need the tool's attribute selected in the channel box, like Edit Sculpt, Re-Eval, Rename, and the Common Button, **Delete AnimPolish Systems** (‘trashcan’ icon). Most of them also run with just the mesh selected when it has only one of that tool. Delete buttons always need the channel box selection. Sticky Mods, Flutter controls, and Arc Riders are selected in the scene instead. See [Channel Box Selection](AnimPolish-Basic-Use#channel-box-selection).
 
-Repel, Subdue, Smear, and Jiggle run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
+Repel, Subdue, Smear, and Blubber run on selected meshes. To work on part of a mesh, load its vertices into Evaluated Verts instead of selecting them.
 
 ## The Fix Doesn't Follow the Animation
 
-Repel, Subdue, Smear, Jiggle, and Whiplash are baked. Press **Re-Bake + Re-Eval** after the animation changes, since **Re-Eval** alone doesn't pick up animation changes. Arc Trackers need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
+Repel, Subdue, Smear, Blubber, and Whiplash are baked. Press **Re-Bake + Re-Eval** after the animation changes, since **Re-Eval** alone doesn't pick up animation changes. Arc Riders need **Re-Eval**. Sculpts, Sticky Mods, Glues, Inflates, Irons, and Flutters are live.
 
 ## Sticky Mods Sit Off the Surface
 
@@ -65,18 +65,18 @@ Red errors about faces on referenced meshes during Subdue can be ignored.
 ## Playback Got Slow
 
 - Iron playback speed depends on its Iterations attribute. Lower it until the mesh plays back fast enough.
-- Glues, Repels, Subdues, Smears, and Advanced Jiggles each carry a duplicate mesh. Use [Bake-n-Blend](AnimPolish-Bake-n-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Pipeline](AnimPolish-Cache-Pipeline).
+- Glues, Repels, Subdues, Smears, and Advanced Blubbers each carry a duplicate mesh. Use [Bake-N-Blend](AnimPolish-Bake-N-Blend) when the scene gets heavy, or polish in a cached scene with [Cache Flow](AnimPolish-Cache-Flow).
 - Leave Import Normals off while working in a cached scene, since hard edges play back slightly slower.
 
 ## The Viewport Stopped Updating
 
 A Quick-Bake or export was interrupted while Pause Viewport On Bakes had the viewport paused. Use **Fix Viewport** in the Utilities menu.
 
-## Bake-n-Blend, Repel, Subdue, Smear, or Advanced Jiggle Won't Run
+## Bake-N-Blend, Repel, Subdue, Smear, or Advanced Blubber Won't Run
 
 Save the scene first. The caches go in the scene's folder in the Scene Data Path, set in Settings.
 
-## Cache Pipeline Won't Export or Import
+## Cache Flow Won't Export or Import
 
 - The Path can't have spaces, accents, or `;` in it.
 - Export needs an Asset selected in the Asset menu, with its Geo/Group set with Load in the Edit Assets window.
@@ -87,7 +87,7 @@ Save the scene first. The caches go in the scene's folder in the Scene Data Path
 
 ## Channel Box Attributes Are Out of Order
 
-Undo after a delete can leave them out of order. Use **Sort Channel Box** in Sculpt's Utilities menu, or **Sort Channel Box From Deformation Order** in the Deformer Overview.
+Undo after a delete can leave them out of order. Use **Sort Channel Box** in Sculpt's Utilities menu, or **Sort Channel Box From Deformation Order** in Searchlight.
 
 ## Script Jobs Aren't Allowed
 

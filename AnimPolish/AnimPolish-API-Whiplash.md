@@ -7,12 +7,12 @@
   - [Creating](#creating)
   - [Updating](#updating)
   - [Finding Whiplashes](#finding-whiplashes)
-  - [Arc Tracker](#arc-tracker)
+  - [Arc Rider](#arc-rider)
 <!-- /contents -->
 
 # Overview
 
-Python functions to delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle, and to draw Arc Tracker curves along the path of a vertex, face, or transform over time. Import the modules with `import animPolish2.whiplash as whiplash` and `import animPolish2.arcTracker as arcTracker`.
+Python functions to delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle, and to draw Arc Rider curves along the path of a vertex, face, or transform over time. Import the modules with `import animPolish2.whiplash as whiplash` and `import animPolish2.arcTracker as arcTracker`.
 
 # Technical Documentation
 
@@ -72,7 +72,7 @@ cmds.select('tail_ctrl')
 whiplash.run(delay=2, advanced=True, overlap=1, settle=12, bounces=2, subdue=2, blend=2)
 ```
 
-## Arc Tracker
+## Arc Rider
 
 ```python
 import animPolish2.arcTracker as arcTracker
@@ -82,7 +82,7 @@ Each arc is a linear Nurbs Curve ending in `_Arc`, with a CV at each sample and 
 
 | Function | Description |
 | --- | --- |
-| `run_sel(interval=1.0, st=None, end=None, average=False, color=None, width=2, dots=True, through=False, layer=True, range_mode=None)` | Create Arc Tracker. Makes an arc for each selected vertex, edge, face, curve CV, or transform, sampled every `interval` frames from `st` to `end` (the playback range by default). `average` is Average Into One Arc, `color` is an RGB tuple (the first of `arcTracker.COLORS` if left out), `width` is Line Width, `dots` is Frame Dots, `through` is Click Through Arcs, and `layer` is Create Layer. Returns the arcs. |
+| `run_sel(interval=1.0, st=None, end=None, average=False, color=None, width=2, dots=True, through=False, layer=True, range_mode=None)` | Create Arc Rider. Makes an arc for each selected vertex, edge, face, curve CV, or transform, sampled every `interval` frames from `st` to `end` (the playback range by default). `average` is Average Into One Arc, `color` is an RGB tuple (the first of `arcTracker.COLORS` if left out), `width` is Line Width, `dots` is Frame Dots, `through` is Click Through Arcs, and `layer` is Create Layer. Returns the arcs. |
 | `update_sel(interval=1.0, st=None, end=None, range_mode=None)` | Re-Eval on the selected arcs, or on every arc if none are selected, from the current animation. Names, colors, and display attributes are preserved, and each arc keeps its own range unless `st` and `end` are given. |
 | `range_sel(st, end, range_mode=None)` | Update Cache From Frame Range, on the selected arcs, or on every arc if none are selected. Each arc keeps its own interval, and only the frames it doesn't have yet are read from the animation. |
 | `delete_sel()` | Deletes the selected arcs. |

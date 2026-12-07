@@ -37,7 +37,7 @@ The Settings window opens from General > Settings, or the Common Button, **Setti
 | --- | --- |
 | Settings | Opens the Settings window. See [Settings window](#settings-window). |
 | Reset UI State | Clears the remembered UI state and reopens AnimPolish with every section, field, and menu back at its default. Settings from the Settings window are not affected. |
-| Relink Moved Caches | Relinks missing Smear, Subdue, Repel, Jiggle, and Bake-n-Blend caches at the same files in this scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. If a file is gone, Repel, Subdue, Smear, and Jiggle can be fixed with Re-Bake + Re-Eval, but a Bake-n-Blend has to be baked again. |
+| Relink Moved Caches | Relinks missing Smear, Subdue, Repel, Blubber, and Bake-N-Blend caches at the same files in this scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. If a file is gone, Repel, Subdue, Smear, and Blubber can be fixed with Re-Bake + Re-Eval, but a Bake-N-Blend has to be baked again. |
 | Explore AnimPolish Script Folder | Opens the folder AnimPolish is installed in with your default OS file browser. |
 | Explore User Data Folder | Opens your User Data Folder where your settings, remembered UI state, and copied attributes are saved, with your default OS file browser. |
 | Explore Scene Data Folder | Opens the current scene's AnimPolish Scene Data Path, where caches are stored, with your default OS file browser. The scene has to be saved, and the folder is made by the first bake. |
@@ -84,14 +84,14 @@ Every setting is saved in `settings.json` in the User Data Folder.
 | Buttons On Active Toolbars | On | Shows the small icon buttons on each toolbar while its tool is open, or while the mouse is over its toolbar. When disabled, access them by right-clicking the toolbar. With ‘Maya Native - True’, they sit in a row at the top of each open tool instead. |
 | Pause Viewport On Bakes | On | Pauses the viewport while a tool steps through frames, such as bakes and alembic exports, for speed. |
 | Use Sticky Mod 1 Tech | Off | Builds new Sticky Mods with the Sticky Mod 1 node setup. Existing Sticky Mods aren't changed. **Convert SM2 To SM1** and **Convert SM1 To SM2** in the Sticky Mod Utilities menu convert them. |
-| Cache Pipeline: Always Export Normals | Off | The Cache Pipeline always exports `geometry_normals.abc` with normals baked in, and the Export Normals checkbox gets greyed out. For studios whose renders or other software read the caches directly. |
+| Cache Flow: Always Export Normals | Off | Cache Flow always exports `geometry_normals.abc` with normals baked in, and the Export Normals checkbox gets greyed out. For studios whose renders or other software read the caches directly. |
 | Never Hide Data | Off | Every AnimPolish tool leaves its data nodes visible in the channel box, and the Hide Data checkboxes get greyed out. The Common Button, **Toggle Show/Hide Data**, can then only show data. The same checkbox is at the bottom of that button's right-click menu. |
-| Cache Pipeline: Always Export Subframes | Off | The Cache Pipeline always exports subframes, and the Use Subframes checkbox gets greyed out. Its **Per Frame** still sets how many. |
+| Cache Flow: Always Export Subframes | Off | Cache Flow always exports subframes, and the Use Subframes checkbox gets greyed out. Its **Per Frame** still sets how many. |
 | Long Launch Popup | On | Shows the Long Launch Detected popup, which offers the Compatibility Wizard, when the UI takes 10 seconds or more to launch. **Don't Ask Again** on the popup turns this off. |
 | OS Compatibility Popup | On | Shows the OS Compatibility Check popup, which offers the Compatibility Wizard, the first time the UI opens on an operating system other than Windows 11. **Don't Ask Again** on the popup turns this off. |
 | Use Subframes For In-Scene Caches | Off | In-scene caches also get samples between each frame, for smoother motion blur in renders. **Per Frame** sets how many, from 1 to 9. More subframes take longer to cache and make bigger files. |
 | One-At-A-Time UI Focus | Both | Opening a toolbar closes the others at its level, and scrolls the open one to the top. ‘Main Toolbars’ works on the tools on each tab, ‘Sub-Toolbars’ on the sub-tools inside a tool, and ‘Both’ on both. ‘None’ turns it off. |
-| Mode Picker Style | Modern Pill | How the mode pickers look, like Repel's and Smear's. ‘Modern Pill’ shows them as one rounded bar, and ‘Classic Radio’ shows plain radio buttons. The Maya Native styles always use ‘Classic Radio’. |
+| Mode Picker Style | Modern Pill | How the mode pickers look, like Repel's and Smear-O-Matic's. ‘Modern Pill’ shows them as one rounded bar, and ‘Classic Radio’ shows plain radio buttons. The Maya Native styles always use ‘Classic Radio’. |
 | Auto-Envelope Key Tangent | Auto-Tangent | The tangent type of auto-applied envelope keys, such as Blend Start/End keys: ‘Auto-Tangent’, ‘Linear’, or ‘Stepped’. Also the default of Sculpt's Key Curves menu. |
 | Cache Handle Frames | 2 | Extra frames cached before and after the frame range, for tools that bake caches, up to 100. Set it to your shot handles so the caches cover the frames outside the cut. |
 
@@ -169,7 +169,7 @@ Every path can use `{anipol_user}`, environment variables like `%SHOT%` or `$SHO
 | Setting | Default | Description |
 | --- | --- | --- |
 | User Data Folder | `animPolish/userData` in your Maya application folder | Where your settings, remembered UI state, copied attributes, and copied weights are saved. Your files get copied to a new folder when you press Apply or Okay. Clear the field to go back to the default folder. |
-| Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Smear, Jiggle, and Bake-n-Blend. Auto uses an ‘animPolish’ folder next to the scene file, and the Maya project isn't used. Each scene gets its own folder there, with a folder per tool inside. |
+| Scene Data Path | `{anipol_sceneFolder}/animPolish` | Where each scene's caches go, for Repel, Subdue, Smear, Blubber, and Bake-N-Blend. Auto uses an ‘animPolish’ folder next to the scene file, and the Maya project isn't used. Each scene gets its own folder there, with a folder per tool inside. |
 | Flutter Presets Folder | `{anipol_userDataFolder}/flutterPresets` | Where Flutter presets are saved and read, such as a shared network folder. The default moves with the User Data Folder. |
 
 ### Settings Overrides (Advanced)

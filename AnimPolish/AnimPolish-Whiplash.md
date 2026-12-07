@@ -144,4 +144,4 @@ The transform's world space motion is baked onto a hidden duplicate, named like 
 
 - To delete a Whiplash, select its attribute in the channel box and press the Common Button, **Delete AnimPolish Systems** (‘trashcan’ icon). On a Sticky Mod, this only deletes the Whiplash.
 - Multiple Whiplashes can be stacked on one transform.
-- Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, so bake a Whiplash to the channels before a [Cache Pipeline](AnimPolish-Cache-Pipeline) export.
+- Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, so bake a Whiplash to the channels before a [Cache Flow](AnimPolish-Cache-Flow) export.

@@ -3,7 +3,7 @@
 
 - [Overview](#overview)
 - [Technical Documentation](#technical-documentation)
-  - [Shader Colors](#shader-colors)
+  - [Shader Roulette](#shader-roulette)
   - [Show/Hide Data](#showhide-data)
   - [Rivet + Bake](#rivet--bake)
   - [Cameras, Smooth Preview, and Intersecting Vertices](#cameras-smooth-preview-and-intersecting-vertices)
@@ -16,11 +16,11 @@
 
 # Overview
 
-Python functions behind the extra general use tools in the Utilities menu, the Attrs menu, Shader Colors, the Common Button, **Duplicate Deformer/s**, the Settings window, and the Help windows. Each one has its own module in the `animPolish2` package, imported in its section below.
+Python functions behind the extra general use tools in the Utilities menu, the Attrs menu, Shader Roulette, the Common Button, **Duplicate Deformer/s**, the Settings window, and the Help windows. Each one has its own module in the `animPolish2` package, imported in its section below.
 
 # Technical Documentation
 
-## Shader Colors
+## Shader Roulette
 
 Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
 

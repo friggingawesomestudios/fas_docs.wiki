@@ -33,18 +33,18 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 - [Iron](AnimPolish-Iron): Smooth out lumps and creases in deformation, using a Delta Mush under the hood.
 - [Inflate](AnimPolish-Inflate): Inflate or deflate vertices along their normals, such as for restoring lost volume, bulging a muscle, or hiding skin inside clothing.
 - [Subdue](AnimPolish-Subdue): Smooth out jitter and pops in a mesh’s motion, such as from a noisy simulation or rushed animation.
-- [Smear](AnimPolish-Smear): Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames.
-- [Jiggle](AnimPolish-Jiggle): Jiggle meshes on a spring when their motion changes, like a belly or cheeks after a landing.
+- [Smear-O-Matic](AnimPolish-Smear-O-Matic): Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames.
+- [Blubber](AnimPolish-Blubber): Jiggle meshes on a spring when their motion changes, like a belly or cheeks after a landing.
 - [Flutter](AnimPolish-Flutter): Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers.
 
 **[Workflows tab](AnimPolish-Workflows)**: Workflows that support the deformation tools.
 
-- [Deformer Overview](AnimPolish-Deformer-Overview): List the deformers on the meshes in the scene, grouped by mesh in deformer stack order.
-- [Shader Colors](AnimPolish-Shader-Colors): Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
+- [Searchlight](AnimPolish-Searchlight): List the deformers on the meshes in the scene, grouped by mesh in deformer stack order.
+- [Shader Roulette](AnimPolish-Shader-Roulette): Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
 - [Whiplash](AnimPolish-Whiplash): Delay a transform's animation, such as a Sticky Mod or control, with optional drag and settle.
-- [Arc Tracker](AnimPolish-Arc-Tracker): Draw a curve along the path of a vertex, face, or transform over time.
-- [Bake-n-Blend](AnimPolish-Bake-n-Blend): Bake heavy meshes to blend shaped caches, and then delete all other live deformers, for faster playback.
-- [Cache Pipeline](AnimPolish-Cache-Pipeline): Export alembic caches and import into their own lightweight scenes, for a fast polish workflow. Then blend them back into the original meshes/curves, or just ship the final caches if your pipeline supports it.
+- [Arc Rider](AnimPolish-Arc-Rider): Draw a curve along the path of a vertex, face, or transform over time.
+- [Bake-N-Blend](AnimPolish-Bake-N-Blend): Bake heavy meshes to blend shaped caches, and then delete all other live deformers, for faster playback.
+- [Cache Flow](AnimPolish-Cache-Flow): Export alembic caches and import into their own lightweight scenes, for a fast polish workflow. Then blend them back into the original meshes/curves, or just ship the final caches if your pipeline supports it.
 
 **Menus**
 

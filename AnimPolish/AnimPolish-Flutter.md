@@ -203,11 +203,11 @@ Opens from the wrench icon on the Flutter toolbar, and at the top of the toolbar
 - The Common Button, **Duplicate Deformer/s**: Copies the whole system, even with only one mode's control selected. See [Duplicate Deformer/s](AnimPolish-Basic-Use#duplicate-deformers).
 - **Select Deformer/s From Attribute** in the Common Button **Select All Polished Meshes**: Selects the deformers of the selected Flutter controls. Each of Flutter's arrows selects its own sine, and the Envelope attribute selects every deformer in the system.
 - The Common Button, [Paint Deformer Weights](AnimPolish-Weights#paint-deformer-weights): Each system gets its own submenu, unless it has only one mode. Flutter, Flap, and Turbulence each have one map that all of their deformers share. The other modes have one map each.
-- [Deformer Overview](AnimPolish-Deformer-Overview): Lists each system as one row under every mesh it deforms. **List Flutter Maps Individually** lists its maps under it.
-- [Bake-n-Blend](AnimPolish-Bake-n-Blend): Takes baked meshes off their Flutter systems, and deletes a system with no meshes left.
+- [Searchlight](AnimPolish-Searchlight): Lists each system as one row under every mesh it deforms. **List Flutter Maps Individually** lists its maps under it.
+- [Bake-N-Blend](AnimPolish-Bake-N-Blend): Takes baked meshes off their Flutter systems, and deletes a system with no meshes left.
 
 ## How It Works
 
 Every node in a system is named `<name>_<part>_Flut`, like `flutter1_bounds_Flut` (the bounds cube), `flutter1_guiFrame_Flut` (the panel), `flutter1_direction_Flut` (the wind direction dial), `flutter1_flap_main_Flut` (the Flap control), and `flutter1_flap_vertical_bend_Flut` (one of Flap's deformers). Each system's top group goes in `anipol_flutter_Grp`, inside `anipol_Grp`.
 
-The deformers go on top of each mesh's deformer stack, so they deform after the rig. Flutter, Flap, and Turbulence each paint one map: the weights of the mode's first deformer, connected into its other deformers. That deformer has to stay above the others in each mesh's deformer stack, or Maya sees a cycle and playback slows down a lot. Reordering in the Deformer Overview puts it back.
+The deformers go on top of each mesh's deformer stack, so they deform after the rig. Flutter, Flap, and Turbulence each paint one map: the weights of the mode's first deformer, connected into its other deformers. That deformer has to stay above the others in each mesh's deformer stack, or Maya sees a cycle and playback slows down a lot. Reordering in the Searchlight puts it back.

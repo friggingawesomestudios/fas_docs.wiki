@@ -169,7 +169,7 @@ Most Blend To choices explain themselves. The ones with extra parameters:
 - **Previous/Next Sculpt:** The previous (-1) and next (1) sculpt on the time slider.
 - **Custom Sculpt:** The sculpt selected in **Blend In Custom Sculpt**.
 - **Mirror In-Progress Sculpt:** Copies your in-progress sculpt to the opposite side, set in **Blend In Mirror**. Symmetrical, rigged meshes only.
-- **Smeared:** A smear from the current frame toward the frame selected in **Blend In Smeared**, similar to the [Smear](AnimPolish-Smear) tool’s Directionally Aware Smearing. Only the side facing away from the motion deforms.
+- **Smeared:** A smear from the current frame toward the frame selected in **Blend In Smeared**, similar to [Smear-O-Matic](AnimPolish-Smear-O-Matic)’s Directionally Aware Smearing. Only the side facing away from the motion deforms.
 
 ### Smeared
 
@@ -198,7 +198,7 @@ Shape in-progress sculpts, or any meshes or curves, with a lattice. Each one is 
 
 ## Deformer Stack
 
-New deformers are added on top of the sculpt blend shapes. To move just one sculpt blend shape, use the [Deformer Overview](AnimPolish-Deformer-Overview).
+New deformers are added on top of the sculpt blend shapes. To move just one sculpt blend shape, use [Searchlight](AnimPolish-Searchlight).
 
 ### Higher Deformation Warning
 

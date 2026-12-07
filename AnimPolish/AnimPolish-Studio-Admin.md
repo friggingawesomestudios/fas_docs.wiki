@@ -170,10 +170,10 @@ Replace the files in the `animPolish2` folder with the new ones, and keep your `
 
 | What | Where |
 | --- | --- |
-| Settings, remembered UI state, copied attributes, copied paint weights, recent Cache Pipeline paths, and where each Tear Off window was last | Each user's [User Data Folder](#user-data-folder). |
+| Settings, remembered UI state, copied attributes, copied paint weights, recent Cache Flow paths, and where each Tear Off window was last | Each user's [User Data Folder](#user-data-folder). |
 | Where the User Data Folder is, update check dates, and a few menu and window options, such as the Weights menu's Paste Mode and Smooth Count | Each user's Maya prefs (`userPrefs.mel`), as optionVars starting with `animPolish_` or `anipol_`. |
 | Geometry caches | The [Scene Data Path](#scene-data-path). |
-| Cache Pipeline caches | The Path in the [Cache Pipeline](AnimPolish-Cache-Pipeline) section. It's saved in the scene as typed, so environment variables still work on other machines. |
+| Cache Flow caches | The Path in the [Cache Flow](AnimPolish-Cache-Flow) section. It's saved in the scene as typed, so environment variables still work on other machines. |
 | Saved paint maps and exported settings | Only where the user saves them. |
 | Flutter presets | The [Flutter Presets Folder](#flutter-presets-folder). |
 | Recent paint maps | In the scene, on an `anipol_recentPaintMaps` node. |
@@ -211,13 +211,13 @@ Settings worth locking for a group of users. Every name is listed in [Settings O
 | `main_settings > user_data > scene_data_path` | A path in your shot or cache folders, so geometry caches are written where your pipeline expects. See [Scene Data Path](#scene-data-path). |
 | `main_settings > user_data > flutter_presets_folder` | One network folder, so everyone shares the same Flutter presets. See [Flutter Presets Folder](#flutter-presets-folder). |
 | `main_settings > general > cache_handle_frames` | Your shot handle length, so baked caches cover the frames outside the cut. |
-| `cache_pipeline > settings > export_normals` | Usually left unlocked. The intended workflow is for artists to export without normals while working, then turn them back on for the final export in cache-based pipelines, where renders or other software read the caches directly. That leaves room for user error, so lock it to `true` if a final export without normals is a risk, at the cost of slower exports. |
-| `cache_pipeline > settings > import_normals` | `false` (the default), so cached scenes play back faster while polishing. Depending on the mesh, normals slow playback to some degree. `true` only if hard-surface parts need to shade like the original. |
+| `cache_flow > settings > export_normals` | Usually left unlocked. The intended workflow is for artists to export without normals while working, then turn them back on for the final export in cache-based pipelines, where renders or other software read the caches directly. That leaves room for user error, so lock it to `true` if a final export without normals is a risk, at the cost of slower exports. |
+| `cache_flow > settings > import_normals` | `false` (the default), so cached scenes play back faster while polishing. Depending on the mesh, normals slow playback to some degree. `true` only if hard-surface parts need to shade like the original. |
 | `main_settings > appearance > ui_drawing_style` | `"Maya Native - True (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
 
 ## User Data Folder
 
-Each user's settings, remembered UI state, copied attributes, copied paint weights, recent Cache Pipeline paths, and Tear Off window positions are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one location for everyone, such as a server, set `main_settings > user_data > user_data_folder`:
+Each user's settings, remembered UI state, copied attributes, copied paint weights, recent Cache Flow paths, and Tear Off window positions are saved in their User Data Folder. By default that's an `animPolish/userData` folder in the user's Maya application folder (where their prefs are), so a shared or read-only install works with no setup. Users can move it themselves in Settings. To force one location for everyone, such as a server, set `main_settings > user_data > user_data_folder`:
 
 - Environment variables work, such as `%USERNAME%`, `$USER`, or your own, like `$STUDIO_USER_DIR`. So do `~` for the home folder and `{anipol_user}` for the user name.
 - The folder is created the first time it's used.
@@ -228,7 +228,7 @@ Users can see where theirs is in **General > Settings > User Data**, and open it
 
 ## Scene Data Path
 
-Repel, Subdue, Smear, Jiggle, and Bake-n-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
+Repel, Subdue, Smear, Blubber, and Bake-N-Blend write geometry caches to the Scene Data Path. Nothing in AnimPolish uses the Maya project, so it doesn't matter whether your pipeline sets one. Each scene gets its own folder there, with a folder per tool inside, and the scene has to be saved first.
 
 The default (Auto) is `{anipol_sceneFolder}/animPolish`, an `animPolish` folder next to the scene file. Force your own with `main_settings > user_data > scene_data_path`:
 

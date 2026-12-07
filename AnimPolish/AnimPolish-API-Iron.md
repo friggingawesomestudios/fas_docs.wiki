@@ -67,7 +67,7 @@ import animPolish2.shared as shared
 | `shared.flood(verts, bs, smooth=3)` | Sets a deformer's weights to 1 on the vertices and 0 everywhere else, then smooths them. |
 | `shared.key_blend(bs, st, end, frames, plug=None)` | Keys a blendShape's weight to ease in over `frames` at the start and out at the end. `plug` keys another attribute instead of the first weight. |
 | `shared.cache_dir(tool, make=True)` | The cache folder for a tool, like `'smear'`, in the scene's folder in the Scene Data Path. `None` if the scene isn't saved. |
-| `shared.sweep_caches()` | Deletes Smear, Subdue, Repel, Jiggle, and Bake-n-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
+| `shared.sweep_caches()` | Deletes Smear, Subdue, Repel, Blubber, and Bake-N-Blend cache files made since Maya was opened that the scene no longer uses and no scene was saved with. Runs on save with Script Jobs on. |
 | `shared.custom_name(text)` | Strips a Name down to letters and numbers. |
 | `shared.next_num(geo, prefix)` | The next free number for a new attribute. |
 | `shared.repaint_cb()` | Redraws the channel box. Call it after changing the Nice names of attributes it's showing. |

@@ -17,15 +17,15 @@
     - [iron](#iron)
     - [inflate](#inflate)
     - [subdue](#subdue)
-    - [smear](#smear)
-    - [jiggle](#jiggle)
+    - [smear_o_matic](#smear_o_matic)
+    - [blubber](#blubber)
     - [flutter](#flutter)
-    - [deformer_overview](#deformer_overview)
-    - [shader_colors](#shader_colors)
+    - [searchlight](#searchlight)
+    - [shader_roulette](#shader_roulette)
     - [whiplash](#whiplash)
-    - [arc_tracker](#arc_tracker)
+    - [arc_rider](#arc_rider)
     - [bake_n_blend](#bake_n_blend)
-    - [cache_pipeline](#cache_pipeline)
+    - [cache_flow](#cache_flow)
 <!-- /contents -->
 
 # Overview
@@ -109,8 +109,8 @@ Settings worth locking for a group of users. Every name is listed in [Settings O
 | `main_settings > user_data > scene_data_path` | A path in your shot or cache folders, so geometry caches are written where your pipeline expects. See [Scene Data Path](AnimPolish-Studio-Admin#scene-data-path). |
 | `main_settings > user_data > flutter_presets_folder` | One network folder, so everyone shares the same Flutter presets. See [Flutter Presets Folder](AnimPolish-Studio-Admin#flutter-presets-folder). |
 | `main_settings > general > cache_handle_frames` | Your shot handle length, so baked caches cover the frames outside the cut. |
-| `cache_pipeline > settings > export_normals` | Usually left unlocked. The intended workflow is for artists to export without normals while working, then turn them back on for the final export in cache-based pipelines, where renders or other software read the caches directly. That leaves room for user error, so lock it to `true` if a final export without normals is a risk, at the cost of slower exports. |
-| `cache_pipeline > settings > import_normals` | `false` (the default), so cached scenes play back faster while polishing. Depending on the mesh, normals slow playback to some degree. `true` only if hard-surface parts need to shade like the original. |
+| `cache_flow > settings > export_normals` | Usually left unlocked. The intended workflow is for artists to export without normals while working, then turn them back on for the final export in cache-based pipelines, where renders or other software read the caches directly. That leaves room for user error, so lock it to `true` if a final export without normals is a risk, at the cost of slower exports. |
+| `cache_flow > settings > import_normals` | `false` (the default), so cached scenes play back faster while polishing. Depending on the mesh, normals slow playback to some degree. `true` only if hard-surface parts need to shade like the original. |
 | `main_settings > appearance > ui_drawing_style` | `"Maya Native - True (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
 
 ## Settings Overrides JSON Keys
@@ -132,9 +132,9 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `general > use_subframes_for_in_scene_caches` | Use Subframes For In-Scene Caches | `true`, `false` |
 | `general > subframes_per_frame` | Per Frame (Use Subframes For In-Scene Caches) | 1 to 9 |
 | `general > pause_viewport_on_bakes` | Pause Viewport On Bakes | `true`, `false` |
-| `general > cache_pipeline_always_export_normals` | Cache Pipeline: Always Export Normals | `true`, `false` |
+| `general > cache_flow_always_export_normals` | Cache Flow: Always Export Normals | `true`, `false` |
 | `general > use_sticky_mod_1_tech` | Use Sticky Mod 1 Tech | `true`, `false` |
-| `general > cache_pipeline_always_export_subframes` | Cache Pipeline: Always Export Subframes | `true`, `false` |
+| `general > cache_flow_always_export_subframes` | Cache Flow: Always Export Subframes | `true`, `false` |
 | `general > never_hide_data` | Never Hide Data | `true`, `false` |
 | `general > long_launch_popup` | Long Launch Popup | `true`, `false` |
 | `general > os_compatibility_popup` | OS Compatibility Popup | `true`, `false` |
@@ -339,9 +339,9 @@ The Subdue section.
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 | `naming > name` | Name | Text in quotes |
 
-### smear
+### smear_o_matic
 
-The Smear section.
+The Smear-O-Matic section.
 
 | Name | Label | Values |
 | --- | --- | --- |
@@ -358,9 +358,9 @@ The Smear section.
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 | `naming > name` | Name | Text in quotes |
 
-### jiggle
+### blubber
 
-The Jiggle section.
+The Blubber section.
 
 | Name | Label | Values |
 | --- | --- | --- |
@@ -401,9 +401,9 @@ The Flutter section.
 | `constraint > constraint_type` | Constraint Type | `"Parent"`, `"Point"`, `"Orient"` |
 | `constraint > maintain_offset` | Maintain Offset | `true`, `false` |
 
-### deformer_overview
+### searchlight
 
-The Deformer Overview section.
+The Searchlight section.
 
 | Name | Label | Values |
 | --- | --- | --- |
@@ -431,9 +431,9 @@ The Deformer Overview section.
 | `list_settings > sort_meshes` | Sort Meshes | `"Alphabetical"`, `"Hierarchy"` |
 | `list_settings > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 
-### shader_colors
+### shader_roulette
 
-The Shader Colors section.
+The Shader Roulette section.
 
 | Name | Label | Values |
 | --- | --- | --- |
@@ -469,9 +469,9 @@ The Whiplash section.
 | `list > use_control_names` | Use Control Names | `true`, `false` |
 | `list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 
-### arc_tracker
+### arc_rider
 
-The Arc Tracker section.
+The Arc Rider section.
 
 | Name | Label | Values |
 | --- | --- | --- |
@@ -486,7 +486,7 @@ The Arc Tracker section.
 
 ### bake_n_blend
 
-The Bake-n-Blend section.
+The Bake-N-Blend section.
 
 | Name | Label | Values |
 | --- | --- | --- |
@@ -494,9 +494,9 @@ The Bake-n-Blend section.
 | `mute_deformers_instead_of_deleting` | Mute Deformers Instead Of Deleting | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 
-### cache_pipeline
+### cache_flow
 
-The Cache Pipeline section.
+The Cache Flow section.
 
 | Name | Label | Values |
 | --- | --- | --- |

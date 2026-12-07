@@ -31,7 +31,7 @@ The [Higher Deformation Warning](AnimPolish-Sculpt#higher-deformation-warning) d
 
 | Function | Description |
 | --- | --- |
-| `sculpt_sel(vis=True, shade=True)` | Sculpt. Starts a sculpt on each selected mesh. `vis` hides the originals, and `shade` is a color name from Shader Colors, like `'teal'`, or `False` to keep the mesh's shader. |
+| `sculpt_sel(vis=True, shade=True)` | Sculpt. Starts a sculpt on each selected mesh. `vis` hides the originals, and `shade` is a color name from Shader Roulette, like `'teal'`, or `False` to keep the mesh's shader. |
 | `sculptFromZero_sel(vis=True, shade=True, lv=1, mode=1)` | Sculpt From Zero. `mode` is 1 for All Sculpts, 2 for Standard, 3 for P2P, or 4 for Current P2P Lv, which uses `lv`. |
 | `start_sculpts(geos, vis=True, shade=True, edit=None, without=None)` | Starts sculpts on a list of meshes, selects the sculpt meshes, and returns them, as one undo. |
 | `sculpt(geo, vis=True, shade=True, edit=None, without=None)` | Makes the sculpt mesh for one mesh and returns it. `without` is a list of deformers to leave out, and `edit` is a sculpt attribute to edit. Doesn't open its own undo chunk. |
