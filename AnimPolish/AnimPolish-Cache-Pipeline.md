@@ -106,7 +106,7 @@ Otherwise, export a New Version.
 - The original hierarchy, so every version of an Asset lines up.
 - Each mesh's hard edges and shader assignments, saved next to `geometry.abc`. Curves have neither.
 - Meshes hidden for the whole frame range are skipped. Meshes hidden by LOD Visibility or a drawing override are still exported, since rigs use those to switch between proxy and render geo.
-- Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, such as from [Transform Jiggle](AnimPolish-Transform-Jiggle). Bake that motion to the channels before exporting.
+- Alembic doesn't store motion from an Offset Parent Matrix below the top of the hierarchy, such as from [Dangler](AnimPolish-Dangler). Bake that motion to the channels before exporting.
 
 ### Attach
 
@@ -118,7 +118,7 @@ If some original meshes are already attached, you choose once for all of them: *
 
 - Both versions need to be from the same Asset, with the same vertex count and order on each mesh or curve. A version that's already in the scene can't be swapped to.
 - Meshes only in the new version are added. Meshes missing from it keep playing the old cache.
-- Deformers baked from the old version, such as Repel, Smear, Subdue, or Transform Jiggle, don't follow the new one. Swap lists them so you can re-bake them.
+- Deformers baked from the old version, such as Repel, Smear, Subdue, or Dangler, don't follow the new one. Swap lists them so you can re-bake them.
 - A cache from a referenced polish scene has to be swapped in that scene.
 - A hidden copy of the new version stays in the `anipol_swapTmp` namespace, so the swap can be undone.
 

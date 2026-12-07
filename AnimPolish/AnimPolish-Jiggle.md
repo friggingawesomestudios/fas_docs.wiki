@@ -37,7 +37,7 @@ Makes a mesh swing past and settle to a stop when its motion changes, like a bel
 
 - Simple Jiggles don’t need a saved scene, since they don’t write cache files.
 - For a drag and then an overshoot, put a Jiggle on top of a Smear.
-- To jiggle a Sticky Mod or control instead of a mesh, use Transform Jiggle on the Workflows tab.
+- To jiggle a Sticky Mod or control instead of a mesh, use Dangler on the Workflows tab.
 
 # Technical Documentation
 

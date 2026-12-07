@@ -37,7 +37,7 @@ Draws a curve along the path of a vertex, edge, face, curve CV, or transform, wi
 
 # Technical Documentation
 
-**API:** [Arc Tracker API](AnimPolish-API-Transform-Jiggle#arc-tracker)
+**API:** [Arc Tracker API](AnimPolish-API-Dangler#arc-tracker)
 
 ## Controls
 

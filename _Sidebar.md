@@ -23,7 +23,7 @@
 - **[Workflows](AnimPolish-Workflows)**
   - [Deformer Overview](AnimPolish-Deformer-Overview)
   - [Shader Colors](AnimPolish-Shader-Colors)
-  - [Transform Jiggle](AnimPolish-Transform-Jiggle)
+  - [Dangler](AnimPolish-Dangler)
   - [Arc Tracker](AnimPolish-Arc-Tracker)
   - [Bake-n-Blend](AnimPolish-Bake-n-Blend)
   - [Cache Pipeline](AnimPolish-Cache-Pipeline)
@@ -41,7 +41,7 @@
   - [Jiggle](AnimPolish-API-Jiggle)
   - [Flutter](AnimPolish-API-Flutter)
   - [Deformer Overview](AnimPolish-API-Deformer-Overview)
-  - [Transform Jiggle and Arc Tracker](AnimPolish-API-Transform-Jiggle)
+  - [Dangler and Arc Tracker](AnimPolish-API-Dangler)
   - [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
   - [Cache Pipeline](AnimPolish-API-Cache-Pipeline)
   - [Weights](AnimPolish-API-Weights)

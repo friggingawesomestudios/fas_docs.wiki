@@ -22,7 +22,7 @@
     - [flutter](#flutter)
     - [deformer_overview](#deformer_overview)
     - [shader_colors](#shader_colors)
-    - [transform_jiggle](#transform_jiggle)
+    - [dangler](#dangler)
     - [arc_tracker](#arc_tracker)
     - [bake_n_blend](#bake_n_blend)
     - [cache_pipeline](#cache_pipeline)
@@ -414,9 +414,9 @@ The Deformer Overview section.
 | `list_settings > show_pre_skin_blend_shapes` | Show Pre-Skin Blend Shapes | `true`, `false` |
 | `list_settings > list_sculpts_individually` | List Sculpts Individually | `true`, `false` |
 | `list_settings > list_flutter_maps_individually` | List Flutter Maps Individually | `true`, `false` |
-| `list_settings > list_t_jiggle_chain_children` | List T. Jiggle Chain Children | `true`, `false` |
+| `list_settings > list_dangler_chain_children` | List Dangler Chain Children | `true`, `false` |
 | `list_settings > use_nice_names` | Use Nice Names | `true`, `false` |
-| `list_settings > use_t_jiggle_control_names` | Use T. Jiggle Control Names | `true`, `false` |
+| `list_settings > use_dangler_control_names` | Use Dangler Control Names | `true`, `false` |
 | `list_settings > show_deformer_type` | Show Deformer Type | `true`, `false` |
 | `list_settings > show_keyed_range` | Show Keyed Range | `true`, `false` |
 | `list_settings > show_namespaces_on_name_conflict` | Show Namespaces On Name Conflict | `true`, `false` |
@@ -439,13 +439,13 @@ The Shader Colors section.
 | --- | --- | --- |
 | `color_mode` | Lambert / Blinn | `"Lambert"`, `"Blinn"` |
 
-### transform_jiggle
+### dangler
 
-The Transform Jiggle section.
+The Dangler section.
 
 | Name | Label | Values |
 | --- | --- | --- |
-| `transform_jiggle_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
+| `dangler_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
 | `delay` | Delay | A number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
 | `shared_chain_attrs_on_roots` | Shared Chain Attrs On Roots | `true`, `false` |

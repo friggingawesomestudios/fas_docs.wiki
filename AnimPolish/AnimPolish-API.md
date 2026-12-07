@@ -30,7 +30,7 @@ The AnimPolish API, for running the tools with Python commands from scripts, she
 - [Jiggle](AnimPolish-API-Jiggle)
 - [Flutter](AnimPolish-API-Flutter)
 - [Deformer Overview](AnimPolish-API-Deformer-Overview)
-- [Transform Jiggle and Arc Tracker](AnimPolish-API-Transform-Jiggle)
+- [Dangler and Arc Tracker](AnimPolish-API-Dangler)
 - [Bake-n-Blend](AnimPolish-API-Bake-n-Blend)
 - [Cache Pipeline](AnimPolish-API-Cache-Pipeline)
 - [Weights](AnimPolish-API-Weights)
@@ -52,7 +52,7 @@ import animPolish2.jiggle as jiggle
 import animPolish2.flutter as flutter
 import animPolish2.sceneOverview as sceneOverview
 import animPolish2.assignColors as assignColors
-import animPolish2.transformJiggle as transformJiggle
+import animPolish2.dangler as dangler
 import animPolish2.arcTracker as arcTracker
 import animPolish2.bakeNBlend as bakeNBlend
 import animPolish2.caching as caching          # Cache Pipeline, with the cache modules below
@@ -97,8 +97,8 @@ The channel box shows Nice names. Scripts use the long names.
 | Advanced Smear | `smear_1`, `smear_1_delay` | `Smear 1 (Adv)`, `Smear 1 Delay` |
 | Simple Jiggle | `jiggle_1` | `Jiggle 1 (Smpl)` |
 | Advanced Jiggle | `jiggle_1` | `Jiggle 1 (Adv)` |
-| Simple Transform Jiggle | `transformJiggle_1`, `transformJiggle_1_delay` | `Transform Jiggle 1 (Smpl)`, `Transform Jiggle 1 Delay` |
-| Advanced Transform Jiggle | `transformJiggle_1`, `transformJiggle_1_delay` | `Transform Jiggle 1 (Adv)`, `Transform Jiggle 1 Delay` |
+| Simple Dangler | `dangler_1`, `dangler_1_delay` | `Dangler 1 (Smpl)`, `Dangler 1 Delay` |
+| Advanced Dangler | `dangler_1`, `dangler_1_delay` | `Dangler 1 (Adv)`, `Dangler 1 Delay` |
 | Flutter envelope | `flutter1`, or `tree_Flut` | `Flutter1`, or `Tree Flut` |
 | Bake-n-Blend | `bakeNBlend` | `Bake-n-Blend` |
 
@@ -128,7 +128,7 @@ ui.ui()                 # Opens or rebuilds the window
 | Flutter | `flutter_create()`, `flutter_addGeo()`, `flutter_removeGeo()`, `flutter_update()`, `flutter_rename()`, `flutter_getSections()`, `flutter_loadTarget()`, `flutter_clearTarget()`, `flutter_constrain()`, `flutter_unconstrain()`, `flutter_reset()`, `flutter_copyMap()`, `flutter_createFromPreset()`, `flutter_fillFromPreset()`, `flutter_applyPreset()`, `flutter_savePreset()`, `flutter_updatePreset()`, `flutter_deletePreset()`, `flutter_whichPreset()`, `flutter_fitBounds()`, `flutter_rebuild()` |
 | Deformer Overview | `ov_refresh(keep=True, grab=True)`, `ov_move('up')`, `ov_move('down')`, `ov_move('top')`, `ov_jump()`, `ov_listInputs()`, `ov_sortCB()`, `ov_defaults()` |
 | Shader Colors | `assignColor('red')`, `randomColors()`, `ac_lambert1()` |
-| Transform Jiggle | `transformJiggle_create()` (in the current Mode), `transformJiggle_run(advanced=False)`, `transformJiggle_rebake()`, `transformJiggle_reeval()`, `transformJiggle_convert()`, `transformJiggle_blend()`, `transformJiggle_limits(True)` (Add Translate Limits, or `False` to remove them), `transformJiggle_rename()` |
+| Dangler | `dangler_create()` (in the current Mode), `dangler_run(advanced=False)`, `dangler_rebake()`, `dangler_reeval()`, `dangler_convert()`, `dangler_blend()`, `dangler_limits(True)` (Add Translate Limits, or `False` to remove them), `dangler_rename()` |
 | Arc Tracker | `arc_run()`, `arc_update()` (Re-Eval), `arc_dots()`, `arc_width()`, `arc_through()` |
 | Bake-n-Blend | `bnb_run()`, `bnb_unmute()`, `bnb_delete()` |
 | Cache Pipeline | `cache_refresh(create=False)`, `cache_resetDir()`, `cache_browseDir()`, `cache_addAsset()`, `cache_loadGeo()`, `cache_loadCams()`, `cache_exportGeo()`, `cache_exportCams()`, `cache_importGeo()`, `cache_importCams()`, `cache_swap()`, `cache_attach()`, `cache_delete()`, `cache_deleteData()`, `cache_renameData()`, `cache_renameScene()`, `cache_selectGeo()`, `cache_editAssets()`, `cache_explore()` |
