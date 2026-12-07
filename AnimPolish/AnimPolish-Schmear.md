@@ -18,7 +18,7 @@
 
 # Overview
 
-Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames, or subtle drag. Note that you can also create smear frames with the Sculp tool’s Blend Sculpt sub-tool mode, Smeared.
+Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames, or subtle drag. Note that you can also create smear frames with the Sculpt tool’s Blend Sculpt sub-tool mode, Smeared.
 
 ## Basic Use
 
