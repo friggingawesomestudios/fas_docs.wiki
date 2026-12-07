@@ -226,6 +226,7 @@ The Sculpt section.
 | `update_sculpt_names_on_key_shift` | Update Sculpt Names On Key Shift (Sculpt Utilities menu) | `true`, `false` |
 | `blend_sculpt > blend_to` | Blend To | A name from its menu, like `"Erase All Sculpts"`, `"Erase In-Progress Sculpt"`, `"Previous/Next Sculpt"` |
 | `blend_sculpt > blend_style` | Blend Style | `"Replace"`, `"Add"`, `"Subtract"` |
+| `blend_sculpt > limit_to_current_p2p_lv_for_p2p_sculpts` | Limit To Current P2P Lv For P2P Sculpts | `true`, `false` |
 | `blend_sculpt > blend_in_mirror` | Blend In Mirror | `"+X to -X"`, `"-X to +X"`, `"+Y to -Y"`, `"-Y to +Y"`, `"+Z to -Z"`, `"-Z to +Z"` |
 | `blend_sculpt > blend_in_smeared` | Blend In Smeared | `"Last Frame"`, `"Last Sculpt"`, `"Custom"` |
 | `blend_sculpt > frame` | Frame | Any whole number |
@@ -280,11 +281,12 @@ The Repel section.
 
 | Name | Label | Values |
 | --- | --- | --- |
-| `hide_data` | Hide Data | `true`, `false` |
 | `repel_mode` | Mode | `"Others"`, `"Self (Auto)"`, `"Self (Manual)"` |
 | `custom_neutral_frame` | Custom Neutral Frame (checkbox) | `true`, `false` |
 | `repel_neutral` | Custom Neutral Frame (field) | Any whole number |
 | `update_components_on_re_eval` | Update Components On Re-Eval | `true`, `false` |
+| `smooth_map` | Smooth Map | A whole number from 0 up |
+| `hide_data` | Hide Data | `true`, `false` |
 | `gap` | Gap | A number from 0 up |
 | `softness` | Softness | A whole number from 0 up |
 | `ease` | Ease | A number from 0 up |
@@ -327,10 +329,10 @@ The Subdue section.
 
 | Name | Label | Values |
 | --- | --- | --- |
+| `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
 | `subdue_mode` | Mode | `"Subdue Motion"`, `"Denoise"`, `"Both"` |
 | `subdue_motion` | Subdue Motion | A whole number from 1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
-| `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `select_high_frequency_vertices` | Select High Frequency Vertices | A number from 0 up |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
@@ -344,9 +346,9 @@ The Smear section.
 | Name | Label | Values |
 | --- | --- | --- |
 | `smear_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
+| `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
 | `delay` | Delay | A number from 0.1 up |
 | `smooth_map` | Smooth Map | A whole number from 0 up |
-| `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
 | `hide_data` | Hide Data | `true`, `false` |
 | `ease_in_out` | Ease In/Out | A number from 1 up |
 | `max_stretch` | Max Stretch | A number from 0 up |
@@ -363,8 +365,8 @@ The Jiggle section.
 | Name | Label | Values |
 | --- | --- | --- |
 | `jiggle_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
-| `smooth_map` | Smooth Map | A whole number from 0 up |
 | `update_evaluated_verts_on_re_eval` | Update Evaluated Verts On Re-Eval | `true`, `false` |
+| `smooth_map` | Smooth Map | A whole number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
 | `strength` | Strength | A number from 0 up |
 | `settle` | Settle | A number from 0 up |
@@ -395,6 +397,7 @@ The Flutter section.
 | `naming > name` | Name | Text in quotes |
 | `presets > flutter_preset_mode` | AnimPolish Presets / Custom Presets | `"AnimPolish Presets"`, `"Custom Presets"` |
 | `presets > preset` | Preset | A name from its menu |
+| `presets > apply_to_selected_updates_drawing_styles` | Apply To Selected Updates Drawing Styles | `true`, `false` |
 | `constraint > constraint_type` | Constraint Type | `"Parent"`, `"Point"`, `"Orient"` |
 | `constraint > maintain_offset` | Maintain Offset | `true`, `false` |
 
@@ -411,7 +414,9 @@ The Deformer Overview section.
 | `list_settings > show_pre_skin_blend_shapes` | Show Pre-Skin Blend Shapes | `true`, `false` |
 | `list_settings > list_sculpts_individually` | List Sculpts Individually | `true`, `false` |
 | `list_settings > list_flutter_maps_individually` | List Flutter Maps Individually | `true`, `false` |
+| `list_settings > list_t_jiggle_chain_children` | List T. Jiggle Chain Children | `true`, `false` |
 | `list_settings > use_nice_names` | Use Nice Names | `true`, `false` |
+| `list_settings > use_t_jiggle_control_names` | Use T. Jiggle Control Names | `true`, `false` |
 | `list_settings > show_deformer_type` | Show Deformer Type | `true`, `false` |
 | `list_settings > show_keyed_range` | Show Keyed Range | `true`, `false` |
 | `list_settings > show_namespaces_on_name_conflict` | Show Namespaces On Name Conflict | `true`, `false` |
@@ -443,16 +448,26 @@ The Transform Jiggle section.
 | `transform_jiggle_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
 | `delay` | Delay | A number from 0 up |
 | `hide_data` | Hide Data | `true`, `false` |
+| `shared_chain_attrs_on_roots` | Shared Chain Attrs On Roots | `true`, `false` |
+| `inherit_chain_motion_from` | Inherit Chain Motion From | `"Parent"`, `"Root"` |
+| `translate` | Translate | `true`, `false` |
+| `rotate` | Rotate | `true`, `false` |
+| `rotation_style` | Rotation Style | `"All Motion Drives Rotation"`, `"Only Rotation Drives Rotation"` |
+| `aim_axis` | Aim Axis | `"Auto"`, `"X+"`, `"X-"`, `"Y+"`, `"Y-"`, `"Z+"`, `"Z-"` |
 | `strength` | Strength | A number from 0 up |
 | `settle` | Settle | A number from 0 up |
 | `bounces` | Bounces | A number from 0 up |
 | `drag` | Drag | A number from 0 up |
-| `subdue_motion` | Subdue Motion | A whole number from 0 up |
+| `subdue_driver_motion` | Subdue Driver Motion | A whole number from 0 up |
+| `subdue_driven_motion` | Subdue Driven Motion | A whole number from 0 up |
 | `default_translate_limit` | Default Translate Limit | A number from 0 up |
 | `add_translate_limits_on_create` | Add Translate Limits On Create | `true`, `false` |
 | `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 | `naming > name` | Name | Text in quotes |
+| `list > list_chain_children` | List Chain Children | `true`, `false` |
+| `list > use_control_names` | Use Control Names | `true`, `false` |
+| `list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 
 ### arc_tracker
 
