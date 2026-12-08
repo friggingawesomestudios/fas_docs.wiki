@@ -19,10 +19,10 @@
     - [subdue](#subdue)
     - [schmear](#schmear)
     - [blubber](#blubber)
+    - [whiplash](#whiplash)
     - [flutter](#flutter)
     - [searchlight](#searchlight)
     - [shader_roulette](#shader_roulette)
-    - [whiplash](#whiplash)
     - [arc_rider](#arc_rider)
     - [bake_n_blend](#bake_n_blend)
     - [cache_flow](#cache_flow)
@@ -377,6 +377,37 @@ The Blubber section.
 | `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
 | `naming > name` | Name | Text in quotes |
 
+### whiplash
+
+The Whiplash section.
+
+| Name | Label | Values |
+| --- | --- | --- |
+| `whiplash_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
+| `delay` | Delay | A number from 0 up |
+| `hide_data` | Hide Data | `true`, `false` |
+| `shared_chain_attrs_on_roots` | Shared Chain Attrs On Roots | `true`, `false` |
+| `always_emulate_hierarchy` | Always Emulate Hierarchy | `true`, `false` |
+| `inherit_chain_motion_from` | Inherit Chain Motion From | `"Parent"`, `"Root"` |
+| `translate` | Translate | `true`, `false` |
+| `rotate` | Rotate | `true`, `false` |
+| `rotation_style` | Rotation Style | `"All Motion Drives Rotation"`, `"Only Rotation Drives Rotation"` |
+| `aim_axis` | Aim Axis | `"Auto"`, `"X+"`, `"X-"`, `"Y+"`, `"Y-"`, `"Z+"`, `"Z-"` |
+| `strength` | Strength | A number from 0 up |
+| `settle` | Settle | A number from 0 up |
+| `bounces` | Bounces | A number from 0 up |
+| `drag` | Drag | A number from 0 up |
+| `subdue_driver_motion` | Subdue Driver Motion | A whole number from 0 up |
+| `subdue_driven_motion` | Subdue Driven Motion | A whole number from 0 up |
+| `default_translate_limit` | Default Translate Limit | A number from 0 up |
+| `add_translate_limits_on_create` | Add Translate Limits On Create | `true`, `false` |
+| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
+| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
+| `naming > name` | Name | Text in quotes |
+| `list > list_chain_children` | List Chain Children | `true`, `false` |
+| `list > use_control_names` | Use Control Names | `true`, `false` |
+| `list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
+
 ### flutter
 
 The Flutter section.
@@ -438,37 +469,6 @@ The Shader Roulette section.
 | Name | Label | Values |
 | --- | --- | --- |
 | `color_mode` | Lambert / Blinn | `"Lambert"`, `"Blinn"` |
-
-### whiplash
-
-The Whiplash section.
-
-| Name | Label | Values |
-| --- | --- | --- |
-| `whiplash_mode` | Simple / Advanced | `"Simple"`, `"Advanced"` |
-| `delay` | Delay | A number from 0 up |
-| `hide_data` | Hide Data | `true`, `false` |
-| `shared_chain_attrs_on_roots` | Shared Chain Attrs On Roots | `true`, `false` |
-| `always_emulate_hierarchy` | Always Emulate Hierarchy | `true`, `false` |
-| `inherit_chain_motion_from` | Inherit Chain Motion From | `"Parent"`, `"Root"` |
-| `translate` | Translate | `true`, `false` |
-| `rotate` | Rotate | `true`, `false` |
-| `rotation_style` | Rotation Style | `"All Motion Drives Rotation"`, `"Only Rotation Drives Rotation"` |
-| `aim_axis` | Aim Axis | `"Auto"`, `"X+"`, `"X-"`, `"Y+"`, `"Y-"`, `"Z+"`, `"Z-"` |
-| `strength` | Strength | A number from 0 up |
-| `settle` | Settle | A number from 0 up |
-| `bounces` | Bounces | A number from 0 up |
-| `drag` | Drag | A number from 0 up |
-| `subdue_driver_motion` | Subdue Driver Motion | A whole number from 0 up |
-| `subdue_driven_motion` | Subdue Driven Motion | A whole number from 0 up |
-| `default_translate_limit` | Default Translate Limit | A number from 0 up |
-| `add_translate_limits_on_create` | Add Translate Limits On Create | `true`, `false` |
-| `frame_range > frame_range` | Frame Range | `"Playback Range"`, `"Animation Range"`, `"Custom"` |
-| `frame_range > blend_start_end` | Blend Start/End | A whole number from 0 up |
-| `naming > name` | Name | Text in quotes |
-| `list > list_chain_children` | List Chain Children | `true`, `false` |
-| `list > use_control_names` | Use Control Names | `true`, `false` |
-| `list > list_height` | List Height | `"Short"`, `"Medium"`, `"Tall"` |
 
 ### arc_rider
 
