@@ -18,7 +18,7 @@ Python functions to delay the animation of transforms, such as a Sticky Mod or a
 
 ## Naming
 
-Whiplash attributes are named `whiplash_<n>`, for both Simple and Advanced, with a Name in place of `<n>`. The main attribute is the envelope, from 0 to 1, and past 1 it delays each control down a chain even more (in ‘Parent’ mode, only past 1). Each has `_delay`, `_translate`, and `_rotate` attributes, plus `_minX` to `_maxZ` if translate limits were added. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in ‘Root’ mode, only rotate, so they have no `_translate` attribute.
+Whiplash attributes are named `whiplash_<n>`, for both Simple and Advanced, with a Name in place of `<n>`. The main attribute is the envelope, from 0 to 1, and past 1 it delays each control down a chain even more (in ‘Parent’ mode, only past 1). Each has `_delay`, `_translate`, and `_rotate` attributes, plus `_minX` to `_maxZ` if translate limits were added. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in ‘Root’ mode, only rotate, so they have no `_translate` or `_rotate` attribute.
 
 The duplicate is named like `tail_ctrl_1_Whip`, in `anipol_whiplash_Grp`. It holds the type in `whiplashAdvanced` (the nice name ends in `(Smpl)` or `(Adv)`), the parameters, like `whiplashSubdue` and `whiplashSubdueDriven`, and the chain setup, like `whiplashInherit`, `whiplashRoot`, `whiplashStyle`, `whiplashAxis`, `whiplashShared`, and `whiplashSimulate`.
 

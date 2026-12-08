@@ -44,7 +44,7 @@ Delay the animation of transforms, such as a Sticky Mod or a chain of controls, 
 - With **Inherit Chain Motion From** set to ‘Root’, each control down a chain gets another Delay, so the overlap builds toward the tip. ‘Parent’ builds the overlap up on each control down the chain, for a looser, whippier result. The envelope (Whiplash 1 in the channel box) blends it on from 0 to 1, and past 1 it delays each control down the chain even more (in 'Parent' mode, only past 1).
 - A smaller Delay, like 0.3 to 0.5, usually looks better on a chain.
 - Controls that aren't in a hierarchy can still jiggle as a chain. Turn on **Always Emulate Hierarchy**, then select them in chain order.
-- Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in 'Root' mode, only rotate, so they have no Translate attribute.
+- Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in 'Root' mode, only rotate, so they have no Translate or Rotate attribute.
 - When you're happy with it, **Bake Selected To Anim Curves** under Utilities (wrench icon) keys the jiggle onto the controls and deletes it.
 - Constrained transforms can't jiggle, so jiggle their parent control or a group above them instead.
 
@@ -83,7 +83,7 @@ For both Simple and Advanced Whiplashes.
 | Always Emulate Hierarchy | When creating a Whiplash on a chain of transforms in one go, controls that aren't in a hierarchy, or driven by each other through the rig, follow the one selected before them, as if they were parented to it. Otherwise, they jiggle separately. |
 | Inherit Chain Motion From | When creating a Whiplash on a chain of transforms in one go, this determines whether the inherited motion is based on its direct parent (exponential motion), or the root transform (consistent motion). ‘Root’ is the default. |
 | Translate | Jiggles the position of new Whiplashes. Off sets their `whiplash_#_translate` attribute to 0. |
-| Rotate | Jiggles the rotation of new Whiplashes. Off sets their `whiplash_#_rotate` attribute to 0. |
+| Rotate | Jiggles the rotation of new Whiplashes. Off sets their `whiplash_#_rotate` attribute to 0. Whiplashes with no Translate attribute have no Rotate attribute either, since the main attribute does the same job. |
 
 With All Motion Drives Rotation, Translate is turned off and Rotate on, and both are greyed out. Your own values come back when you pick the other Rotation Style.
 
@@ -101,7 +101,7 @@ These only show in Advanced mode. They're saved on each Whiplash's duplicate, no
 
 | Control | Description |
 | --- | --- |
-| Rotation Style | How new Whiplashes rotate. **All Motion Drives Rotation** swings the transform away from all of its motion, like a car antenna, along its Aim Axis. It only rotates, so it has no Translate attribute. **Only Rotation Drives Rotation** delays the transform's own rotation, and its position with Translate on. Simple Whiplashes always use Only Rotation Drives Rotation. |
+| Rotation Style | How new Whiplashes rotate. **All Motion Drives Rotation** swings the transform away from all of its motion, like a car antenna, along its Aim Axis. It only rotates, so it has no Translate or Rotate attribute. **Only Rotation Drives Rotation** delays the transform's own rotation, and its position with Translate on. Simple Whiplashes always use Only Rotation Drives Rotation. |
 | Aim Axis | The axis that points down the transform for All Motion Drives Rotation, like down the length of an antenna: ‘Auto’, ‘X+’, ‘X-’, ‘Y+’, ‘Y-’, ‘Z+’, or ‘Z-’. ‘Auto’ aims each transform in a chain at the next one, so creating on a single transform needs an axis picked. |
 | Strength | The amount of added motion. 1 is the default size, and 0 is off. It doesn't change Drag. |
 | Settle | The time it takes for the motion to stop, in frames. 0 is off. |
