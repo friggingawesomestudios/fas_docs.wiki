@@ -54,7 +54,7 @@ To convert existing sculpts, select them in the channel box and use **Set To Loc
 - **Sculpt From Zero** duplicates the mesh with your existing sculpts zeroed out. The **From Zero** menu sets which ones are zeroed out.
 - To adjust a sculpt later, select it in the channel box, press **Edit Sculpt**, make your changes, then press **Apply Edit**.
 - **Blend Sculpt** allows you to blend another pose into your in-progress sculpt, such as the previous/next sculpt on the time slider, a relaxed shape, or a smeared shape.
-- **Silhouette Lattice** reshapes the selected meshes with lattices. Use Camera mode for quick ‘2D’ silhouette changes.
+- **Silhouette Lattice** reshapes the selected meshes with lattices. Use ‘Camera’ Space for quick ‘2D’ silhouette changes.
 
 # Technical Documentation
 

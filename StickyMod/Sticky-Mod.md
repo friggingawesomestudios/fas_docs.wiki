@@ -47,13 +47,13 @@ New Sticky Mods get a name, a number, then the suffix, like arm_1_Stky.
 
 **Rename Selected** renames existing Sticky Mods and associated nodes, using the Naming parameters.
 
-With **Remember UI State** on, Suffix, Custom Stripping, and Underscore Stripping are stored in memory.
+With **Remember UI State** on, Suffix, Custom Stripping, and Underscore Stripping are remembered.
 
 ## Extra Tips
 
 - Also works on a single point on a Nurbs Curve, such as for hair.
-- Aim Offset keeps pointing at the object as it moves. Can be blended on/off and keyed.
-- Mirror flips across an axis of the undeformed mesh, so the pose doesn't matter, and copies the Sticky Mod's painted weights over too, with its rotations and settings as they are and no keys. Predictable on skinned meshes; experimental on caches.
+- Aim Offset At Selection keeps pointing at the object as it moves. Can be blended on/off and keyed.
+- Mirror flips across an axis of the undeformed mesh, so the pose doesn't matter, and copies the Sticky Mod's painted weights over too, with its rotations and attribute values as they are and no keys. Predictable on skinned meshes; experimental on caches.
 - All Sticky Mods are stored in stickyMods_Grp, and on the stickyMods_Lay layer, if enabled.
 
 # Technical Documentation

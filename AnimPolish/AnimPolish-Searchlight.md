@@ -18,7 +18,7 @@ Lists the deformers on the meshes in the scene, grouped by mesh in deformer stac
 
 ## Basic Use
 
-1. Select meshes to see them in the list, or change the **Meshes** menu to another mode. Note that the script jobs for selection refresh may slow your interaction down if in a mode that lists many meshes.
+1. Select meshes to see them in the list, or change the **Meshes** menu to another mode. Note that the Script Jobs for selection refresh may slow your interaction down if in a mode that lists many meshes.
 2. Click a mesh or deformer in the list to select it in the scene. Shift-click or Ctrl-click to select multiple.
 3. Use the arrows below the list to reorder the selected deformers, or the Common Buttons to delete, mute, or paint them (these go based on scene selection, not list selection, so be aware if they get out of sync).
 
@@ -92,8 +92,8 @@ The checkboxes are grouped under Contents, Appearance, and Behavior. **Defaults*
 | List Sculpts Individually | Off | Lists each sculpt in italics under its sculpt blend shape. They're for display only, and can't be selected. Grayed out while Re-Order Grouped Deformers Together is off. |
 | List Flutter Maps Individually | Off | Lists each Flutter system's maps in italics under it, such as Flap Vertical. Clicking one selects it, but moving one moves the whole system. Grayed out while Re-Order Grouped Deformers Together is off. |
 | List Whiplash Chain Children | Off | Shows each Whiplash chain's transforms under its ‘root’, indented by their place in the chain. Otherwise, only ‘roots’ and transforms not in a chain are listed. |
-| Use Nice Names | On | Shows deformers by their channel box names, such as ‘Iron 1’ instead of ‘iron_1_envelope’. |
-| Use Whiplash Control Names | Off | Names Whiplash rows after their transforms instead of their channel box names, such as ‘tail_1’ instead of ‘Whiplash 1 (Adv)’. A transform with multiple Whiplashes shows both, like ‘tail_1 \| Whiplash 1 (Adv)’. |
+| Use Nice Names | On | Shows deformers by their channel box names, like ‘Iron 1’ instead of ‘iron_1_envelope’. |
+| Use Whiplash Control Names | Off | Names Whiplash rows after their transforms instead of their channel box names, like ‘tail_1’ instead of ‘Whiplash 1 (Adv)’. A transform with multiple Whiplashes shows both, like ‘tail_1 \| Whiplash 1 (Adv)’. |
 | Show Deformer Type | On | Shows each deformer's type after its name, such as (Sculpt) or (Skin Cluster). |
 | Show Keyed Range | On | Shows the first and last key of each deformer after its name, such as (1001-1024). AnimPolish deformers use their attribute on the mesh, and other deformers use their envelope. |
 | Show Namespaces On Name Conflict | On | Shows the namespace on names that would otherwise look identical, such as the same rig referenced twice. |

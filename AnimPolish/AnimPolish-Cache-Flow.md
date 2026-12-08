@@ -48,7 +48,7 @@ Caches hold meshes and Nurbs Curves, and exports use the Animation Range, not th
 | Path | The folder where caches are stored. Each Asset gets its own folder inside it. It needs a full path without spaces, accents, or `;`, and environment variables like ‘$JOB’ or ‘%SHOW%’ are preserved as typed. |
 | Default (icon next to Path) | Sets the Path to an ‘apCaches’ folder in the Scene Data Path from [Settings](AnimPolish-Settings-and-Menus). By default, it will live next to this Maya scene, so save the scene first. **Reset To Default** in the Path field's right-click menu does the same. |
 | Browse (icon next to Path) | Selects a folder for the Path with your default OS file browser. A folder that already holds caches or cameras is used as is. Otherwise, an ‘apCaches’ folder inside it is used. |
-| Recent Paths (icon next to Path) | The last 10 Paths you used, newest first. Missing folders are grayed out. **Clear Recent Paths** empties the menu. |
+| Recent Paths (icon next to Path) | The last 10 Paths you used, newest first. Missing folders are greyed out. **Clear Recent Paths** empties the menu. |
 | Asset | The Asset, or combination of meshes, to cache together. Each Asset is a folder in the Path with its own versions. An Asset that isn't in the Path folder shows as ‘(Missing)’. |
 | Edit Assets | Opens the Edit Assets window. |
 | Refresh Data | Reloads the fields from the current scene, and rescans the Assets and both lists. |

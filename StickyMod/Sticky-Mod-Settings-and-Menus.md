@@ -48,7 +48,7 @@ Runs on the deformer map being painted, or the one selected with Paint Deformer 
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes, channel box attributes, or Sticky Mods. See [Paint Deformer Weights](Sticky-Mod-Basic-Use#paint-deformer-weights). |
 | Paint Deformer Weights Options | Determines which deformers Paint Deformer Weights lists, and in what order. See [Paint Deformer Weights Options](Sticky-Mod-Basic-Use#paint-deformer-weights-options). |
 | Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
-| Copy | Copies the weights of the map. |
+| Copy | Copies the weights of the map the selection points to. |
 | Paste | Pastes the copied weights onto the map, combined according to Paste Mode. Works across meshes with the same vertex count. |
 | Paste Mode | How pasted or imported weights combine with the existing weights: ‘Replace’, ‘Add’, ‘Subtract’, ‘Multiply’, or ‘Max’. |
 | Flood: 0 and Flood: 1 | Sets the map to 0 or 1. |
@@ -58,7 +58,7 @@ Runs on the deformer map being painted, or the one selected with Paint Deformer 
 | Mirror | Mirrors the map from one side of the mesh to the other, like ‘+X to -X’. Works on symmetrical meshes, even while posed. With components selected, only those vertices and the ones across from them change. |
 | Export Weights | Saves the weights of the map to a .json file. |
 | Import Weights | Loads weights from a file onto the map, combined according to Paste Mode. The vertex count needs to match the mesh they were exported from. |
-| Invert Component Selection | Inverts the vertex selection. |
+| Invert Component Selection | Inverts the vertex, edge, or face selection on the selected mesh. If no components are selected, selects all vertices. |
 
 ## Help menu
 

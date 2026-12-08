@@ -51,7 +51,7 @@ A shelf icon is included at `animPolish2/images/animpolish2_shelfIcon.png`. The 
 
 Run the installer from the new download. It replaces the installed version, and the new copy is used right away. To update manually, replace the `animPolish2` folder and restart Maya.
 
-Your settings, remembered UI state, and copied attributes are saved in your User Data Folder, an `animPolish/userData` folder in your Maya application folder, so reinstalling doesn't affect them. Locked settings are in `animPolish2/settings_overrides.json`, which the installer preserves. If you replace the folder manually, copy that file over first.
+Your settings, remembered UI state, copied attributes and weights, and other user data are saved in your User Data Folder, an `animPolish/userData` folder in your Maya application folder, so reinstalling doesn't affect them. Locked settings are in `animPolish2/settings_overrides.json`, which the installer preserves. If you replace the folder manually, copy that file over first.
 
 If Check For Updates is enabled in Settings, AnimPolish checks for a newer version once a day when it opens.
 

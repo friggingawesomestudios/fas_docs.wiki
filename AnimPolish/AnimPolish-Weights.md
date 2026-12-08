@@ -71,7 +71,7 @@ The items are grouped under labeled dividers: Paint, Copy/Paste Weights, Flood, 
 | Paint Deformer Weights | Lists the paintable deformers on the selected meshes, Sticky Mods, or deformer nodes. See [Paint Deformer Weights](#paint-deformer-weights). |
 | Paint Deformer Weights Options | Determines which deformers Paint Deformer Weights lists, and in what order. See [Paint Deformer Weights Options](#paint-deformer-weights-options). |
 | Invert | Inverts the map, so 0 becomes 1 and 1 becomes 0. |
-| Copy | Copies the weights of the map. |
+| Copy | Copies the weights of the map the selection points to. |
 | Paste | Pastes the copied weights onto the map, combined according to Paste Mode. Works across meshes with the same vertex count, and across Maya sessions. |
 | Paste Mode | How pasted or imported weights combine with the existing weights on the map: ‘Replace’, ‘Add’, ‘Subtract’, ‘Multiply’, or ‘Max’. |
 | Flood: 0 / Flood: 1 | Sets the map to 0 or 1. |

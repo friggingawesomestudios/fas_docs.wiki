@@ -16,7 +16,7 @@ New Sticky Mods get a name, a number, then the suffix, like arm_1_Stky.
 
 **Rename Selected** renames existing Sticky Mods and associated nodes, using the Naming parameters.
 
-With **Remember UI State** on, Suffix, Custom Stripping, and Underscore Stripping are stored in memory.
+With **Remember UI State** on, Suffix, Custom Stripping, and Underscore Stripping are remembered.
 
 # Technical Documentation
 

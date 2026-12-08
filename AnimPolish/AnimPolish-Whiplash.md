@@ -41,10 +41,10 @@ Delay the animation of transforms, such as a Sticky Mod or a chain of controls, 
 
 ## Extra Tips
 
-- With **Inherit Chain Motion From** set to ‘Root’, each control down a chain gets another Delay, so the overlap builds toward the tip. ‘Parent’ builds the overlap up on each control down the chain, for a looser, whippier result. The envelope (Whiplash 1 in the channel box) blends it on from 0 to 1, and past 1 it delays each control down the chain even more (in 'Parent' mode, only past 1).
+- With **Inherit Chain Motion From** set to ‘Root’, each control down a chain gets another Delay, so the overlap builds toward the tip. ‘Parent’ builds the overlap up on each control down the chain, for a looser, whippier result. The envelope (Whiplash 1 in the channel box) blends it on from 0 to 1, and past 1 it delays each control down the chain even more (in ‘Parent’ mode, only past 1).
 - A smaller Delay, like 0.3 to 0.5, usually looks better on a chain.
 - Controls that aren't in a hierarchy can still jiggle as a chain. Turn on **Always Emulate Hierarchy**, then select them in chain order.
-- Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in 'Root' mode, only rotate, so they have no Translate or Rotate attribute.
+- Each Whiplash has Translate and Rotate attributes in the channel box, to lessen just its position or rotation. Ones with All Motion Drives Rotation, and Advanced ones below a chain's root in ‘Root’ mode, only rotate, so they have no Translate or Rotate attribute.
 - When you're happy with it, **Bake Selected To Anim Curves** under Utilities (wrench icon) keys the jiggle onto the controls and deletes it.
 - Constrained transforms can't jiggle, so jiggle their parent control or a group above them instead.
 
@@ -127,7 +127,7 @@ The limits work in the parent's space, with a Min and a Max attribute for each a
 
 | Attribute | Description |
 | --- | --- |
-| Whiplash 1 (Smpl) | The envelope. Blends the Whiplash on and off, from 0 to 1. Past 1, it delays each control down a chain even more (in 'Parent' mode, only past 1). An Advanced one shows ‘(Adv)’ instead. |
+| Whiplash 1 (Smpl) | The envelope. Blends the Whiplash on and off, from 0 to 1. Past 1, it delays each control down a chain even more (in ‘Parent’ mode, only past 1). An Advanced one shows ‘(Adv)’ instead. |
 | Whiplash 1 Delay | How many frames the animation is delayed. |
 | Whiplash 1 Translate | How much of the delayed translation is used, from 0 to 1. Whiplashes with All Motion Drives Rotation, and Advanced ones below a chain's root in ‘Root’ mode, don't have it. |
 | Whiplash 1 Rotate | How much of the delayed rotation is used, from 0 to 1. |

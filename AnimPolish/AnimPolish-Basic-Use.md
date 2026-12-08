@@ -35,7 +35,7 @@
 - **Common Button Right-Click Menus:** Some circle Common Buttons at the top of the UI have small arrows on the right, indicating they can be right-clicked for extra features.
 - **Editing Fields:** You can right click any text/number field to reset, copy, paste, and clear.
 - **Standalone Tool Windows:** Right-click the AnimPolish shelf button to open any tool in its own window, without opening the main UI. You can also detach any tool from the main UI with the **Tear Off** button on its toolbar.
-- **Frame Range Selection:** When creating or **Re-Evaluating** baked deformers, or when setting **start/end** in **Frame Range** toolbars, shift-selected time slider ranges are respected.
+- **Frame Range Selection:** When creating baked deformers, or when setting **start/end** in **Frame Range** toolbars, shift-selected time slider ranges are respected.
 - **Settings and Remember UI State:** Under **Settings**, you can change the UI scale, font size, docking side, state memory, and more. Want to close all toolbars and reset fields? Use **General > Reset UI State**.
 - **Native Maya Styling:** If the UI takes a long time to launch, try a Maya Native **UI Drawing Style** in **Settings > Appearance**. However, this will make the UI much less pretty.
 - **Re-Bake and Re-Eval:** **Re-Bake + Re-Eval** buttons re-bake animation and re-evaluate deformation. To re-evaluate a deformer with different parameters without re-baking, use the **Re-Eval** buttons. If the deformer you're re-evaluating was created with different parameters than the UI's current state, you'll be asked which parameters to use.
@@ -62,7 +62,7 @@ The AnimPolish UI opens docked to the side of Maya. From the top down, it has th
 
 ## Toolbars
 
-Every toolbar shows the same eight icon buttons, on an open tool or while the mouse is over a closed one. Ones that don't apply to a tool are grayed out, and their tooltip ends in ‘(N/A to this tool)’.
+Every toolbar shows the same eight icon buttons, on an open tool or while the mouse is over a closed one. Ones that don't apply to a tool are greyed out, and their tooltip ends in ‘(N/A to this tool)’.
 
 | Button | Description |
 | --- | --- |
@@ -91,7 +91,7 @@ Right-click a tab for **Expand All Tools** and **Collapse All Tools**.
 
 The sub-tools inside a tool, such as Naming or Frame Range, have smaller toolbars with four icon buttons: Focus and + on the left, and Reset and Load Parameters From Selection on the right. Their right-click menu has the same four items.
 
-- **Reset** and **Load Parameters From Selection** only change that sub-tool's parameters. They're grayed out on sub-tools with nothing to reset or load.
+- **Reset** and **Load Parameters From Selection** only change that sub-tool's parameters. They're greyed out on sub-tools with nothing to reset or load.
 - **Load Parameters From Selection** reads from what that sub-tool works on: the deformer selected in the channel box for Frame Range and Naming, the blend on a selected sculpt mesh for Blend Sculpt, a selected lattice or the mesh it's on for Silhouette Lattice, the selected arc for Arc Display, and the selected Flutter system for Constraint.
 
 ### One-At-A-Time UI Focus
@@ -140,7 +140,7 @@ The Common Buttons are the round buttons in the pill at the top of the UI. They 
 | Delete AnimPolish Systems | Deletes the AnimPolish deformers selected in the channel box, along with their keys and associated nodes. Also works on selected AnimPolish transforms (Sticky Mods, Flutter controls, Arc Riders, etc.). A P2P Envelope selected in the channel box deletes its whole P2P level. |
 | Toggle Show/Hide Data | Shows or hides the data nodes of AnimPolish deformers in the channel box, attribute editor, and node editor, for the selected meshes, Sticky Mods, and Flutters. If deformers are selected in the channel box, only those get toggled. With nothing selected, it runs on everything in the scene. |
 | Duplicate Deformer/s | Copies the deformers selected in the channel box, such as a Sculpt, Smear, or Iron, or the selected Sticky Mods, Flutters, clusters, soft mods, and nonlinears. Each copy gets the same parameters, keys, and painted maps, and is placed at the top of the deformer stack. See [Duplicate Deformer/s](#duplicate-deformers). |
-| Toggle Mute Deformer/s | Mutes or unmutes all AnimPolish deformers on the selected meshes, or on all meshes if nothing is selected. Pre-existing deformers, and anything muted by Bake-N-Blend, are not affected. Right-click for **Mute** and **Unmute**, which don't toggle. |
+| Toggle Mute Deformer/s | Mutes or unmutes all AnimPolish deformers on the selected meshes, or on all meshes if nothing is selected. Pre-existing deformers, and anything muted by Bake-N-Blend, are not affected. Also works on selected Sticky Mods and Flutter controls. Right-click for **Mute** and **Unmute**, which don't toggle. |
 | Jump To Associated UI Section | For the deformer selected in the channel box, or the selected AnimPolish transform, focuses the UI on the tool that created it. |
 | Select All Polished Meshes | Selects all meshes with AnimPolish deformers on them. |
 | Settings | Opens the [Settings](AnimPolish-Settings-and-Menus) window. |
@@ -149,7 +149,7 @@ The Common Buttons are the round buttons in the pill at the top of the UI. They 
 
 - **Show Data** and **Hide Data**: Show or hide the data nodes for the selected meshes or deformers, without toggling.
 - **All Hide Data Checkboxes: On** and **Off**: Tick or untick every tool's Hide Data checkbox.
-- **Never Hide Data**: The same setting as in Settings. Every tool leaves its data nodes visible, and the Hide Data checkboxes get grayed out.
+- **Never Hide Data**: The same setting as in Settings. Every tool leaves its data nodes visible, and the Hide Data checkboxes get greyed out.
 
 **Select All Polished Meshes** right-click menu:
 

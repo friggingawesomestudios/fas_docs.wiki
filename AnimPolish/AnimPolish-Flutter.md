@@ -23,7 +23,7 @@
 
 # Overview
 
-Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers. Includes a rigged GUI, so make sure you display nurbs curves in the viewport.
+Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers. Includes a rigged GUI, so make sure you display Nurbs Curves in the viewport.
 
 ## Basic Use
 
@@ -53,8 +53,8 @@ Add wind or rolling surface motion to meshes, such as for flags, leaves, water, 
 - Turn a mode’s arrows to change its direction, or the round dial at the top of the panel to turn every mode around their central axes.
 - Set Solo to On on a mode’s control to see it alone.
 - After painting one mode’s map, **Copy Current Weight Map To All Maps** in Flutter’s Utilities menu gives every mode the same map.
-- To make a Flutter move with something, like a flag on a pole, use the Constraint sub-tool.
-- To start from a preset instead of the mode checkboxes, pick one in the Presets sub-tool and press **Create Flutter From Preset**.
+- To make a Flutter move with something, like a flag on a pole, use the Constraint sub-toolbar.
+- To start from a preset instead of the mode checkboxes, pick one in the Presets sub-toolbar and press **Create Flutter From Preset**.
 
 # Technical Documentation
 

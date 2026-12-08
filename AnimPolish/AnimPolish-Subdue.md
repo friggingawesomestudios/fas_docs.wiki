@@ -67,7 +67,7 @@ Both buttons, plus Update Keys, Update Cache From Frame Range, Rename, and Load 
 | Evaluated Verts | If filled, only these vertices get subdued, and all other vertices are flooded to 0 on the map. |
 | Flood Verts | If filled, the weights are flooded to 1 on these vertices and smoothed by Smooth Map. If empty, the Evaluated Verts get flooded. |
 | Update Evaluated Verts On Re-Eval | If enabled, Re-Bake + Re-Eval and Re-Eval use the Evaluated Verts and Flood Verts fields instead of the ones saved on the Subdue. New Evaluated Verts or Flood Verts replace painted weights. |
-| Mode | What Subdue does to the motion. The Subdue Motion field is grayed out in Denoise. |
+| Mode | What Subdue does to the motion. The Subdue Motion field is greyed out in Denoise. |
 | Subdue Motion | How many frames the motion gets smoothed over. Higher is smoother, but loses more detail. |
 | Smooth Map | How many times the map gets smoothed after flooding the Flood Verts, or the Evaluated Verts. 0 leaves a hard edge. |
 | Hide Data | Hides the data nodes of new deformers in the channel box and attribute editor. The Common Button, **Toggle Show/Hide Data** (‘eye’ icon), shows them again. |
