@@ -152,7 +152,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > color_palette` | Color Palette | A name from its menu, like `"Colorful - Default"`, `"Colorful - Vibrant"`, `"Colorful - Faded"` |
 | `appearance > toolbar_text_color` | Toolbar Text Color | `"Auto"`, `"Black"` |
 | `appearance > lock_horizontal_resizing` | Lock Horizontal Resizing | `true`, `false` |
-| `appearance > force_black_button_text` | Force Black Button Text (Native) | `true`, `false` |
+| `appearance > accurate_text_colors` | Accurate Text Colors (Native) | `true`, `false` |
 | `appearance > force_colored_warnings` | Force Colored Warnings | `true`, `false` |
 | `appearance > ui_scale` | UI Scale % | 75 to 150 |
 | `appearance > font_scale` | Font Scale % | 75 to 150 |

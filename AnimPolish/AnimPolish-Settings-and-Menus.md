@@ -110,7 +110,7 @@ Every setting is saved in `settings.json` in the User Data Folder.
 | Shade Open Sections | On | Instead of standard separator lines, each section of UI elements is encased in a darkened background, with rounded corners. |
 | Bold Font | Off | Makes all text in the UI bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width, including when docked. |
-| Force Black Button Text (Native) | On | Gives light colored icon buttons black text, the way older versions of Maya did. Only relevant when using a Maya Native UI Drawing Style. |
+| Accurate Text Colors (Native) | On | Gives light colored icon buttons black text, the way older versions of Maya did, and toolbars white text instead of Maya's gray. Only relevant when using a Maya Native UI Drawing Style. |
 | Force Colored Warnings | Off | Makes warnings yellow and errors red in Maya's command line. In Maya 2025+, those colors otherwise only show while the command line has focus. |
 | Color Palette | Colorful - Default | Colors for the toolbars, tabs, and buttons. ‘Colorful - Colorblind Safe’ uses colors that stay distinct for the common kinds of colorblindness, and ‘Grayscale - Native’ matches Maya's own grays. **Choose With Preview** opens a window with a picture of every Color Palette, which you can click to apply. |
 | Toolbar Text Color | Auto | The text color of toolbars. ‘Auto’ uses the Color Palette's text color, and ‘Black’ always uses black. |
@@ -130,7 +130,7 @@ Every setting is saved in `settings.json` in the User Data Folder.
 - **Maya Native - Emulated (Faster Launch):** Maya's own look, with a few formatting fixes like centered buttons, and toolbar buttons. Launches faster, but is less pretty.
 - **Maya Native - True (Fastest Launch, High Compatibility):** The UI exactly as Maya draws it. Use it if the UI looks broken in your version of Maya. In this mode, toolbar buttons are moved to inside the tool’s UI. Launches very fast, but is much less pretty.
 
-Both Maya Native styles hide the logo, and grey out the settings they don't use, like the outlines, shading, scales, and rounded edges. Force Black Button Text (Native) is greyed out with ‘Rounded Modern’.
+Both Maya Native styles hide the logo, and grey out the settings they don't use, like the outlines, shading, scales, and rounded edges. Accurate Text Colors (Native) is greyed out with ‘Rounded Modern’.
 
 ### Common Buttons
 

@@ -108,7 +108,7 @@ Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#
 | `boldFont_bool` | Bold Font | `true`, `false` | `false` |
 | `lockHorizontalResizing_bool` | Lock Horizontal Resizing | `true`, `false` | `false` |
 | `useNativeMayaStyling_bool` | Native Maya Styling | `true`, `false` | `false` |
-| `forceBlackButtonText_bool` | Force Black Button Text (Native) | `true`, `false` | `true` |
+| `accurateTextColors_bool` | Accurate Text Colors (Native) | `true`, `false` | `true` |
 | `colorPalette_string` | Color Palette | Any name from the Color Palette menu | `"Colorful - Default"` |
 | `frameTextColor_string` | Toolbar Text Color | `"Auto"`, `"Black"` | `"Auto"` |
 | `uiScale_int` | UI Scale % | 75 to 150 | 100 |

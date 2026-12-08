@@ -109,7 +109,7 @@ Every setting is saved in Maya's prefs as an optionVar starting with `stickyMod_
 | Shade Open Sections | On | Fills each open section with a slightly darker gray, so it's easy to see where it ends. |
 | Bold Font | Off | Makes all text in Sticky Mod bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width, including when docked. |
-| Force Black Button Text (Native) | On | Gives light colored icon buttons black text. Only works while Native Maya Styling is on. |
+| Accurate Text Colors (Native) | On | Gives light colored icon buttons black text, and toolbars white text instead of Maya's gray. Only works while Native Maya Styling is on. |
 | Color Palette | Colorful - Default | Colors for the toolbars and buttons. The UI reloads to show the new colors. **Choose With Preview** opens a window with a picture of every Color Palette. |
 | Toolbar Text Color | Auto | The text color of toolbars. ‘Auto’ uses the Color Palette's text color. |
 | UI Scale % | 100 | Scales the text, buttons, and fields together. |
