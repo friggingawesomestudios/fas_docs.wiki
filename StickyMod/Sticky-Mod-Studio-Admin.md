@@ -91,7 +91,7 @@ Settings missing from the file are added back as `null`, including settings adde
 
 ## Settings
 
-Each setting is described in [Settings and Menus](Sticky-Mod-Settings-and-Menus#settings-window). These are their names in `settings_overrides.json`, in the same order as the file. The checkboxes under Buttons in Common Buttons show or hide each Common Button.
+Each setting is described in [Settings](Sticky-Mod-Settings). These are their names in `settings_overrides.json`, in the same order as the file. The checkboxes under Buttons in Common Buttons show or hide each Common Button.
 
 | Name | Label | Values | Default |
 | --- | --- | --- | --- |

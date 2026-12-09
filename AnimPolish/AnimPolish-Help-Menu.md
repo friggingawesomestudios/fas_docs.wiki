@@ -21,7 +21,7 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 | Item | Description |
 | --- | --- |
 | Getting Started | Opens the Getting Started window, which also shows the first time AnimPolish runs. |
-| Compatibility Wizard | Opens the Compatibility Wizard window, which walks through the settings that speed up launching or fix display quirks, one step at a time. It's also on the Settings window, and the Long Launch and OS Compatibility popups offer it. |
+| Compatibility Wizard | Opens the Compatibility Wizard window, which walks through the settings that speed up launching or fix display quirks, one step at a time. It's also on the Settings window, and the Long Launch and OS Compatibility popups offer it. See [Compatibility Wizard](AnimPolish-Settings#compatibility-wizard). |
 | Random Tip | Opens a window with a random AnimPolish tip, and a **New Tip** button for another. |
 | Walkthrough Video | Opens the walkthrough video, with instructions for each tool. |
 | Documentation | Opens the AnimPolish documentation, with detailed instructions for each tool. |

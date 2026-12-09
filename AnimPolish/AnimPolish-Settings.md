@@ -13,6 +13,8 @@
   - [Docking](#docking)
   - [User Data](#user-data)
   - [Settings Overrides (Advanced)](#settings-overrides-advanced)
+  - [UI State](#ui-state)
+  - [Compatibility Wizard](#compatibility-wizard)
 <!-- /contents -->
 
 # Overview
@@ -30,7 +32,7 @@ Every setting is saved in `settings.json` in the User Data Folder.
 - **Apply** saves and keeps the window open, and **Okay** saves and closes it. AnimPolish reloads if needed.
 - **Restore Defaults** resets every setting in this window to its default. Nothing changes until you press Apply or Okay.
 - **Export** saves everything in this window to a .json file, to keep or share with others. **Import** loads settings from an exported .json file into this window, and anything missing from the file goes back to its default. Press Apply or Okay to save them.
-- **Compatibility Wizard**, above the bottom buttons, opens the Compatibility Wizard, to speed up launching or fix display quirks.
+- **Compatibility Wizard**, above the bottom buttons, opens the Compatibility Wizard, to speed up launching or fix display quirks. See [Compatibility Wizard](#compatibility-wizard).
 - Each number has up and down arrows, and a **Default** button that resets it to its default.
 - Every number and path field can be right-clicked to Reset To Default, Copy, Paste, and Clear (Zero on number fields).
 - Settings that have no effect with your other choices are greyed out, and their tooltip says which setting is greying it out. Locked settings are greyed out, and their tooltips start with "Locked in settings_overrides.json."
@@ -161,3 +163,24 @@ In the window Adjust Settings Overrides JSON Visually opens:
 - **Commit** saves the locked settings to `settings_overrides.json`, and sets the rest back to `null`.
 
 Set `settings_overrides.json` to read-only once it's set up, to grey out these buttons for everyone.
+
+## UI State
+
+- **Remember UI State**, in Settings > UI Behavior, saves the state of the UI (open tools, fields, and menus) when it closes, and restores it next time. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved.
+- **General > Reset UI State** also resets torn off tools, and leaves their windows open. Settings from the Settings window are not affected.
+- To reset one tool, use the Reset button on its toolbar. To reset one field, right-click it and choose **Reset To Default**.
+
+## Compatibility Wizard
+
+The Compatibility Wizard (‘star’ icon) walks through the settings that speed up launching or fix display quirks, one step at a time. Open it from **Help > Compatibility Wizard**, the **Compatibility Wizard** button in the Settings window, or **Open Compatibility Wizard** on the loading screen.
+
+- **Steps:** UI Drawing Style, Shade Open Sections, Emojis, Error/Warning Status Bar Colors, Viewport Messages, Launch Docked, and UI Scale and Font Scale. The UI Drawing Style step shows each style's launch time on your machine, measured from your launches or estimated.
+- **Apply** saves that step's settings. Settings that change the look rebuild the UI. The button next to each setting opens it in the Settings window.
+- Shade Open Sections, UI Scale, and Font Scale are only available in the Rounded Modern UI Drawing Style.
+
+Two popups offer the wizard:
+
+- **Long Launch Detected**: When the UI takes 10 seconds or more to launch, or every 10th launch when the last 10 launches average 10 seconds or more.
+- **OS Compatibility Check**: The first time the UI opens on an operating system other than Windows 11.
+
+**Don't Ask Again** closes the popup and turns it off. Turn them back on with **Long Launch Popup** and **OS Compatibility Popup** in Settings > UI Behavior. Launch times are saved in `launch_times.json` in the User Data Folder.

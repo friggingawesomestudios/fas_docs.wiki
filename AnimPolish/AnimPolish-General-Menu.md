@@ -17,7 +17,7 @@ Settings, resetting the UI state, and exploring AnimPolish folders.
 | Item | Description |
 | --- | --- |
 | Settings | Opens the Settings window. See [Settings](AnimPolish-Settings). |
-| Reset UI State | Clears the remembered UI state and reopens AnimPolish with every section, field, and menu back at its default. Settings from the Settings window are not affected. |
+| Reset UI State | Clears the remembered UI state and reopens AnimPolish with every section, field, and menu back at its default. Settings from the Settings window are not affected. See [UI State](AnimPolish-Settings#ui-state). |
 | Relink Moved Caches | Relinks missing Smear, Subdue, Repel, Blubber, and Bake-N-Blend caches at the same files in this scene's Scene Data folder, such as after a shot folder was moved or copied to another drive. If a file is gone, Repel, Subdue, Smear, and Blubber can be fixed with Re-Bake + Re-Eval, but a Bake-N-Blend has to be baked again. |
 | Explore AnimPolish Script Folder | Opens the folder AnimPolish is installed in with your default OS file browser. |
 | Explore User Data Folder | Opens your User Data Folder where your settings, remembered UI state, copied attributes and weights, and other user data are saved, with your default OS file browser. |

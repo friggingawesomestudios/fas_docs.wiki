@@ -24,7 +24,7 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 
 ## Tools
 
-**[Deformers tab](AnimPolish-Deformers)**: Tools that create deformers on meshes.
+**[Deformers tab](AnimPolish-Deformers-Tab)**: Tools that create deformers on meshes.
 
 - [Sculpt](AnimPolish-Sculpt): Animate custom sculpts on meshes and nurbs curves.
 - [Sticky Mod](Sticky-Mod): A soft mod that follows along with the surface, for quick fixes on animated meshes.
@@ -38,7 +38,7 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 - [Whiplash](AnimPolish-Whiplash): Delay the animation of transforms, such as a Sticky Mod or a chain of controls, to create jiggle and overlapping action. Useful for antennae, tails, skirts, and strands of hair.
 - [Flutter](AnimPolish-Flutter): Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers.
 
-**[Workflows tab](AnimPolish-Workflows)**: Workflows that support the deformation tools.
+**[Workflows tab](AnimPolish-Workflows-Tab)**: Workflows that support the deformation tools.
 
 - [Searchlight](AnimPolish-Searchlight): List the deformers on the meshes in the scene, grouped by mesh in deformer stack order.
 - [Shader Roulette](AnimPolish-Shader-Roulette): Assign matte (Lambert) or shiny (Blinn) color materials to meshes, to easily spot clipping.
@@ -66,7 +66,7 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 
 - [Installation](AnimPolish-Installation)
 - [Basic Use](AnimPolish-Basic-Use): The UI layout, toolbars, channel box selection, button colors, the Common Buttons, the controls every tool shares, Re-Bake + Re-Eval, Tear Off windows, and Settings.
-- [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
+- [Recommended Workflows](AnimPolish-Recommended-Workflows): Where polish sits in the pipeline, and in what order to do it.
 - [Settings](AnimPolish-Settings): How AnimPolish behaves and looks, how its window docks, and where its data is saved.
 - [Settings Overrides](AnimPolish-Settings-Overrides): Locking settings and UI parameters for everyone using an install with `settings_overrides.json`, and the name of every setting.
 - [Studio Admin](AnimPolish-Studio-Admin): Shared installs, shelf and menu launchers, per-user settings folders, and locking settings for everyone with `settings_overrides.json`.

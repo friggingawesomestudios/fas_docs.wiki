@@ -10,7 +10,7 @@
 
 Workflows that support the deformation tools.
 
-For where polish sits in the pipeline, and in what order to do it, see [Workflow](AnimPolish-Workflow).
+For where polish sits in the pipeline, and in what order to do it, see [Recommended Workflows](AnimPolish-Recommended-Workflows).
 
 # Technical Documentation
 

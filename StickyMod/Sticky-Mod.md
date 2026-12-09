@@ -80,7 +80,8 @@ Sticky Mod comes as a free standalone tool, and is also built into AnimPolish. B
 - [Creation Options](Sticky-Mod-Creation-Options): The UI parameters for new Sticky Mods, and Update Selected.
 - [Utilities](Sticky-Mod-Utilities): Orienting, aiming, mirroring, copying, and the Sticky Mod List.
 - [Naming](Sticky-Mod-Naming)
-- [Settings and Menus](Sticky-Mod-Settings-and-Menus)
+- [Menus](Sticky-Mod-Menus)
+- [Settings](Sticky-Mod-Settings)
 - [Studio Admin](Sticky-Mod-Studio-Admin): Shared installs, and locking settings for everyone with `settings_overrides.json`.
 - [How It Works](Sticky-Mod-How-It-Works): The node setup, attributes, and hierarchy.
 - [API](Sticky-Mod-API): Common functions and technical usage.

@@ -4,12 +4,12 @@
 
 - [Installation](AnimPolish-Installation)
 - [Basic Use](AnimPolish-Basic-Use)
-- [Workflow](AnimPolish-Workflow)
+- [Recommended Workflows](AnimPolish-Recommended-Workflows)
 - [Settings](AnimPolish-Settings)
-- [Settings Overrides](AnimPolish-Settings-Overrides)
+  - [Settings Overrides](AnimPolish-Settings-Overrides)
 - [Studio Admin](AnimPolish-Studio-Admin)
 - [Troubleshooting](AnimPolish-Troubleshooting)
-- **[Deformers](AnimPolish-Deformers)**
+- **[Deformers Tab](AnimPolish-Deformers-Tab)**
   - [Sculpt](AnimPolish-Sculpt)
   - [Sticky Mod](Sticky-Mod)
   - [Glue](AnimPolish-Glue)
@@ -21,7 +21,7 @@
   - [Blubber](AnimPolish-Blubber)
   - [Whiplash](AnimPolish-Whiplash)
   - [Flutter](AnimPolish-Flutter)
-- **[Workflows](AnimPolish-Workflows)**
+- **[Workflows Tab](AnimPolish-Workflows-Tab)**
   - [Searchlight](AnimPolish-Searchlight)
   - [Shader Roulette](AnimPolish-Shader-Roulette)
   - [Arc Rider](AnimPolish-Arc-Rider)
@@ -57,7 +57,8 @@
 - [Creation Options](Sticky-Mod-Creation-Options)
 - [Utilities](Sticky-Mod-Utilities)
 - [Naming](Sticky-Mod-Naming)
-- [Settings and Menus](Sticky-Mod-Settings-and-Menus)
+- [Menus](Sticky-Mod-Menus)
+- [Settings](Sticky-Mod-Settings)
 - [Studio Admin](Sticky-Mod-Studio-Admin)
 - [How It Works](Sticky-Mod-How-It-Works)
 - [API](Sticky-Mod-API)

@@ -19,8 +19,7 @@
     - [Re-Bake + Re-Eval](#re-bake--re-eval)
     - [Shift-Selected Frame Ranges](#shift-selected-frame-ranges)
   - [Tear Off](#tear-off)
-  - [Settings and UI State](#settings-and-ui-state)
-  - [Compatibility Wizard](#compatibility-wizard)
+  - [Settings](#settings)
   - [The anipol_Grp Group](#the-anipol_grp-group)
 <!-- /contents -->
 
@@ -48,15 +47,15 @@
 
 The AnimPolish UI opens docked to the side of Maya. From the top down, it has the menus (**General**, **Weights**, **Utilities**, **Attrs**, and **Help**), the Common Buttons pill, then two tabs:
 
-- **[Deformers](AnimPolish-Deformers)**: Tools that create deformers on meshes. Sculpt, Sticky Mod, Glue, Repel, Iron, Inflate, Subdue, Schmear, Blubber, Whiplash, and Flutter.
-- **[Workflows](AnimPolish-Workflows)**: Workflows that support the deformation tools. Searchlight, Shader Roulette, Arc Rider, Bake-N-Blend, and Cache Flow.
+- **[Deformers](AnimPolish-Deformers-Tab)**: Tools that create deformers on meshes. Sculpt, Sticky Mod, Glue, Repel, Iron, Inflate, Subdue, Schmear, Blubber, Whiplash, and Flutter.
+- **[Workflows](AnimPolish-Workflows-Tab)**: Workflows that support the deformation tools. Searchlight, Shader Roulette, Arc Rider, Bake-N-Blend, and Cache Flow.
 
 ## Tooltips and Help
 
 - Tooltips also show in Maya's Help Line. **Help Messages On UI Hover** and **Help Messages On Menu Hover**, in Settings, turn the popups off.
 - **Open <Tool> Quick Help**, from the ? button on a toolbar or its right-click menu, opens a window with this tool's basic instructions.
 - **Help > Getting Started** opens the essential tips, which also show the first time AnimPolish opens. **Watch Walkthrough Video** in that window opens the walkthrough video, with instructions for each tool.
-- **Help > Compatibility Wizard** walks through the settings that speed up launching or fix display quirks. See [Compatibility Wizard](#compatibility-wizard).
+- **Help > Compatibility Wizard** walks through the settings that speed up launching or fix display quirks. See [Compatibility Wizard](AnimPolish-Settings#compatibility-wizard).
 - **Help > Random Tip** opens a window with a random AnimPolish tip. A random tip also shows on the loading screen.
 - Middle-click any button to print its Python command in the Script Editor, for shelf buttons and scripts. See [API](AnimPolish-API).
 
@@ -228,29 +227,9 @@ The window has the Common Buttons at the top, minus the ones that don't apply to
 
 Closing the window, or **Reattach <Tool> To Main UI**, puts the tool back in the main UI with current parameters. A torn off window stays open when the main UI closes, and reopens docked or floating where it was left.
 
-## Settings and UI State
+## Settings
 
-See [Settings](AnimPolish-Settings) for every setting.
-
-- **Remember UI State**, in Settings > UI Behavior, saves the state of the UI (open tools, fields, and menus) when it closes, and restores it next time. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved.
-- **General > Reset UI State** also resets torn off tools, and leaves their windows open. Settings from the Settings window are not affected.
-- To reset one tool, use the Reset button on its toolbar. To reset one field, right-click it and choose **Reset To Default**.
-- **UI Drawing Style**, in Settings > Appearance: **Rounded Modern** uses AnimPolish's own fonts, colors, and rounded buttons. **Maya Classic** uses Maya's own look, with a few formatting fixes, the logo, and the toolbar buttons. **Safe Mode** is the UI almost exactly as Maya draws it, with no emojis or logo, and each tool's toolbar buttons moved inside the tool.
-
-## Compatibility Wizard
-
-The Compatibility Wizard (‘star’ icon) walks through the settings that speed up launching or fix display quirks, one step at a time. Open it from **Help > Compatibility Wizard**, the **Compatibility Wizard** button in the Settings window, or **Open Compatibility Wizard** on the loading screen.
-
-- **Steps:** UI Drawing Style, Shade Open Sections, Emojis, Error/Warning Status Bar Colors, Viewport Messages, Launch Docked, and UI Scale and Font Scale. The UI Drawing Style step shows each style's launch time on your machine, measured from your launches or estimated.
-- **Apply** saves that step's settings. Settings that change the look rebuild the UI. The button next to each setting opens it in the Settings window.
-- Shade Open Sections, UI Scale, and Font Scale are only available in the Rounded Modern UI Drawing Style.
-
-Two popups offer the wizard:
-
-- **Long Launch Detected**: When the UI takes 10 seconds or more to launch, or every 10th launch when the last 10 launches average 10 seconds or more.
-- **OS Compatibility Check**: The first time the UI opens on an operating system other than Windows 11.
-
-**Don't Ask Again** closes the popup and turns it off. Turn them back on with **Long Launch Popup** and **OS Compatibility Popup** in Settings > UI Behavior. Launch times are saved in `launch_times.json` in the User Data Folder.
+Every setting, remembering and resetting the UI state, and the Compatibility Wizard are on the [Settings](AnimPolish-Settings) page.
 
 ## The anipol_Grp Group
 

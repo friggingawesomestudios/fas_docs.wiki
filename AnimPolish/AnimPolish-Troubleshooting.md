@@ -40,7 +40,7 @@ Repel, Subdue, Schmear, Blubber, and Whiplash are baked. Press **Re-Bake + Re-Ev
 
 ## Sticky Mods Sit Off the Surface
 
-Deformers were added after the Sticky Mods. Select them in the Sticky Mod List and press **Move To Top**, or select them in the scene and press it with nothing selected in the list. See [Workflow](AnimPolish-Workflow#deformer-order).
+Deformers were added after the Sticky Mods. Select them in the Sticky Mod List and press **Move To Top**, or select them in the scene and press it with nothing selected in the list. See [Recommended Workflows](AnimPolish-Recommended-Workflows#deformer-order).
 
 ## Sculpt Shows a Higher Deformation Warning
 
@@ -101,7 +101,7 @@ Turn off Script Jobs in Settings. The lists stop updating automatically, so use 
 ## UI Issues
 
 - If the UI looks broken, set **UI Drawing Style** to ‘Safe Mode’ in Settings.
-- If the UI takes a long time to launch or looks off, use **Help > Compatibility Wizard**. It walks through the settings that speed up launching or fix display quirks, like setting **UI Drawing Style** to Maya Classic or Safe Mode. See [Compatibility Wizard](AnimPolish-Basic-Use#compatibility-wizard).
+- If the UI takes a long time to launch or looks off, use **Help > Compatibility Wizard**. It walks through the settings that speed up launching or fix display quirks, like setting **UI Drawing Style** to Maya Classic or Safe Mode. See [Compatibility Wizard](AnimPolish-Settings#compatibility-wizard).
 - If the UI is the wrong size, or a field is stuck, use **General > Reset UI State**. To reset one field, right-click it and choose **Reset To Default**.
 - If emojis show up as boxes, turn off **Emojis** in Settings.
 - If warnings don't show in color in Maya 2025+, turn on **Force Colored Warnings**.

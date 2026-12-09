@@ -10,7 +10,7 @@
 
 Tools that create deformers on meshes. Each one adds a deformer on top of the mesh's existing deformation, with a keyable attribute in the channel box, so every fix can be keyed, painted, muted, or deleted individually. Whiplash is the exception: It delays the animation of transforms, like Sticky Mods and controls, and puts its keyable attributes on the transforms instead of a mesh.
 
-See [Workflow](AnimPolish-Workflow) for what order to use them in, and [Basic Use](AnimPolish-Basic-Use#common-controls) for the controls they share.
+See [Recommended Workflows](AnimPolish-Recommended-Workflows) for what order to use them in, and [Basic Use](AnimPolish-Basic-Use#common-controls) for the controls they share.
 
 # Technical Documentation
 

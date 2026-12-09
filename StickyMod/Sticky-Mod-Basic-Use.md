@@ -85,7 +85,7 @@ A Sticky Mod can also be created on a single point on a Nurbs Curve, like ‘cur
 
 ## Common Buttons
 
-The round buttons in the pill at the top of the UI. In Settings, they can be moved into a Common menu, or hidden all together or one at a time. See [Settings and Menus](Sticky-Mod-Settings-and-Menus#common-buttons).
+The round buttons in the pill at the top of the UI. In Settings, they can be moved into a Common menu, or hidden all together or one at a time. See [Common Buttons](Sticky-Mod-Settings#common-buttons) in Settings.
 
 | Button | Description |
 | --- | --- |
