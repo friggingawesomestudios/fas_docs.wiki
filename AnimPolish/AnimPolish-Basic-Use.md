@@ -37,7 +37,7 @@
 - **Standalone Tool Windows:** Right-click the AnimPolish shelf button to open any tool in its own window, without opening the main UI. You can also detach any tool from the main UI with the **Tear Off** button on its toolbar.
 - **Frame Range Selection:** When creating baked deformers, or when setting **start/end** in **Frame Range** toolbars, shift-selected time slider ranges are respected.
 - **Settings and Remember UI State:** Under **Settings**, you can change the UI scale, font size, docking side, state memory, and more. Want to close all toolbars and reset fields? Use **General > Reset UI State**.
-- **Native Maya Styling:** If the UI takes a long time to launch, try a Maya Native **UI Drawing Style** in **Settings > Appearance**. However, this will make the UI much less pretty.
+- **Native Maya Styling:** If the UI takes a long time to launch, try the Maya Classic or Safe Mode **UI Drawing Style** in **Settings > Appearance**. However, this will make the UI much less pretty.
 - **Re-Bake and Re-Eval:** **Re-Bake + Re-Eval** buttons re-bake animation and re-evaluate deformation. To re-evaluate a deformer with different parameters without re-baking, use the **Re-Eval** buttons. If the deformer you're re-evaluating was created with different parameters than the UI's current state, you'll be asked which parameters to use.
 
 # Technical Documentation
@@ -75,14 +75,14 @@ Every toolbar shows the same eight icon buttons, on an open tool or while the mo
 | Utilities | The wrench. Opens this tool's utilities. Sculpt, Sticky Mod, Schmear, Blubber, Whiplash, and Flutter have them. |
 | ? | Opens links to this tool's documentation and API, and its Quick Help window. |
 
-**Buttons On Active Toolbars**, in Settings and the Toolbar menu, shows or hides the icon buttons on every toolbar. With the UI Drawing Style on ‘Maya Native - True’, the buttons sit in a row at the top of each open tool instead, and right-clicking that row opens the toolbar's menu.
+**Toolbar Button Location**, in Settings > UI Behavior and the Toolbar menu, sets where the icon buttons go. ‘On Active Toolbars’ shows them on each toolbar, ‘Inside Tools’ puts them in a bar at the top of each open tool, and ‘Off’ hides them. In Safe Mode, ‘On Active Toolbars’ puts them inside the tools. Right-clicking the bar inside a tool opens the toolbar's menu.
 
 ### Toolbar Right-Click Menu
 
 Right-click a tool's toolbar for every icon button's menu in one place:
 
 - **Utilities**: The tool's utilities, for Sculpt, Sticky Mod, Schmear, Blubber, Whiplash, and Flutter.
-- **Toolbar**: **Reset <Tool> To Defaults**, **Load Parameters From Selection**, **Select <Tool> Transform Group**, **Expand Sub-Tools**, **Collapse Sub-Tools**, **Focus <Tool>**, **Force Open (Ignore OOAT Focus)**, **Tear Off <Tool>**, the **One-At-A-Time UI Focus** submenu, and **Buttons On Active Toolbars**.
+- **Toolbar**: **Reset <Tool> To Defaults**, **Load Parameters From Selection**, **Select <Tool> Transform Group**, **Expand Sub-Tools**, **Collapse Sub-Tools**, **Focus <Tool>**, **Force Open (Ignore OOAT Focus)**, **Tear Off <Tool>**, the **One-At-A-Time UI Focus** submenu, and the **Toolbar Button Location** submenu.
 - **Help**: **Open <Tool> Quick Help**, **Open <Tool> Documentation Page**, and **Open <Tool> API Page**.
 
 Right-click a tab for **Expand All Tools** and **Collapse All Tools**.
@@ -232,10 +232,10 @@ Closing the window, or **Reattach <Tool> To Main UI**, puts the tool back in the
 
 See [Settings and Menus](AnimPolish-Settings-and-Menus) for every setting.
 
-- **Remember UI State** saves the state of the UI (open tools, fields, and menus) when it closes, and restores it next time. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved.
+- **Remember UI State**, in Settings > UI Behavior, saves the state of the UI (open tools, fields, and menus) when it closes, and restores it next time. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved.
 - **General > Reset UI State** also resets torn off tools, and leaves their windows open. Settings from the Settings window are not affected.
 - To reset one tool, use the Reset button on its toolbar. To reset one field, right-click it and choose **Reset To Default**.
-- **UI Drawing Style**, in Settings > Appearance: **Rounded Modern** uses AnimPolish's own fonts, colors, and rounded buttons. **Maya Native - Emulated** uses Maya's own look, with a few formatting fixes and the toolbar buttons. **Maya Native - True** is the UI exactly as Maya draws it, with each tool's toolbar buttons moved to a row inside the tool.
+- **UI Drawing Style**, in Settings > Appearance: **Rounded Modern** uses AnimPolish's own fonts, colors, and rounded buttons. **Maya Classic** uses Maya's own look, with a few formatting fixes, the logo, and the toolbar buttons. **Safe Mode** is the UI almost exactly as Maya draws it, with no emojis or logo, and each tool's toolbar buttons moved inside the tool.
 
 ## Compatibility Wizard
 
@@ -250,7 +250,7 @@ Two popups offer the wizard:
 - **Long Launch Detected**: When the UI takes 10 seconds or more to launch, or every 10th launch when the last 10 launches average 10 seconds or more.
 - **OS Compatibility Check**: The first time the UI opens on an operating system other than Windows 11.
 
-**Don't Ask Again** closes the popup and turns it off. Turn them back on with **Long Launch Popup** and **OS Compatibility Popup** in Settings > General. Launch times are saved in `launch_times.json` in the User Data Folder.
+**Don't Ask Again** closes the popup and turns it off. Turn them back on with **Long Launch Popup** and **OS Compatibility Popup** in Settings > UI Behavior. Launch times are saved in `launch_times.json` in the User Data Folder.
 
 ## The anipol_Grp Group
 

@@ -100,8 +100,8 @@ Turn off Script Jobs in Settings. The lists stop updating automatically, so use 
 
 ## UI Issues
 
-- If the UI looks broken, set **UI Drawing Style** to ‘Maya Native - True’ in Settings.
-- If the UI takes a long time to launch or looks off, use **Help > Compatibility Wizard**. It walks through the settings that speed up launching or fix display quirks, like setting **UI Drawing Style** to one of the Maya Native styles. See [Compatibility Wizard](AnimPolish-Basic-Use#compatibility-wizard).
+- If the UI looks broken, set **UI Drawing Style** to ‘Safe Mode’ in Settings.
+- If the UI takes a long time to launch or looks off, use **Help > Compatibility Wizard**. It walks through the settings that speed up launching or fix display quirks, like setting **UI Drawing Style** to Maya Classic or Safe Mode. See [Compatibility Wizard](AnimPolish-Basic-Use#compatibility-wizard).
 - If the UI is the wrong size, or a field is stuck, use **General > Reset UI State**. To reset one field, right-click it and choose **Reset To Default**.
 - If emojis show up as boxes, turn off **Emojis** in Settings.
 - If warnings don't show in color in Maya 2025+, turn on **Force Colored Warnings**.

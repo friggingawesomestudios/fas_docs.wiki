@@ -103,15 +103,15 @@ Settings worth locking for a group of users. Every name is listed in [Settings O
 | Name | Recommendation |
 | --- | --- |
 | `main_settings > general > check_for_updates` | `false`, so users stay on the version you installed. It also skips the daily check on machines with no internet access. |
-| `main_settings > general > long_launch_popup` | `false`, so users aren't offered the Compatibility Wizard after slow launches, such as when you've already set the UI Drawing Style for them. |
-| `main_settings > general > os_compatibility_popup` | `false` once you've checked the UI on your studio's operating system, so users aren't asked to walk through the Compatibility Wizard. |
+| `main_settings > ui_behavior > long_launch_popup` | `false`, so users aren't offered the Compatibility Wizard after slow launches, such as when you've already set the UI Drawing Style for them. |
+| `main_settings > ui_behavior > os_compatibility_popup` | `false` once you've checked the UI on your studio's operating system, so users aren't asked to walk through the Compatibility Wizard. |
 | `main_settings > user_data > user_data_folder` | A server folder with the user name in it, for users who move between machines. See [User Data Folder](AnimPolish-Studio-Admin#user-data-folder). |
 | `main_settings > user_data > scene_data_path` | A path in your shot or cache folders, so geometry caches are written where your pipeline expects. See [Scene Data Path](AnimPolish-Studio-Admin#scene-data-path). |
 | `main_settings > user_data > flutter_presets_folder` | One network folder, so everyone shares the same Flutter presets. See [Flutter Presets Folder](AnimPolish-Studio-Admin#flutter-presets-folder). |
 | `main_settings > general > cache_handle_frames` | Your shot handle length, so baked caches cover the frames outside the cut. |
 | `cache_flow > settings > export_normals` | Usually left unlocked. The intended workflow is for artists to export without normals while working, then turn them back on for the final export in cache-based pipelines, where renders or other software read the caches directly. That leaves room for user error, so lock it to `true` if a final export without normals is a risk, at the cost of slower exports. |
 | `cache_flow > settings > import_normals` | `false` (the default), so cached scenes play back faster while polishing. Depending on the mesh, normals slow playback to some degree. `true` only if hard-surface parts need to shade like the original. |
-| `main_settings > appearance > ui_drawing_style` | `"Maya Native - True (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
+| `main_settings > appearance > ui_drawing_style` | `"Safe Mode (Fastest Launch, High Compatibility)"` if the UI looks broken on your machines. It also launches the fastest. |
 
 ## Settings Overrides JSON Keys
 
@@ -124,11 +124,7 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | Name | Label | Values |
 | --- | --- | --- |
 | `general > script_jobs` | Script Jobs | `true`, `false` |
-| `general > remember_ui_state` | Remember UI State | `true`, `false` |
 | `general > check_for_updates` | Check For Updates | `true`, `false` |
-| `general > one_at_a_time_ui_focus` | One-At-A-Time UI Focus | `"Main Toolbars"`, `"Sub-Toolbars"`, `"Both"`, `"None"` |
-| `general > mode_picker_style` | Mode Picker Style | `"Modern Pill"`, `"Classic Radio"` |
-| `general > buttons_on_active_toolbars` | Buttons On Active Toolbars | `true`, `false` |
 | `general > use_subframes_for_in_scene_caches` | Use Subframes For In-Scene Caches | `true`, `false` |
 | `general > subframes_per_frame` | Per Frame (Use Subframes For In-Scene Caches) | 1 to 9 |
 | `general > pause_viewport_on_bakes` | Pause Viewport On Bakes | `true`, `false` |
@@ -136,11 +132,15 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `general > use_sticky_mod_1_tech` | Use Sticky Mod 1 Tech | `true`, `false` |
 | `general > cache_flow_always_export_subframes` | Cache Flow: Always Export Subframes | `true`, `false` |
 | `general > never_hide_data` | Never Hide Data | `true`, `false` |
-| `general > long_launch_popup` | Long Launch Popup | `true`, `false` |
-| `general > os_compatibility_popup` | OS Compatibility Popup | `true`, `false` |
 | `general > auto_envelope_key_tangent` | Auto-Envelope Key Tangent | `"Auto-Tangent"`, `"Linear"`, `"Stepped"` |
 | `general > cache_handle_frames` | Cache Handle Frames | 0 to 100 |
-| `appearance > ui_drawing_style` | UI Drawing Style | `"Rounded Modern (Slow Launch, Recommended)"`, `"Maya Native - Emulated (Faster Launch)"`, `"Maya Native - True (Fastest Launch, High Compatibility)"` |
+| `ui_behavior > remember_ui_state` | Remember UI State | `true`, `false` |
+| `ui_behavior > one_at_a_time_ui_focus` | One-At-A-Time UI Focus | `"Main Toolbars"`, `"Sub-Toolbars"`, `"Both"`, `"None"` |
+| `ui_behavior > toolbar_button_location` | Toolbar Button Location | `"On Active Toolbars (Not Available In Safe Mode)"`, `"Inside Tools"`, `"Off (Still Available On Toolbar Right-Click)"` |
+| `ui_behavior > long_launch_popup` | Long Launch Popup | `true`, `false` |
+| `ui_behavior > os_compatibility_popup` | OS Compatibility Popup | `true`, `false` |
+| `appearance > mode_picker_style` | Mode Picker Style | `"Modern Pill"`, `"Classic Radio"` |
+| `appearance > ui_drawing_style` | UI Drawing Style | `"Rounded Modern (Slow Launch, Recommended)"`, `"Maya Classic (Faster Launch)"`, `"Safe Mode (Fastest Launch, High Compatibility)"` |
 | `appearance > show_logo` | Show Logo | `true`, `false` |
 | `appearance > emojis` | Emojis | `true`, `false` |
 | `appearance > black_text_outlines` | Black Text Outlines | `true`, `false` |

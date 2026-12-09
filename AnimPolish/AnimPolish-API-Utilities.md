@@ -146,7 +146,7 @@ import animPolish2.settings as settings
 | `reloadScene()` | Reload Current Scene, in the General menu. Opens the current scene file again. If it has unsaved changes, you can Save, Save As, Don't Save, or Cancel first. |
 | `adjustOverrides()` | Adjust Settings Overrides JSON Visually. Opens the Settings Overrides window. |
 | `openOverrides()` and `resetOverrides()` | Open Settings Overrides JSON, and Reset Settings Overrides, which sets every value in `settings_overrides.json` back to null. |
-| `nativeButtonText(name)` | Applies Accurate Text Colors (Native) to the window `name`, when it's on and a Maya Native UI Drawing Style is used. The windows besides the main UI run it once per build. |
+| `nativeButtonText(name)` | Applies Accurate Text Colors (Native) to the window `name`, when it's on and the UI Drawing Style is Maya Classic or Safe Mode. The windows besides the main UI run it once per build. |
 | `pauseViewport()` and `resumeViewport()` | Pauses the viewport the way the bakes do, if Pause Viewport On Bakes is on, and turns it back on. |
 
 ### Settings Overrides Window

@@ -7,6 +7,7 @@
   - [Help menu](#help-menu)
   - [Settings window](#settings-window)
     - [General](#general)
+    - [UI Behavior](#ui-behavior)
     - [Appearance](#appearance)
     - [Common Buttons](#common-buttons)
     - [Help Messages](#help-messages)
@@ -82,21 +83,27 @@ Every setting is saved in `settings.json` in the User Data Folder.
 | Setting | Default | Description |
 | --- | --- | --- |
 | Script Jobs | On | Lets AnimPolish watch the scene and selection, so its UI updates automatically. Turn off if your studio doesn't allow script jobs, and use the Refresh buttons instead. Sculpt's Update Sculpt Names On Key Shift and the cleanup of unused cache files on save also need it. |
-| Remember UI State | On | Saves the state of the AnimPolish UI (open tools, fields, etc.) when it closes, and restores it next time. Reset UI State in the General menu reverts to the default state. |
 | Check For Updates | On | Checks for a newer version once a day when AnimPolish opens. |
-| Buttons On Active Toolbars | On | Shows the small icon buttons on each toolbar while its tool is open, or while the mouse is over its toolbar. When disabled, access them by right-clicking the toolbar. With ‘Maya Native - True’, they sit in a row at the top of each open tool instead. The same checkbox is in each toolbar's right-click menu. |
 | Pause Viewport On Bakes | On | Pauses the viewport while a tool steps through frames, such as bakes and alembic exports, for speed. |
 | Use Sticky Mod 1 Tech | Off | Builds new Sticky Mods with the Sticky Mod 1 node setup. Existing Sticky Mods aren't changed. **Convert SM2 To SM1** and **Convert SM1 To SM2** in the Sticky Mod Utilities menu convert them. |
 | Cache Flow: Always Export Normals | Off | Cache Flow always exports `geometry_normals.abc` with normals baked in, and the Export Normals checkbox gets greyed out. For studios whose renders or other software read the caches directly. |
 | Never Hide Data | Off | Every AnimPolish tool leaves its data nodes visible in the channel box, and the Hide Data checkboxes get greyed out. The Common Button, **Toggle Show/Hide Data**, can then only show data. The same checkbox is at the bottom of that button's right-click menu. |
 | Cache Flow: Always Export Subframes | Off | Cache Flow always exports subframes, and the Use Subframes checkbox gets greyed out. Its **Per Frame** still sets how many. |
-| Long Launch Popup | On | Shows the Long Launch Detected popup, which offers the Compatibility Wizard, when the UI takes 10 seconds or more to launch. **Don't Ask Again** on the popup turns this off. |
-| OS Compatibility Popup | On | Shows the OS Compatibility Check popup, which offers the Compatibility Wizard, the first time the UI opens on an operating system other than Windows 11. **Don't Ask Again** on the popup turns this off. |
 | Use Subframes For In-Scene Caches | Off | In-scene caches also get samples between each frame, for smoother motion blur in renders. **Per Frame** sets how many, from 1 to 9. More subframes take longer to cache and make bigger files. |
-| One-At-A-Time UI Focus | Both | Opening a toolbar closes the others at its level, and scrolls the open one to the top. ‘Main Toolbars’ works on the tools on each tab, ‘Sub-Toolbars’ on the sub-tools inside a tool, and ‘Both’ on both. ‘None’ turns it off. Each toolbar's right-click menu has the same choices. |
-| Mode Picker Style | Modern Pill | How the mode pickers look, like Repel's and Schmear's. ‘Modern Pill’ shows them as one rounded bar, and ‘Classic Radio’ shows plain radio buttons. The Maya Native styles always use ‘Classic Radio’. |
 | Auto-Envelope Key Tangent | Auto-Tangent | The tangent type of auto-applied envelope keys, such as Blend Start/End keys: ‘Auto-Tangent’, ‘Linear’, or ‘Stepped’. Also the default of Sculpt's Key Curves menu. |
 | Cache Handle Frames | 2 | Extra frames cached before and after the frame range, for tools that bake caches, up to 100. Set it to your shot handles so the caches cover the frames outside the cut. |
+
+### UI Behavior
+
+How the AnimPolish UI behaves, like what it remembers, which popups show, and where the toolbar buttons go.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Remember UI State | On | Saves the state of the AnimPolish UI (open tools, fields, etc.) when it closes, and restores it next time. Reset UI State in the General menu reverts to the default state. |
+| Long Launch Popup | On | Shows the Long Launch Detected popup, which offers the Compatibility Wizard, when the UI takes 10 seconds or more to launch. **Don't Ask Again** on the popup turns this off. |
+| OS Compatibility Popup | On | Shows the OS Compatibility Check popup, which offers the Compatibility Wizard, the first time the UI opens on an operating system other than Windows 11. **Don't Ask Again** on the popup turns this off. |
+| One-At-A-Time UI Focus | Both | Opening a toolbar closes the others at its level, and scrolls the open one to the top. ‘Main Toolbars’ works on the tools on each tab, ‘Sub-Toolbars’ on the sub-tools inside a tool, and ‘Both’ on both. ‘None’ turns it off. Each toolbar's right-click menu has the same choices. |
+| Toolbar Button Location | On Active Toolbars | Where each tool's toolbar buttons go. ‘On Active Toolbars’ shows them on each toolbar while its tool is open, or while the mouse is over its toolbar. ‘Inside Tools’ puts them in a bar at the top of each tool. ‘Off’ hides them, and the toolbar right-click menu still has them all. In Safe Mode, ‘On Active Toolbars’ puts them inside the tools. Each toolbar's right-click menu has the same choices. |
 
 ### Appearance
 
@@ -110,27 +117,28 @@ Every setting is saved in `settings.json` in the User Data Folder.
 | Shade Open Sections | On | Instead of standard separator lines, each section of UI elements is encased in a darkened background, with rounded corners. |
 | Bold Font | Off | Makes all text in the UI bold. |
 | Lock Horizontal Resizing | Off | Locks the window to its default width, including when docked. |
-| Accurate Text Colors (Native) | On | Gives light colored icon buttons black text, the way older versions of Maya did, and toolbars white text instead of Maya's gray. Only relevant when using a Maya Native UI Drawing Style. |
+| Accurate Text Colors (Native) | On | Gives light colored icon buttons black text, the way older versions of Maya did, and toolbars white text instead of Maya's gray. Only relevant when the UI uses Maya's native look. |
 | Force Colored Warnings | Off | Makes warnings yellow and errors red in Maya's command line. In Maya 2025+, those colors otherwise only show while the command line has focus. |
 | Color Palette | Colorful - Default | Colors for the toolbars, tabs, and buttons. ‘Colorful - Colorblind Safe’ uses colors that stay distinct for the common kinds of colorblindness, and ‘Grayscale - Native’ matches Maya's own grays. **Choose With Preview** opens a window with a picture of every Color Palette, which you can click to apply. |
 | Toolbar Text Color | Auto | The text color of toolbars. ‘Auto’ uses the Color Palette's text color, and ‘Black’ always uses black. |
+| Mode Picker Style | Modern Pill | How the mode pickers look, like Repel's and Schmear's. ‘Modern Pill’ shows them as one rounded bar, and ‘Classic Radio’ shows plain radio buttons. Maya Classic and Safe Mode always use ‘Classic Radio’. |
 | UI Scale % | 100 | Scales the entire UI, from 75 to 150. The UI Scale submenu in the General menu changes it too. |
 | Font Scale % | 100 | Scales the text, from 75 to 150. 100 matches Maya's text size. Raising it also raises Button Height when needed, so the text still fits. UI Scale % and Font Scale % limit each other, so the window doesn't get too wide. |
 | Padding Scale % | 100 | Scales the padding between UI elements, from 25 to 200. |
 | Button Height % | 100 | Scales the height of buttons, from 60 to 200. It can't go below the height the text needs at the current Font Scale. |
 | Darken Sub-Sections % | 0 | Darkens the toolbars of sub-sections, so they're easier to tell apart from the section they're in. 0 is off, up to 60. |
 | Rounded Edges - Buttons % | 50 | How round the corners of buttons and menus are. 0 is square. |
-| Rounded Edges - Misc % | 50 | How round the corners of tabs, toolbars, and section shading are. 0 is square. |
+| Rounded Edges - Misc % | 50 | How round the corners of tabs, toolbars, mode pickers, and section shading are. 0 is square. |
 | Compact Layout | Off | Shrinks and compacts many elements of the UI, to save space. Useful on small monitors and lower resolutions. It also halves the Common Buttons Padding. |
 | Only Use Short Buttons | Off | Makes the tall buttons the same height as the short ones. Always on while Compact Layout is enabled. |
 
 #### UI Drawing Style
 
-- **Rounded Modern (Slow Launch, Recommended):** AnimPolish's own fonts, colors, and rounded buttons.
-- **Maya Native - Emulated (Faster Launch):** Maya's own look, with a few formatting fixes like centered buttons, and toolbar buttons. Launches faster, but is less pretty.
-- **Maya Native - True (Fastest Launch, High Compatibility):** The UI exactly as Maya draws it. Use it if the UI looks broken in your version of Maya. In this mode, toolbar buttons are moved to inside the tool’s UI. Launches very fast, but is much less pretty.
+- **Rounded Modern (Slow Launch, Recommended):** AnimPolish's own fonts, colors, and rounded buttons, with every Settings option, including UI Scale.
+- **Maya Classic (Faster Launch):** Maya's own look, with a few formatting fixes like centered buttons, the logo, and toolbar buttons. UI Scale, Font Scale, Button Height, Shade Sections, and Lock Horizontal Resizing are off. Launches faster, but is less pretty.
+- **Safe Mode (Fastest Launch, High Compatibility):** The UI almost exactly as Maya draws it, with no emojis or logo. The same settings as Maya Classic are off, including UI Scale. Use it if the UI looks broken in your version of Maya. Launches very fast, but is much less pretty.
 
-Both Maya Native styles hide the logo, and grey out the settings they don't use, like the outlines, shading, scales, and rounded edges. Accurate Text Colors (Native) is greyed out with ‘Rounded Modern’.
+Maya Classic and Safe Mode grey out the settings they don't use, like the outlines, shading, scales, and rounded edges, and Safe Mode also greys out Emojis and Show Logo. Accurate Text Colors (Native) is greyed out with ‘Rounded Modern’.
 
 ### Common Buttons
 
