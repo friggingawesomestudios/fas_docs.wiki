@@ -145,7 +145,7 @@ A name can't be one that would mix up nodes with another system's, such as ‘tr
 
 ## Presets
 
-Presets are saved setups of modes and values. Custom presets are .json files in the Flutter Presets Folder set in [Settings](AnimPolish-Settings-and-Menus), `flutterPresets` in the User Data Folder by default, so a team can share one folder.
+Presets are saved setups of modes and values. Custom presets are .json files in the Flutter Presets Folder set in [Settings](AnimPolish-Settings), `flutterPresets` in the User Data Folder by default, so a team can share one folder.
 
 | Control | Description |
 | --- | --- |

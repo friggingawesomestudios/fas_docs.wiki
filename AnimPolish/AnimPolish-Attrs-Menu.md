@@ -21,7 +21,7 @@ Copy and Paste work on any node, such as copying one Sticky Mod's attribute valu
 
 **API:** [Attrs Menu API](AnimPolish-API-Utilities#attrs-menu)
 
-- Copy and Multi-Object Copy save the values to `user_copyPasteAttrs.json` and `user_copyPasteAttrsMulti.json` in the User Data Folder (see [User Data](AnimPolish-Settings-and-Menus#user-data)), so they work across Maya sessions.
+- Copy and Multi-Object Copy save the values to `user_copyPasteAttrs.json` and `user_copyPasteAttrsMulti.json` in the User Data Folder (see [User Data](AnimPolish-Settings#user-data)), so they work across Maya sessions.
 - With Auto Key on, attributes that already have keys get keyed, the same as Maya's Auto Key.
 - AnimPolish's own cache tags and tool links, such as a Sticky Mod's vertex, are never copied or pasted.
 

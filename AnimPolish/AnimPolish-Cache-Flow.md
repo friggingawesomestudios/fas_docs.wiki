@@ -46,7 +46,7 @@ Caches hold meshes and Nurbs Curves, and exports use the Animation Range, not th
 | Control | Description |
 | --- | --- |
 | Path | The folder where caches are stored. Each Asset gets its own folder inside it. It needs a full path without spaces, accents, or `;`, and environment variables like ‘$JOB’ or ‘%SHOW%’ are preserved as typed. |
-| Default (icon next to Path) | Sets the Path to an ‘apCaches’ folder in the Scene Data Path from [Settings](AnimPolish-Settings-and-Menus). By default, it will live next to this Maya scene, so save the scene first. **Reset To Default** in the Path field's right-click menu does the same. |
+| Default (icon next to Path) | Sets the Path to an ‘apCaches’ folder in the Scene Data Path from [Settings](AnimPolish-Settings). By default, it will live next to this Maya scene, so save the scene first. **Reset To Default** in the Path field's right-click menu does the same. |
 | Browse (icon next to Path) | Selects a folder for the Path with your default OS file browser. A folder that already holds caches or cameras is used as is. Otherwise, an ‘apCaches’ folder inside it is used. |
 | Recent Paths (icon next to Path) | The last 10 Paths you used, newest first. Missing folders are greyed out. **Clear Recent Paths** empties the menu. |
 | Asset | The Asset, or combination of meshes, to cache together. Each Asset is a folder in the Path with its own versions. An Asset that isn't in the Path folder shows as ‘(Missing)’. |
@@ -150,7 +150,7 @@ These are in the Settings sub-toolbar of Cache Flow, not the Settings window.
 | Highlight Attached Caches | Shows attached caches in orange in both lists. |
 | Gray Out Muted Caches | Grays out muted caches in both lists. |
 
-Export Normals and Use Subframes can be forced on for all users with **Cache Flow: Always Export Normals** and **Cache Flow: Always Export Subframes** in [Settings](AnimPolish-Settings-and-Menus).
+Export Normals and Use Subframes can be forced on for all users with **Cache Flow: Always Export Normals** and **Cache Flow: Always Export Subframes** in [Settings](AnimPolish-Settings).
 
 ### Shader Mode
 

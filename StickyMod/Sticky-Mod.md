@@ -97,7 +97,7 @@ In AnimPolish, Sticky Mod is the **📌 Sticky Mod** toolbar on the Deformers ta
 - **Naming**: The name field is labelled **Name** instead of Custom Name. It works the same way.
 - **List**: Muted Sticky Mods are always shown in gray. **Highlight Active On Current Frame** shows a Sticky Mod in yellow when its Envelope is keyed and above 0 on the current frame.
 - **Rivet**: Create Rivet is also in AnimPolish's Utilities menu, as **Rivet** under Rivet + Bake.
-- **Settings**: **Use Sticky Mod 1 Tech** is in AnimPolish's Settings window. The other settings are AnimPolish's own. See [Settings and Menus](AnimPolish-Settings-and-Menus).
+- **Settings**: **Use Sticky Mod 1 Tech** is in AnimPolish's Settings window. The other settings are AnimPolish's own. See [Settings](AnimPolish-Settings).
 - **Weights**: AnimPolish's Weights menu has extra tools, like Flood Gradient From Proximity and Flood Gradient From Projection. See [Weights](AnimPolish-Weights).
 
 ## Requirements

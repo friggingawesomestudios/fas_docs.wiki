@@ -14,7 +14,7 @@
 
 The **Utilities** menu in the AnimPolish menu bar holds extra general use tools, grouped under labeled dividers, with Maya's own deformers in the **Native Maya Deformers** submenu at the bottom. The menu and the submenu can both be torn off.
 
-Attribute values are copied, pasted, and changed in the [Attrs Menu](AnimPolish-Attrs-Menu), and moved caches are relinked with **Relink Moved Caches** in the [General menu](AnimPolish-Settings-and-Menus#general-menu). Sculpt, Sticky Mod, Schmear, Blubber, Whiplash, and Flutter have their own Utilities menus, on the wrench icon of their toolbar and at the top of its right-click menu. See [Sculpt](AnimPolish-Sculpt), [Sticky Mod Utilities](Sticky-Mod-Utilities), [Schmear](AnimPolish-Schmear), [Blubber](AnimPolish-Blubber), [Whiplash](AnimPolish-Whiplash), and [Flutter](AnimPolish-Flutter).
+Attribute values are copied, pasted, and changed in the [Attrs Menu](AnimPolish-Attrs-Menu), and moved caches are relinked with **Relink Moved Caches** in the [General menu](AnimPolish-General-Menu). Sculpt, Sticky Mod, Schmear, Blubber, Whiplash, and Flutter have their own Utilities menus, on the wrench icon of their toolbar and at the top of its right-click menu. See [Sculpt](AnimPolish-Sculpt), [Sticky Mod Utilities](Sticky-Mod-Utilities), [Schmear](AnimPolish-Schmear), [Blubber](AnimPolish-Blubber), [Whiplash](AnimPolish-Whiplash), and [Flutter](AnimPolish-Flutter).
 
 # Technical Documentation
 

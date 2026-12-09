@@ -46,11 +46,13 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 - [Bake-N-Blend](AnimPolish-Bake-N-Blend): Bake heavy meshes to blend shaped caches, and then delete all other live deformers, for faster playback.
 - [Cache Flow](AnimPolish-Cache-Flow): Export alembic caches and import into their own lightweight scenes, for a fast polish workflow. Then blend them back into the original meshes/curves, or just ship the final caches if your pipeline supports it.
 
-**Menus**
+**[Menus](AnimPolish-Menus)**: The menu bar at the top of the UI.
 
+- [General Menu](AnimPolish-General-Menu): Settings, resetting the UI state, and exploring AnimPolish folders.
 - [Weights](AnimPolish-Weights): Painting, editing, flooding, mirroring, and exporting/importing deformer weights.
 - [Utilities Menu](AnimPolish-Utilities-Menu): Extra general use tools, such as cycling cameras, rivets, Quick-Bake, mesh utilities, and Native Maya Deformers.
 - [Attrs Menu](AnimPolish-Attrs-Menu): Copies, pastes, blends, zeroes, and does math on attribute values.
+- [Help Menu](AnimPolish-Help-Menu): Learn how to use AnimPolish.
 
 ## Key Features
 
@@ -65,7 +67,7 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 - [Installation](AnimPolish-Installation)
 - [Basic Use](AnimPolish-Basic-Use): The UI layout, toolbars, channel box selection, button colors, the Common Buttons, the controls every tool shares, Re-Bake + Re-Eval, Tear Off windows, and Settings.
 - [Workflow](AnimPolish-Workflow): Where polish sits in the pipeline, and in what order to do it.
-- [Settings and Menus](AnimPolish-Settings-and-Menus)
+- [Settings](AnimPolish-Settings): How AnimPolish behaves and looks, how its window docks, and where its data is saved.
 - [Settings Overrides](AnimPolish-Settings-Overrides): Locking settings and UI parameters for everyone using an install with `settings_overrides.json`, and the name of every setting.
 - [Studio Admin](AnimPolish-Studio-Admin): Shared installs, shelf and menu launchers, per-user settings folders, and locking settings for everyone with `settings_overrides.json`.
 - [Troubleshooting](AnimPolish-Troubleshooting)

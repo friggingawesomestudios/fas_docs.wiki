@@ -143,7 +143,7 @@ The Common Buttons are the round buttons in the pill at the top of the UI. They 
 | Toggle Mute Deformer/s | Mutes or unmutes all AnimPolish deformers on the selected meshes, or on all meshes if nothing is selected. Pre-existing deformers, and anything muted by Bake-N-Blend, are not affected. Also works on selected Sticky Mods and Flutter controls. Right-click for **Mute** and **Unmute**, which don't toggle. |
 | Jump To Associated UI Section | For the deformer selected in the channel box, or the selected AnimPolish transform, focuses the UI on the tool that created it. |
 | Select All Polished Meshes | Selects all meshes with AnimPolish deformers on them. |
-| Settings | Opens the [Settings](AnimPolish-Settings-and-Menus) window. |
+| Settings | Opens the [Settings](AnimPolish-Settings) window. |
 
 **Toggle Show/Hide Data** right-click menu:
 
@@ -230,7 +230,7 @@ Closing the window, or **Reattach <Tool> To Main UI**, puts the tool back in the
 
 ## Settings and UI State
 
-See [Settings and Menus](AnimPolish-Settings-and-Menus) for every setting.
+See [Settings](AnimPolish-Settings) for every setting.
 
 - **Remember UI State**, in Settings > UI Behavior, saves the state of the UI (open tools, fields, and menus) when it closes, and restores it next time. Names, frame ranges, and vertex lists belong to one scene, so they aren't saved.
 - **General > Reset UI State** also resets torn off tools, and leaves their windows open. Settings from the Settings window are not affected.

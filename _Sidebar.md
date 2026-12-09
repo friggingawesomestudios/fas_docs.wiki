@@ -5,7 +5,7 @@
 - [Installation](AnimPolish-Installation)
 - [Basic Use](AnimPolish-Basic-Use)
 - [Workflow](AnimPolish-Workflow)
-- [Settings and Menus](AnimPolish-Settings-and-Menus)
+- [Settings](AnimPolish-Settings)
 - [Settings Overrides](AnimPolish-Settings-Overrides)
 - [Studio Admin](AnimPolish-Studio-Admin)
 - [Troubleshooting](AnimPolish-Troubleshooting)
@@ -27,9 +27,12 @@
   - [Arc Rider](AnimPolish-Arc-Rider)
   - [Bake-N-Blend](AnimPolish-Bake-N-Blend)
   - [Cache Flow](AnimPolish-Cache-Flow)
+- **[Menus](AnimPolish-Menus)**
+  - [General Menu](AnimPolish-General-Menu)
   - [Weights](AnimPolish-Weights)
   - [Utilities Menu](AnimPolish-Utilities-Menu)
   - [Attrs Menu](AnimPolish-Attrs-Menu)
+  - [Help Menu](AnimPolish-Help-Menu)
 - **[API](AnimPolish-API)**
   - [Sculpt](AnimPolish-API-Sculpt)
   - [Sticky Mod](Sticky-Mod-API)

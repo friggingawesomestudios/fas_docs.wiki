@@ -125,7 +125,7 @@ The Naming sub-toolbar's eyedropper loads the Name of the Repel selected in the 
 
 ## Repel Nodes and Caches
 
-Each Repel creates a hidden duplicate of the mesh, like ‘body_GEO_1_Rpl’, in `anipol_repel_Grp`, blended onto the mesh with a blend shape like ‘body_GEO_1_Rpl_Bs’ that the attribute drives. The push is written to Alembic (.abc) caches under `<scene>/repel` in the Scene Data Path (see [Settings](AnimPolish-Settings-and-Menus)). The bake also saves the mesh's poses, the collider's poses, and the raw push, so Re-Eval can skip stepping through the rig.
+Each Repel creates a hidden duplicate of the mesh, like ‘body_GEO_1_Rpl’, in `anipol_repel_Grp`, blended onto the mesh with a blend shape like ‘body_GEO_1_Rpl_Bs’ that the attribute drives. The push is written to Alembic (.abc) caches under `<scene>/repel` in the Scene Data Path (see [Settings](AnimPolish-Settings)). The bake also saves the mesh's poses, the collider's poses, and the raw push, so Re-Eval can skip stepping through the rig.
 
 With Iron Deformation on, the smoothed push gets its own cache, like ‘body_GEO_1_Rpl_iron.abc’, played by a blend shape on the duplicate, like ‘body_GEO_1_Rpl_iron_Bs’, which the Iron attribute drives.
 

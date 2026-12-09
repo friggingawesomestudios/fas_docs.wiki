@@ -115,11 +115,11 @@ Settings worth locking for a group of users. Every name is listed in [Settings O
 
 ## Settings Overrides JSON Keys
 
-Each setting is described in [Settings and Menus](AnimPolish-Settings-and-Menus#settings-window), and each UI parameter on its tool's page. These are their names in `settings_overrides.json` as of this version, in the same order as the file. A `>` is a section inside a section.
+Each setting is described in [Settings](AnimPolish-Settings), and each UI parameter on its tool's page. These are their names in `settings_overrides.json` as of this version, in the same order as the file. A `>` is a section inside a section.
 
 ### main_settings
 
-The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one section per part of it. The checkboxes under Buttons in Common Buttons show or hide each Common Button.
+The [Settings window](AnimPolish-Settings), one section per part of it. The checkboxes under Buttons in Common Buttons show or hide each Common Button.
 
 | Name | Label | Values |
 | --- | --- | --- |

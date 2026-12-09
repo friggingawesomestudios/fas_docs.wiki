@@ -59,7 +59,7 @@ Whiplashes go on transforms, not meshes, so they're listed after the meshes unde
 | Filter Meshes | Only shows meshes and Whiplash transforms with this text in their name. **Clear** clears the field. |
 | Filter Deformers | Only shows deformers with this text in their name or type. **Clear** clears the field. |
 
-With Script Jobs on in [Settings](AnimPolish-Settings-and-Menus), ‘Selected’ follows the scene selection while the section is open, and the list refreshes after most AnimPolish actions. Selecting rows in the list doesn't change which meshes are listed. Press **Refresh List** after changing the scene in other ways.
+With Script Jobs on in [Settings](AnimPolish-Settings), ‘Selected’ follows the scene selection while the section is open, and the list refreshes after most AnimPolish actions. Selecting rows in the list doesn't change which meshes are listed. Press **Refresh List** after changing the scene in other ways.
 
 ## Buttons
 

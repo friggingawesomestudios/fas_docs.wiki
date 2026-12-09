@@ -102,7 +102,7 @@ The Naming sub-toolbar's eyedropper loads the Name of the Subdue selected in the
 
 ## Subdue Nodes and Caches
 
-Subdue creates a hidden duplicate of the mesh, like ‘body_GEO_1_Sbd’, blended onto the mesh with a blend shape like ‘body_GEO_1_Sbd_Bs’ whose envelope the attribute drives. The smoothed motion is written to an Alembic (.abc) cache under `<scene>/subdue` in the Scene Data Path (see [Settings](AnimPolish-Settings-and-Menus)), with the motion before smoothing saved next to it as a raw file for Re-Eval.
+Subdue creates a hidden duplicate of the mesh, like ‘body_GEO_1_Sbd’, blended onto the mesh with a blend shape like ‘body_GEO_1_Sbd_Bs’ whose envelope the attribute drives. The smoothed motion is written to an Alembic (.abc) cache under `<scene>/subdue` in the Scene Data Path (see [Settings](AnimPolish-Settings)), with the motion before smoothing saved next to it as a raw file for Re-Eval.
 
 The blend shape stores the Evaluated Verts and Flood Verts as `subdueDeformVerts` and `subdueFloodVerts`, the Subdue Motion and Denoise state as `subdueRate` and `subdueDenoise`, and the raw file's path as `subdueRawFile`.
 

@@ -124,7 +124,7 @@ The Naming sub-toolbar's eyedropper loads the Name of the Smear selected in the 
 
 ## Smear Nodes and Caches
 
-Each Smear creates a hidden duplicate of the mesh, like ‘body_GEO_1_Smr’, cached over the Frame Range to an Alembic (.abc) file under `<scene>/smear` in the Scene Data Path (see [Settings](AnimPolish-Settings-and-Menus)). The cache plays at the current time minus the Delay, and the duplicate is blended onto the mesh with a blend shape, like ‘body_GEO_1_Smr_Bs’, that the Smear attribute drives. The Evaluated Verts and Flood Verts are stored on the blend shape as `smearDeformVerts` and `smearFloodVerts`.
+Each Smear creates a hidden duplicate of the mesh, like ‘body_GEO_1_Smr’, cached over the Frame Range to an Alembic (.abc) file under `<scene>/smear` in the Scene Data Path (see [Settings](AnimPolish-Settings)). The cache plays at the current time minus the Delay, and the duplicate is blended onto the mesh with a blend shape, like ‘body_GEO_1_Smr_Bs’, that the Smear attribute drives. The Evaluated Verts and Flood Verts are stored on the blend shape as `smearDeformVerts` and `smearFloodVerts`.
 
 Advanced parameters are applied to a processed copy of the cache, which is why Re-Eval is fast. Processed copies the scene doesn't use are removed when it's saved, and **Relink Moved Caches** in the General menu rebuilds one if another version of the scene needs it.
 
