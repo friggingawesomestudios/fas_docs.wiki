@@ -125,21 +125,20 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | --- | --- | --- |
 | `general > script_jobs` | Script Jobs | `true`, `false` |
 | `general > check_for_updates` | Check For Updates | `true`, `false` |
+| `general > pause_viewport_on_bakes` | Pause Viewport On Bakes | `true`, `false` |
+| `general > use_sticky_mod_1_tech` | Use Sticky Mod 1 Tech | `true`, `false` |
+| `general > cache_flow_always_export_normals` | Cache Flow: Always Export Normals | `true`, `false` |
+| `general > never_hide_data` | Never Hide Data | `true`, `false` |
+| `general > cache_flow_always_export_subframes` | Cache Flow: Always Export Subframes | `true`, `false` |
 | `general > use_subframes_for_in_scene_caches` | Use Subframes For In-Scene Caches | `true`, `false` |
 | `general > subframes_per_frame` | Per Frame (Use Subframes For In-Scene Caches) | 1 to 9 |
-| `general > pause_viewport_on_bakes` | Pause Viewport On Bakes | `true`, `false` |
-| `general > cache_flow_always_export_normals` | Cache Flow: Always Export Normals | `true`, `false` |
-| `general > use_sticky_mod_1_tech` | Use Sticky Mod 1 Tech | `true`, `false` |
-| `general > cache_flow_always_export_subframes` | Cache Flow: Always Export Subframes | `true`, `false` |
-| `general > never_hide_data` | Never Hide Data | `true`, `false` |
 | `general > auto_envelope_key_tangent` | Auto-Envelope Key Tangent | `"Auto-Tangent"`, `"Linear"`, `"Stepped"` |
 | `general > cache_handle_frames` | Cache Handle Frames | 0 to 100 |
 | `ui_behavior > remember_ui_state` | Remember UI State | `true`, `false` |
-| `ui_behavior > one_at_a_time_ui_focus` | One-At-A-Time UI Focus | `"Main Toolbars"`, `"Sub-Toolbars"`, `"Both"`, `"None"` |
-| `ui_behavior > toolbar_button_location` | Toolbar Button Location | `"On Active Toolbars (Not Available In Safe Mode)"`, `"Inside Tools"`, `"Off (Still Available On Toolbar Right-Click)"` |
 | `ui_behavior > long_launch_popup` | Long Launch Popup | `true`, `false` |
 | `ui_behavior > os_compatibility_popup` | OS Compatibility Popup | `true`, `false` |
-| `appearance > mode_picker_style` | Mode Picker Style | `"Modern Pill"`, `"Classic Radio"` |
+| `ui_behavior > one_at_a_time_ui_focus` | One-At-A-Time UI Focus | `"Main Toolbars"`, `"Sub-Toolbars"`, `"Both"`, `"None"` |
+| `ui_behavior > toolbar_button_location` | Toolbar Button Location | `"On Active Toolbars (Not Available In Safe Mode)"`, `"Inside Tools"`, `"Off (Still Available On Toolbar Right-Click)"` |
 | `appearance > ui_drawing_style` | UI Drawing Style | `"Rounded Modern (Slow Launch, Recommended)"`, `"Maya Classic (Faster Launch)"`, `"Safe Mode (Fastest Launch, High Compatibility)"` |
 | `appearance > show_logo` | Show Logo | `true`, `false` |
 | `appearance > emojis` | Emojis | `true`, `false` |
@@ -147,13 +146,12 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > black_emoji_outlines` | Black Emoji Outlines | `true`, `false` |
 | `appearance > shade_open_sections` | Shade Open Sections | `true`, `false` |
 | `appearance > bold_font` | Bold Font | `true`, `false` |
-| `appearance > compact_layout` | Compact Layout | `true`, `false` |
-| `appearance > only_use_short_buttons` | Only Use Short Buttons | `true`, `false` |
-| `appearance > color_palette` | Color Palette | A name from its menu, like `"Colorful - Default"`, `"Colorful - Vibrant"`, `"Colorful - Faded"` |
-| `appearance > toolbar_text_color` | Toolbar Text Color | `"Auto"`, `"Black"` |
 | `appearance > lock_horizontal_resizing` | Lock Horizontal Resizing | `true`, `false` |
 | `appearance > accurate_text_colors` | Accurate Text Colors (Native) | `true`, `false` |
 | `appearance > force_colored_warnings` | Force Colored Warnings | `true`, `false` |
+| `appearance > color_palette` | Color Palette | A name from its menu, like `"Colorful - Default"`, `"Colorful - Vibrant"`, `"Colorful - Faded"` |
+| `appearance > toolbar_text_color` | Toolbar Text Color | `"Auto"`, `"Black"` |
+| `appearance > mode_picker_style` | Mode Picker Style | `"Modern Pill"`, `"Classic Radio"` |
 | `appearance > ui_scale` | UI Scale % | 75 to 150 |
 | `appearance > font_scale` | Font Scale % | 75 to 150 |
 | `appearance > padding_scale` | Padding Scale % | 25 to 200 |
@@ -161,6 +159,8 @@ The [Settings window](AnimPolish-Settings-and-Menus#settings-window), one sectio
 | `appearance > darken_sub_sections` | Darken Sub-Sections % | 0 to 60 |
 | `appearance > rounded_edges_buttons` | Rounded Edges - Buttons % | 0 to 100 |
 | `appearance > rounded_edges_misc` | Rounded Edges - Misc % | 0 to 100 |
+| `appearance > compact_layout` | Compact Layout | `true`, `false` |
+| `appearance > only_use_short_buttons` | Only Use Short Buttons | `true`, `false` |
 | `common_buttons > show_common_buttons` | Show Common Buttons | `true`, `false` |
 | `common_buttons > common_buttons_allow_multiple_rows` | Allow Multiple Rows | `true`, `false` |
 | `common_buttons > pill_scale` | Pill Scale % | 50 to 200 |
