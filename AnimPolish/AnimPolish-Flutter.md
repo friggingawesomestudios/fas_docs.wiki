@@ -54,6 +54,7 @@ Add wind or rolling surface motion to meshes, such as for flags, leaves, water, 
 - Set Solo to On on a mode’s control to see it alone.
 - After painting one mode’s map, **Copy Current Weight Map To All Maps** in Flutter’s Utilities menu gives every mode the same map.
 - To make a Flutter move with something, like a flag on a pole, use the Constraint sub-toolbar.
+- To add wind to just part of a mesh, like the loose end of a flag, select its vertices or faces before pressing Create Flutter.
 - To start from a preset instead of the mode checkboxes, pick one in the Presets sub-toolbar and press **Create Flutter From Preset**.
 - To add wind to chains of transforms, such as tails or antennae on a rig, use the Flutter Transforms sub-toolbar.
 
