@@ -33,7 +33,7 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 - [Iron](AnimPolish-Iron): Smooth out lumps and creases in deformation, using a Delta Mush under the hood.
 - [Inflate](AnimPolish-Inflate): Inflate or deflate vertices along their normals, such as for restoring lost volume, bulging a muscle, or hiding skin inside clothing.
 - [Subdue](AnimPolish-Subdue): Smooth out jitter and pops in a mesh’s motion, such as from a noisy simulation or rushed animation.
-- [Schmear](AnimPolish-Schmear): Smear meshes back towards where they were earlier. Useful for added fake motion blur smear frames.
+- [Schmear](AnimPolish-Schmear): Drag meshes back toward a previous frame. Useful for adding fake motion blur smear frames.
 - [Blubber](AnimPolish-Blubber): Jiggle meshes on a spring when their motion changes, like a belly or cheeks after a landing.
 - [Whiplash](AnimPolish-Whiplash): Delay the animation of transforms, such as a Sticky Mod or a chain of controls, to create jiggle and overlapping action. Useful for antennae, tails, skirts, and strands of hair.
 - [Flutter](AnimPolish-Flutter): Add wind or rolling surface motion to meshes, such as for flags, leaves, water, or banners, as lightweight, live non-linear deformers.

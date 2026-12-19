@@ -13,7 +13,7 @@
 
 # Overview
 
-Python functions to smear meshes back towards where they were earlier, with Simple or Advanced Smears. Import the module with `import animPolish2.smear as smear`.
+Python functions to drag meshes back toward a previous frame, with Simple or Advanced Smears. Import the module with `import animPolish2.smear as smear`.
 
 # Technical Documentation
 
