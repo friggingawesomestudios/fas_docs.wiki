@@ -120,6 +120,7 @@ If some original meshes are already attached, you choose once for all of them: *
 
 - Both versions need to be from the same Asset, with the same vertex count and order on each mesh or curve. A version that's already in the scene can't be swapped to.
 - Meshes only in the new version are added. Meshes missing from it keep playing the old cache.
+- A mesh that's in a different group in the new version stays in its old group, so its motion could be off. Swap lists these meshes.
 - Tools baked from the old version, such as Repel, Smear, Subdue, Whiplash, or Glue To World, don't follow the new one. Swap lists them so you can re-bake or remake them.
 - A cache from a referenced polish scene has to be swapped in that scene.
 - A hidden copy of the new version stays in the `anipol_swapTmp` namespace, so the swap can be undone.
