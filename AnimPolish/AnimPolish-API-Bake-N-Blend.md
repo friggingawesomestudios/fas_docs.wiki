@@ -18,7 +18,7 @@ Python functions to bake heavy meshes to blend shaped caches, and then delete al
 
 | Function | Description |
 | --- | --- |
-| `run(geos, st, end, mute_all=False, others=True)` | Bakes the meshes to a geometry cache from `st` to `end`, deletes their deformers, and blends the cache back on with a `bakeNBlend` attribute, as one undo. `mute_all` is Mute Deformers Instead Of Deleting, and `others` is Remove Non-AnimPolish Deformers. The scene has to be saved. Returns the cache duplicates. |
+| `run(geos, st, end, mute_all=False, others=True)` | Bakes the meshes to a geometry cache from `st` to `end`, deletes their deformers, and blends the cache back on with a `bakeNBlend` attribute, as one undo. `mute_all` is Mute Deformers Instead Of Deleting, and `others` is Remove Non-AnimPolish Deformers. The scene has to be saved. Meshes that already have a bake over their deformers are skipped. Returns the cache duplicates. |
 | `unmute(geos)` | Unmute Deformers (Selected Meshes). Turns the deformers Bake-N-Blend muted on the meshes back on. The bake stays on until you turn down the `bakeNBlend` attribute. |
 | `muted_nodes(geo)` | The deformers Bake-N-Blend muted on the mesh. |
 | `old_bake(geo)` | The mesh's bake nodes, as `(blendShapes, duplicates, cache nodes)`. |

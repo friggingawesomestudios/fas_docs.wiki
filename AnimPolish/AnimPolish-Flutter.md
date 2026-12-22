@@ -196,7 +196,7 @@ Opens from the wrench icon on the Flutter toolbar, and at the top of the toolbar
 | Reset Selected Values | Resets the selected Flutter controls to their default values on the current frame, and their arrows to no rotation. If attributes are selected in the channel box, only those are reset. Keyed values get a key if Auto Key is on, and locked or driven values are skipped. |
 | Copy Current Weight Map To All Maps | Copies the Flutter map you're painting onto every other map in the same system, so all the features in the Flutter system deform the same areas. Only works while painting one of the system's maps. |
 | Resize Bounds To Selection | Moves and scales the selected Flutter system's bounds cube to fit the selected objects or components, keeping its rotation. With a Flutter control selected, it fits the system's own meshes. |
-| Rebuild Flutter | Rebuilds the selected Flutter systems, or every one in the scene if nothing is selected, with the latest Flutter features. Values, keys, placement, constraint, painted maps, and deformer stack order are preserved. |
+| Rebuild Flutter | Rebuilds the selected Flutter systems, or every one in the scene if nothing is selected, with the latest Flutter features. Values, keys, driven keys, animation layers, placement, constraints, painted maps, and deformer stack order are preserved, along with anything parented under the controls. |
 
 ## Common Buttons and Other Tools
 
