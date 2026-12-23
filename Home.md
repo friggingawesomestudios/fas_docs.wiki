@@ -22,7 +22,7 @@ Setting up a shared install? See [AnimPolish Studio Admin](AnimPolish-Studio-Adm
 
 ## Links
 
-- [AnimPolish Store Page](https://friggingawesome.gumroad.com/l/animpolish-2)
+- [AnimPolish Store Page](https://friggingawesome.gumroad.com/l/animpolish-premium)
 - [Sticky Mod Store Page](https://gum.co/sticky-mod)
 - [fRigging Awesome Studios](https://www.friggingawesome.com/)
 - [Contact](https://www.friggingawesome.com/support), for bug reports and questions.
