@@ -22,7 +22,7 @@ A soft mod that follows along with the surface, for quick fixes on animated mesh
 ## Basic Use
 
 1. Select a vertex and press **Create Sticky Mod**, which uses the parameters from the UI.
-2. Move, rotate, and scale the Sticky Mod to deform the area. **Falloff Radius** grows or shrinks the affected area, and so does scaling the offset sphere. The two multiply together, and the sphere grows with both, so it always shows how big the falloff is.
+2. Move, rotate, and scale the Sticky Mod to deform the area. **Falloff Radius**, which is on both the Sticky Mod and its offset, grows or shrinks the affected area, and so does scaling the offset sphere. The two multiply together, and the sphere grows with both, so it always shows how big the falloff is.
 3. Move the offset control to determine what area of the mesh the Sticky Mod affects. Slide it around while deformed for a sliding bulge/divot effect, such as for a finger sliding across skin. Don't pull the offset too far from the mesh, or it won't know where to deform, especially if other areas of the same mesh are nearby. Scaling the offset only changes the falloff, not the Sticky Mod or its keys.
 
 ## Multiple Verts
