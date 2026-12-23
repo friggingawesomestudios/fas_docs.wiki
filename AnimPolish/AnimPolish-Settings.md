@@ -174,9 +174,9 @@ Set `settings_overrides.json` to read-only once it's set up, to grey out these b
 
 The Compatibility Wizard (‘star’ icon) walks through the settings that speed up launching or fix display quirks, one step at a time. Open it from **Help > Compatibility Wizard**, the **Compatibility Wizard** button in the Settings window, or **Open Compatibility Wizard** on the loading screen.
 
-- **Steps:** UI Drawing Style, Shade Open Sections, Emojis, Error/Warning Status Bar Colors, Viewport Messages, Launch Docked, and UI Scale and Font Scale. The UI Drawing Style step shows each style's launch time on your machine, measured from your launches or estimated.
+- **Steps:** UI Drawing Style, Emojis, Error/Warning Status Bar Colors, Viewport Messages, Launch Docked, and UI Scale and Font Scale. The UI Drawing Style step shows each style's launch time on your machine, measured from your launches or estimated.
 - **Apply** saves that step's settings. Settings that change the look rebuild the UI. The button next to each setting opens it in the Settings window.
-- Shade Open Sections, UI Scale, and Font Scale are only available in the Rounded Modern UI Drawing Style.
+- UI Scale and Font Scale are only available in the Rounded Modern UI Drawing Style.
 
 Two popups offer the wizard:
 
