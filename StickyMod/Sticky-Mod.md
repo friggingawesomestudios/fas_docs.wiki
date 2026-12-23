@@ -109,5 +109,5 @@ In AnimPolish, Sticky Mod is the **📌 Sticky Mod** toolbar on the Deformers ta
 ## Links
 
 - [Sticky Mod Store Page](https://gum.co/sticky-mod)
-- [AnimPolish Store Page](https://friggingawesome.gumroad.com/l/animpolish-premium)
+- [AnimPolish Store Page](https://friggingawesome.gumroad.com/l/animpolish-2)
 - [Contact](https://www.friggingawesome.com/support), for bug reports and questions.

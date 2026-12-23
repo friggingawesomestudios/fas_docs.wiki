@@ -80,6 +80,6 @@ Hover over any button or field to see what it does. Each tool's Quick Help windo
 
 ## Links
 
-- [AnimPolish Store Page](https://friggingawesome.gumroad.com/l/animpolish-premium)
+- [AnimPolish Store Page](https://friggingawesome.gumroad.com/l/animpolish-2)
 - [Sticky Mod Store Page](https://gum.co/sticky-mod), for the standalone version.
 - [Contact](https://www.friggingawesome.com/support), for bug reports and questions.
