@@ -49,7 +49,7 @@ Each glued mesh gets a hidden duplicate, like ‘shirt_GEO_glueDriven_1’, driv
 
 The attribute is named for the frame it was created on, like ‘fr1001_1_glue’, shown as ‘Glue | Fr 1001 1’ in the channel box, and drives the blend shape's weight. Each Glue's duplicates go in a group of their own, like ‘shirt_GEO_glue_1_Grp’, inside `anipol_glue_Grp`.
 
-Each Glue To Mesh replaces the deformation under it wherever its map is painted, so one mesh can have multiple Glue To Mesh deformers, each holding its own area. If the top one's map covers the whole mesh, the ones under it have no effect, and get their envelope set to 0 until that map is painted down or that Glue is deleted.
+Each Glue To Mesh replaces the deformation under it wherever its map is painted, so one mesh can have multiple Glue To Mesh deformers, each holding its own area. They all stay on. Where the top one's map or attribute is turned down, the ones under it show.
 
 ## Glue To World
 
