@@ -7,6 +7,7 @@
 - [Technical Documentation](#technical-documentation)
   - [Controls](#controls)
   - [What Gets Removed](#what-gets-removed)
+  - [Baking Again](#baking-again)
   - [How It Works](#how-it-works)
 <!-- /contents -->
 
@@ -34,7 +35,7 @@ Bake heavy meshes to blend shaped caches, and then delete all other live deforme
 
 | Control | Description |
 | --- | --- |
-| Bake-N-Blend Selected Meshes | Bakes each selected mesh to a cache, deletes or mutes its deformers, and blends the cache back on with a `Bake-N-Blend` attribute. Also works on Nurbs Curves. The scene has to be saved first. A mesh that already has a bake over its deformers is skipped, so delete the old bake first. |
+| Bake-N-Blend Selected Meshes | Bakes each selected mesh to a cache, deletes or mutes its deformers, and blends the cache back on with a `Bake-N-Blend` attribute. Also works on Nurbs Curves. The scene has to be saved first. A mesh that already has a bake can be baked again once there are new deformers on top of it. |
 | Select All Polished Meshes | Selects all meshes with AnimPolish deformers on them, Sticky Mods and Flutters included. |
 | Unmute Deformers (Selected Meshes) | Unmutes the deformers that Bake-N-Blend muted on the selected meshes. Turn down the `Bake-N-Blend` attribute to see them. |
 | Remove Non-AnimPolish Deformers | Removes every deformer on the mesh, including pre-existing deformers like skin clusters and blend shapes, as long as they aren’t referenced. When off, turning down the `Bake-N-Blend` attribute shows the rig without your polish. |
@@ -50,6 +51,12 @@ With Remove Non-AnimPolish Deformers on, every deformer on each baked mesh comes
 - Referenced deformers, such as a referenced rig's skin cluster, can't be deleted, so they're muted instead.
 - A deformer shared with other meshes is only taken off the baked mesh. If it would have been muted, it's left on, since the bake blends over it.
 - A baked mesh is taken off its Flutter systems, and a system with no meshes left is deleted.
+
+## Baking Again
+
+If a mesh already has a bake, and there are new deformers on top of it, baking again combines the two into one new bake that looks the same. The new bake covers the old one's frames too, even if the **Frame Range** is shorter, and its `Bake-N-Blend` attribute starts at 1, without the old one's keys.
+
+If there's nothing new on top, a mesh with deformers still under its bake is skipped. To bake the rig again instead, such as after its animation changes, delete the old bake first. Deformers that the old bake deleted don't come back, so any AnimPolish work it had is lost.
 
 ## How It Works
 
