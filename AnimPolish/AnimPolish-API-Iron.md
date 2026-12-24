@@ -48,7 +48,7 @@ Iron attributes are named `iron_<n>_envelope` and `iron_<n>_iterations`, and Inf
 | Function | Returns |
 | --- | --- |
 | `iron.iron_attrs(geo, a)` | All the attributes of the Iron that `a` belongs to. Any other attribute is returned on its own. |
-| `iron.related(geo, a)` | Everything an Iron or Inflate drives, as `(nodes, polys, deformers, dups)`: the driven nodes, a morph Inflate's `polyMoveVertex`, the deformer nodes, and any duplicates. |
+| `iron.related(geo, a)` | Everything an Iron or Inflate drives, as `(nodes, polys, deformers, dups)`: the driven nodes, the `blendShape` and `polyMoveVertex` behind a morph Inflate's target, the deformer nodes, and any duplicates. |
 | `iron.nice_name(a)` | The channel box name of an Iron or Inflate attribute, like `'Iron 1'`, `'Iron 1 Iterations'`, or `'Inflate 1'`. |
 
 ## Shared Helpers
